@@ -3,6 +3,53 @@
 // Uses jsPDF direct text rendering for sharp, small PDFs
 // ============================================================
 
+async function registerUnicodePdfFonts(pdf) {
+    const script = Array.from(document.scripts).find(s => /(?:^|\/)js\/pdf-download\.js(?:\?|$)/.test(s.src));
+    const fontBaseUrl = new URL('../assets/fonts/', script ? script.src : window.location.href).href;
+    const fonts = [
+        ['SegoeUI.ttf', 'SegoeUI', 'normal'],
+        ['SegoeUI-Bold.ttf', 'SegoeUI', 'bold'],
+        ['SegoeUI-Italic.ttf', 'SegoeUI', 'italic'],
+        ['SegoeUI-BoldItalic.ttf', 'SegoeUI', 'bolditalic'],
+        ['Consolas.ttf', 'Consolas', 'normal'],
+        ['Consolas-Bold.ttf', 'Consolas', 'bold']
+    ];
+
+    function arrayBufferToBase64(buffer) {
+        const bytes = new Uint8Array(buffer);
+        const chunkSize = 0x8000;
+        let binary = '';
+
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+            binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+        }
+
+        return btoa(binary);
+    }
+
+    if (!registerUnicodePdfFonts.fontData) {
+        if (window.PDF_UNICODE_FONTS) {
+            registerUnicodePdfFonts.fontData = window.PDF_UNICODE_FONTS;
+        } else {
+            registerUnicodePdfFonts.fontData = {};
+
+            for (const [fileName] of fonts) {
+                const response = await fetch(fontBaseUrl + fileName);
+                if (!response.ok) {
+                    throw new Error(`Unable to load PDF font: ${fileName}`);
+                }
+
+                registerUnicodePdfFonts.fontData[fileName] = arrayBufferToBase64(await response.arrayBuffer());
+            }
+        }
+    }
+
+    for (const [fileName, family, style] of fonts) {
+        pdf.addFileToVFS(fileName, registerUnicodePdfFonts.fontData[fileName]);
+        pdf.addFont(fileName, family, style);
+    }
+}
+
 async function downloadLessonAsPDF() {
     const button = event.currentTarget || event.target;
     const originalText = button.innerHTML;
@@ -14,6 +61,39 @@ async function downloadLessonAsPDF() {
     const lessonTitle = document.querySelector('.lesson-hero h2');
     const lessonDesc = document.querySelector('.lesson-hero p');
     
+    function getCourseInfo() {
+        const pageTitle = document.title || '';
+        const path = window.location.pathname || '';
+        const isCC2 = /cc2-/i.test(path) || /CC2 Computer Programming 1/i.test(pageTitle);
+
+        if (isCC2) {
+            return {
+                coverLabel: 'CC2 - Computer Programming 1',
+                footerLabel: 'CC2: Computer Programming 1',
+                references: [
+                    'Gaddis, T. (2021). Starting Out with Python (5th ed.). Pearson.',
+                    'Matthes, E. (2023). Python Crash Course: A Hands-On, Project-Based Introduction to Programming (3rd ed.). No Starch Press.',
+                    'Sweigart, A. (2019). Automate the Boring Stuff with Python (2nd ed.). No Starch Press.',
+                    "Downey, A. B. (2015). Think Python: How to Think Like a Computer Scientist (2nd ed.). O'Reilly Media.",
+                    'Severance, C. R. (2016). Python for Everybody: Exploring Data in Python 3. CreateSpace.',
+                    'Python Software Foundation. (n.d.). Python Official Documentation and Tutorials. Retrieved from https://docs.python.org/3/'
+                ]
+            };
+        }
+
+        return {
+            coverLabel: 'CC3 - Computer Programming 2',
+            footerLabel: 'CC3: Computer Programming 2',
+            references: [
+                'Deitel, P., & Deitel, H. (2020). Java How to Program, Early Objects (11th ed.). Pearson.',
+                'Liang, Y. D. (2019). Introduction to Java Programming and Data Structures (12th ed.). Pearson.',
+                'Oracle Corporation. (2024). The Java Tutorials. https://docs.oracle.com/javase/tutorial/',
+                'Horstmann, C. S. (2018). Core Java Volume I - Fundamentals (11th ed.). Prentice Hall.',
+                'Schildt, H. (2018). Java: A Beginners Guide (8th ed.). McGraw-Hill Education.'
+            ]
+        };
+    }
+
     // Roman numeral to Arabic number converter
     function romanToArabic(roman) {
         const romanMap = { 'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000 };
@@ -27,15 +107,33 @@ async function downloadLessonAsPDF() {
         return result;
     }
 
-    const romanNum = lessonBadge ? lessonBadge.textContent.replace('Lesson', '').trim() : 'I';
-    const arabicNum = romanToArabic(romanNum);
+    function getLessonNumber(lessonText) {
+        const rawNumber = lessonText.replace(/Lesson/i, '').trim();
+        const numericMatch = rawNumber.match(/\d+/);
+
+        if (numericMatch) {
+            return {
+                display: numericMatch[0],
+                filename: numericMatch[0]
+            };
+        }
+
+        const romanNumber = rawNumber || 'I';
+        return {
+            display: romanNumber,
+            filename: romanToArabic(romanNumber)
+        };
+    }
+
+    const lessonNumber = getLessonNumber(lessonBadge ? lessonBadge.textContent : 'Lesson I');
+    const courseInfo = getCourseInfo();
     const titleText = lessonTitle ? lessonTitle.textContent.trim() : 'Lesson';
 
     const lessonData = {
-        number: romanNum,
+        number: lessonNumber.display,
         title: titleText,
         subtitle: lessonDesc ? lessonDesc.textContent.trim() : '',
-        filename: 'Lesson ' + arabicNum + ' - ' + titleText + '.pdf'
+        filename: 'Lesson ' + lessonNumber.filename + ' - ' + titleText + '.pdf'
     };
 
     try {
@@ -45,6 +143,9 @@ async function downloadLessonAsPDF() {
             unit: 'mm',
             format: 'a4'
         });
+        await registerUnicodePdfFonts(pdf);
+        const textFont = 'SegoeUI';
+        const codeFont = 'Consolas';
 
         const pageWidth = 210;
         const pageHeight = 297;
@@ -66,7 +167,7 @@ async function downloadLessonAsPDF() {
 
         // Helper: Add text with word wrap
         function addText(text, fontSize, fontStyle = 'normal', color = [0, 0, 0], indent = 0) {
-            pdf.setFont('helvetica', fontStyle);
+            pdf.setFont(textFont, fontStyle);
             pdf.setFontSize(fontSize);
             pdf.setTextColor(color[0], color[1], color[2]);
             const lines = pdf.splitTextToSize(text, contentWidth - indent);
@@ -88,7 +189,7 @@ async function downloadLessonAsPDF() {
 
             // Label
             if (label) {
-                pdf.setFont('helvetica', 'bold');
+                pdf.setFont(textFont, 'bold');
                 pdf.setFontSize(8);
                 pdf.setTextColor(26, 54, 93);
                 pdf.text(label, margin, currentY);
@@ -102,7 +203,7 @@ async function downloadLessonAsPDF() {
             pdf.roundedRect(margin, currentY - 2, contentWidth, bgHeight, 1, 1, 'FD');
 
             // Code text
-            pdf.setFont('courier', 'normal');
+            pdf.setFont(codeFont, 'normal');
             pdf.setFontSize(8);
             pdf.setTextColor(0, 0, 0);
             currentY += 3;
@@ -132,7 +233,7 @@ async function downloadLessonAsPDF() {
             pdf.setLineWidth(0.8);
             pdf.line(margin, currentY - 3, margin, currentY + 7);
             
-            pdf.setFont('helvetica', 'bold');
+            pdf.setFont(textFont, 'bold');
             pdf.setFontSize(12);
             pdf.setTextColor(26, 54, 93);
             pdf.text(title, margin + 4, currentY + 3);
@@ -141,7 +242,7 @@ async function downloadLessonAsPDF() {
 
         // Helper: Add bullet point
         function addBullet(text, indent = 0) {
-            pdf.setFont('helvetica', 'normal');
+            pdf.setFont(textFont, 'normal');
             pdf.setFontSize(10);
             pdf.setTextColor(0, 0, 0);
             const bulletX = margin + indent;
@@ -177,11 +278,11 @@ async function downloadLessonAsPDF() {
             console.warn('Logo could not be loaded:', e);
         }
 
-        pdf.setFont('times', 'bold');
+        pdf.setFont(textFont, 'bold');
         pdf.setFontSize(18);
         pdf.text('HOLY CHILD CENTRAL COLLEGES, INC.', pageWidth / 2, 55, { align: 'center' });
         
-        pdf.setFont('times', 'normal');
+        pdf.setFont(textFont, 'normal');
         pdf.setFontSize(14);
         pdf.text('College of Computer Studies', pageWidth / 2, 65, { align: 'center' });
         
@@ -192,9 +293,9 @@ async function downloadLessonAsPDF() {
         pdf.line(50, 85, pageWidth - 50, 85);
         
         pdf.setFontSize(12);
-        pdf.text('Course: CC3 - Computer Programming 2', pageWidth / 2, 115, { align: 'center' });
+        pdf.text('Course: ' + courseInfo.coverLabel, pageWidth / 2, 115, { align: 'center' });
         
-        pdf.setFont('times', 'bold');
+        pdf.setFont(textFont, 'bold');
         pdf.setFontSize(14);
         pdf.setTextColor(26, 54, 93);
         pdf.text('LESSON ' + lessonData.number, pageWidth / 2, 130, { align: 'center' });
@@ -203,7 +304,7 @@ async function downloadLessonAsPDF() {
         pdf.setTextColor(0, 0, 0);
         pdf.text(lessonData.title, pageWidth / 2, 150, { align: 'center' });
         
-        pdf.setFont('times', 'italic');
+        pdf.setFont(textFont, 'italic');
         pdf.setFontSize(11);
         pdf.setTextColor(100, 100, 100);
         // Wrap subtitle if too long
@@ -217,11 +318,11 @@ async function downloadLessonAsPDF() {
         pdf.setTextColor(0, 0, 0);
         pdf.line(50, 180, pageWidth - 50, 180);
         
-        pdf.setFont('times', 'normal');
+        pdf.setFont(textFont, 'normal');
         pdf.setFontSize(11);
         pdf.text('Instructor: Jastine M. Gatdula', pageWidth / 2, 210, { align: 'center' });
-        pdf.text('Academic Year: 2025-2026, Second Semester', pageWidth / 2, 220, { align: 'center' });
-        pdf.text('Campus: Surallah', pageWidth / 2, 230, { align: 'center' });
+        pdf.text('Academic Year: 2026-2027, First Semester', pageWidth / 2, 220, { align: 'center' });
+        //pdf.text('Campus: Surallah', pageWidth / 2, 230, { align: 'center' });
 
         // ============================================================
         // CONTENT PAGES - Extract and render text directly
@@ -259,7 +360,7 @@ async function downloadLessonAsPDF() {
 
                 if (el.tagName === 'H4') {
                     checkPageBreak(10);
-                    pdf.setFont('helvetica', 'bold');
+                    pdf.setFont(textFont, 'bold');
                     pdf.setFontSize(11);
                     pdf.setTextColor(51, 51, 51);
                     pdf.text(el.textContent.trim(), margin, currentY);
@@ -303,7 +404,7 @@ async function downloadLessonAsPDF() {
                     
                     // Header row
                     if (headers.length > 0) {
-                        pdf.setFont('helvetica', 'bold');
+                        pdf.setFont(textFont, 'bold');
                         pdf.setFontSize(9);
                         
                         // Calculate wrapped lines for each header cell
@@ -334,7 +435,7 @@ async function downloadLessonAsPDF() {
                     }
                     
                     // Data rows
-                    pdf.setFont('helvetica', 'normal');
+                    pdf.setFont(textFont, 'normal');
                     pdf.setFontSize(9);
                     const dataRows = el.querySelectorAll('tbody tr, tr:not(:first-child)');
                     dataRows.forEach(row => {
@@ -394,7 +495,7 @@ async function downloadLessonAsPDF() {
                     pdf.setLineWidth(0.8);
                     pdf.line(margin, currentY - 2, margin, currentY + boxHeight - 2);
                     
-                    pdf.setFont('helvetica', 'normal');
+                    pdf.setFont(textFont, 'normal');
                     pdf.setFontSize(9);
                     pdf.setTextColor(0, 0, 0);
                     currentY += 3;
@@ -415,7 +516,7 @@ async function downloadLessonAsPDF() {
         pdf.addPage();
         currentY = topMargin;
         
-        pdf.setFont('times', 'bold');
+        pdf.setFont(textFont, 'bold');
         pdf.setFontSize(16);
         pdf.setTextColor(26, 54, 93);
         pdf.text('References', margin, currentY);
@@ -425,15 +526,9 @@ async function downloadLessonAsPDF() {
         pdf.line(margin, currentY, pageWidth - margin, currentY);
         currentY += 10;
         
-        const references = [
-            'Deitel, P., & Deitel, H. (2020). Java How to Program, Early Objects (11th ed.). Pearson.',
-            'Liang, Y. D. (2019). Introduction to Java Programming and Data Structures (12th ed.). Pearson.',
-            'Oracle Corporation. (2024). The Java Tutorials. https://docs.oracle.com/javase/tutorial/',
-            'Horstmann, C. S. (2018). Core Java Volume I - Fundamentals (11th ed.). Prentice Hall.',
-            'Schildt, H. (2018). Java: A Beginners Guide (8th ed.). McGraw-Hill Education.'
-        ];
+        const references = courseInfo.references;
         
-        pdf.setFont('times', 'normal');
+        pdf.setFont(textFont, 'normal');
         pdf.setFontSize(11);
         pdf.setTextColor(0, 0, 0);
         
@@ -452,7 +547,7 @@ async function downloadLessonAsPDF() {
         const totalPages = pdf.internal.getNumberOfPages();
         for (let i = 2; i <= totalPages; i++) {
             pdf.setPage(i);
-            pdf.setFont('helvetica', 'normal');
+            pdf.setFont(textFont, 'normal');
             pdf.setFontSize(9);
             pdf.setTextColor(120, 120, 120);
             
@@ -462,7 +557,7 @@ async function downloadLessonAsPDF() {
             pdf.line(margin, pageHeight - 15, pageWidth - margin, pageHeight - 15);
             
             // Left side: Course info
-            pdf.text('CC3: Computer Programming 2 | Instructor: Jastine Gatdula', margin, pageHeight - 10);
+            pdf.text(courseInfo.footerLabel + ' | Instructor: Jastine Gatdula', margin, pageHeight - 10);
             
             // Right side: Page number
             pdf.text(`Page ${i - 1} of ${totalPages - 1}`, pageWidth - margin, pageHeight - 10, { align: 'right' });

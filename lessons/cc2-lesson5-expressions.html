@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 5: Expressions - CC2 Computer Programming 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title">
+                    <h1>CC3 Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../programming1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 5</span>
+                    <h2>Expressions</h2>
+                    <p>Learn to formulate arithmetic, mixed, and logical expressions, predict their evaluations, and identify common syntax and logic errors.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc2-lesson4-operators.html">← Previous: Operators</a></div>
+                <div class="nav-group"><a href="cc2-lesson6-input-output.html">Next: Input and Output →</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>An <strong>expression</strong> is a combination of values, variables, and operators that Python evaluates to produce a result. Understanding how expressions are evaluated is crucial for writing correct calculations and making logical decisions in your programs.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Formulate complex calculation formulas using correct mathematical code syntax.</li>
+                    <li>Predict evaluations of mixed-type numerical expressions accurately.</li>
+                    <li>Isolate syntax and logic errors embedded within compound evaluation scripts.</li>
+                </ul>
+            </div>
+
+            <!-- Arithmetic Expressions -->
+            <div class="section-card">
+                <h3>1. Arithmetic Expressions</h3>
+                <p>Arithmetic expressions contain only numeric values and arithmetic operators. Python evaluates them following operator precedence rules.</p>
+
+                <h4>Translating Math Formulas to Python</h4>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Mathematical Formula</th>
+                        <th>Python Expression</th>
+                    </tr>
+                    <tr><td>Area = π × r²</td><td><code>area = 3.14159 * r ** 2</code></td></tr>
+                    <tr><td>Average = (a + b + c) / 3</td><td><code>average = (a + b + c) / 3</code></td></tr>
+                    <tr><td>Distance = √(x² + y²)</td><td><code>distance = (x**2 + y**2) ** 0.5</code></td></tr>
+                    <tr><td>°F = (°C × 9/5) + 32</td><td><code>fahrenheit = (celsius * 9/5) + 32</code></td></tr>
+                    <tr><td>BMI = weight / height²</td><td><code>bmi = weight / height ** 2</code></td></tr>
+                </table>
+
+                <h4>Step-by-Step Evaluation</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Calculate the area of a trapezoid: A = (a + b) * h / 2</span>
+a = 5
+b = 8
+h = 4
+
+area = (a + b) * h / 2
+<span class="comment"># Step 1: (5 + 8) = 13</span>
+<span class="comment"># Step 2: 13 * 4 = 52</span>
+<span class="comment"># Step 3: 52 / 2 = 26.0</span>
+<span class="method">print</span>(<span class="string">"Area:"</span>, area)  <span class="comment"># 26.0</span>
+</pre>
+                </div>
+
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Compound interest: A = P(1 + r/n)^(nt)</span>
+P = 10000    <span class="comment"># Principal</span>
+r = 0.05     <span class="comment"># Annual rate</span>
+n = 12       <span class="comment"># Compounds per year</span>
+t = 5        <span class="comment"># Years</span>
+
+A = P * (1 + r/n) ** (n*t)
+<span class="method">print</span>(<span class="string">f"Final amount: ₱{A:,.2f}"</span>)
+<span class="comment"># Final amount: ₱12,833.59</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- Mixed Expressions -->
+            <div class="section-card">
+                <h3>2. Mixed Expressions</h3>
+                <p>A <strong>mixed expression</strong> combines different data types (typically <code>int</code> and <code>float</code>). Python automatically promotes the result to the more precise type.</p>
+
+                <h4>Type Promotion Rules</h4>
+                <ul class="outcomes-list">
+                    <li><code>int</code> + <code>float</code> → <code>float</code></li>
+                    <li><code>int</code> * <code>float</code> → <code>float</code></li>
+                    <li><code>int</code> / <code>int</code> → <code>float</code> (always!)</li>
+                    <li><code>int</code> // <code>int</code> → <code>int</code></li>
+                </ul>
+
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Mixed type operations</span>
+result1 = 5 + 2.0      <span class="comment"># int + float = float → 7.0</span>
+result2 = 10 * 1.5     <span class="comment"># int * float = float → 15.0</span>
+result3 = 7 / 2        <span class="comment"># int / int = float → 3.5</span>
+result4 = 7 // 2       <span class="comment"># int // int = int → 3</span>
+result5 = 7.0 // 2     <span class="comment"># float // int = float → 3.0</span>
+
+<span class="method">print</span>(result1, <span class="method">type</span>(result1))  <span class="comment"># 7.0 &lt;class 'float'&gt;</span>
+<span class="method">print</span>(result2, <span class="method">type</span>(result2))  <span class="comment"># 15.0 &lt;class 'float'&gt;</span>
+<span class="method">print</span>(result3, <span class="method">type</span>(result3))  <span class="comment"># 3.5 &lt;class 'float'&gt;</span>
+<span class="method">print</span>(result4, <span class="method">type</span>(result4))  <span class="comment"># 3 &lt;class 'int'&gt;</span>
+<span class="method">print</span>(result5, <span class="method">type</span>(result5))  <span class="comment"># 3.0 &lt;class 'float'&gt;</span>
+</pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Key Insight:</strong> The <code>/</code> operator ALWAYS returns a float, even when dividing two integers with no remainder: <code>10 / 2</code> = <code>5.0</code>, not <code>5</code>.
+                </div>
+            </div>
+
+            <!-- Logical Expressions -->
+            <div class="section-card">
+                <h3>3. Logical Expressions</h3>
+                <p>Logical expressions evaluate to <code>True</code> or <code>False</code> and are used in conditions and decision-making.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+age = 20
+gpa = 1.5
+is_regular = <span class="keyword">True</span>
+
+<span class="comment"># Simple logical expressions</span>
+<span class="method">print</span>(age >= 18)                  <span class="comment"># True</span>
+<span class="method">print</span>(gpa <= 1.75)                <span class="comment"># True</span>
+
+<span class="comment"># Compound logical expressions</span>
+eligible = age >= 18 <span class="keyword">and</span> gpa <= 1.75 <span class="keyword">and</span> is_regular
+<span class="method">print</span>(<span class="string">"Eligible for scholarship:"</span>, eligible)  <span class="comment"># True</span>
+
+<span class="comment"># Complex condition</span>
+score = 85
+passed = score >= 75
+with_honors = score >= 90
+dean_list = passed <span class="keyword">and not</span> with_honors <span class="keyword">and</span> score >= 85
+<span class="method">print</span>(<span class="string">"Dean's List:"</span>, dean_list)  <span class="comment"># True</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- Common Errors -->
+            <div class="section-card">
+                <h3>4. Identifying Syntax and Logic Errors</h3>
+                
+                <h4>Syntax Errors</h4>
+                <p>Syntax errors violate Python's grammar rules. The program won't run until they're fixed.</p>
+
+                <table class="syntax-table">
+                    <tr><th>Error Code</th><th>Problem</th><th>Fix</th></tr>
+                    <tr>
+                        <td><code>5 +* 3</code></td>
+                        <td>Two operators together</td>
+                        <td><code>5 * 3</code> or <code>5 + 3</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>print("Hello"</code></td>
+                        <td>Missing closing parenthesis</td>
+                        <td><code>print("Hello")</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>x = (3 + 5 * 2</code></td>
+                        <td>Unmatched parenthesis</td>
+                        <td><code>x = (3 + 5) * 2</code></td>
+                    </tr>
+                </table>
+
+                <h4>Logic Errors</h4>
+                <p>Logic errors produce incorrect results but don't crash the program—they're harder to find!</p>
+
+                <div class="code-example">
+                    <span class="code-label">Python - Logic Error Example</span>
+<pre>
+<span class="comment"># Bug: Calculate average of 3 numbers</span>
+a, b, c = 80, 90, 70
+
+<span class="comment"># WRONG: Division happens before addition!</span>
+average = a + b + c / 3
+<span class="method">print</span>(<span class="string">"Wrong average:"</span>, average)   <span class="comment"># 193.33 (incorrect!)</span>
+
+<span class="comment"># CORRECT: Use parentheses</span>
+average = (a + b + c) / 3
+<span class="method">print</span>(<span class="string">"Correct average:"</span>, average)  <span class="comment"># 80.0</span>
+</pre>
+                </div>
+
+                <div class="code-example">
+                    <span class="code-label">Python - Another Logic Error</span>
+<pre>
+<span class="comment"># Bug: Temperature conversion</span>
+celsius = 100
+
+<span class="comment"># WRONG: Missing parentheses</span>
+fahrenheit = celsius * 9 / 5 + 32
+<span class="method">print</span>(fahrenheit)  <span class="comment"># 212.0 (happens to be correct here)</span>
+
+<span class="comment"># But what about: F = (C + 40) * 9/5 - 40?</span>
+<span class="comment"># WRONG version:</span>
+f_wrong = celsius + 40 * 9/5 - 40
+<span class="method">print</span>(f_wrong)  <span class="comment"># 132.0 (wrong!)</span>
+
+<span class="comment"># CORRECT version:</span>
+f_correct = (celsius + 40) * 9/5 - 40
+<span class="method">print</span>(f_correct)  <span class="comment"># 212.0 (correct)</span>
+</pre>
+                </div>
+
+                <div class="warning-box">
+                    <strong>Debugging Tip:</strong> When your calculation gives unexpected results, break the expression into smaller parts and print each intermediate value. This helps you find exactly where the logic goes wrong.
+                </div>
+
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <p>Practice writing and evaluating expressions:</p>
+                    <div id="try-expressions"></div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>Arithmetic expressions use math operators; translate formulas carefully with parentheses.</li>
+                    <li>Mixed expressions promote int to float automatically.</li>
+                    <li>The <code>/</code> operator always returns float; use <code>//</code> for integer division.</li>
+                    <li>Logical expressions evaluate to True/False using comparison and logical operators.</li>
+                    <li>Syntax errors prevent execution; logic errors produce wrong results silently.</li>
+                    <li>Always use parentheses when translating mathematical formulas to code.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc2-lesson4-operators.html">← Previous: Operators</a>
+                <a href="cc2-lesson6-input-output.html">Next: Input and Output →</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>CC3 Learning Platform</span></div>
+                    <p>An interactive learning platform for Computer Programming courses.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | First Semester</span></div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-expressions')) {
+                createCodeRunner('try-expressions', `# Practice with expressions
+
+# 1. Calculate BMI
+weight = 70  # kg
+height = 1.75  # meters
+bmi = weight / height ** 2
+print(f"BMI: {bmi:.1f}")
+
+# 2. Temperature conversion (C to F)
+celsius = 37
+fahrenheit = (celsius * 9/5) + 32
+print(f"{celsius}°C = {fahrenheit}°F")
+
+# 3. Mixed expression types
+a = 10
+b = 3
+print(f"a / b = {a / b} (type: {type(a / b).__name__})")
+print(f"a // b = {a // b} (type: {type(a // b).__name__})")
+
+# 4. Compound interest
+principal = 50000
+rate = 0.06
+years = 3
+amount = principal * (1 + rate) ** years
+print(f"\\nInvestment after {years} years: ₱{amount:,.2f}")`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-fonts.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

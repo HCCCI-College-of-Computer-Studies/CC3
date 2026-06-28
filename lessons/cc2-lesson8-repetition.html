@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 8: Repetition Structures - CC2 Computer Programming 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>CC3 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../programming1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 8</span>
+                    <h2>Control Structures: Repetition</h2>
+                    <p>Master loops in Python: while loops for condition-based repetition, for loops with range() for counted iteration, and flow control with break and continue.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc2-lesson7-selection.html">← Previous: Selection Structures</a></div>
+                <div class="nav-group"><a href="cc2-lesson9-strings.html">Next: Strings →</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Repetition structures (loops) allow you to execute a block of code multiple times. Instead of writing the same code 100 times, you write it once inside a loop. Loops are fundamental to processing data, automating tasks, and building interactive programs.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Construct condition-controlled repetition routines using while loops.</li>
+                    <li>Implement counted iteration using for loops with range().</li>
+                    <li>Alter standard loop flows using break and continue keywords.</li>
+                    <li>Build nested loop structures for multi-dimensional patterns.</li>
+                </ul>
+            </div>
+
+            <!-- While Loop -->
+            <div class="section-card">
+                <h3>1. The while Loop</h3>
+                <p>A <code>while</code> loop repeats as long as a condition remains <code>True</code>. Use it when you don't know in advance how many times to repeat.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Python Syntax</span>
+<pre>
+<span class="keyword">while</span> condition:
+    <span class="comment"># Code to repeat</span>
+    statement(s)
+    <span class="comment"># Update condition variable (important!)</span>
+</pre>
+                </div>
+
+                <h4>Example: Counting from 1 to 5</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+count = 1
+
+<span class="keyword">while</span> count <= 5:
+    <span class="method">print</span>(<span class="string">f"Count: </span>{count}<span class="string">"</span>)
+    count += 1
+
+<span class="method">print</span>(<span class="string">"Done!"</span>)
+</pre>
+                </div>
+                <div class="info-box">
+                    <strong>Output:</strong><br>
+                    <code>Count: 1</code><br><code>Count: 2</code><br><code>Count: 3</code><br><code>Count: 4</code><br><code>Count: 5</code><br><code>Done!</code>
+                </div>
+
+                <h4>Example: Sum Until User Enters 0</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+total = 0
+number = -1  <span class="comment"># Initialize to enter loop</span>
+
+<span class="method">print</span>(<span class="string">"Enter numbers to add (0 to stop):"</span>)
+
+<span class="keyword">while</span> number != 0:
+    number = <span class="method">int</span>(<span class="method">input</span>(<span class="string">"Number: "</span>))
+    total += number
+
+<span class="method">print</span>(<span class="string">f"Total sum: </span>{total}<span class="string">"</span>)
+</pre>
+                </div>
+
+                <h4>Example: Password Validation</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+correct_password = <span class="string">"python123"</span>
+attempts = 3
+
+<span class="keyword">while</span> attempts > 0:
+    password = <span class="method">input</span>(<span class="string">"Enter password: "</span>)
+    <span class="keyword">if</span> password == correct_password:
+        <span class="method">print</span>(<span class="string">"Access granted!"</span>)
+        <span class="keyword">break</span>
+    <span class="keyword">else</span>:
+        attempts -= 1
+        <span class="method">print</span>(<span class="string">f"Wrong! </span>{attempts}<span class="string"> attempts remaining."</span>)
+
+<span class="keyword">if</span> attempts == 0:
+    <span class="method">print</span>(<span class="string">"Account locked."</span>)
+</pre>
+                </div>
+
+                <div class="warning-box">
+                    <strong>Infinite Loop Warning:</strong> If the condition never becomes False, the loop runs forever! Always ensure your loop has a way to terminate (update the condition variable or use <code>break</code>).
+                </div>
+            </div>
+
+            <!-- For Loop -->
+            <div class="section-card">
+                <h3>2. The for Loop and range()</h3>
+                <p>A <code>for</code> loop iterates over a sequence (like a range of numbers, a string, or a list). Use it when you know how many times to repeat.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Python Syntax</span>
+<pre>
+<span class="keyword">for</span> variable <span class="keyword">in</span> sequence:
+    statement(s)
+</pre>
+                </div>
+
+                <h4>The range() Function</h4>
+                <table class="syntax-table">
+                    <tr><th>Syntax</th><th>Description</th><th>Generates</th></tr>
+                    <tr><td><code>range(5)</code></td><td>0 to 4</td><td>0, 1, 2, 3, 4</td></tr>
+                    <tr><td><code>range(1, 6)</code></td><td>1 to 5</td><td>1, 2, 3, 4, 5</td></tr>
+                    <tr><td><code>range(0, 10, 2)</code></td><td>0 to 8, step 2</td><td>0, 2, 4, 6, 8</td></tr>
+                    <tr><td><code>range(10, 0, -1)</code></td><td>10 to 1, countdown</td><td>10, 9, 8, ..., 1</td></tr>
+                </table>
+
+                <h4>Example: Print Numbers 1 to 10</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="method">range</span>(1, 11):
+    <span class="method">print</span>(i, end=<span class="string">" "</span>)
+<span class="comment"># Output: 1 2 3 4 5 6 7 8 9 10</span>
+</pre>
+                </div>
+
+                <h4>Example: Sum of 1 to N</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+n = <span class="method">int</span>(<span class="method">input</span>(<span class="string">"Enter N: "</span>))
+total = 0
+
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="method">range</span>(1, n + 1):
+    total += i
+
+<span class="method">print</span>(<span class="string">f"Sum of 1 to </span>{n}<span class="string"> = </span>{total}<span class="string">"</span>)
+</pre>
+                </div>
+
+                <h4>Example: Multiplication Table</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+num = 7
+
+<span class="method">print</span>(<span class="string">f"Multiplication Table for </span>{num}<span class="string">:"</span>)
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="method">range</span>(1, 11):
+    <span class="method">print</span>(<span class="string">f"</span>{num}<span class="string"> x </span>{i}<span class="string"> = </span>{num * i}<span class="string">"</span>)
+</pre>
+                </div>
+
+                <h4>Iterating Over Strings</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+word = <span class="string">"Python"</span>
+
+<span class="keyword">for</span> char <span class="keyword">in</span> word:
+    <span class="method">print</span>(char, end=<span class="string">" "</span>)
+<span class="comment"># Output: P y t h o n</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- Break and Continue -->
+            <div class="section-card">
+                <h3>3. Break and Continue Statements</h3>
+                
+                <h4>break — Exit the Loop Immediately</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Find first even number in a sequence</span>
+<span class="keyword">for</span> num <span class="keyword">in</span> [1, 3, 5, 4, 7, 8]:
+    <span class="keyword">if</span> num % 2 == 0:
+        <span class="method">print</span>(<span class="string">f"First even number: </span>{num}<span class="string">"</span>)
+        <span class="keyword">break</span>
+<span class="comment"># Output: First even number: 4</span>
+</pre>
+                </div>
+
+                <h4>continue — Skip Current Iteration</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Print only odd numbers from 1 to 10</span>
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="method">range</span>(1, 11):
+    <span class="keyword">if</span> i % 2 == 0:
+        <span class="keyword">continue</span>  <span class="comment"># Skip even numbers</span>
+    <span class="method">print</span>(i, end=<span class="string">" "</span>)
+<span class="comment"># Output: 1 3 5 7 9</span>
+</pre>
+                </div>
+
+                <h4>Example: Input Validation with continue</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+scores = []
+
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="method">range</span>(5):
+    score = <span class="method">int</span>(<span class="method">input</span>(<span class="string">f"Enter score </span>{i+1}<span class="string">: "</span>))
+    <span class="keyword">if</span> score < 0 <span class="keyword">or</span> score > 100:
+        <span class="method">print</span>(<span class="string">"Invalid! Skipping."</span>)
+        <span class="keyword">continue</span>
+    scores.append(score)
+
+<span class="method">print</span>(<span class="string">f"Valid scores: </span>{scores}<span class="string">"</span>)
+</pre>
+                </div>
+            </div>
+
+            <!-- Nested Loops -->
+            <div class="section-card">
+                <h3>4. Nested Control Structures</h3>
+                <p>Loops can be placed inside other loops. The inner loop completes all its iterations for each single iteration of the outer loop.</p>
+
+                <h4>Example: Star Pattern</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Right triangle pattern</span>
+<span class="keyword">for</span> row <span class="keyword">in</span> <span class="method">range</span>(1, 6):
+    <span class="keyword">for</span> col <span class="keyword">in</span> <span class="method">range</span>(row):
+        <span class="method">print</span>(<span class="string">"*"</span>, end=<span class="string">" "</span>)
+    <span class="method">print</span>()  <span class="comment"># New line after each row</span>
+</pre>
+                </div>
+                <div class="info-box">
+                    <strong>Output:</strong><br>
+                    <code>*</code><br>
+                    <code>* *</code><br>
+                    <code>* * *</code><br>
+                    <code>* * * *</code><br>
+                    <code>* * * * *</code>
+                </div>
+
+                <h4>Example: Number Pattern</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="method">range</span>(1, 6):
+    <span class="keyword">for</span> j <span class="keyword">in</span> <span class="method">range</span>(1, i + 1):
+        <span class="method">print</span>(j, end=<span class="string">" "</span>)
+    <span class="method">print</span>()
+</pre>
+                </div>
+                <div class="info-box">
+                    <strong>Output:</strong><br>
+                    <code>1</code><br>
+                    <code>1 2</code><br>
+                    <code>1 2 3</code><br>
+                    <code>1 2 3 4</code><br>
+                    <code>1 2 3 4 5</code>
+                </div>
+
+                <h4>Example: Multiplication Table Grid</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="method">print</span>(<span class="string">"   "</span>, end=<span class="string">""</span>)
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="method">range</span>(1, 6):
+    <span class="method">print</span>(<span class="string">f"</span>{i:4}<span class="string">"</span>, end=<span class="string">""</span>)
+<span class="method">print</span>(<span class="string">"\n"</span> + <span class="string">"-"</span> * 25)
+
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="method">range</span>(1, 6):
+    <span class="method">print</span>(<span class="string">f"</span>{i}<span class="string"> |"</span>, end=<span class="string">""</span>)
+    <span class="keyword">for</span> j <span class="keyword">in</span> <span class="method">range</span>(1, 6):
+        <span class="method">print</span>(<span class="string">f"</span>{i*j:4}<span class="string">"</span>, end=<span class="string">""</span>)
+    <span class="method">print</span>()
+</pre>
+                </div>
+
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <div id="try-loops"></div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li><code>while</code> loops repeat based on a condition — use when iterations are unknown.</li>
+                    <li><code>for</code> loops iterate over sequences — use when iterations are known.</li>
+                    <li><code>range(start, stop, step)</code> generates number sequences for for loops.</li>
+                    <li><code>break</code> exits the loop immediately; <code>continue</code> skips to the next iteration.</li>
+                    <li>Nested loops: inner loop runs completely for each outer loop iteration.</li>
+                    <li>Always ensure while loops have a termination condition to avoid infinite loops.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc2-lesson7-selection.html">← Previous: Selection Structures</a>
+                <a href="cc2-lesson9-strings.html">Next: Strings →</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><span class="logo-icon">◈</span><span>CC3 Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2025-2026 | First Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-loops')) {
+                createCodeRunner('try-loops', `# Loop Practice
+
+# 1. While loop - countdown
+print("Countdown:")
+count = 5
+while count > 0:
+    print(count, end=" ")
+    count -= 1
+print("Go!")
+
+# 2. For loop - sum of numbers
+print("\\nSum of 1 to 10:")
+total = 0
+for i in range(1, 11):
+    total += i
+print(f"Sum = {total}")
+
+# 3. Nested loop - pattern
+print("\\nStar Pattern:")
+for i in range(1, 6):
+    print("* " * i)
+
+# 4. For loop with break
+print("\\nFind first multiple of 7 after 50:")
+for num in range(51, 100):
+    if num % 7 == 0:
+        print(f"Found: {num}")
+        break`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-fonts.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

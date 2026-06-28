@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 4: Operators &amp; Precedence - CC2 Computer Programming 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title">
+                    <h1>CC3 Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../programming1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 4</span>
+                    <h2>Basic Operators &amp; Precedence</h2>
+                    <p>Master arithmetic, relational, logical, and assignment operators, and understand how Python evaluates complex expressions using operator precedence.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc2-lesson3-data-types.html">← Previous: Data Types</a></div>
+                <div class="nav-group"><a href="cc2-lesson5-expressions.html">Next: Expressions →</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Operators are symbols that perform operations on values and variables. They are the building blocks of all computations in programming—from simple math to complex logical decisions.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Implement arithmetic, assignment, relational, and logical operators in working scripts.</li>
+                    <li>Evaluate complex conditions by tracing Python's operator precedence hierarchy.</li>
+                    <li>Construct automated calculations using combined comparison chains.</li>
+                </ul>
+            </div>
+
+            <!-- Arithmetic Operators -->
+            <div class="section-card">
+                <h3>1. Arithmetic Operators</h3>
+                <p>Arithmetic operators perform mathematical calculations on numeric values.</p>
+
+                <table class="syntax-table">
+                    <tr>
+                        <th>Operator</th>
+                        <th>Name</th>
+                        <th>Example</th>
+                        <th>Result</th>
+                    </tr>
+                    <tr><td><code>+</code></td><td>Addition</td><td><code>10 + 3</code></td><td><code>13</code></td></tr>
+                    <tr><td><code>-</code></td><td>Subtraction</td><td><code>10 - 3</code></td><td><code>7</code></td></tr>
+                    <tr><td><code>*</code></td><td>Multiplication</td><td><code>10 * 3</code></td><td><code>30</code></td></tr>
+                    <tr><td><code>/</code></td><td>Division (float)</td><td><code>10 / 3</code></td><td><code>3.3333...</code></td></tr>
+                    <tr><td><code>//</code></td><td>Floor Division (int)</td><td><code>10 // 3</code></td><td><code>3</code></td></tr>
+                    <tr><td><code>%</code></td><td>Modulus (remainder)</td><td><code>10 % 3</code></td><td><code>1</code></td></tr>
+                    <tr><td><code>**</code></td><td>Exponentiation</td><td><code>2 ** 3</code></td><td><code>8</code></td></tr>
+                </table>
+
+                <h4>Examples</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+a = 17
+b = 5
+
+<span class="method">print</span>(<span class="string">"Addition:"</span>, a + b)       <span class="comment"># 22</span>
+<span class="method">print</span>(<span class="string">"Subtraction:"</span>, a - b)    <span class="comment"># 12</span>
+<span class="method">print</span>(<span class="string">"Multiplication:"</span>, a * b)  <span class="comment"># 85</span>
+<span class="method">print</span>(<span class="string">"Division:"</span>, a / b)        <span class="comment"># 3.4</span>
+<span class="method">print</span>(<span class="string">"Floor Division:"</span>, a // b) <span class="comment"># 3</span>
+<span class="method">print</span>(<span class="string">"Modulus:"</span>, a % b)         <span class="comment"># 2</span>
+<span class="method">print</span>(<span class="string">"Power:"</span>, a ** 2)          <span class="comment"># 289</span>
+</pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Key Difference:</strong> <code>/</code> always returns a float (e.g., <code>10 / 2</code> = <code>5.0</code>), while <code>//</code> always returns an integer by rounding down (e.g., <code>7 // 2</code> = <code>3</code>).
+                </div>
+            </div>
+
+            <!-- Relational Operators -->
+            <div class="section-card">
+                <h3>2. Relational (Comparison) Operators</h3>
+                <p>Relational operators compare two values and return a boolean (<code>True</code> or <code>False</code>).</p>
+
+                <table class="syntax-table">
+                    <tr>
+                        <th>Operator</th>
+                        <th>Meaning</th>
+                        <th>Example</th>
+                        <th>Result</th>
+                    </tr>
+                    <tr><td><code>==</code></td><td>Equal to</td><td><code>5 == 5</code></td><td><code>True</code></td></tr>
+                    <tr><td><code>!=</code></td><td>Not equal to</td><td><code>5 != 3</code></td><td><code>True</code></td></tr>
+                    <tr><td><code>&gt;</code></td><td>Greater than</td><td><code>5 &gt; 3</code></td><td><code>True</code></td></tr>
+                    <tr><td><code>&lt;</code></td><td>Less than</td><td><code>5 &lt; 3</code></td><td><code>False</code></td></tr>
+                    <tr><td><code>&gt;=</code></td><td>Greater than or equal</td><td><code>5 &gt;= 5</code></td><td><code>True</code></td></tr>
+                    <tr><td><code>&lt;=</code></td><td>Less than or equal</td><td><code>5 &lt;= 3</code></td><td><code>False</code></td></tr>
+                </table>
+
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+x = 10
+y = 20
+
+<span class="method">print</span>(x == y)   <span class="comment"># False</span>
+<span class="method">print</span>(x != y)   <span class="comment"># True</span>
+<span class="method">print</span>(x &lt; y)    <span class="comment"># True</span>
+<span class="method">print</span>(x &gt;= 10)  <span class="comment"># True</span>
+
+<span class="comment"># Python supports chained comparisons!</span>
+age = 25
+<span class="method">print</span>(18 &lt;= age &lt;= 65)  <span class="comment"># True (between 18 and 65)</span>
+</pre>
+                </div>
+
+                <div class="warning-box">
+                    <strong>Common Mistake:</strong> Don't confuse <code>=</code> (assignment) with <code>==</code> (comparison). <code>x = 5</code> assigns 5 to x, while <code>x == 5</code> checks if x equals 5.
+                </div>
+            </div>
+
+            <!-- Logical Operators -->
+            <div class="section-card">
+                <h3>3. Logical Operators</h3>
+                <p>Logical operators combine boolean expressions to form compound conditions.</p>
+
+                <table class="syntax-table">
+                    <tr>
+                        <th>Operator</th>
+                        <th>Description</th>
+                        <th>Example</th>
+                        <th>Result</th>
+                    </tr>
+                    <tr><td><code>and</code></td><td>True if BOTH conditions are True</td><td><code>True and False</code></td><td><code>False</code></td></tr>
+                    <tr><td><code>or</code></td><td>True if AT LEAST ONE is True</td><td><code>True or False</code></td><td><code>True</code></td></tr>
+                    <tr><td><code>not</code></td><td>Reverses the boolean value</td><td><code>not True</code></td><td><code>False</code></td></tr>
+                </table>
+
+                <h4>Truth Tables</h4>
+                <table class="syntax-table">
+                    <tr><th>A</th><th>B</th><th>A and B</th><th>A or B</th><th>not A</th></tr>
+                    <tr><td>True</td><td>True</td><td>True</td><td>True</td><td>False</td></tr>
+                    <tr><td>True</td><td>False</td><td>False</td><td>True</td><td>False</td></tr>
+                    <tr><td>False</td><td>True</td><td>False</td><td>True</td><td>True</td></tr>
+                    <tr><td>False</td><td>False</td><td>False</td><td>False</td><td>True</td></tr>
+                </table>
+
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+age = 20
+has_id = <span class="keyword">True</span>
+
+<span class="comment"># Both conditions must be true</span>
+can_enter = age >= 18 <span class="keyword">and</span> has_id
+<span class="method">print</span>(<span class="string">"Can enter:"</span>, can_enter)  <span class="comment"># True</span>
+
+<span class="comment"># At least one condition must be true</span>
+is_weekend = <span class="keyword">False</span>
+is_holiday = <span class="keyword">True</span>
+day_off = is_weekend <span class="keyword">or</span> is_holiday
+<span class="method">print</span>(<span class="string">"Day off:"</span>, day_off)  <span class="comment"># True</span>
+
+<span class="comment"># Negation</span>
+is_raining = <span class="keyword">False</span>
+go_outside = <span class="keyword">not</span> is_raining
+<span class="method">print</span>(<span class="string">"Go outside:"</span>, go_outside)  <span class="comment"># True</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- Assignment Operators -->
+            <div class="section-card">
+                <h3>4. Assignment Operators</h3>
+                <p>Assignment operators store values in variables. Compound assignment operators combine an operation with assignment.</p>
+
+                <table class="syntax-table">
+                    <tr>
+                        <th>Operator</th>
+                        <th>Example</th>
+                        <th>Equivalent To</th>
+                    </tr>
+                    <tr><td><code>=</code></td><td><code>x = 5</code></td><td>Assign 5 to x</td></tr>
+                    <tr><td><code>+=</code></td><td><code>x += 3</code></td><td><code>x = x + 3</code></td></tr>
+                    <tr><td><code>-=</code></td><td><code>x -= 3</code></td><td><code>x = x - 3</code></td></tr>
+                    <tr><td><code>*=</code></td><td><code>x *= 3</code></td><td><code>x = x * 3</code></td></tr>
+                    <tr><td><code>/=</code></td><td><code>x /= 3</code></td><td><code>x = x / 3</code></td></tr>
+                    <tr><td><code>//=</code></td><td><code>x //= 3</code></td><td><code>x = x // 3</code></td></tr>
+                    <tr><td><code>%=</code></td><td><code>x %= 3</code></td><td><code>x = x % 3</code></td></tr>
+                    <tr><td><code>**=</code></td><td><code>x **= 3</code></td><td><code>x = x ** 3</code></td></tr>
+                </table>
+
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+score = 0
+score += 10   <span class="comment"># score = 10</span>
+score += 5    <span class="comment"># score = 15</span>
+score *= 2    <span class="comment"># score = 30</span>
+score -= 8    <span class="comment"># score = 22</span>
+<span class="method">print</span>(<span class="string">"Final score:"</span>, score)  <span class="comment"># 22</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- Operator Precedence -->
+            <div class="section-card">
+                <h3>5. Order of Precedence</h3>
+                <p>When multiple operators appear in an expression, Python follows a strict order of evaluation (highest to lowest priority):</p>
+
+                <table class="syntax-table">
+                    <tr>
+                        <th>Priority</th>
+                        <th>Operator</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr><td>1 (highest)</td><td><code>()</code></td><td>Parentheses</td></tr>
+                    <tr><td>2</td><td><code>**</code></td><td>Exponentiation</td></tr>
+                    <tr><td>3</td><td><code>+x, -x, ~x</code></td><td>Unary plus, minus, bitwise NOT</td></tr>
+                    <tr><td>4</td><td><code>*, /, //, %</code></td><td>Multiplication, Division, Floor Div, Modulus</td></tr>
+                    <tr><td>5</td><td><code>+, -</code></td><td>Addition, Subtraction</td></tr>
+                    <tr><td>6</td><td><code>==, !=, &gt;, &lt;, &gt;=, &lt;=</code></td><td>Comparisons</td></tr>
+                    <tr><td>7</td><td><code>not</code></td><td>Logical NOT</td></tr>
+                    <tr><td>8</td><td><code>and</code></td><td>Logical AND</td></tr>
+                    <tr><td>9 (lowest)</td><td><code>or</code></td><td>Logical OR</td></tr>
+                </table>
+
+                <h4>Examples: Tracing Precedence</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Example 1: Arithmetic precedence</span>
+result = 2 + 3 * 4       <span class="comment"># 3*4=12, then 2+12=14</span>
+<span class="method">print</span>(result)              <span class="comment"># 14</span>
+
+<span class="comment"># Example 2: Parentheses override precedence</span>
+result = (2 + 3) * 4     <span class="comment"># 2+3=5, then 5*4=20</span>
+<span class="method">print</span>(result)              <span class="comment"># 20</span>
+
+<span class="comment"># Example 3: Mixed operators</span>
+result = 10 - 2 ** 2 + 6 / 3
+<span class="comment"># Step 1: 2**2 = 4</span>
+<span class="comment"># Step 2: 6/3 = 2.0</span>
+<span class="comment"># Step 3: 10 - 4 + 2.0 = 8.0</span>
+<span class="method">print</span>(result)              <span class="comment"># 8.0</span>
+
+<span class="comment"># Example 4: Logical precedence</span>
+x = 5
+result = x &gt; 3 <span class="keyword">and</span> x &lt; 10
+<span class="comment"># Step 1: x > 3 → True</span>
+<span class="comment"># Step 2: x < 10 → True</span>
+<span class="comment"># Step 3: True and True → True</span>
+<span class="method">print</span>(result)              <span class="comment"># True</span>
+</pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Best Practice:</strong> When in doubt, use parentheses to make your intent clear. <code>(a + b) * c</code> is clearer than relying on knowing that <code>*</code> has higher precedence than <code>+</code>.
+                </div>
+
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <p>Practice operators and test your understanding of precedence:</p>
+                    <div id="try-operators"></div>
+                </div>
+
+                <!-- Predict Output -->
+                <div class="predict-output">
+                    <h4>Predict the Output</h4>
+                    <p>What is the result of this expression?</p>
+                    <div class="code-example">
+                        <span class="code-label">Python</span>
+<pre>
+result = 5 + 2 * 3 - 4 / 2
+print(result)
+</pre>
+                    </div>
+                    <input type="text" id="predict1" class="predict-input" placeholder="Enter the expected output...">
+                    <button class="btn btn-primary" onclick="checkPrediction('predict1', '9.0', 'feedback1')">Check Answer</button>
+                    <div id="feedback1" class="feedback"></div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>Arithmetic operators: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code>, <code>**</code></li>
+                    <li>Relational operators compare values and return booleans.</li>
+                    <li>Logical operators (<code>and</code>, <code>or</code>, <code>not</code>) combine boolean expressions.</li>
+                    <li>Compound assignment operators (<code>+=</code>, <code>-=</code>, etc.) are shortcuts.</li>
+                    <li>Precedence: Parentheses → Exponent → Multiply/Divide → Add/Subtract → Comparisons → Logical.</li>
+                    <li>Use parentheses to make complex expressions clear.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc2-lesson3-data-types.html">← Previous: Data Types</a>
+                <a href="cc2-lesson5-expressions.html">Next: Expressions →</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>CC3 Learning Platform</span></div>
+                    <p>An interactive learning platform for Computer Programming courses.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | First Semester</span></div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-operators')) {
+                createCodeRunner('try-operators', `# Explore Python operators
+a = 17
+b = 5
+
+print("=== Arithmetic Operators ===")
+print(f"{a} + {b} = {a + b}")
+print(f"{a} - {b} = {a - b}")
+print(f"{a} * {b} = {a * b}")
+print(f"{a} / {b} = {a / b}")
+print(f"{a} // {b} = {a // b}")
+print(f"{a} % {b} = {a % b}")
+print(f"{a} ** 2 = {a ** 2}")
+
+print("\\n=== Comparison Operators ===")
+print(f"{a} == {b}: {a == b}")
+print(f"{a} > {b}: {a > b}")
+
+print("\\n=== Logical Operators ===")
+x = 10
+print(f"x > 5 and x < 20: {x > 5 and x < 20}")
+print(f"x > 15 or x < 20: {x > 15 or x < 20}")`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-fonts.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

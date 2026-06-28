@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 9: Strings - CC2 Computer Programming 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>CC3 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../programming1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 9</span>
+                    <h2>Strings</h2>
+                    <p>Master string indexing, slicing, built-in string methods, and text manipulation techniques for data validation and processing.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc2-lesson8-repetition.html">← Previous: Repetition</a></div>
+                <div class="nav-group"><a href="cc2-lesson10-collections.html">Next: Python Collections →</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Strings are one of the most frequently used data types in programming. From processing user names to validating email addresses, string manipulation is an essential skill. Python provides powerful built-in methods for working with text.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Extract specific characters and sub-strings through string indexing and slicing.</li>
+                    <li>Manipulate text using built-in string methods.</li>
+                    <li>Build string verification templates for data validation.</li>
+                </ul>
+            </div>
+
+            <!-- String Indexing -->
+            <div class="section-card">
+                <h3>1. String Indexing</h3>
+                <p>Each character in a string has a position (index). Python uses zero-based indexing and supports negative indexing from the end.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+text = <span class="string">"Python"</span>
+<span class="comment">#        P  y  t  h  o  n</span>
+<span class="comment"># Index: 0  1  2  3  4  5</span>
+<span class="comment"># Neg:  -6 -5 -4 -3 -2 -1</span>
+
+<span class="method">print</span>(text[0])    <span class="comment"># P (first character)</span>
+<span class="method">print</span>(text[5])    <span class="comment"># n (last character)</span>
+<span class="method">print</span>(text[-1])   <span class="comment"># n (last character)</span>
+<span class="method">print</span>(text[-2])   <span class="comment"># o (second from end)</span>
+<span class="method">print</span>(<span class="method">len</span>(text))   <span class="comment"># 6 (string length)</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- String Slicing -->
+            <div class="section-card">
+                <h3>2. String Slicing</h3>
+                <p>Slicing extracts a portion (substring) of a string using the syntax <code>string[start:stop:step]</code>.</p>
+
+                <table class="syntax-table">
+                    <tr><th>Syntax</th><th>Description</th><th>Example (<code>"Programming"</code>)</th><th>Result</th></tr>
+                    <tr><td><code>[start:stop]</code></td><td>From start to stop-1</td><td><code>"Programming"[0:4]</code></td><td><code>"Prog"</code></td></tr>
+                    <tr><td><code>[:stop]</code></td><td>From beginning to stop-1</td><td><code>"Programming"[:4]</code></td><td><code>"Prog"</code></td></tr>
+                    <tr><td><code>[start:]</code></td><td>From start to end</td><td><code>"Programming"[4:]</code></td><td><code>"ramming"</code></td></tr>
+                    <tr><td><code>[::step]</code></td><td>Every nth character</td><td><code>"Programming"[::2]</code></td><td><code>"Pormig"</code></td></tr>
+                    <tr><td><code>[::-1]</code></td><td>Reverse the string</td><td><code>"Programming"[::-1]</code></td><td><code>"gnimmargorP"</code></td></tr>
+                </table>
+
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+text = <span class="string">"Hello, World!"</span>
+
+<span class="method">print</span>(text[0:5])     <span class="comment"># Hello</span>
+<span class="method">print</span>(text[7:12])    <span class="comment"># World</span>
+<span class="method">print</span>(text[:5])      <span class="comment"># Hello</span>
+<span class="method">print</span>(text[7:])      <span class="comment"># World!</span>
+<span class="method">print</span>(text[::2])     <span class="comment"># Hlo ol!</span>
+<span class="method">print</span>(text[::-1])    <span class="comment"># !dlroW ,olleH</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- String Methods -->
+            <div class="section-card">
+                <h3>3. Built-in String Methods</h3>
+                <p>Python strings come with dozens of built-in methods. Here are the most commonly used:</p>
+
+                <h4>Case Methods</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+text = <span class="string">"hello, World"</span>
+
+<span class="method">print</span>(text.upper())       <span class="comment"># HELLO, WORLD</span>
+<span class="method">print</span>(text.lower())       <span class="comment"># hello, world</span>
+<span class="method">print</span>(text.title())       <span class="comment"># Hello, World</span>
+<span class="method">print</span>(text.capitalize())  <span class="comment"># Hello, world</span>
+<span class="method">print</span>(text.swapcase())    <span class="comment"># HELLO, wORLD</span>
+</pre>
+                </div>
+
+                <h4>Search and Check Methods</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+email = <span class="string">"student@hccci.edu.ph"</span>
+
+<span class="method">print</span>(email.find(<span class="string">"@"</span>))         <span class="comment"># 7 (index of @)</span>
+<span class="method">print</span>(email.count(<span class="string">"."</span>))        <span class="comment"># 2</span>
+<span class="method">print</span>(email.startswith(<span class="string">"student"</span>))  <span class="comment"># True</span>
+<span class="method">print</span>(email.endswith(<span class="string">".ph"</span>))    <span class="comment"># True</span>
+<span class="method">print</span>(<span class="string">"@"</span> <span class="keyword">in</span> email)           <span class="comment"># True</span>
+
+<span class="comment"># Checking string content</span>
+<span class="method">print</span>(<span class="string">"123"</span>.isdigit())    <span class="comment"># True</span>
+<span class="method">print</span>(<span class="string">"abc"</span>.isalpha())    <span class="comment"># True</span>
+<span class="method">print</span>(<span class="string">"abc123"</span>.isalnum()) <span class="comment"># True</span>
+<span class="method">print</span>(<span class="string">"  "</span>.isspace())      <span class="comment"># True</span>
+</pre>
+                </div>
+
+                <h4>Modification Methods</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+text = <span class="string">"  Hello, World!  "</span>
+
+<span class="method">print</span>(text.strip())       <span class="comment"># "Hello, World!" (remove whitespace)</span>
+<span class="method">print</span>(text.lstrip())      <span class="comment"># "Hello, World!  " (left strip)</span>
+<span class="method">print</span>(text.rstrip())      <span class="comment"># "  Hello, World!" (right strip)</span>
+
+msg = <span class="string">"I like Java"</span>
+<span class="method">print</span>(msg.replace(<span class="string">"Java"</span>, <span class="string">"Python"</span>))  <span class="comment"># I like Python</span>
+
+data = <span class="string">"apple,banana,cherry"</span>
+fruits = data.split(<span class="string">","</span>)
+<span class="method">print</span>(fruits)  <span class="comment"># ['apple', 'banana', 'cherry']</span>
+
+words = [<span class="string">"Hello"</span>, <span class="string">"World"</span>]
+<span class="method">print</span>(<span class="string">" "</span>.join(words))  <span class="comment"># Hello World</span>
+</pre>
+                </div>
+
+                <h4>Common String Methods Reference</h4>
+                <table class="syntax-table">
+                    <tr><th>Method</th><th>Description</th></tr>
+                    <tr><td><code>.upper()</code></td><td>Convert to uppercase</td></tr>
+                    <tr><td><code>.lower()</code></td><td>Convert to lowercase</td></tr>
+                    <tr><td><code>.strip()</code></td><td>Remove leading/trailing whitespace</td></tr>
+                    <tr><td><code>.replace(old, new)</code></td><td>Replace occurrences of substring</td></tr>
+                    <tr><td><code>.split(sep)</code></td><td>Split into list by separator</td></tr>
+                    <tr><td><code>.join(list)</code></td><td>Join list elements into string</td></tr>
+                    <tr><td><code>.find(sub)</code></td><td>Find index of substring (-1 if not found)</td></tr>
+                    <tr><td><code>.count(sub)</code></td><td>Count occurrences of substring</td></tr>
+                    <tr><td><code>.startswith(s)</code></td><td>Check if starts with s</td></tr>
+                    <tr><td><code>.endswith(s)</code></td><td>Check if ends with s</td></tr>
+                    <tr><td><code>.isdigit()</code></td><td>Check if all characters are digits</td></tr>
+                    <tr><td><code>.isalpha()</code></td><td>Check if all characters are letters</td></tr>
+                </table>
+            </div>
+
+            <!-- String Validation -->
+            <div class="section-card">
+                <h3>4. String Verification and Data Cleanup</h3>
+
+                <h4>Example: Email Validation</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+email = <span class="method">input</span>(<span class="string">"Enter email: "</span>).strip().lower()
+
+is_valid = <span class="keyword">True</span>
+<span class="keyword">if</span> <span class="string">"@"</span> <span class="keyword">not in</span> email:
+    is_valid = <span class="keyword">False</span>
+    <span class="method">print</span>(<span class="string">"Missing @ symbol"</span>)
+<span class="keyword">elif</span> <span class="string">"."</span> <span class="keyword">not in</span> email.split(<span class="string">"@"</span>)[-1]:
+    is_valid = <span class="keyword">False</span>
+    <span class="method">print</span>(<span class="string">"Missing domain extension"</span>)
+<span class="keyword">elif</span> email.count(<span class="string">"@"</span>) > 1:
+    is_valid = <span class="keyword">False</span>
+    <span class="method">print</span>(<span class="string">"Multiple @ symbols"</span>)
+
+<span class="keyword">if</span> is_valid:
+    <span class="method">print</span>(<span class="string">f"Valid email: </span>{email}<span class="string">"</span>)
+</pre>
+                </div>
+
+                <h4>Example: Name Cleanup</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Clean and format a name</span>
+raw_name = <span class="string">"   jUAN   deLa   cRUZ   "</span>
+
+<span class="comment"># Step 1: Strip whitespace</span>
+cleaned = raw_name.strip()
+
+<span class="comment"># Step 2: Normalize spaces (split and rejoin)</span>
+words = cleaned.split()
+cleaned = <span class="string">" "</span>.join(words)
+
+<span class="comment"># Step 3: Proper capitalization</span>
+formatted = cleaned.title()
+
+<span class="method">print</span>(<span class="string">f"Original: '{raw_name}'"</span>)
+<span class="method">print</span>(<span class="string">f"Cleaned:  '{formatted}'"</span>)
+<span class="comment"># Cleaned: 'Juan Dela Cruz'</span>
+</pre>
+                </div>
+
+                <h4>Example: Password Strength Checker</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+password = <span class="method">input</span>(<span class="string">"Create a password: "</span>)
+
+has_upper = <span class="keyword">False</span>
+has_lower = <span class="keyword">False</span>
+has_digit = <span class="keyword">False</span>
+has_special = <span class="keyword">False</span>
+
+<span class="keyword">for</span> char <span class="keyword">in</span> password:
+    <span class="keyword">if</span> char.isupper():
+        has_upper = <span class="keyword">True</span>
+    <span class="keyword">elif</span> char.islower():
+        has_lower = <span class="keyword">True</span>
+    <span class="keyword">elif</span> char.isdigit():
+        has_digit = <span class="keyword">True</span>
+    <span class="keyword">else</span>:
+        has_special = <span class="keyword">True</span>
+
+strength = sum([has_upper, has_lower, has_digit, has_special])
+long_enough = <span class="method">len</span>(password) >= 8
+
+<span class="method">print</span>(<span class="string">f"Length: </span>{len(password)}<span class="string"> {'✓' if long_enough else '✗'}"</span>)
+<span class="method">print</span>(<span class="string">f"Uppercase: {'✓' if has_upper else '✗'}"</span>)
+<span class="method">print</span>(<span class="string">f"Lowercase: {'✓' if has_lower else '✗'}"</span>)
+<span class="method">print</span>(<span class="string">f"Digit: {'✓' if has_digit else '✗'}"</span>)
+<span class="method">print</span>(<span class="string">f"Special: {'✓' if has_special else '✗'}"</span>)
+</pre>
+                </div>
+
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <div id="try-strings"></div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>Strings are indexed starting at 0; negative indices count from the end.</li>
+                    <li>Slicing: <code>[start:stop:step]</code> extracts substrings.</li>
+                    <li><code>[::-1]</code> reverses a string.</li>
+                    <li>Strings are immutable — methods return new strings, they don't modify the original.</li>
+                    <li>Key methods: <code>.upper()</code>, <code>.lower()</code>, <code>.strip()</code>, <code>.split()</code>, <code>.join()</code>, <code>.replace()</code>, <code>.find()</code></li>
+                    <li>Use <code>in</code> operator to check if a substring exists.</li>
+                    <li>Validation methods: <code>.isdigit()</code>, <code>.isalpha()</code>, <code>.isalnum()</code></li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc2-lesson8-repetition.html">← Previous: Repetition</a>
+                <a href="cc2-lesson10-collections.html">Next: Python Collections →</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><span class="logo-icon">◈</span><span>CC3 Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2025-2026 | First Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-strings')) {
+                createCodeRunner('try-strings', `# String Operations Practice
+text = "Python Programming"
+
+# Indexing
+print("First char:", text[0])
+print("Last char:", text[-1])
+print("Length:", len(text))
+
+# Slicing
+print("\\nFirst word:", text[:6])
+print("Second word:", text[7:])
+print("Reversed:", text[::-1])
+
+# Methods
+print("\\nUpper:", text.upper())
+print("Lower:", text.lower())
+print("Replace:", text.replace("Python", "Java"))
+print("Split:", text.split())
+
+# Validation
+email = "student@hccci.edu.ph"
+print(f"\\nEmail '{email}':")
+print(f"  Has @: {'@' in email}")
+print(f"  Ends with .ph: {email.endswith('.ph')}")
+
+# String cleanup
+messy = "   hELLo   wORLd   "
+clean = " ".join(messy.split()).title()
+print(f"\\nCleaned: '{clean}'")`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-fonts.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

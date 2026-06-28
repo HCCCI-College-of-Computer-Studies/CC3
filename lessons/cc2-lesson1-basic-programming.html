@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 1: Basic Programming Concepts - CC2 Computer Programming 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo">
+                    <span class="logo-icon">◈</span>
+                </div>
+                <div class="system-title">
+                    <h1>CC3 Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../programming1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 1</span>
+                    <h2>Basic Programming Concepts</h2>
+                    <p>Understand the foundations of programming: types of languages, the programming cycle, and how to design algorithms using pseudocode and flowcharts.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="12" y1="18" x2="12" y2="12"></line>
+                        <line x1="9" y1="15" x2="15" y2="15"></line>
+                    </svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <!-- Top Navigation -->
+            <div class="lesson-top-nav">
+                <div class="nav-group">
+                    <a href="../programming1-syllabus.html">← Back to Syllabus</a>
+                </div>
+                <div class="nav-group">
+                    <a href="cc2-lesson2-elements-of-python.html">Next: Elements of Python →</a>
+                </div>
+            </div>
+
+            <!-- Overview Section -->
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Before writing any code, a programmer must understand how computers process instructions, what kinds of programming languages exist, and how to plan solutions systematically. This lesson introduces the foundational concepts that underpin all programming work.</p>
+                
+                <div class="info-box">
+                    <strong>Why This Matters:</strong> Every software application—from mobile apps to operating systems—begins as an idea that must be translated into precise, step-by-step instructions a computer can follow. Understanding the programming lifecycle and algorithm design is the first critical step.
+                </div>
+            </div>
+
+            <!-- Learning Outcomes -->
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <p>At the end of this lesson, you should be able to:</p>
+                <ul class="outcomes-list">
+                    <li>Differentiate between high-level, low-level, compiled, and interpreted programming languages.</li>
+                    <li>Deconstruct complex problems into step-by-step textual algorithms and visual flowcharts.</li>
+                    <li>Explain the stages of the standard programming cycle.</li>
+                    <li>Write pseudocode for basic problem-solving scenarios.</li>
+                </ul>
+            </div>
+
+            <!-- Topic 1: Types of Programming Languages -->
+            <div class="section-card">
+                <h3>1. Types of Programming Languages</h3>
+                <p>Programming languages are tools that allow humans to communicate instructions to computers. They can be classified based on their level of abstraction from hardware and how they are executed.</p>
+
+                <h4>High-Level vs. Low-Level Languages</h4>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Feature</th>
+                        <th>High-Level Languages</th>
+                        <th>Low-Level Languages</th>
+                    </tr>
+                    <tr>
+                        <td>Abstraction</td>
+                        <td>Close to human language</td>
+                        <td>Close to machine code</td>
+                    </tr>
+                    <tr>
+                        <td>Examples</td>
+                        <td>Python, Java, C++</td>
+                        <td>Assembly, Machine Code</td>
+                    </tr>
+                    <tr>
+                        <td>Portability</td>
+                        <td>Platform-independent (mostly)</td>
+                        <td>Platform-specific</td>
+                    </tr>
+                    <tr>
+                        <td>Ease of Use</td>
+                        <td>Easier to learn and write</td>
+                        <td>Difficult to learn and write</td>
+                    </tr>
+                    <tr>
+                        <td>Execution Speed</td>
+                        <td>Generally slower</td>
+                        <td>Very fast</td>
+                    </tr>
+                </table>
+
+                <h4>Compiled vs. Interpreted Languages</h4>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Feature</th>
+                        <th>Compiled Languages</th>
+                        <th>Interpreted Languages</th>
+                    </tr>
+                    <tr>
+                        <td>Translation</td>
+                        <td>Entire program translated at once before execution</td>
+                        <td>Translated line-by-line during execution</td>
+                    </tr>
+                    <tr>
+                        <td>Examples</td>
+                        <td>C, C++, Java (partially)</td>
+                        <td>Python, JavaScript, Ruby</td>
+                    </tr>
+                    <tr>
+                        <td>Error Detection</td>
+                        <td>Errors caught before running</td>
+                        <td>Errors found during execution</td>
+                    </tr>
+                    <tr>
+                        <td>Output</td>
+                        <td>Produces an executable file</td>
+                        <td>No separate executable; runs directly</td>
+                    </tr>
+                    <tr>
+                        <td>Development Speed</td>
+                        <td>Slower (compile step needed)</td>
+                        <td>Faster (immediate execution)</td>
+                    </tr>
+                </table>
+
+                <div class="info-box">
+                    <strong>Python is an Interpreted Language:</strong> Python code is executed line-by-line by the Python interpreter. This makes it excellent for learning because you get immediate feedback—no compilation step is required!
+                </div>
+            </div>
+
+            <!-- Topic 2: The Programming Cycle -->
+            <div class="section-card">
+                <h3>2. The Programming Cycle</h3>
+                <p>The programming cycle (also called the Software Development Life Cycle for programs) describes the systematic process of creating software. Every program follows these stages:</p>
+
+                <h4>Stages of the Programming Cycle</h4>
+                <ol class="outcomes-list">
+                    <li><strong>Problem Analysis</strong> — Understand what the program should do. Identify inputs, outputs, and constraints.</li>
+                    <li><strong>Algorithm Design</strong> — Plan the solution step-by-step using pseudocode or flowcharts.</li>
+                    <li><strong>Coding</strong> — Translate the algorithm into a programming language (e.g., Python).</li>
+                    <li><strong>Testing &amp; Debugging</strong> — Run the program with test data to find and fix errors.</li>
+                    <li><strong>Documentation</strong> — Write explanations of what the code does for future reference.</li>
+                    <li><strong>Maintenance</strong> — Update and improve the program over time.</li>
+                </ol>
+
+                <div class="info-box">
+                    <strong>Example Scenario:</strong> Suppose you need to build a program that calculates a student's average grade.<br>
+                    <strong>1. Analysis:</strong> Input = list of grades; Output = average<br>
+                    <strong>2. Design:</strong> Sum all grades, divide by count<br>
+                    <strong>3. Code:</strong> Write it in Python<br>
+                    <strong>4. Test:</strong> Try with known grades to verify the result
+                </div>
+            </div>
+
+            <!-- Topic 3: Algorithms -->
+            <div class="section-card">
+                <h3>3. Algorithms</h3>
+                <p>An <strong>algorithm</strong> is a step-by-step set of instructions for solving a problem or completing a task. It must be:</p>
+                <ul class="outcomes-list">
+                    <li><strong>Finite</strong> — It must eventually stop.</li>
+                    <li><strong>Definite</strong> — Each step must be clear and unambiguous.</li>
+                    <li><strong>Effective</strong> — Each step must be doable.</li>
+                    <li><strong>Input/Output</strong> — It takes input and produces output.</li>
+                </ul>
+
+                <h4>Example Algorithm: Making Coffee</h4>
+                <div class="code-example">
+                    <span class="code-label">Algorithm</span>
+<pre>
+Step 1: Boil water
+Step 2: Place coffee in cup
+Step 3: Pour hot water into cup
+Step 4: Stir the mixture
+Step 5: Add sugar/cream if desired
+Step 6: Serve
+</pre>
+                </div>
+
+                <h4>Example Algorithm: Finding the Largest of Three Numbers</h4>
+                <div class="code-example">
+                    <span class="code-label">Algorithm</span>
+<pre>
+Step 1: Read three numbers A, B, C
+Step 2: Set largest = A
+Step 3: If B > largest, set largest = B
+Step 4: If C > largest, set largest = C
+Step 5: Display largest
+</pre>
+                </div>
+            </div>
+
+            <!-- Topic 4: Pseudocode -->
+            <div class="section-card">
+                <h3>4. Pseudocode</h3>
+                <p><strong>Pseudocode</strong> is a simplified, plain-language representation of an algorithm. It uses structured English and programming-like keywords without following strict syntax rules.</p>
+
+                <h4>Common Pseudocode Keywords</h4>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Keyword</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td>BEGIN / END</td>
+                        <td>Mark start and end of program</td>
+                    </tr>
+                    <tr>
+                        <td>INPUT / READ</td>
+                        <td>Get data from user</td>
+                    </tr>
+                    <tr>
+                        <td>OUTPUT / DISPLAY / PRINT</td>
+                        <td>Show results to user</td>
+                    </tr>
+                    <tr>
+                        <td>SET / ASSIGN</td>
+                        <td>Store a value in a variable</td>
+                    </tr>
+                    <tr>
+                        <td>IF / THEN / ELSE / ENDIF</td>
+                        <td>Decision making</td>
+                    </tr>
+                    <tr>
+                        <td>WHILE / ENDWHILE</td>
+                        <td>Repetition (loop)</td>
+                    </tr>
+                    <tr>
+                        <td>FOR / ENDFOR</td>
+                        <td>Counted repetition</td>
+                    </tr>
+                </table>
+
+                <h4>Example: Calculate Average of Three Numbers</h4>
+                <div class="code-example">
+                    <span class="code-label">Pseudocode</span>
+<pre>
+BEGIN
+    INPUT num1, num2, num3
+    SET sum = num1 + num2 + num3
+    SET average = sum / 3
+    DISPLAY "The average is: " + average
+END
+</pre>
+                </div>
+
+                <h4>Example: Determine Pass or Fail</h4>
+                <div class="code-example">
+                    <span class="code-label">Pseudocode</span>
+<pre>
+BEGIN
+    INPUT score
+    IF score >= 75 THEN
+        DISPLAY "PASSED"
+    ELSE
+        DISPLAY "FAILED"
+    ENDIF
+END
+</pre>
+                </div>
+
+                <h4>Example: Sum of Numbers from 1 to N</h4>
+                <div class="code-example">
+                    <span class="code-label">Pseudocode</span>
+<pre>
+BEGIN
+    INPUT N
+    SET sum = 0
+    SET counter = 1
+    WHILE counter <= N
+        SET sum = sum + counter
+        SET counter = counter + 1
+    ENDWHILE
+    DISPLAY "The sum is: " + sum
+END
+</pre>
+                </div>
+            </div>
+
+            <!-- Topic 5: Flowcharts -->
+            <div class="section-card">
+                <h3>5. Flowcharts</h3>
+                <p>A <strong>flowchart</strong> is a graphical representation of an algorithm using standard symbols connected by arrows to show the flow of control.</p>
+
+                <h4>Standard Flowchart Symbols</h4>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Name</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td>⬭ (Oval)</td>
+                        <td>Terminal</td>
+                        <td>Start or End of the program</td>
+                    </tr>
+                    <tr>
+                        <td>▭ (Rectangle)</td>
+                        <td>Process</td>
+                        <td>Computation or assignment</td>
+                    </tr>
+                    <tr>
+                        <td>◇ (Diamond)</td>
+                        <td>Decision</td>
+                        <td>Condition (Yes/No or True/False)</td>
+                    </tr>
+                    <tr>
+                        <td>▱ (Parallelogram)</td>
+                        <td>Input/Output</td>
+                        <td>Read input or display output</td>
+                    </tr>
+                    <tr>
+                        <td>→ (Arrow)</td>
+                        <td>Flow Line</td>
+                        <td>Direction of program flow</td>
+                    </tr>
+                    <tr>
+                        <td>○ (Circle)</td>
+                        <td>Connector</td>
+                        <td>Connects parts of a flowchart</td>
+                    </tr>
+                </table>
+
+                <h4>Flowchart Rules</h4>
+                <ul class="outcomes-list">
+                    <li>Every flowchart must have exactly one Start and one End.</li>
+                    <li>Arrows show the direction of logic flow (typically top to bottom).</li>
+                    <li>Decision symbols must have exactly two exits: Yes and No.</li>
+                    <li>Process symbols have one entry and one exit.</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>Tip:</strong> When designing a flowchart, first write the algorithm in pseudocode, then convert each step into the appropriate symbol. This two-step approach helps avoid errors.
+                </div>
+            </div>
+
+            <!-- Topic 6: Programming Methodologies -->
+            <div class="section-card">
+                <h3>6. Programming Methodologies</h3>
+                <p>Programming methodologies are approaches to organizing and structuring code. Two major methodologies are:</p>
+
+                <h4>Structured Programming</h4>
+                <ul class="outcomes-list">
+                    <li>Uses a top-down approach: break the problem into smaller sub-problems.</li>
+                    <li>Relies on three control structures: <strong>sequence</strong>, <strong>selection</strong>, and <strong>repetition</strong>.</li>
+                    <li>Emphasizes readability and simplicity.</li>
+                    <li>Example languages: C, Python, Pascal.</li>
+                </ul>
+
+                <h4>Modular Programming</h4>
+                <ul class="outcomes-list">
+                    <li>Divides a program into independent, reusable modules (functions).</li>
+                    <li>Each module performs a specific task.</li>
+                    <li>Makes programs easier to test, debug, and maintain.</li>
+                    <li>Python supports this through functions and modules.</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>In This Course:</strong> You will use both structured and modular programming. Early lessons focus on structured programming (sequence, selection, repetition), while later lessons introduce functions for modular design.
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>Programming languages range from low-level (machine code) to high-level (Python).</li>
+                    <li>Python is a high-level, interpreted language ideal for beginners.</li>
+                    <li>The programming cycle includes: Analysis → Design → Code → Test → Document → Maintain.</li>
+                    <li>Algorithms are step-by-step solutions that must be finite, definite, and effective.</li>
+                    <li>Pseudocode uses structured English keywords to represent algorithms textually.</li>
+                    <li>Flowcharts use standard symbols to represent algorithms visually.</li>
+                    <li>Structured and modular programming are methodologies for organizing code.</li>
+                </ul>
+            </div>
+
+            <!-- Lesson Navigation -->
+            <nav class="lesson-nav">
+                <a href="../programming1-syllabus.html">← Back to Syllabus</a>
+                <a href="cc2-lesson2-elements-of-python.html">Next: Elements of Python →</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">◈</span>
+                        <span>CC3 Learning Platform</span>
+                    </div>
+                    <p>An interactive learning platform for Computer Programming courses, designed to support BSIT and ACT students in developing strong programming foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Courses</h4>
+                        <ul>
+                            <li><a href="../oop-syllabus.html">Object-Oriented Programming</a></li>
+                            <li><a href="../programming2-syllabus.html">Programming 2</a></li>
+                            <li><a href="../programming1-syllabus.html">Programming 1 (Python)</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Lecture Notes</a></li>
+                            <li><a href="#">Coding Standards</a></li>
+                            <li><a href="#">Reference Books</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contact Instructor</h4>
+                        <ul>
+                            <li><strong>Jastine M. Gatdula</strong></li>
+                            <li>College Instructor</li>
+                            <li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pdf-fonts.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

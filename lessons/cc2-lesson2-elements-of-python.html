@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 2: Elements of Python - CC2 Computer Programming 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo">
+                    <span class="logo-icon">◈</span>
+                </div>
+                <div class="system-title">
+                    <h1>CC3 Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../programming1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 2</span>
+                    <h2>Elements of Python</h2>
+                    <p>Set up your Python development environment and learn the fundamental building blocks: identifiers, reserved words, indentation, and the import system.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="12" y1="18" x2="12" y2="12"></line>
+                        <line x1="9" y1="15" x2="15" y2="15"></line>
+                    </svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group">
+                    <a href="cc2-lesson1-basic-programming.html">← Previous: Basic Programming</a>
+                </div>
+                <div class="nav-group">
+                    <a href="cc2-lesson3-data-types.html">Next: Data Types →</a>
+                </div>
+            </div>
+
+            <!-- Overview -->
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Python is one of the most popular programming languages in the world due to its simple, readable syntax and powerful capabilities. In this lesson, you'll set up your Python development environment and learn the fundamental elements that make up a Python program.</p>
+                
+                <div class="info-box">
+                    <strong>Why Python?</strong> Python is used by companies like Google, Netflix, Instagram, and NASA. It's the top language for data science, AI, web development, and automation. Its clean syntax makes it the ideal first programming language.
+                </div>
+            </div>
+
+            <!-- Learning Outcomes -->
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <p>At the end of this lesson, you should be able to:</p>
+                <ul class="outcomes-list">
+                    <li>Set up a local Python development environment using an IDE.</li>
+                    <li>Analyze standard Python code blocks for correct indentation rules and structure.</li>
+                    <li>Identify valid and invalid identifiers in Python.</li>
+                    <li>Utilize standard built-in libraries using Python's import mechanics.</li>
+                </ul>
+            </div>
+
+            <!-- Topic 1: Python Environment -->
+            <div class="section-card">
+                <h3>1. Python Development Environment</h3>
+                <p>To write and run Python programs, you need two things: the Python interpreter and a code editor or IDE (Integrated Development Environment).</p>
+
+                <h4>Installing Python</h4>
+                <ol class="outcomes-list">
+                    <li>Visit <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">python.org/downloads</a></li>
+                    <li>Download the latest Python 3.x version for your operating system.</li>
+                    <li><strong>Important:</strong> Check "Add Python to PATH" during installation on Windows.</li>
+                    <li>Verify installation by opening a terminal and typing: <code>python --version</code></li>
+                </ol>
+
+                <h4>Recommended IDEs</h4>
+                <table class="syntax-table">
+                    <tr>
+                        <th>IDE</th>
+                        <th>Description</th>
+                        <th>Best For</th>
+                    </tr>
+                    <tr>
+                        <td>VS Code</td>
+                        <td>Lightweight, extensible editor with Python extension</td>
+                        <td>General-purpose development</td>
+                    </tr>
+                    <tr>
+                        <td>PyCharm</td>
+                        <td>Full-featured Python IDE by JetBrains</td>
+                        <td>Large projects</td>
+                    </tr>
+                    <tr>
+                        <td>IDLE</td>
+                        <td>Python's built-in IDE (comes with Python)</td>
+                        <td>Quick scripts and learning</td>
+                    </tr>
+                    <tr>
+                        <td>Thonny</td>
+                        <td>Beginner-friendly Python IDE</td>
+                        <td>First-time programmers</td>
+                    </tr>
+                </table>
+
+                <h4>Your First Python Program</h4>
+                <div class="code-example">
+                    <span class="code-label">Python - hello.py</span>
+<pre>
+<span class="comment"># This is my first Python program</span>
+<span class="method">print</span>(<span class="string">"Hello, World!"</span>)
+<span class="method">print</span>(<span class="string">"Welcome to Computer Programming 1"</span>)
+</pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Output:</strong><br>
+                    <code>Hello, World!</code><br>
+                    <code>Welcome to Computer Programming 1</code>
+                </div>
+
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <p>Write and run your first Python program:</p>
+                    <div id="try-hello-world"></div>
+                </div>
+            </div>
+
+            <!-- Topic 2: Python Code Structure -->
+            <div class="section-card">
+                <h3>2. Python Code Structure and Indentation</h3>
+                <p>Unlike languages like Java or C++ that use braces <code>{}</code> to define code blocks, Python uses <strong>indentation</strong> (whitespace at the beginning of lines) to define the structure of code.</p>
+
+                <h4>Indentation Rules</h4>
+                <ul class="outcomes-list">
+                    <li>Use <strong>4 spaces</strong> per indentation level (recommended by PEP 8).</li>
+                    <li>All statements in the same block must have the same indentation.</li>
+                    <li>Mixing tabs and spaces is not allowed and will cause errors.</li>
+                    <li>The first line of a block determines the indentation level.</li>
+                </ul>
+
+                <h4>Correct Indentation</h4>
+                <div class="code-example">
+                    <span class="code-label">Python - Correct</span>
+<pre>
+age = 18
+
+<span class="keyword">if</span> age >= 18:
+    <span class="method">print</span>(<span class="string">"You are an adult."</span>)
+    <span class="method">print</span>(<span class="string">"You can vote."</span>)
+<span class="keyword">else</span>:
+    <span class="method">print</span>(<span class="string">"You are a minor."</span>)
+
+<span class="method">print</span>(<span class="string">"Program done."</span>)
+</pre>
+                </div>
+
+                <h4>Incorrect Indentation (Error!)</h4>
+                <div class="code-example">
+                    <span class="code-label">Python - Error</span>
+<pre>
+age = 18
+
+<span class="keyword">if</span> age >= 18:
+<span class="method">print</span>(<span class="string">"You are an adult."</span>)   <span class="comment"># ERROR: expected an indented block</span>
+    <span class="method">print</span>(<span class="string">"You can vote."</span>)
+</pre>
+                </div>
+
+                <div class="warning-box">
+                    <strong>Common Error:</strong> <code>IndentationError: expected an indented block</code> — This means Python expected indented code after a colon (<code>:</code>) but didn't find any.
+                </div>
+
+                <h4>Comments in Python</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># This is a single-line comment</span>
+
+<span class="string">"""
+This is a
+multi-line comment
+(docstring)
+"""</span>
+
+x = 10  <span class="comment"># This is an inline comment</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- Topic 3: Identifiers -->
+            <div class="section-card">
+                <h3>3. Identifiers and Reserved Words</h3>
+                <p>An <strong>identifier</strong> is a name given to a variable, function, class, or other object in Python.</p>
+
+                <h4>Identifier Rules</h4>
+                <ul class="outcomes-list">
+                    <li>Can contain letters (a-z, A-Z), digits (0-9), and underscores (_).</li>
+                    <li>Must begin with a letter or underscore (not a digit).</li>
+                    <li>Case-sensitive: <code>age</code>, <code>Age</code>, and <code>AGE</code> are different.</li>
+                    <li>Cannot be a Python reserved word.</li>
+                    <li>No spaces or special characters (!, @, #, etc.).</li>
+                </ul>
+
+                <h4>Valid vs. Invalid Identifiers</h4>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Identifier</th>
+                        <th>Valid?</th>
+                        <th>Reason</th>
+                    </tr>
+                    <tr>
+                        <td><code>student_name</code></td>
+                        <td>✓ Valid</td>
+                        <td>Letters and underscore</td>
+                    </tr>
+                    <tr>
+                        <td><code>_count</code></td>
+                        <td>✓ Valid</td>
+                        <td>Starts with underscore</td>
+                    </tr>
+                    <tr>
+                        <td><code>totalScore2</code></td>
+                        <td>✓ Valid</td>
+                        <td>Letters and digits (not starting with digit)</td>
+                    </tr>
+                    <tr>
+                        <td><code>2ndPlace</code></td>
+                        <td>✗ Invalid</td>
+                        <td>Starts with a digit</td>
+                    </tr>
+                    <tr>
+                        <td><code>my-variable</code></td>
+                        <td>✗ Invalid</td>
+                        <td>Contains a hyphen</td>
+                    </tr>
+                    <tr>
+                        <td><code>class</code></td>
+                        <td>✗ Invalid</td>
+                        <td>Reserved word</td>
+                    </tr>
+                </table>
+
+                <h4>Python Reserved Words (Keywords)</h4>
+                <p>These words have special meaning in Python and cannot be used as identifiers:</p>
+                <div class="code-example">
+                    <span class="code-label">Python Keywords</span>
+<pre>
+False    None     True     and      as       assert
+async    await    break    class    continue def
+del      elif     else     except   finally  for
+from     global   if       import   in       is
+lambda   nonlocal not      or       pass     raise
+return   try      while    with     yield
+</pre>
+                </div>
+
+                <h4>Naming Conventions (PEP 8)</h4>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Type</th>
+                        <th>Convention</th>
+                        <th>Example</th>
+                    </tr>
+                    <tr>
+                        <td>Variables</td>
+                        <td>snake_case</td>
+                        <td><code>student_name</code>, <code>total_score</code></td>
+                    </tr>
+                    <tr>
+                        <td>Constants</td>
+                        <td>UPPER_SNAKE_CASE</td>
+                        <td><code>MAX_SIZE</code>, <code>PI</code></td>
+                    </tr>
+                    <tr>
+                        <td>Functions</td>
+                        <td>snake_case</td>
+                        <td><code>calculate_average()</code></td>
+                    </tr>
+                    <tr>
+                        <td>Classes</td>
+                        <td>PascalCase</td>
+                        <td><code>StudentRecord</code></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Topic 4: The import Statement -->
+            <div class="section-card">
+                <h3>4. The import Statement</h3>
+                <p>Python's standard library contains hundreds of built-in modules that provide ready-to-use functionality. The <code>import</code> statement lets you access these modules in your programs.</p>
+
+                <h4>Import Syntax</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Import entire module</span>
+<span class="keyword">import</span> math
+
+<span class="comment"># Import specific function from module</span>
+<span class="keyword">from</span> math <span class="keyword">import</span> sqrt, pi
+
+<span class="comment"># Import with alias</span>
+<span class="keyword">import</span> random <span class="keyword">as</span> rnd
+</pre>
+                </div>
+
+                <h4>Common Built-in Modules</h4>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Module</th>
+                        <th>Purpose</th>
+                        <th>Example Functions</th>
+                    </tr>
+                    <tr>
+                        <td><code>math</code></td>
+                        <td>Mathematical operations</td>
+                        <td><code>sqrt()</code>, <code>pow()</code>, <code>pi</code>, <code>ceil()</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>random</code></td>
+                        <td>Random number generation</td>
+                        <td><code>randint()</code>, <code>choice()</code>, <code>shuffle()</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>datetime</code></td>
+                        <td>Date and time handling</td>
+                        <td><code>now()</code>, <code>date()</code>, <code>timedelta()</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>os</code></td>
+                        <td>Operating system interface</td>
+                        <td><code>getcwd()</code>, <code>listdir()</code></td>
+                    </tr>
+                </table>
+
+                <h4>Example: Using the math Module</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="keyword">import</span> math
+
+<span class="comment"># Calculate square root</span>
+result = math.sqrt(144)
+<span class="method">print</span>(<span class="string">"Square root of 144:"</span>, result)
+
+<span class="comment"># Use pi constant</span>
+radius = 5
+area = math.pi * radius ** 2
+<span class="method">print</span>(<span class="string">f"Area of circle: </span>{area:.2f}<span class="string">"</span>)
+
+<span class="comment"># Ceiling and floor</span>
+<span class="method">print</span>(<span class="string">"Ceiling of 4.2:"</span>, math.ceil(4.2))
+<span class="method">print</span>(<span class="string">"Floor of 4.8:"</span>, math.floor(4.8))
+</pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Output:</strong><br>
+                    <code>Square root of 144: 12.0</code><br>
+                    <code>Area of circle: 78.54</code><br>
+                    <code>Ceiling of 4.2: 5</code><br>
+                    <code>Floor of 4.8: 4</code>
+                </div>
+
+                <h4>Example: Using the random Module</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="keyword">import</span> random
+
+<span class="comment"># Generate random integer between 1 and 10</span>
+number = random.randint(1, 10)
+<span class="method">print</span>(<span class="string">"Random number:"</span>, number)
+
+<span class="comment"># Choose random item from list</span>
+colors = [<span class="string">"red"</span>, <span class="string">"blue"</span>, <span class="string">"green"</span>, <span class="string">"yellow"</span>]
+pick = random.choice(colors)
+<span class="method">print</span>(<span class="string">"Random color:"</span>, pick)
+</pre>
+                </div>
+
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <p>Experiment with importing and using Python modules:</p>
+                    <div id="try-import"></div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>Python is installed from python.org; use an IDE like VS Code or Thonny for development.</li>
+                    <li>Python uses indentation (4 spaces) to define code blocks — no braces needed.</li>
+                    <li>Identifiers must start with a letter or underscore, are case-sensitive, and cannot be keywords.</li>
+                    <li>Follow PEP 8 naming conventions: snake_case for variables/functions, PascalCase for classes.</li>
+                    <li>The <code>import</code> statement provides access to Python's extensive standard library.</li>
+                    <li>Comments use <code>#</code> for single-line and triple quotes for multi-line.</li>
+                </ul>
+            </div>
+
+            <!-- Lesson Navigation -->
+            <nav class="lesson-nav">
+                <a href="cc2-lesson1-basic-programming.html">← Previous: Basic Programming</a>
+                <a href="cc2-lesson3-data-types.html">Next: Data Types →</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">◈</span>
+                        <span>CC3 Learning Platform</span>
+                    </div>
+                    <p>An interactive learning platform for Computer Programming courses, designed to support BSIT and ACT students in developing strong programming foundations.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-hello-world')) {
+                createCodeRunner('try-hello-world', `# My first Python program
+print("Hello, World!")
+print("Welcome to Computer Programming 1")
+print("My name is [Your Name]")`, 'python');
+            }
+            if (document.getElementById('try-import')) {
+                createCodeRunner('try-import', `import math
+import random
+
+# Math operations
+print("Square root of 25:", math.sqrt(25))
+print("Pi value:", math.pi)
+print("2 raised to 10:", math.pow(2, 10))
+
+# Random numbers
+print("Random number (1-100):", random.randint(1, 100))`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-fonts.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

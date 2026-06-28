@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 6: Input and Output - CC2 Computer Programming 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title">
+                    <h1>CC3 Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../programming1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 6</span>
+                    <h2>Input and Output</h2>
+                    <p>Learn to capture user input with input(), display formatted output with print() and f-strings, and convert raw input into usable data.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc2-lesson5-expressions.html">← Previous: Expressions</a></div>
+                <div class="nav-group"><a href="cc2-lesson7-selection.html">Next: Selection Structures →</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Interactive programs need to communicate with users—receiving data (input) and displaying results (output). Python provides simple, powerful tools for both: the <code>input()</code> function for reading keyboard input and <code>print()</code> for displaying output.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Capture dynamic keyboard input using Python's built-in <code>input()</code> function.</li>
+                    <li>Construct clear output streams via f-strings and format methods.</li>
+                    <li>Process raw console strings into calculation-ready values safely.</li>
+                </ul>
+            </div>
+
+            <!-- The input() Function -->
+            <div class="section-card">
+                <h3>1. The input() Function</h3>
+                <p>The <code>input()</code> function pauses the program and waits for the user to type something. It always returns the input as a <strong>string</strong>.</p>
+
+                <h4>Basic Syntax</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+variable = <span class="method">input</span>(<span class="string">"prompt message"</span>)
+</pre>
+                </div>
+
+                <h4>Examples</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Get user's name</span>
+name = <span class="method">input</span>(<span class="string">"Enter your name: "</span>)
+<span class="method">print</span>(<span class="string">"Hello,"</span>, name)
+
+<span class="comment"># Get user's age (remember: input() returns a string!)</span>
+age_str = <span class="method">input</span>(<span class="string">"Enter your age: "</span>)
+age = <span class="method">int</span>(age_str)  <span class="comment"># Convert string to integer</span>
+<span class="method">print</span>(<span class="string">"Next year you will be"</span>, age + 1)
+</pre>
+                </div>
+
+                <div class="warning-box">
+                    <strong>Important:</strong> <code>input()</code> ALWAYS returns a string. If you need to do math with the input, you must convert it using <code>int()</code> or <code>float()</code>.
+                </div>
+
+                <h4>Common Pattern: Input with Conversion</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># One-line input with conversion</span>
+age = <span class="method">int</span>(<span class="method">input</span>(<span class="string">"Enter your age: "</span>))
+price = <span class="method">float</span>(<span class="method">input</span>(<span class="string">"Enter price: "</span>))
+name = <span class="method">input</span>(<span class="string">"Enter name: "</span>)  <span class="comment"># Already a string, no conversion needed</span>
+</pre>
+                </div>
+
+                <h4>Multiple Inputs</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Getting multiple values separately</span>
+first_name = <span class="method">input</span>(<span class="string">"First name: "</span>)
+last_name = <span class="method">input</span>(<span class="string">"Last name: "</span>)
+age = <span class="method">int</span>(<span class="method">input</span>(<span class="string">"Age: "</span>))
+
+<span class="method">print</span>(<span class="string">f"Name: </span>{first_name} {last_name}<span class="string">, Age: </span>{age}<span class="string">"</span>)
+</pre>
+                </div>
+            </div>
+
+            <!-- The print() Function -->
+            <div class="section-card">
+                <h3>2. The print() Function</h3>
+                <p>The <code>print()</code> function displays output to the console. It's highly flexible with multiple formatting options.</p>
+
+                <h4>Basic Usage</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Print a string</span>
+<span class="method">print</span>(<span class="string">"Hello, World!"</span>)
+
+<span class="comment"># Print a variable</span>
+name = <span class="string">"Alice"</span>
+<span class="method">print</span>(name)
+
+<span class="comment"># Print multiple items (separated by space by default)</span>
+<span class="method">print</span>(<span class="string">"Name:"</span>, name, <span class="string">"| Age:"</span>, 20)
+
+<span class="comment"># Print with custom separator</span>
+<span class="method">print</span>(<span class="string">"2025"</span>, <span class="string">"06"</span>, <span class="string">"15"</span>, sep=<span class="string">"-"</span>)  <span class="comment"># 2025-06-15</span>
+
+<span class="comment"># Print without newline at end</span>
+<span class="method">print</span>(<span class="string">"Loading"</span>, end=<span class="string">""</span>)
+<span class="method">print</span>(<span class="string">"..."</span>)  <span class="comment"># Loading...</span>
+</pre>
+                </div>
+
+                <h4>print() Parameters</h4>
+                <table class="syntax-table">
+                    <tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
+                    <tr><td><code>sep</code></td><td><code>" "</code> (space)</td><td>Separator between multiple items</td></tr>
+                    <tr><td><code>end</code></td><td><code>"\n"</code> (newline)</td><td>What to print at the end</td></tr>
+                </table>
+            </div>
+
+            <!-- String Formatting -->
+            <div class="section-card">
+                <h3>3. String Formatting Methods</h3>
+                <p>Python offers several ways to include variables inside strings for formatted output.</p>
+
+                <h4>Method 1: f-strings (Recommended - Python 3.6+)</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+name = <span class="string">"Juan"</span>
+age = 19
+gpa = 1.75
+
+<span class="comment"># Basic f-string</span>
+<span class="method">print</span>(<span class="string">f"My name is </span>{name}<span class="string"> and I am </span>{age}<span class="string"> years old."</span>)
+
+<span class="comment"># Expressions inside f-strings</span>
+<span class="method">print</span>(<span class="string">f"Next year I will be </span>{age + 1}<span class="string">."</span>)
+
+<span class="comment"># Formatting numbers</span>
+<span class="method">print</span>(<span class="string">f"GPA: </span>{gpa:.2f}<span class="string">"</span>)           <span class="comment"># GPA: 1.75</span>
+<span class="method">print</span>(<span class="string">f"Score: </span>{95:03d}<span class="string">"</span>)           <span class="comment"># Score: 095</span>
+<span class="method">print</span>(<span class="string">f"Price: ₱</span>{1234.5:,.2f}<span class="string">"</span>)   <span class="comment"># Price: ₱1,234.50</span>
+<span class="method">print</span>(<span class="string">f"Percent: </span>{0.856:.1%}<span class="string">"</span>)     <span class="comment"># Percent: 85.6%</span>
+</pre>
+                </div>
+
+                <h4>f-string Format Specifiers</h4>
+                <table class="syntax-table">
+                    <tr><th>Specifier</th><th>Description</th><th>Example</th><th>Output</th></tr>
+                    <tr><td><code>:.2f</code></td><td>2 decimal places</td><td><code>f"{3.14159:.2f}"</code></td><td><code>3.14</code></td></tr>
+                    <tr><td><code>:,</code></td><td>Thousands separator</td><td><code>f"{1000000:,}"</code></td><td><code>1,000,000</code></td></tr>
+                    <tr><td><code>:03d</code></td><td>Zero-padded integer</td><td><code>f"{5:03d}"</code></td><td><code>005</code></td></tr>
+                    <tr><td><code>:.1%</code></td><td>Percentage</td><td><code>f"{0.75:.1%}"</code></td><td><code>75.0%</code></td></tr>
+                    <tr><td><code>:&gt;10</code></td><td>Right-align, width 10</td><td><code>f"{'hi':&gt;10}"</code></td><td><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hi</code></td></tr>
+                    <tr><td><code>:&lt;10</code></td><td>Left-align, width 10</td><td><code>f"{'hi':&lt;10}"</code></td><td><code>hi&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr>
+                    <tr><td><code>:^10</code></td><td>Center-align, width 10</td><td><code>f"{'hi':^10}"</code></td><td><code>&nbsp;&nbsp;&nbsp;&nbsp;hi&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr>
+                </table>
+
+                <h4>Method 2: String Concatenation</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+name = <span class="string">"Maria"</span>
+age = 20
+
+<span class="comment"># Concatenation (must convert non-strings)</span>
+<span class="method">print</span>(<span class="string">"Hello, "</span> + name + <span class="string">". You are "</span> + <span class="method">str</span>(age) + <span class="string">" years old."</span>)
+</pre>
+                </div>
+
+                <h4>Method 3: .format() Method</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+name = <span class="string">"Pedro"</span>
+score = 89.5
+
+<span class="method">print</span>(<span class="string">"Student: {}, Score: {:.1f}"</span>.format(name, score))
+<span class="comment"># Student: Pedro, Score: 89.5</span>
+</pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Best Practice:</strong> Use f-strings for most formatting needs. They're the most readable, fastest, and most modern approach in Python.
+                </div>
+            </div>
+
+            <!-- Complete Examples -->
+            <div class="section-card">
+                <h3>4. Complete Programs: Input + Processing + Output</h3>
+
+                <h4>Example 1: Simple Calculator</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Simple addition calculator</span>
+num1 = <span class="method">float</span>(<span class="method">input</span>(<span class="string">"Enter first number: "</span>))
+num2 = <span class="method">float</span>(<span class="method">input</span>(<span class="string">"Enter second number: "</span>))
+
+total = num1 + num2
+<span class="method">print</span>(<span class="string">f"</span>{num1}<span class="string"> + </span>{num2}<span class="string"> = </span>{total}<span class="string">"</span>)
+</pre>
+                </div>
+
+                <h4>Example 2: Student Grade Display</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Student information display</span>
+name = <span class="method">input</span>(<span class="string">"Student name: "</span>)
+midterm = <span class="method">float</span>(<span class="method">input</span>(<span class="string">"Midterm grade: "</span>))
+finals = <span class="method">float</span>(<span class="method">input</span>(<span class="string">"Finals grade: "</span>))
+
+average = (midterm + finals) / 2
+
+<span class="method">print</span>(<span class="string">"\n--- Student Report ---"</span>)
+<span class="method">print</span>(<span class="string">f"Name:    </span>{name}<span class="string">"</span>)
+<span class="method">print</span>(<span class="string">f"Midterm: </span>{midterm:.2f}<span class="string">"</span>)
+<span class="method">print</span>(<span class="string">f"Finals:  </span>{finals:.2f}<span class="string">"</span>)
+<span class="method">print</span>(<span class="string">f"Average: </span>{average:.2f}<span class="string">"</span>)
+</pre>
+                </div>
+
+                <h4>Example 3: Area Calculator</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="keyword">import</span> math
+
+<span class="comment"># Calculate area of a circle</span>
+radius = <span class="method">float</span>(<span class="method">input</span>(<span class="string">"Enter radius: "</span>))
+
+area = math.pi * radius ** 2
+circumference = 2 * math.pi * radius
+
+<span class="method">print</span>(<span class="string">f"\nCircle with radius </span>{radius}<span class="string">:"</span>)
+<span class="method">print</span>(<span class="string">f"  Area:          </span>{area:.4f}<span class="string">"</span>)
+<span class="method">print</span>(<span class="string">f"  Circumference: </span>{circumference:.4f}<span class="string">"</span>)
+</pre>
+                </div>
+
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <p>Practice input and output operations:</p>
+                    <div id="try-io"></div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li><code>input("prompt")</code> reads keyboard input and always returns a string.</li>
+                    <li>Convert input with <code>int()</code> or <code>float()</code> before doing math.</li>
+                    <li><code>print()</code> displays output; use <code>sep</code> and <code>end</code> parameters for formatting.</li>
+                    <li>f-strings (<code>f"...{variable}..."</code>) are the best way to format output.</li>
+                    <li>Format specifiers control decimal places (<code>:.2f</code>), alignment, and padding.</li>
+                    <li>The IPO pattern (Input → Process → Output) is fundamental to all programs.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc2-lesson5-expressions.html">← Previous: Expressions</a>
+                <a href="cc2-lesson7-selection.html">Next: Selection Structures →</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>CC3 Learning Platform</span></div>
+                    <p>An interactive learning platform for Computer Programming courses.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | First Semester</span></div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-io')) {
+                createCodeRunner('try-io', `# Input and Output Practice
+# (Note: input() may not work in all online runners)
+
+name = "Juan"  # Simulating input
+age = 19
+gpa = 1.75
+
+# f-string formatting
+print(f"Student: {name}")
+print(f"Age: {age}")
+print(f"GPA: {gpa:.2f}")
+
+# Number formatting
+price = 12500.5
+print(f"\\nPrice: ₱{price:,.2f}")
+print(f"Percentage: {0.856:.1%}")
+
+# Alignment
+print(f"\\n{'Item':<15}{'Price':>10}")
+print(f"{'-'*25}")
+print(f"{'Notebook':<15}{'₱45.00':>10}")
+print(f"{'Pen':<15}{'₱15.50':>10}")
+print(f"{'Eraser':<15}{'₱8.75':>10}")`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-fonts.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

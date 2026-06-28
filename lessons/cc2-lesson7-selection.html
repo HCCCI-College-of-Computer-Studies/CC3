@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 7: Selection Structures - CC2 Computer Programming 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>CC3 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../programming1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 7</span>
+                    <h2>Control Structures: Selection</h2>
+                    <p>Implement conditional logic using if, if-else, if-elif-else, and Python's modern match-case for structural pattern matching.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc2-lesson6-input-output.html">← Previous: Input and Output</a></div>
+                <div class="nav-group"><a href="cc2-lesson8-repetition.html">Next: Repetition Structures →</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Selection structures allow programs to make decisions. Instead of executing every line sequentially, your program can choose different paths based on conditions—just like a person deciding what to wear based on the weather.</p>
+                <div class="info-box">
+                    <strong>Real-World Analogy:</strong> "If it's raining, bring an umbrella. Otherwise, wear sunglasses." This is exactly how selection structures work in code.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Implement alternative code paths using if and if-else statements.</li>
+                    <li>Structure complex conditional routes using if-elif-else chains.</li>
+                    <li>Apply structural pattern matching using Python's match-case (Python 3.10+).</li>
+                    <li>Combine conditions using logical operators in compound selections.</li>
+                </ul>
+            </div>
+
+            <!-- One-Way Selection -->
+            <div class="section-card">
+                <h3>1. One-Way Selection (if)</h3>
+                <p>The simplest selection structure. Code inside the if block executes only when the condition is <code>True</code>.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Python Syntax</span>
+<pre>
+<span class="keyword">if</span> condition:
+    <span class="comment"># Code executes only if condition is True</span>
+    statement(s)
+</pre>
+                </div>
+
+                <h4>Example: Voting Eligibility</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+age = 18
+
+<span class="keyword">if</span> age >= 18:
+    <span class="method">print</span>(<span class="string">"You are eligible to vote."</span>)
+
+<span class="method">print</span>(<span class="string">"Program continues..."</span>)
+</pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Output:</strong><br>
+                    <code>You are eligible to vote.</code><br>
+                    <code>Program continues...</code>
+                </div>
+
+                <h4>Example: Discount Application</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+total = 1500
+
+<span class="keyword">if</span> total >= 1000:
+    discount = total * 0.10
+    total = total - discount
+    <span class="method">print</span>(<span class="string">f"10% discount applied! You save ₱</span>{discount:.2f}<span class="string">"</span>)
+
+<span class="method">print</span>(<span class="string">f"Total to pay: ₱</span>{total:.2f}<span class="string">"</span>)
+</pre>
+                </div>
+            </div>
+
+            <!-- Two-Way Selection -->
+            <div class="section-card">
+                <h3>2. Two-Way Selection (if-else)</h3>
+                <p>Provides two paths: one when the condition is True, another when it's False. Exactly one path always executes.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Python Syntax</span>
+<pre>
+<span class="keyword">if</span> condition:
+    <span class="comment"># Executes when condition is True</span>
+    statement(s)
+<span class="keyword">else</span>:
+    <span class="comment"># Executes when condition is False</span>
+    statement(s)
+</pre>
+                </div>
+
+                <h4>Example: Pass or Fail</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+score = <span class="method">float</span>(<span class="method">input</span>(<span class="string">"Enter your score: "</span>))
+
+<span class="keyword">if</span> score >= 75:
+    <span class="method">print</span>(<span class="string">"Congratulations! You PASSED."</span>)
+<span class="keyword">else</span>:
+    <span class="method">print</span>(<span class="string">"Sorry, you FAILED."</span>)
+    needed = 75 - score
+    <span class="method">print</span>(<span class="string">f"You needed </span>{needed:.1f}<span class="string"> more points."</span>)
+</pre>
+                </div>
+
+                <h4>Example: Even or Odd</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+number = <span class="method">int</span>(<span class="method">input</span>(<span class="string">"Enter a number: "</span>))
+
+<span class="keyword">if</span> number % 2 == 0:
+    <span class="method">print</span>(<span class="string">f"</span>{number}<span class="string"> is EVEN"</span>)
+<span class="keyword">else</span>:
+    <span class="method">print</span>(<span class="string">f"</span>{number}<span class="string"> is ODD"</span>)
+</pre>
+                </div>
+            </div>
+
+            <!-- Multi-Way Selection -->
+            <div class="section-card">
+                <h3>3. Multi-Way Selection (if-elif-else)</h3>
+                <p>When you have more than two possible paths, use <code>elif</code> (short for "else if") to chain multiple conditions.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Python Syntax</span>
+<pre>
+<span class="keyword">if</span> condition1:
+    statement(s)
+<span class="keyword">elif</span> condition2:
+    statement(s)
+<span class="keyword">elif</span> condition3:
+    statement(s)
+<span class="keyword">else</span>:
+    <span class="comment"># Default: when no condition is True</span>
+    statement(s)
+</pre>
+                </div>
+
+                <h4>Example: Grade Classification</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+score = <span class="method">float</span>(<span class="method">input</span>(<span class="string">"Enter score (0-100): "</span>))
+
+<span class="keyword">if</span> score >= 97:
+    grade = <span class="string">"1.00"</span>
+    remark = <span class="string">"Excellent"</span>
+<span class="keyword">elif</span> score >= 94:
+    grade = <span class="string">"1.25"</span>
+    remark = <span class="string">"Very Good"</span>
+<span class="keyword">elif</span> score >= 91:
+    grade = <span class="string">"1.50"</span>
+    remark = <span class="string">"Very Good"</span>
+<span class="keyword">elif</span> score >= 88:
+    grade = <span class="string">"1.75"</span>
+    remark = <span class="string">"Good"</span>
+<span class="keyword">elif</span> score >= 85:
+    grade = <span class="string">"2.00"</span>
+    remark = <span class="string">"Good"</span>
+<span class="keyword">elif</span> score >= 82:
+    grade = <span class="string">"2.25"</span>
+    remark = <span class="string">"Satisfactory"</span>
+<span class="keyword">elif</span> score >= 79:
+    grade = <span class="string">"2.50"</span>
+    remark = <span class="string">"Satisfactory"</span>
+<span class="keyword">elif</span> score >= 75:
+    grade = <span class="string">"3.00"</span>
+    remark = <span class="string">"Passed"</span>
+<span class="keyword">else</span>:
+    grade = <span class="string">"5.00"</span>
+    remark = <span class="string">"Failed"</span>
+
+<span class="method">print</span>(<span class="string">f"Grade: </span>{grade}<span class="string"> - </span>{remark}<span class="string">"</span>)
+</pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Important:</strong> Python checks conditions from top to bottom and executes only the FIRST matching block. Once a match is found, all remaining elif/else blocks are skipped.
+                </div>
+            </div>
+
+            <!-- Compound Selection -->
+            <div class="section-card">
+                <h3>4. Compound Selection (Nested &amp; Logical)</h3>
+                <p>You can combine conditions using logical operators or nest if statements inside other if statements.</p>
+
+                <h4>Using Logical Operators</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+age = 20
+has_id = <span class="keyword">True</span>
+is_member = <span class="keyword">True</span>
+
+<span class="comment"># Compound condition with 'and'</span>
+<span class="keyword">if</span> age >= 18 <span class="keyword">and</span> has_id:
+    <span class="method">print</span>(<span class="string">"Access granted."</span>)
+
+<span class="comment"># Compound condition with 'or'</span>
+<span class="keyword">if</span> is_member <span class="keyword">or</span> age >= 60:
+    <span class="method">print</span>(<span class="string">"You get a discount!"</span>)
+
+<span class="comment"># Using 'not'</span>
+is_banned = <span class="keyword">False</span>
+<span class="keyword">if not</span> is_banned:
+    <span class="method">print</span>(<span class="string">"Welcome back!"</span>)
+</pre>
+                </div>
+
+                <h4>Nested if Statements</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+score = 88
+attendance = 90
+
+<span class="keyword">if</span> score >= 75:
+    <span class="method">print</span>(<span class="string">"You passed the subject."</span>)
+    <span class="keyword">if</span> attendance >= 80:
+        <span class="method">print</span>(<span class="string">"Attendance requirement met."</span>)
+        <span class="keyword">if</span> score >= 90:
+            <span class="method">print</span>(<span class="string">"You're on the Dean's List!"</span>)
+        <span class="keyword">else</span>:
+            <span class="method">print</span>(<span class="string">"Good job, keep it up!"</span>)
+    <span class="keyword">else</span>:
+        <span class="method">print</span>(<span class="string">"Warning: Low attendance."</span>)
+<span class="keyword">else</span>:
+    <span class="method">print</span>(<span class="string">"You failed. Please see your instructor."</span>)
+</pre>
+                </div>
+            </div>
+
+            <!-- Match-Case -->
+            <div class="section-card">
+                <h3>5. Structural Pattern Matching (match-case)</h3>
+                <p>Python 3.10 introduced <code>match-case</code> for pattern matching. It's similar to switch statements in other languages but more powerful.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Python Syntax (3.10+)</span>
+<pre>
+<span class="keyword">match</span> variable:
+    <span class="keyword">case</span> pattern1:
+        statement(s)
+    <span class="keyword">case</span> pattern2:
+        statement(s)
+    <span class="keyword">case</span> _:
+        <span class="comment"># Default case (like else)</span>
+        statement(s)
+</pre>
+                </div>
+
+                <h4>Example: Day of the Week</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+day = <span class="method">input</span>(<span class="string">"Enter day number (1-7): "</span>)
+
+<span class="keyword">match</span> day:
+    <span class="keyword">case</span> <span class="string">"1"</span>:
+        <span class="method">print</span>(<span class="string">"Monday"</span>)
+    <span class="keyword">case</span> <span class="string">"2"</span>:
+        <span class="method">print</span>(<span class="string">"Tuesday"</span>)
+    <span class="keyword">case</span> <span class="string">"3"</span>:
+        <span class="method">print</span>(<span class="string">"Wednesday"</span>)
+    <span class="keyword">case</span> <span class="string">"4"</span>:
+        <span class="method">print</span>(<span class="string">"Thursday"</span>)
+    <span class="keyword">case</span> <span class="string">"5"</span>:
+        <span class="method">print</span>(<span class="string">"Friday"</span>)
+    <span class="keyword">case</span> <span class="string">"6"</span>:
+        <span class="method">print</span>(<span class="string">"Saturday"</span>)
+    <span class="keyword">case</span> <span class="string">"7"</span>:
+        <span class="method">print</span>(<span class="string">"Sunday"</span>)
+    <span class="keyword">case</span> _:
+        <span class="method">print</span>(<span class="string">"Invalid day number!"</span>)
+</pre>
+                </div>
+
+                <h4>Example: Simple Menu System</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="method">print</span>(<span class="string">"=== Calculator ==="</span>)
+<span class="method">print</span>(<span class="string">"1. Add"</span>)
+<span class="method">print</span>(<span class="string">"2. Subtract"</span>)
+<span class="method">print</span>(<span class="string">"3. Multiply"</span>)
+<span class="method">print</span>(<span class="string">"4. Divide"</span>)
+
+choice = <span class="method">input</span>(<span class="string">"Choose operation (1-4): "</span>)
+a = <span class="method">float</span>(<span class="method">input</span>(<span class="string">"Enter first number: "</span>))
+b = <span class="method">float</span>(<span class="method">input</span>(<span class="string">"Enter second number: "</span>))
+
+<span class="keyword">match</span> choice:
+    <span class="keyword">case</span> <span class="string">"1"</span>:
+        <span class="method">print</span>(<span class="string">f"Result: </span>{a + b}<span class="string">"</span>)
+    <span class="keyword">case</span> <span class="string">"2"</span>:
+        <span class="method">print</span>(<span class="string">f"Result: </span>{a - b}<span class="string">"</span>)
+    <span class="keyword">case</span> <span class="string">"3"</span>:
+        <span class="method">print</span>(<span class="string">f"Result: </span>{a * b}<span class="string">"</span>)
+    <span class="keyword">case</span> <span class="string">"4"</span>:
+        <span class="keyword">if</span> b != 0:
+            <span class="method">print</span>(<span class="string">f"Result: </span>{a / b:.2f}<span class="string">"</span>)
+        <span class="keyword">else</span>:
+            <span class="method">print</span>(<span class="string">"Error: Cannot divide by zero!"</span>)
+    <span class="keyword">case</span> _:
+        <span class="method">print</span>(<span class="string">"Invalid choice!"</span>)
+</pre>
+                </div>
+
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <div id="try-selection"></div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li><code>if</code> — executes code only when condition is True.</li>
+                    <li><code>if-else</code> — two paths; one always executes.</li>
+                    <li><code>if-elif-else</code> — multiple conditions checked top-to-bottom; first match wins.</li>
+                    <li>Logical operators (<code>and</code>, <code>or</code>, <code>not</code>) create compound conditions.</li>
+                    <li>Nested if statements handle multi-level decision logic.</li>
+                    <li><code>match-case</code> (Python 3.10+) provides clean pattern matching for discrete values.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc2-lesson6-input-output.html">← Previous: Input and Output</a>
+                <a href="cc2-lesson8-repetition.html">Next: Repetition Structures →</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><span class="logo-icon">◈</span><span>CC3 Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2025-2026 | First Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-selection')) {
+                createCodeRunner('try-selection', `# Selection Structures Practice
+score = 88
+
+# Grade classification
+if score >= 97:
+    grade = "1.00"
+elif score >= 94:
+    grade = "1.25"
+elif score >= 91:
+    grade = "1.50"
+elif score >= 88:
+    grade = "1.75"
+elif score >= 85:
+    grade = "2.00"
+elif score >= 75:
+    grade = "3.00"
+else:
+    grade = "5.00"
+
+print(f"Score: {score}")
+print(f"Grade: {grade}")
+
+# Compound condition
+age = 20
+is_student = True
+if age < 25 and is_student:
+    print("\\nYou qualify for a student discount!")
+
+# Match-case example
+day = "3"
+match day:
+    case "1": print("\\nMonday")
+    case "2": print("\\nTuesday")
+    case "3": print("\\nWednesday")
+    case _: print("\\nOther day")`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-fonts.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

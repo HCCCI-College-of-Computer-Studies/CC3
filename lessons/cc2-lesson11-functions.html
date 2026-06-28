@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 11: Functions and Recursion - CC2 Computer Programming 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>CC3 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../programming1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 11</span>
+                    <h2>Functions and Recursion</h2>
+                    <p>Learn to create reusable code blocks with functions, understand variable scope, and solve problems using recursion.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc2-lesson10-collections.html">← Previous: Collections</a></div>
+                <div class="nav-group"><a href="../programming1-syllabus.html">Back to Syllabus →</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Functions are named blocks of reusable code that perform specific tasks. They are the foundation of modular programming—breaking complex problems into smaller, manageable pieces. Recursion is a technique where a function calls itself to solve problems that can be broken into similar sub-problems.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Formulate custom functions using parameters and return statements.</li>
+                    <li>Differentiate variable boundaries across isolated scopes (local vs global).</li>
+                    <li>Solve problems using recursive functions.</li>
+                    <li>Compare recursion versus iteration for problem-solving.</li>
+                </ul>
+            </div>
+
+            <!-- Defining Functions -->
+            <div class="section-card">
+                <h3>1. Defining Functions</h3>
+                <p>A function is defined using the <code>def</code> keyword, followed by the function name, parameters in parentheses, and a colon.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Python Syntax</span>
+<pre>
+<span class="keyword">def</span> <span class="method">function_name</span>(parameter1, parameter2):
+    <span class="string">"""Docstring: describes what the function does"""</span>
+    <span class="comment"># Function body</span>
+    <span class="keyword">return</span> result  <span class="comment"># Optional</span>
+</pre>
+                </div>
+
+                <h4>Function Without Parameters or Return Value</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="keyword">def</span> <span class="method">greet</span>():
+    <span class="method">print</span>(<span class="string">"Hello! Welcome to Python."</span>)
+    <span class="method">print</span>(<span class="string">"Let's start coding!"</span>)
+
+<span class="comment"># Call the function</span>
+greet()
+greet()  <span class="comment"># Can be called multiple times</span>
+</pre>
+                </div>
+
+                <h4>Function With Parameters, No Return</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="keyword">def</span> <span class="method">greet_user</span>(name, course):
+    <span class="method">print</span>(<span class="string">f"Hello, </span>{name}<span class="string">!"</span>)
+    <span class="method">print</span>(<span class="string">f"Welcome to </span>{course}<span class="string">."</span>)
+
+<span class="comment"># Call with arguments</span>
+greet_user(<span class="string">"Juan"</span>, <span class="string">"BSIT"</span>)
+greet_user(<span class="string">"Maria"</span>, <span class="string">"ACT"</span>)
+</pre>
+                </div>
+
+                <h4>Function With Return Value</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="keyword">def</span> <span class="method">calculate_average</span>(scores):
+    total = <span class="method">sum</span>(scores)
+    count = <span class="method">len</span>(scores)
+    <span class="keyword">return</span> total / count
+
+<span class="comment"># Use the returned value</span>
+my_scores = [85, 92, 78, 95, 88]
+avg = calculate_average(my_scores)
+<span class="method">print</span>(<span class="string">f"Average: </span>{avg:.2f}<span class="string">"</span>)
+</pre>
+                </div>
+
+                <h4>Function With Parameters AND Return Value</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="keyword">def</span> <span class="method">calculate_bmi</span>(weight, height):
+    bmi = weight / (height ** 2)
+    <span class="keyword">return</span> bmi
+
+<span class="keyword">def</span> <span class="method">classify_bmi</span>(bmi):
+    <span class="keyword">if</span> bmi < 18.5:
+        <span class="keyword">return</span> <span class="string">"Underweight"</span>
+    <span class="keyword">elif</span> bmi < 25:
+        <span class="keyword">return</span> <span class="string">"Normal"</span>
+    <span class="keyword">elif</span> bmi < 30:
+        <span class="keyword">return</span> <span class="string">"Overweight"</span>
+    <span class="keyword">else</span>:
+        <span class="keyword">return</span> <span class="string">"Obese"</span>
+
+<span class="comment"># Using the functions together</span>
+w = 70
+h = 1.75
+my_bmi = calculate_bmi(w, h)
+category = classify_bmi(my_bmi)
+<span class="method">print</span>(<span class="string">f"BMI: </span>{my_bmi:.1f}<span class="string"> - </span>{category}<span class="string">"</span>)
+</pre>
+                </div>
+
+                <h4>Default Parameters</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="keyword">def</span> <span class="method">power</span>(base, exponent=2):
+    <span class="keyword">return</span> base ** exponent
+
+<span class="method">print</span>(power(5))       <span class="comment"># 25 (uses default exponent=2)</span>
+<span class="method">print</span>(power(2, 10))   <span class="comment"># 1024</span>
+<span class="method">print</span>(power(3, 3))    <span class="comment"># 27</span>
+</pre>
+                </div>
+
+                <h4>Returning Multiple Values</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="keyword">def</span> <span class="method">get_stats</span>(numbers):
+    <span class="keyword">return</span> <span class="method">min</span>(numbers), <span class="method">max</span>(numbers), <span class="method">sum</span>(numbers) / <span class="method">len</span>(numbers)
+
+data = [23, 45, 12, 67, 34]
+minimum, maximum, average = get_stats(data)
+<span class="method">print</span>(<span class="string">f"Min: </span>{minimum}<span class="string">, Max: </span>{maximum}<span class="string">, Avg: </span>{average:.1f}<span class="string">"</span>)
+</pre>
+                </div>
+            </div>
+
+            <!-- Variable Scope -->
+            <div class="section-card">
+                <h3>2. Variable Scope</h3>
+                <p><strong>Scope</strong> determines where a variable can be accessed. Python has two main scopes:</p>
+
+                <table class="syntax-table">
+                    <tr><th>Scope</th><th>Where Defined</th><th>Accessible From</th></tr>
+                    <tr><td><strong>Local</strong></td><td>Inside a function</td><td>Only within that function</td></tr>
+                    <tr><td><strong>Global</strong></td><td>Outside all functions</td><td>Anywhere in the file</td></tr>
+                </table>
+
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+x = 10  <span class="comment"># Global variable</span>
+
+<span class="keyword">def</span> <span class="method">my_function</span>():
+    y = 5   <span class="comment"># Local variable</span>
+    <span class="method">print</span>(<span class="string">"Inside function:"</span>)
+    <span class="method">print</span>(<span class="string">"  x ="</span>, x)   <span class="comment"># Can access global x</span>
+    <span class="method">print</span>(<span class="string">"  y ="</span>, y)   <span class="comment"># Can access local y</span>
+
+my_function()
+<span class="method">print</span>(<span class="string">"Outside function:"</span>)
+<span class="method">print</span>(<span class="string">"  x ="</span>, x)   <span class="comment"># Can access global x</span>
+<span class="comment"># print("  y =", y)  # ERROR! y is not defined here</span>
+</pre>
+                </div>
+
+                <h4>Modifying Global Variables</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+counter = 0
+
+<span class="keyword">def</span> <span class="method">increment</span>():
+    <span class="keyword">global</span> counter  <span class="comment"># Declare intent to modify global</span>
+    counter += 1
+
+increment()
+increment()
+<span class="method">print</span>(counter)  <span class="comment"># 2</span>
+</pre>
+                </div>
+
+                <div class="warning-box">
+                    <strong>Best Practice:</strong> Avoid using <code>global</code>. Instead, pass values as parameters and return results. This makes functions more predictable and reusable.
+                </div>
+            </div>
+
+            <!-- Recursion -->
+            <div class="section-card">
+                <h3>3. Recursion</h3>
+                <p><strong>Recursion</strong> is when a function calls itself. Every recursive function needs:</p>
+                <ul class="outcomes-list">
+                    <li><strong>Base case</strong>: The condition that stops the recursion.</li>
+                    <li><strong>Recursive case</strong>: The function calls itself with a smaller/simpler input.</li>
+                </ul>
+
+                <h4>Example: Factorial (n!)</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="keyword">def</span> <span class="method">factorial</span>(n):
+    <span class="comment"># Base case</span>
+    <span class="keyword">if</span> n == 0 <span class="keyword">or</span> n == 1:
+        <span class="keyword">return</span> 1
+    <span class="comment"># Recursive case</span>
+    <span class="keyword">return</span> n * factorial(n - 1)
+
+<span class="method">print</span>(factorial(5))   <span class="comment"># 120 (5 * 4 * 3 * 2 * 1)</span>
+<span class="method">print</span>(factorial(0))   <span class="comment"># 1</span>
+<span class="method">print</span>(factorial(7))   <span class="comment"># 5040</span>
+</pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>How factorial(5) works:</strong><br>
+                    <code>factorial(5)</code> → 5 * <code>factorial(4)</code><br>
+                    <code>factorial(4)</code> → 4 * <code>factorial(3)</code><br>
+                    <code>factorial(3)</code> → 3 * <code>factorial(2)</code><br>
+                    <code>factorial(2)</code> → 2 * <code>factorial(1)</code><br>
+                    <code>factorial(1)</code> → 1 (base case!)<br>
+                    Then it "unwinds": 2*1=2, 3*2=6, 4*6=24, 5*24=<strong>120</strong>
+                </div>
+
+                <h4>Example: Fibonacci Sequence</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="keyword">def</span> <span class="method">fibonacci</span>(n):
+    <span class="keyword">if</span> n <= 0:
+        <span class="keyword">return</span> 0
+    <span class="keyword">elif</span> n == 1:
+        <span class="keyword">return</span> 1
+    <span class="keyword">else</span>:
+        <span class="keyword">return</span> fibonacci(n - 1) + fibonacci(n - 2)
+
+<span class="comment"># Print first 10 Fibonacci numbers</span>
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="method">range</span>(10):
+    <span class="method">print</span>(fibonacci(i), end=<span class="string">" "</span>)
+<span class="comment"># 0 1 1 2 3 5 8 13 21 34</span>
+</pre>
+                </div>
+
+                <h4>Example: Sum of Digits</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="keyword">def</span> <span class="method">sum_digits</span>(n):
+    <span class="keyword">if</span> n < 10:
+        <span class="keyword">return</span> n
+    <span class="keyword">return</span> (n % 10) + sum_digits(n // 10)
+
+<span class="method">print</span>(sum_digits(1234))   <span class="comment"># 10 (1+2+3+4)</span>
+<span class="method">print</span>(sum_digits(9876))   <span class="comment"># 30 (9+8+7+6)</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- Recursion vs Iteration -->
+            <div class="section-card">
+                <h3>4. Recursion vs. Iteration</h3>
+                <p>Most recursive solutions can also be written iteratively (with loops). Here's a comparison:</p>
+
+                <div class="code-example">
+                    <span class="code-label">Python - Factorial: Both Approaches</span>
+<pre>
+<span class="comment"># Recursive approach</span>
+<span class="keyword">def</span> <span class="method">factorial_recursive</span>(n):
+    <span class="keyword">if</span> n <= 1:
+        <span class="keyword">return</span> 1
+    <span class="keyword">return</span> n * factorial_recursive(n - 1)
+
+<span class="comment"># Iterative approach</span>
+<span class="keyword">def</span> <span class="method">factorial_iterative</span>(n):
+    result = 1
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="method">range</span>(2, n + 1):
+        result *= i
+    <span class="keyword">return</span> result
+
+<span class="method">print</span>(factorial_recursive(5))  <span class="comment"># 120</span>
+<span class="method">print</span>(factorial_iterative(5))  <span class="comment"># 120</span>
+</pre>
+                </div>
+
+                <table class="syntax-table">
+                    <tr><th>Aspect</th><th>Recursion</th><th>Iteration</th></tr>
+                    <tr><td>Readability</td><td>Often more elegant and intuitive</td><td>Can be more straightforward</td></tr>
+                    <tr><td>Performance</td><td>Slower (function call overhead)</td><td>Faster (no overhead)</td></tr>
+                    <tr><td>Memory</td><td>Uses more (call stack)</td><td>Uses less</td></tr>
+                    <tr><td>Risk</td><td>Stack overflow for deep recursion</td><td>Infinite loop if no exit</td></tr>
+                    <tr><td>Best for</td><td>Tree structures, divide-and-conquer</td><td>Simple repetition, large data</td></tr>
+                </table>
+
+                <div class="info-box">
+                    <strong>Python Limit:</strong> Python has a default recursion limit of 1000 calls. For problems requiring deeper recursion, use iteration instead.
+                </div>
+
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <div id="try-functions"></div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>Functions are defined with <code>def name(params):</code> and called with <code>name(args)</code>.</li>
+                    <li>Functions can have no params, params only, return only, or both.</li>
+                    <li>Default parameters provide fallback values: <code>def f(x, y=10)</code>.</li>
+                    <li>Local variables exist only inside their function; global variables are accessible everywhere.</li>
+                    <li>Recursion requires a base case (stopping condition) and a recursive case.</li>
+                    <li>Common recursive problems: factorial, Fibonacci, sum of digits, power.</li>
+                    <li>Choose iteration for performance; recursion for elegance and tree-like problems.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc2-lesson10-collections.html">← Previous: Collections</a>
+                <a href="../programming1-syllabus.html">Back to Syllabus →</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><span class="logo-icon">◈</span><span>CC3 Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2025-2026 | First Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-functions')) {
+                createCodeRunner('try-functions', `# Functions and Recursion Practice
+
+# 1. Simple function
+def greet(name):
+    return f"Hello, {name}! Welcome to Python."
+
+print(greet("Juan"))
+
+# 2. Function with default parameter
+def power(base, exp=2):
+    return base ** exp
+
+print(f"\\n3^2 = {power(3)}")
+print(f"2^10 = {power(2, 10)}")
+
+# 3. Function returning multiple values
+def get_stats(numbers):
+    return min(numbers), max(numbers), sum(numbers)/len(numbers)
+
+scores = [85, 92, 78, 95, 88]
+lo, hi, avg = get_stats(scores)
+print(f"\\nScores: {scores}")
+print(f"Min: {lo}, Max: {hi}, Avg: {avg:.1f}")
+
+# 4. Recursive factorial
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(f"\\n5! = {factorial(5)}")
+print(f"7! = {factorial(7)}")
+
+# 5. Recursive Fibonacci
+def fib(n):
+    if n <= 1:
+        return n
+    return fib(n-1) + fib(n-2)
+
+print("\\nFibonacci (first 10):")
+for i in range(10):
+    print(fib(i), end=" ")`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-fonts.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

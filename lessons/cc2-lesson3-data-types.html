@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 3: Data Types - CC2 Computer Programming 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title">
+                    <h1>CC3 Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../programming1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 3</span>
+                    <h2>Data Types</h2>
+                    <p>Learn about Python's primitive data types, variable initialization with dynamic typing, and how to convert between types safely.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc2-lesson2-elements-of-python.html">← Previous: Elements of Python</a></div>
+                <div class="nav-group"><a href="cc2-lesson4-operators.html">Next: Operators &amp; Precedence →</a></div>
+            </div>
+
+            <!-- Overview -->
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Every piece of data in Python has a type that determines what operations can be performed on it. Understanding data types is essential for writing correct programs that handle information properly.</p>
+                <div class="info-box">
+                    <strong>Key Concept:</strong> Python is <em>dynamically typed</em>, meaning you don't declare a variable's type explicitly—Python figures it out automatically based on the value you assign.
+                </div>
+            </div>
+
+            <!-- Learning Outcomes -->
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Classify distinct primitive data types including integers, floats, booleans, and strings.</li>
+                    <li>Formulate proper variable initializations utilizing dynamic typing safely.</li>
+                    <li>Apply explicit type conversion (casting) across mismatched data types.</li>
+                </ul>
+            </div>
+
+            <!-- Topic 1: Primitive Data Types -->
+            <div class="section-card">
+                <h3>1. Primitive Data Types</h3>
+                <p>Python has four fundamental (primitive) data types:</p>
+
+                <table class="syntax-table">
+                    <tr>
+                        <th>Type</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Examples</th>
+                    </tr>
+                    <tr>
+                        <td><code>int</code></td>
+                        <td>Integer</td>
+                        <td>Whole numbers (positive or negative)</td>
+                        <td><code>42</code>, <code>-7</code>, <code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>float</code></td>
+                        <td>Float</td>
+                        <td>Decimal numbers</td>
+                        <td><code>3.14</code>, <code>-0.5</code>, <code>2.0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>bool</code></td>
+                        <td>Boolean</td>
+                        <td>True or False values</td>
+                        <td><code>True</code>, <code>False</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>str</code></td>
+                        <td>String</td>
+                        <td>Text (sequence of characters)</td>
+                        <td><code>"Hello"</code>, <code>'Python'</code></td>
+                    </tr>
+                </table>
+
+                <h4>Checking Data Types</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+age = 20
+price = 9.99
+is_student = <span class="keyword">True</span>
+name = <span class="string">"Alice"</span>
+
+<span class="method">print</span>(<span class="method">type</span>(age))         <span class="comment"># &lt;class 'int'&gt;</span>
+<span class="method">print</span>(<span class="method">type</span>(price))       <span class="comment"># &lt;class 'float'&gt;</span>
+<span class="method">print</span>(<span class="method">type</span>(is_student))  <span class="comment"># &lt;class 'bool'&gt;</span>
+<span class="method">print</span>(<span class="method">type</span>(name))        <span class="comment"># &lt;class 'str'&gt;</span>
+</pre>
+                </div>
+
+                <h4>Integer (int)</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Integers can be of any size in Python</span>
+small = 5
+big = 1000000
+negative = -42
+zero = 0
+
+<span class="comment"># Underscores for readability (Python 3.6+)</span>
+population = 7_900_000_000
+<span class="method">print</span>(population)  <span class="comment"># 7900000000</span>
+</pre>
+                </div>
+
+                <h4>Float (float)</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+pi = 3.14159
+temperature = -40.5
+scientific = 2.5e3   <span class="comment"># 2500.0 (scientific notation)</span>
+tiny = 1.5e-4        <span class="comment"># 0.00015</span>
+
+<span class="method">print</span>(pi)            <span class="comment"># 3.14159</span>
+<span class="method">print</span>(scientific)    <span class="comment"># 2500.0</span>
+</pre>
+                </div>
+
+                <h4>Boolean (bool)</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+is_raining = <span class="keyword">True</span>
+has_license = <span class="keyword">False</span>
+
+<span class="comment"># Booleans result from comparisons</span>
+x = 10
+<span class="method">print</span>(x > 5)     <span class="comment"># True</span>
+<span class="method">print</span>(x == 20)   <span class="comment"># False</span>
+<span class="method">print</span>(x != 10)   <span class="comment"># False</span>
+</pre>
+                </div>
+
+                <h4>String (str)</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Strings can use single or double quotes</span>
+greeting = <span class="string">"Hello, World!"</span>
+name = <span class="string">'Alice'</span>
+
+<span class="comment"># Multi-line strings use triple quotes</span>
+message = <span class="string">"""This is a
+multi-line
+string."""</span>
+
+<span class="comment"># String with special characters</span>
+path = <span class="string">"C:\\Users\\Documents"</span>
+tab_text = <span class="string">"Column1\tColumn2"</span>
+new_line = <span class="string">"Line 1\nLine 2"</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- Topic 2: Variables and Dynamic Typing -->
+            <div class="section-card">
+                <h3>2. Variables and Dynamic Typing</h3>
+                <p>A <strong>variable</strong> is a named container that stores a value in memory. In Python, you create a variable simply by assigning a value to a name.</p>
+
+                <h4>Variable Assignment</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Creating variables (no type declaration needed)</span>
+name = <span class="string">"Juan"</span>
+age = 19
+gpa = 1.75
+is_enrolled = <span class="keyword">True</span>
+
+<span class="comment"># Multiple assignment</span>
+x, y, z = 10, 20, 30
+
+<span class="comment"># Same value to multiple variables</span>
+a = b = c = 0
+</pre>
+                </div>
+
+                <h4>Dynamic Typing</h4>
+                <p>Python allows a variable to change its type during execution:</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+x = 10          <span class="comment"># x is an int</span>
+<span class="method">print</span>(<span class="method">type</span>(x))  <span class="comment"># &lt;class 'int'&gt;</span>
+
+x = <span class="string">"hello"</span>    <span class="comment"># Now x is a str</span>
+<span class="method">print</span>(<span class="method">type</span>(x))  <span class="comment"># &lt;class 'str'&gt;</span>
+
+x = 3.14       <span class="comment"># Now x is a float</span>
+<span class="method">print</span>(<span class="method">type</span>(x))  <span class="comment"># &lt;class 'float'&gt;</span>
+</pre>
+                </div>
+
+                <div class="warning-box">
+                    <strong>Caution:</strong> While Python allows dynamic typing, changing a variable's type frequently can make code confusing. Use meaningful variable names and keep types consistent where possible.
+                </div>
+            </div>
+
+            <!-- Topic 3: Type Casting -->
+            <div class="section-card">
+                <h3>3. Type Casting (Type Conversion)</h3>
+                <p><strong>Type casting</strong> is the process of converting a value from one data type to another. Python provides built-in functions for explicit conversion.</p>
+
+                <h4>Type Conversion Functions</h4>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Function</th>
+                        <th>Converts To</th>
+                        <th>Example</th>
+                        <th>Result</th>
+                    </tr>
+                    <tr>
+                        <td><code>int()</code></td>
+                        <td>Integer</td>
+                        <td><code>int("42")</code></td>
+                        <td><code>42</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>int()</code></td>
+                        <td>Integer</td>
+                        <td><code>int(3.9)</code></td>
+                        <td><code>3</code> (truncates, no rounding)</td>
+                    </tr>
+                    <tr>
+                        <td><code>float()</code></td>
+                        <td>Float</td>
+                        <td><code>float("3.14")</code></td>
+                        <td><code>3.14</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>float()</code></td>
+                        <td>Float</td>
+                        <td><code>float(5)</code></td>
+                        <td><code>5.0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>str()</code></td>
+                        <td>String</td>
+                        <td><code>str(100)</code></td>
+                        <td><code>"100"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>bool()</code></td>
+                        <td>Boolean</td>
+                        <td><code>bool(0)</code></td>
+                        <td><code>False</code></td>
+                    </tr>
+                </table>
+
+                <h4>Practical Examples</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># String to number (common when reading user input)</span>
+age_str = <span class="string">"25"</span>
+age_num = <span class="method">int</span>(age_str)
+<span class="method">print</span>(age_num + 5)  <span class="comment"># 30</span>
+
+<span class="comment"># Float to int (truncates decimal part)</span>
+price = 9.99
+whole = <span class="method">int</span>(price)
+<span class="method">print</span>(whole)  <span class="comment"># 9 (not 10!)</span>
+
+<span class="comment"># Number to string (for concatenation)</span>
+score = 95
+message = <span class="string">"Your score is: "</span> + <span class="method">str</span>(score)
+<span class="method">print</span>(message)  <span class="comment"># Your score is: 95</span>
+
+<span class="comment"># Boolean conversions</span>
+<span class="method">print</span>(<span class="method">bool</span>(0))       <span class="comment"># False</span>
+<span class="method">print</span>(<span class="method">bool</span>(1))       <span class="comment"># True</span>
+<span class="method">print</span>(<span class="method">bool</span>(<span class="string">""</span>))      <span class="comment"># False (empty string)</span>
+<span class="method">print</span>(<span class="method">bool</span>(<span class="string">"hi"</span>))    <span class="comment"># True (non-empty string)</span>
+</pre>
+                </div>
+
+                <div class="warning-box">
+                    <strong>Common Error:</strong> <code>ValueError: invalid literal for int()</code> — This happens when you try to convert a non-numeric string to a number, e.g., <code>int("hello")</code> will crash your program.
+                </div>
+
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <p>Experiment with data types and type casting:</p>
+                    <div id="try-data-types"></div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>Python has four primitive data types: <code>int</code>, <code>float</code>, <code>bool</code>, and <code>str</code>.</li>
+                    <li>Use <code>type()</code> to check a variable's data type.</li>
+                    <li>Python is dynamically typed—variables can change type at runtime.</li>
+                    <li>Type casting functions: <code>int()</code>, <code>float()</code>, <code>str()</code>, <code>bool()</code>.</li>
+                    <li><code>int()</code> truncates floats (does not round).</li>
+                    <li>Converting incompatible strings to numbers causes <code>ValueError</code>.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc2-lesson2-elements-of-python.html">← Previous: Elements of Python</a>
+                <a href="cc2-lesson4-operators.html">Next: Operators &amp; Precedence →</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>CC3 Learning Platform</span></div>
+                    <p>An interactive learning platform for Computer Programming courses.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | First Semester</span></div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-data-types')) {
+                createCodeRunner('try-data-types', `# Explore Python data types
+name = "Juan"
+age = 19
+gpa = 1.75
+is_enrolled = True
+
+print("Name:", name, "- Type:", type(name))
+print("Age:", age, "- Type:", type(age))
+print("GPA:", gpa, "- Type:", type(gpa))
+print("Enrolled:", is_enrolled, "- Type:", type(is_enrolled))
+
+# Type casting
+age_str = "25"
+age_num = int(age_str)
+print("\\nConverted age:", age_num + 5)
+
+# Try converting float to int
+price = 9.99
+print("int(9.99) =", int(price))`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-fonts.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

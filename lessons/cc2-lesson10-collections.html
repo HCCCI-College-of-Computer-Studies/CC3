@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 10: Python Collections - CC2 Computer Programming 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>CC3 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../programming1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 10</span>
+                    <h2>Python Collections</h2>
+                    <p>Work with lists, tuples, and dictionaries to store, organize, and manipulate collections of data efficiently.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc2-lesson9-strings.html">← Previous: Strings</a></div>
+                <div class="nav-group"><a href="cc2-lesson11-functions.html">Next: Functions & Recursion →</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Collections allow you to store multiple values in a single variable. Python provides several collection types, each optimized for different use cases. This lesson covers the three most important: lists, tuples, and dictionaries.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Create and manipulate lists (1D and multi-dimensional).</li>
+                    <li>Use list methods for adding, removing, and sorting elements.</li>
+                    <li>Understand tuples as immutable sequences.</li>
+                    <li>Implement dictionaries for key-value data storage.</li>
+                </ul>
+            </div>
+
+            <!-- Lists -->
+            <div class="section-card">
+                <h3>1. Lists</h3>
+                <p>A <strong>list</strong> is an ordered, mutable collection that can hold items of any type. Lists are defined with square brackets <code>[]</code>.</p>
+
+                <h4>Creating Lists</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Empty list</span>
+empty = []
+
+<span class="comment"># List of numbers</span>
+scores = [85, 92, 78, 95, 88]
+
+<span class="comment"># List of strings</span>
+fruits = [<span class="string">"apple"</span>, <span class="string">"banana"</span>, <span class="string">"cherry"</span>]
+
+<span class="comment"># Mixed types</span>
+student = [<span class="string">"Juan"</span>, 20, 1.75, <span class="keyword">True</span>]
+
+<span class="comment"># List from range</span>
+numbers = <span class="method">list</span>(<span class="method">range</span>(1, 11))  <span class="comment"># [1, 2, 3, ..., 10]</span>
+</pre>
+                </div>
+
+                <h4>Accessing Elements (Indexing & Slicing)</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+fruits = [<span class="string">"apple"</span>, <span class="string">"banana"</span>, <span class="string">"cherry"</span>, <span class="string">"date"</span>, <span class="string">"elderberry"</span>]
+
+<span class="method">print</span>(fruits[0])      <span class="comment"># apple</span>
+<span class="method">print</span>(fruits[-1])     <span class="comment"># elderberry</span>
+<span class="method">print</span>(fruits[1:3])    <span class="comment"># ['banana', 'cherry']</span>
+<span class="method">print</span>(<span class="method">len</span>(fruits))    <span class="comment"># 5</span>
+</pre>
+                </div>
+
+                <h4>List Methods</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+scores = [85, 92, 78, 95, 88]
+
+<span class="comment"># Adding elements</span>
+scores.append(91)         <span class="comment"># Add to end: [85, 92, 78, 95, 88, 91]</span>
+scores.insert(0, 100)     <span class="comment"># Insert at index 0: [100, 85, 92, ...]</span>
+
+<span class="comment"># Removing elements</span>
+scores.remove(78)         <span class="comment"># Remove first occurrence of 78</span>
+last = scores.pop()       <span class="comment"># Remove and return last item</span>
+scores.pop(0)             <span class="comment"># Remove item at index 0</span>
+
+<span class="comment"># Sorting</span>
+scores.sort()             <span class="comment"># Sort ascending (modifies list)</span>
+scores.sort(reverse=<span class="keyword">True</span>) <span class="comment"># Sort descending</span>
+scores.reverse()          <span class="comment"># Reverse the list</span>
+
+<span class="comment"># Other useful methods</span>
+<span class="method">print</span>(scores.count(92))   <span class="comment"># Count occurrences</span>
+<span class="method">print</span>(scores.index(92))   <span class="comment"># Find index of value</span>
+<span class="method">print</span>(<span class="method">min</span>(scores))        <span class="comment"># Minimum value</span>
+<span class="method">print</span>(<span class="method">max</span>(scores))        <span class="comment"># Maximum value</span>
+<span class="method">print</span>(<span class="method">sum</span>(scores))        <span class="comment"># Sum of all values</span>
+</pre>
+                </div>
+
+                <h4>Iterating Over Lists</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+names = [<span class="string">"Alice"</span>, <span class="string">"Bob"</span>, <span class="string">"Charlie"</span>]
+
+<span class="comment"># Method 1: Direct iteration</span>
+<span class="keyword">for</span> name <span class="keyword">in</span> names:
+    <span class="method">print</span>(<span class="string">f"Hello, </span>{name}<span class="string">!"</span>)
+
+<span class="comment"># Method 2: With index using enumerate</span>
+<span class="keyword">for</span> i, name <span class="keyword">in</span> <span class="method">enumerate</span>(names, 1):
+    <span class="method">print</span>(<span class="string">f"</span>{i}. {name}<span class="string">"</span>)
+</pre>
+                </div>
+
+                <h4>Multi-Dimensional Lists (2D Lists)</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># 2D list (list of lists) - like a table/grid</span>
+grades = [
+    [85, 90, 78],   <span class="comment"># Student 1</span>
+    [92, 88, 95],   <span class="comment"># Student 2</span>
+    [76, 82, 89]    <span class="comment"># Student 3</span>
+]
+
+<span class="comment"># Access: grades[row][column]</span>
+<span class="method">print</span>(grades[0][0])   <span class="comment"># 85 (Student 1, Exam 1)</span>
+<span class="method">print</span>(grades[1][2])   <span class="comment"># 95 (Student 2, Exam 3)</span>
+
+<span class="comment"># Iterate through 2D list</span>
+<span class="keyword">for</span> i, student <span class="keyword">in</span> <span class="method">enumerate</span>(grades, 1):
+    avg = <span class="method">sum</span>(student) / <span class="method">len</span>(student)
+    <span class="method">print</span>(<span class="string">f"Student </span>{i}<span class="string"> average: </span>{avg:.1f}<span class="string">"</span>)
+</pre>
+                </div>
+            </div>
+
+            <!-- Tuples -->
+            <div class="section-card">
+                <h3>2. Tuples</h3>
+                <p>A <strong>tuple</strong> is like a list, but <strong>immutable</strong> (cannot be modified after creation). Use tuples for data that shouldn't change.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Creating tuples</span>
+coordinates = (10, 20)
+colors = (<span class="string">"red"</span>, <span class="string">"green"</span>, <span class="string">"blue"</span>)
+single = (42,)  <span class="comment"># Note: comma needed for single-item tuple</span>
+
+<span class="comment"># Accessing elements (same as lists)</span>
+<span class="method">print</span>(coordinates[0])   <span class="comment"># 10</span>
+<span class="method">print</span>(colors[-1])       <span class="comment"># blue</span>
+<span class="method">print</span>(colors[0:2])      <span class="comment"># ('red', 'green')</span>
+
+<span class="comment"># Tuple unpacking</span>
+x, y = coordinates
+<span class="method">print</span>(<span class="string">f"x=</span>{x}<span class="string">, y=</span>{y}<span class="string">"</span>)  <span class="comment"># x=10, y=20</span>
+
+<span class="comment"># Tuples are IMMUTABLE</span>
+<span class="comment"># colors[0] = "yellow"  # ERROR! TypeError</span>
+
+<span class="comment"># Useful tuple operations</span>
+<span class="method">print</span>(<span class="method">len</span>(colors))       <span class="comment"># 3</span>
+<span class="method">print</span>(<span class="string">"red"</span> <span class="keyword">in</span> colors)  <span class="comment"># True</span>
+<span class="method">print</span>(colors.count(<span class="string">"red"</span>))  <span class="comment"># 1</span>
+</pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>When to use Tuples vs Lists:</strong><br>
+                    • Use <strong>tuples</strong> for fixed data: coordinates, RGB colors, database records.<br>
+                    • Use <strong>lists</strong> for data that changes: shopping carts, student rosters, scores.
+                </div>
+            </div>
+
+            <!-- Dictionaries -->
+            <div class="section-card">
+                <h3>3. Dictionaries</h3>
+                <p>A <strong>dictionary</strong> stores data as <strong>key-value pairs</strong>. Keys must be unique and immutable; values can be anything. Defined with curly braces <code>{}</code>.</p>
+
+                <h4>Creating Dictionaries</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+<span class="comment"># Student record</span>
+student = {
+    <span class="string">"name"</span>: <span class="string">"Juan Dela Cruz"</span>,
+    <span class="string">"age"</span>: 19,
+    <span class="string">"course"</span>: <span class="string">"BSIT"</span>,
+    <span class="string">"gpa"</span>: 1.75,
+    <span class="string">"is_regular"</span>: <span class="keyword">True</span>
+}
+
+<span class="comment"># Accessing values</span>
+<span class="method">print</span>(student[<span class="string">"name"</span>])      <span class="comment"># Juan Dela Cruz</span>
+<span class="method">print</span>(student.get(<span class="string">"age"</span>))   <span class="comment"># 19</span>
+<span class="method">print</span>(student.get(<span class="string">"email"</span>, <span class="string">"N/A"</span>))  <span class="comment"># N/A (default if key missing)</span>
+</pre>
+                </div>
+
+                <h4>Modifying Dictionaries</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+student = {<span class="string">"name"</span>: <span class="string">"Juan"</span>, <span class="string">"age"</span>: 19}
+
+<span class="comment"># Add new key-value pair</span>
+student[<span class="string">"email"</span>] = <span class="string">"juan@hccci.edu.ph"</span>
+
+<span class="comment"># Update existing value</span>
+student[<span class="string">"age"</span>] = 20
+
+<span class="comment"># Remove a key-value pair</span>
+<span class="keyword">del</span> student[<span class="string">"email"</span>]
+<span class="comment"># or: student.pop("email")</span>
+
+<span class="method">print</span>(student)
+<span class="comment"># {'name': 'Juan', 'age': 20}</span>
+</pre>
+                </div>
+
+                <h4>Iterating Over Dictionaries</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+student = {<span class="string">"name"</span>: <span class="string">"Maria"</span>, <span class="string">"age"</span>: 20, <span class="string">"course"</span>: <span class="string">"BSIT"</span>}
+
+<span class="comment"># Iterate over keys</span>
+<span class="keyword">for</span> key <span class="keyword">in</span> student:
+    <span class="method">print</span>(key, <span class="string">"->"</span>, student[key])
+
+<span class="comment"># Iterate over key-value pairs</span>
+<span class="keyword">for</span> key, value <span class="keyword">in</span> student.items():
+    <span class="method">print</span>(<span class="string">f"</span>{key}: {value}<span class="string">"</span>)
+
+<span class="comment"># Get all keys or values</span>
+<span class="method">print</span>(<span class="method">list</span>(student.keys()))    <span class="comment"># ['name', 'age', 'course']</span>
+<span class="method">print</span>(<span class="method">list</span>(student.values()))  <span class="comment"># ['Maria', 20, 'BSIT']</span>
+</pre>
+                </div>
+
+                <h4>Practical Example: Phone Book</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+phonebook = {}
+
+<span class="comment"># Add contacts</span>
+phonebook[<span class="string">"Alice"</span>] = <span class="string">"0912-345-6789"</span>
+phonebook[<span class="string">"Bob"</span>] = <span class="string">"0923-456-7890"</span>
+phonebook[<span class="string">"Charlie"</span>] = <span class="string">"0934-567-8901"</span>
+
+<span class="comment"># Look up a contact</span>
+name = <span class="string">"Bob"</span>
+<span class="keyword">if</span> name <span class="keyword">in</span> phonebook:
+    <span class="method">print</span>(<span class="string">f"</span>{name}: {phonebook[name]}<span class="string">"</span>)
+<span class="keyword">else</span>:
+    <span class="method">print</span>(<span class="string">"Contact not found"</span>)
+
+<span class="comment"># Display all contacts</span>
+<span class="method">print</span>(<span class="string">"\nAll Contacts:"</span>)
+<span class="keyword">for</span> name, number <span class="keyword">in</span> phonebook.items():
+    <span class="method">print</span>(<span class="string">f"  </span>{name}: {number}<span class="string">"</span>)
+</pre>
+                </div>
+
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <div id="try-collections"></div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li><strong>Lists</strong> <code>[]</code>: Ordered, mutable, indexed. Use for dynamic collections.</li>
+                    <li><strong>Tuples</strong> <code>()</code>: Ordered, immutable. Use for fixed data.</li>
+                    <li><strong>Dictionaries</strong> <code>{}</code>: Key-value pairs, unordered. Use for labeled data.</li>
+                    <li>Lists support: <code>.append()</code>, <code>.insert()</code>, <code>.remove()</code>, <code>.pop()</code>, <code>.sort()</code></li>
+                    <li>Access 2D lists with <code>list[row][col]</code>.</li>
+                    <li>Dictionaries use <code>.get(key, default)</code> for safe access.</li>
+                    <li>Use <code>in</code> to check membership in any collection.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc2-lesson9-strings.html">← Previous: Strings</a>
+                <a href="cc2-lesson11-functions.html">Next: Functions & Recursion →</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><span class="logo-icon">◈</span><span>CC3 Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2025-2026 | First Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-collections')) {
+                createCodeRunner('try-collections', `# Python Collections Practice
+
+# === LISTS ===
+scores = [85, 92, 78, 95, 88]
+print("=== Lists ===")
+print("Scores:", scores)
+print("Average:", sum(scores) / len(scores))
+
+scores.append(91)
+scores.sort(reverse=True)
+print("Sorted (desc):", scores)
+print("Highest:", scores[0])
+
+# === TUPLES ===
+print("\\n=== Tuples ===")
+point = (3, 7)
+x, y = point
+print(f"Point: ({x}, {y})")
+
+# === DICTIONARIES ===
+print("\\n=== Dictionaries ===")
+student = {
+    "name": "Juan Dela Cruz",
+    "course": "BSIT",
+    "year": 1,
+    "gpa": 1.75
+}
+
+for key, value in student.items():
+    print(f"  {key}: {value}")
+
+# === 2D List ===
+print("\\n=== 2D List (Grade Table) ===")
+grades = [[85, 90, 78], [92, 88, 95], [76, 82, 89]]
+for i, row in enumerate(grades, 1):
+    avg = sum(row) / len(row)
+    print(f"  Student {i}: {row} -> Avg: {avg:.1f}")`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-fonts.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>
