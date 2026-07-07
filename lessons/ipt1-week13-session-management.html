@@ -48,7 +48,7 @@
                 <div style="flex: 1;">
                     <span class="lesson-badge">Week 13</span>
                     <h2>Session Management and Application Flow</h2>
-                    <p>Maintain authenticated user state and protect restricted routes in web applications.</p>
+                    <p>HTTP by itself has no memory between requests. Sessions are how your application recognizes a returning, logged-in user across multiple pages, and this lesson shows you how to initialize, protect, and rely on that state correctly.</p>
                 </div>
                 <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
                     Download PDF
@@ -70,7 +70,7 @@
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson focuses on practical integration skills required in IPT 1. Use the outcomes as your measurable targets, and use the listed topics as your execution path for both lecture and laboratory tasks.</p>
+                <p>HTTP by itself has no memory between requests. Sessions are how your application recognizes a returning, logged-in user across multiple pages, and this lesson shows you how to initialize, protect, and rely on that state correctly.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness, secure handling of data, and clear documentation of your decisions.
                 </div>
@@ -96,21 +96,21 @@
 
             <div class="section-card">
                 <h3>Topic 1: session_start and state persistence</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Initialize server-side sessions for user tracking.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>Calling session_start() at the top of a script either resumes an existing session or creates a new one, backed by a session ID stored in a cookie on the client. Any data you store in the  array on the server becomes available on every subsequent request from that same client, which is what lets a user stay logged in as they navigate between pages.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 2: Session token and cookie-based access control</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Apply tokens for restricted module access.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>Access control built on sessions typically checks for the presence of a specific session value - such as a user_id or role - before allowing a page to render its protected content, redirecting to a login page otherwise. Treating this check as a guard clause at the very top of every restricted page (rather than scattering checks throughout the file) makes your access control easier to audit and harder to accidentally bypass.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 3: Flow design for multi-step application use</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Design flows that preserve state across page loads.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>Multi-step application flows (such as a multi-page registration form or a shopping cart) rely on the session to remember choices made on earlier steps until the entire flow is complete. Designing this deliberately - deciding exactly what gets stored in the session, and when it gets cleared - prevents stale or leftover data from one user's session bleeding into an unrelated later action.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
@@ -129,6 +129,12 @@ if (!isset($_SESSION['user_id'])) {
 }
 ?></code></pre>
                 </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>HTTP by itself has no memory between requests. Sessions are how your application recognizes a returning, logged-in user across multiple pages, and this lesson shows you how to initialize, protect, and rely on that state correctly.</p>
+                <p>In short, this week asks you to connect the lecture concepts directly to the listed outcomes: understand each core topic well enough to explain it, apply it in the worked example pattern, and be ready to reproduce a similar output independently during the assessment task below.</p>
             </div>
 
             <div class="section-card">
@@ -165,4 +171,3 @@ if (!isset($_SESSION['user_id'])) {
     <script src="../js/pdf-download.js"></script>
 </body>
 </html>
-

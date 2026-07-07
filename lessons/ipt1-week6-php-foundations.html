@@ -48,7 +48,7 @@
                 <div style="flex: 1;">
                     <span class="lesson-badge">Week 6</span>
                     <h2>Server-Side Foundations (PHP)</h2>
-                    <p>Process incoming requests and return server-generated output using PHP.</p>
+                    <p>This lesson marks your transition from client-side code (which anyone can view and modify in the browser) to server-side code (which runs in a trusted environment you control). Understanding exactly when and how PHP receives, processes, and responds to a request is the foundation for every backend lesson that follows.</p>
                 </div>
                 <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
                     Download PDF
@@ -70,7 +70,7 @@
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson focuses on practical integration skills required in IPT 1. Use the outcomes as your measurable targets, and use the listed topics as your execution path for both lecture and laboratory tasks.</p>
+                <p>This lesson marks your transition from client-side code (which anyone can view and modify in the browser) to server-side code (which runs in a trusted environment you control). Understanding exactly when and how PHP receives, processes, and responds to a request is the foundation for every backend lesson that follows.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness, secure handling of data, and clear documentation of your decisions.
                 </div>
@@ -96,21 +96,21 @@
 
             <div class="section-card">
                 <h3>Topic 1: PHP runtime and request lifecycle</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Describe the PHP request lifecycle.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>When a browser requests a .php file, the web server hands the request to the PHP runtime, which executes the script from top to bottom, mixing HTML output with any dynamic logic, and then sends the final generated output back as the HTTP response. Unlike JavaScript in the browser, this code never reaches the client - only its output does, which is exactly why sensitive logic (like password checks or database credentials) belongs on the server.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 2: Superglobals: GET, POST, and server variables</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Capture user input via GET and POST.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>PHP superglobals such as  and  are associative arrays that automatically hold data sent by the client - query string parameters for GET, and form or request body data for POST.  exposes additional context such as request method and headers. Knowing which superglobal to read from is determined by how the client sent the data, not by personal preference.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 3: Echo output and response troubleshooting</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Diagnose common server-side output errors.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>Most beginner server-side errors come from either printing before headers are sent, forgetting to check whether a key exists in a superglobal before using it, or silently swallowing a warning. Learning to read PHP's error and warning messages, and to defensively check isset() or use the null-coalescing operator, prevents the two most common categories of blank-page or partial-output bugs.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
@@ -126,6 +126,12 @@ $name = $_POST['name'] ?? 'Guest';
 echo "Welcome, " . htmlspecialchars($name);
 ?></code></pre>
                 </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>This lesson marks your transition from client-side code (which anyone can view and modify in the browser) to server-side code (which runs in a trusted environment you control). Understanding exactly when and how PHP receives, processes, and responds to a request is the foundation for every backend lesson that follows.</p>
+                <p>In short, this week asks you to connect the lecture concepts directly to the listed outcomes: understand each core topic well enough to explain it, apply it in the worked example pattern, and be ready to reproduce a similar output independently during the assessment task below.</p>
             </div>
 
             <div class="section-card">
@@ -162,4 +168,3 @@ echo "Welcome, " . htmlspecialchars($name);
     <script src="../js/pdf-download.js"></script>
 </body>
 </html>
-

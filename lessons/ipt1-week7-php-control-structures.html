@@ -48,7 +48,7 @@
                 <div style="flex: 1;">
                     <span class="lesson-badge">Week 7</span>
                     <h2>PHP Control Structures and Functions</h2>
-                    <p>Build reliable backend logic using conditionals, loops, and reusable functions.</p>
+                    <p>Control structures and functions are how you turn raw input into validated, decision-driven backend logic. This lesson builds the habit of writing small, named, reusable functions instead of long inline scripts, which pays off heavily once your application grows past a single page.</p>
                 </div>
                 <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
                     Download PDF
@@ -70,7 +70,7 @@
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson focuses on practical integration skills required in IPT 1. Use the outcomes as your measurable targets, and use the listed topics as your execution path for both lecture and laboratory tasks.</p>
+                <p>Control structures and functions are how you turn raw input into validated, decision-driven backend logic. This lesson builds the habit of writing small, named, reusable functions instead of long inline scripts, which pays off heavily once your application grows past a single page.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness, secure handling of data, and clear documentation of your decisions.
                 </div>
@@ -96,21 +96,21 @@
 
             <div class="section-card">
                 <h3>Topic 1: Conditionals and control flow strategy</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Construct logic flows with PHP control structures.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>PHP control flow (if/elseif/else, switch, and loops like foreach) lets your script branch based on conditions - for example, showing an error message if a field is empty, or looping through submitted array data. Planning your control flow strategy before coding (what conditions matter, and in what order they should be checked) prevents deeply nested, hard-to-read conditional blocks.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 2: Function modularization for maintainable scripts</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Create reusable functions for backend modules.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>A function groups a piece of logic under a descriptive name so it can be reused and tested independently - for example, a single validateEmail() function used across every form in your application, instead of copy-pasting the same regular expression everywhere. Modularizing backend code this way is what makes a growing PHP project maintainable instead of a tangle of duplicated logic.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 3: Input validation patterns and array checks</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Validate user input arrays with conditional filters.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>When user input arrives as an array (such as multiple checkbox values or a batch form submission), you must validate each element individually - checking types, required fields, and safe ranges - before trusting any of it. Combining array functions like array_filter() or array_map() with your own validation functions lets you cleanly reject or sanitize bad entries in a single readable pass.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
@@ -123,10 +123,16 @@
                     <span class="code-label">Validation Function</span>
 <pre><code><?php
 function isValidAge($value) {
-    return is_numeric($value) && $value >= 18 && $value <= 120;
+  return is_numeric($value) && $value >= 18 && $value <= 120;
 }
 ?></code></pre>
                 </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>Control structures and functions are how you turn raw input into validated, decision-driven backend logic. This lesson builds the habit of writing small, named, reusable functions instead of long inline scripts, which pays off heavily once your application grows past a single page.</p>
+                <p>In short, this week asks you to connect the lecture concepts directly to the listed outcomes: understand each core topic well enough to explain it, apply it in the worked example pattern, and be ready to reproduce a similar output independently during the assessment task below.</p>
             </div>
 
             <div class="section-card">
@@ -163,4 +169,3 @@ function isValidAge($value) {
     <script src="../js/pdf-download.js"></script>
 </body>
 </html>
-

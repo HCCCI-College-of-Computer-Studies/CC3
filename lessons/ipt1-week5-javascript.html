@@ -48,7 +48,7 @@
                 <div style="flex: 1;">
                     <span class="lesson-badge">Week 5</span>
                     <h2>Client-Side Behavior with JavaScript</h2>
-                    <p>Implement event-driven interactivity and asynchronous data handling in the browser.</p>
+                    <p>JavaScript is what turns a static document into an application. This lesson focuses on the three skills that show up in almost every interactive feature you will build: responding to events, keeping track of state locally, and fetching data from a server without reloading the page.</p>
                 </div>
                 <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
                     Download PDF
@@ -70,7 +70,7 @@
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson focuses on practical integration skills required in IPT 1. Use the outcomes as your measurable targets, and use the listed topics as your execution path for both lecture and laboratory tasks.</p>
+                <p>JavaScript is what turns a static document into an application. This lesson focuses on the three skills that show up in almost every interactive feature you will build: responding to events, keeping track of state locally, and fetching data from a server without reloading the page.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness, secure handling of data, and clear documentation of your decisions.
                 </div>
@@ -96,21 +96,21 @@
 
             <div class="section-card">
                 <h3>Topic 1: Events, handlers, and function composition</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Create JavaScript event-driven functions.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>Events are signals the browser emits when something happens - a click, a keystroke, a form submission. An event handler is a function you attach to an element so that your code runs in response. Composing small, focused handler functions (one for validation, one for updating the UI, one for sending data) rather than one giant function makes your interactive code easier to test and reuse.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 2: ES6+ syntax patterns and state variables</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Use ES6+ syntax to manage local data state.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>ES6+ introduced let and const for predictable variable scoping, arrow functions for concise callbacks, template literals for readable string building, and destructuring for cleanly extracting values from objects and arrays. Using const by default and only let when a value must change is a simple habit that prevents an entire category of accidental state bugs.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 3: Fetch API and async data handling</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Execute asynchronous fetch requests for dynamic content.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>The Fetch API lets JavaScript send HTTP requests to a server and receive a response - typically JSON - without a full page reload. Because network requests take time, fetch returns a Promise, and modern code typically consumes it using async and await so the logic reads top-to-bottom like synchronous code, while errors are handled with try/catch around the awaited call.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
@@ -127,6 +127,12 @@
   renderItems(data);
 }</code></pre>
                 </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>JavaScript is what turns a static document into an application. This lesson focuses on the three skills that show up in almost every interactive feature you will build: responding to events, keeping track of state locally, and fetching data from a server without reloading the page.</p>
+                <p>In short, this week asks you to connect the lecture concepts directly to the listed outcomes: understand each core topic well enough to explain it, apply it in the worked example pattern, and be ready to reproduce a similar output independently during the assessment task below.</p>
             </div>
 
             <div class="section-card">
@@ -163,4 +169,3 @@
     <script src="../js/pdf-download.js"></script>
 </body>
 </html>
-

@@ -48,7 +48,7 @@
                 <div style="flex: 1;">
                     <span class="lesson-badge">Week 12</span>
                     <h2>Secure Database Interfacing Operations</h2>
-                    <p>Protect applications from SQL injection through input handling and prepared queries.</p>
+                    <p>Everything you built in Weeks 10 and 11 is vulnerable unless you deliberately secure it. This lesson focuses on SQL injection - the single most common and most damaging vulnerability in student and beginner web projects - and how prepared statements eliminate it by design.</p>
                 </div>
                 <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
                     Download PDF
@@ -70,7 +70,7 @@
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson focuses on practical integration skills required in IPT 1. Use the outcomes as your measurable targets, and use the listed topics as your execution path for both lecture and laboratory tasks.</p>
+                <p>Everything you built in Weeks 10 and 11 is vulnerable unless you deliberately secure it. This lesson focuses on SQL injection - the single most common and most damaging vulnerability in student and beginner web projects - and how prepared statements eliminate it by design.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness, secure handling of data, and clear documentation of your decisions.
                 </div>
@@ -96,21 +96,21 @@
 
             <div class="section-card">
                 <h3>Topic 1: SQL injection patterns and threat scenarios</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Identify common SQL injection attack vectors.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>SQL injection happens when untrusted user input is concatenated directly into a SQL string, allowing an attacker to alter the query's meaning - for example, submitting a value that closes a quote early and appends their own condition or additional statement. Recognizing this pattern in code (string concatenation with  or  directly inside a query) is the first step to eliminating it.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 2: Prepared statements and parameter binding</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Apply parameterized queries for safe transactions.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>Prepared statements separate the SQL structure from the data: placeholders mark where values go, and the database driver binds the actual values afterward without ever interpreting them as part of the SQL syntax. This makes parameter binding the standard, non-negotiable defense against SQL injection, rather than manually escaping strings, which is easy to get wrong.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 3: Input filtering and secure query execution</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Evaluate backend resilience against malicious strings.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>Beyond query structure, secure interfacing also involves validating and filtering input types (rejecting non-numeric IDs, limiting string lengths, whitelisting allowed values) and testing your own endpoints with intentionally malicious strings to confirm they are rejected safely rather than causing an error or unintended behavior.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
@@ -127,6 +127,12 @@ SELECT * FROM users WHERE email = '$email';
 -- Safe
 SELECT * FROM users WHERE email = ?;</code></pre>
                 </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>Everything you built in Weeks 10 and 11 is vulnerable unless you deliberately secure it. This lesson focuses on SQL injection - the single most common and most damaging vulnerability in student and beginner web projects - and how prepared statements eliminate it by design.</p>
+                <p>In short, this week asks you to connect the lecture concepts directly to the listed outcomes: understand each core topic well enough to explain it, apply it in the worked example pattern, and be ready to reproduce a similar output independently during the assessment task below.</p>
             </div>
 
             <div class="section-card">
@@ -163,4 +169,3 @@ SELECT * FROM users WHERE email = ?;</code></pre>
     <script src="../js/pdf-download.js"></script>
 </body>
 </html>
-

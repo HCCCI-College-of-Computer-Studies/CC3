@@ -48,7 +48,7 @@
                 <div style="flex: 1;">
                     <span class="lesson-badge">Week 4</span>
                     <h2>Rapid UI Styling Frameworks (Tailwind CSS)</h2>
-                    <p>Use utility-first CSS to build responsive layouts quickly and consistently.</p>
+                    <p>Tailwind CSS trades hand-written custom CSS for a vocabulary of small, composable utility classes. Once you understand the naming conventions, you can style and make responsive an entire interface directly in your markup, without constantly switching files or inventing new class names.</p>
                 </div>
                 <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
                     Download PDF
@@ -70,7 +70,7 @@
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson focuses on practical integration skills required in IPT 1. Use the outcomes as your measurable targets, and use the listed topics as your execution path for both lecture and laboratory tasks.</p>
+                <p>Tailwind CSS trades hand-written custom CSS for a vocabulary of small, composable utility classes. Once you understand the naming conventions, you can style and make responsive an entire interface directly in your markup, without constantly switching files or inventing new class names.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness, secure handling of data, and clear documentation of your decisions.
                 </div>
@@ -96,21 +96,21 @@
 
             <div class="section-card">
                 <h3>Topic 1: Tailwind installation and configuration</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Set up Tailwind CSS in a project environment.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>Setting up Tailwind involves installing it into your project (via a build tool or CDN for quick prototypes), configuring the content paths so unused styles are purged from your production build, and confirming the base, components, and utilities layers are correctly loaded. A correct setup keeps your final CSS bundle small even though Tailwind ships with thousands of possible utility classes.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 2: Utility classes for spacing, layout, and typography</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Implement responsive utility-based layouts.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>Utility classes map directly to individual CSS properties - for example, p-4 sets padding, flex enables flexbox, and text-lg sets font size. Instead of writing a custom class and a separate stylesheet rule, you compose several utilities directly on the element. This speeds up iteration because you can see and adjust the effect of a style change immediately in the markup, without hunting through a large CSS file.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 3: Responsive breakpoints and component adaptation</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Develop adaptive components for multiple viewports.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>Responsive breakpoints in Tailwind (sm, md, lg, xl) let you apply different utilities depending on viewport width, using a mobile-first approach: base utilities apply to all screens, and prefixed utilities override them at larger widths. This lets a single component definition adapt its spacing, font size, or layout direction across phone, tablet, and desktop views without writing separate media queries by hand.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
@@ -126,6 +126,12 @@
   <p class="mt-2 text-sm md:text-base">Responsive content sample</p>
 </div></code></pre>
                 </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>Tailwind CSS trades hand-written custom CSS for a vocabulary of small, composable utility classes. Once you understand the naming conventions, you can style and make responsive an entire interface directly in your markup, without constantly switching files or inventing new class names.</p>
+                <p>In short, this week asks you to connect the lecture concepts directly to the listed outcomes: understand each core topic well enough to explain it, apply it in the worked example pattern, and be ready to reproduce a similar output independently during the assessment task below.</p>
             </div>
 
             <div class="section-card">
@@ -162,4 +168,3 @@
     <script src="../js/pdf-download.js"></script>
 </body>
 </html>
-

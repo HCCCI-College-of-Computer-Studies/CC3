@@ -48,7 +48,7 @@
                 <div style="flex: 1;">
                     <span class="lesson-badge">Week 8</span>
                     <h2>Relational Database Design and MySQL</h2>
-                    <p>Transform business rules into normalized relational database structures.</p>
+                    <p>A poorly designed database will haunt every feature you try to build on top of it. This lesson slows down deliberately to make sure you can model real business rules - not just tables - correctly before you touch a single line of SQL in the following weeks.</p>
                 </div>
                 <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
                     Download PDF
@@ -70,7 +70,7 @@
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson focuses on practical integration skills required in IPT 1. Use the outcomes as your measurable targets, and use the listed topics as your execution path for both lecture and laboratory tasks.</p>
+                <p>A poorly designed database will haunt every feature you try to build on top of it. This lesson slows down deliberately to make sure you can model real business rules - not just tables - correctly before you touch a single line of SQL in the following weeks.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness, secure handling of data, and clear documentation of your decisions.
                 </div>
@@ -96,21 +96,21 @@
 
             <div class="section-card">
                 <h3>Topic 1: Relational entity modeling</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Design entities with proper primary and foreign keys.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>Relational entity modeling starts by identifying the real-world 'things' your system must remember (students, courses, enrollments) and the attributes that describe each one. Each entity becomes a table, and each attribute becomes a column, but the real skill is deciding where one entity ends and another begins - for example, recognizing that 'enrollment' is its own entity connecting students and courses, not just a column on the student table.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 2: Primary and foreign key constraints</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Apply normalization rules (1NF, 2NF, 3NF).</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>A primary key uniquely identifies each row in a table, and a foreign key references a primary key in another table to represent a relationship. These constraints are what allow MySQL to enforce data integrity automatically - for example, preventing an enrollment record from pointing to a student_id that does not exist. Designing keys correctly up front avoids painful data-cleanup work later.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 3: Normalization and redundancy reduction</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Translate business scenarios into ER diagrams.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>Normalization (1NF, 2NF, 3NF) is a set of rules for eliminating repeated and inconsistent data by splitting information into properly related tables. First Normal Form removes repeating groups, Second Normal Form removes partial dependency on part of a composite key, and Third Normal Form removes columns that depend on other non-key columns rather than the key itself. Applying these rules reduces storage waste and prevents update anomalies where the same fact must be changed in multiple places.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
@@ -125,6 +125,12 @@
 Courses(course_id PK, title)
 Enrollments(enrollment_id PK, student_id FK, course_id FK)</code></pre>
                 </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>A poorly designed database will haunt every feature you try to build on top of it. This lesson slows down deliberately to make sure you can model real business rules - not just tables - correctly before you touch a single line of SQL in the following weeks.</p>
+                <p>In short, this week asks you to connect the lecture concepts directly to the listed outcomes: understand each core topic well enough to explain it, apply it in the worked example pattern, and be ready to reproduce a similar output independently during the assessment task below.</p>
             </div>
 
             <div class="section-card">
@@ -161,4 +167,3 @@ Enrollments(enrollment_id PK, student_id FK, course_id FK)</code></pre>
     <script src="../js/pdf-download.js"></script>
 </body>
 </html>
-

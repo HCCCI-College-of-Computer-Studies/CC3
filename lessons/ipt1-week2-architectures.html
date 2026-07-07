@@ -48,7 +48,7 @@
                 <div style="flex: 1;">
                     <span class="lesson-badge">Week 2</span>
                     <h2>Introduction to Web System Architectures</h2>
-                    <p>Understand how web systems separate responsibilities across layers and services.</p>
+                    <p>Every web application you will build in this course - and in your career - is an arrangement of the same three responsibilities: presenting information, processing logic, and storing data. Recognizing these layers, and where the boundaries between them should be, is the single most important mental model for the rest of IPT 1.</p>
                 </div>
                 <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
                     Download PDF
@@ -70,7 +70,7 @@
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson focuses on practical integration skills required in IPT 1. Use the outcomes as your measurable targets, and use the listed topics as your execution path for both lecture and laboratory tasks.</p>
+                <p>Every web application you will build in this course - and in your career - is an arrangement of the same three responsibilities: presenting information, processing logic, and storing data. Recognizing these layers, and where the boundaries between them should be, is the single most important mental model for the rest of IPT 1.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness, secure handling of data, and clear documentation of your decisions.
                 </div>
@@ -96,21 +96,21 @@
 
             <div class="section-card">
                 <h3>Topic 1: Monolithic vs distributed system design</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Differentiate monolithic and distributed architectures.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>A monolithic architecture bundles the presentation, business logic, and data access of an application into a single deployable unit - simple to build and deploy, but harder to scale or maintain as it grows. A distributed architecture splits these concerns into independent services (for example, a separate authentication service, a separate API, and a separate database server) that can be developed, deployed, and scaled independently. IPT 1 focuses on a simplified multi-tier structure, which is the conceptual stepping stone toward full distributed systems.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 2: Layered architecture responsibilities</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Explain frontend, backend, and persistence roles.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>The frontend (presentation layer) is responsible only for displaying information and capturing user input - it should never contain business rules like price calculations or access control decisions. The backend (application layer) enforces business logic, validates input, and coordinates with the database. The persistence layer (database) is responsible solely for storing and retrieving data reliably. Keeping these responsibilities separate is what allows you to change your UI without breaking your data model, or change your database engine without rewriting your frontend.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 3: Request-response and data transit flow</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Trace data flow in a client-server request cycle.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>A client-server request cycle begins when the browser sends an HTTP request (a URL, method, and optional data) to a server. The server routes this request to the appropriate backend logic, which may query the database, process the results, and format a response - typically HTML, JSON, or another structured format - that is sent back to the browser to render or consume. Being able to trace this cycle step-by-step is essential for debugging: most bugs live at the boundary between two layers, not inside a single layer.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
@@ -126,6 +126,12 @@ Web Server -> Application Logic -> Database Query
 Database -> Result Set -> Application Formatting
 Application -> HTTP Response -> Browser Render</code></pre>
                 </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>Every web application you will build in this course - and in your career - is an arrangement of the same three responsibilities: presenting information, processing logic, and storing data. Recognizing these layers, and where the boundaries between them should be, is the single most important mental model for the rest of IPT 1.</p>
+                <p>In short, this week asks you to connect the lecture concepts directly to the listed outcomes: understand each core topic well enough to explain it, apply it in the worked example pattern, and be ready to reproduce a similar output independently during the assessment task below.</p>
             </div>
 
             <div class="section-card">
@@ -162,4 +168,3 @@ Application -> HTTP Response -> Browser Render</code></pre>
     <script src="../js/pdf-download.js"></script>
 </body>
 </html>
-

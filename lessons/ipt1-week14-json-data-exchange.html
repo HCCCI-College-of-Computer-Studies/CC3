@@ -48,7 +48,7 @@
                 <div style="flex: 1;">
                     <span class="lesson-badge">Week 14</span>
                     <h2>Internal Data Exchanges and JSON</h2>
-                    <p>Exchange structured payloads between backend and frontend using JSON.</p>
+                    <p>JSON is the common language that lets your PHP backend and your JavaScript frontend exchange structured data cleanly. This lesson closes the loop between the server-side skills of earlier weeks and the client-side fetch skills from Week 5.</p>
                 </div>
                 <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
                     Download PDF
@@ -70,7 +70,7 @@
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson focuses on practical integration skills required in IPT 1. Use the outcomes as your measurable targets, and use the listed topics as your execution path for both lecture and laboratory tasks.</p>
+                <p>JSON is the common language that lets your PHP backend and your JavaScript frontend exchange structured data cleanly. This lesson closes the loop between the server-side skills of earlier weeks and the client-side fetch skills from Week 5.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness, secure handling of data, and clear documentation of your decisions.
                 </div>
@@ -96,21 +96,21 @@
 
             <div class="section-card">
                 <h3>Topic 1: json_encode and json_decode basics</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Serialize server-side arrays into JSON.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>json_encode() converts a PHP array or object into a JSON-formatted string suitable for an HTTP response, while json_decode() converts an incoming JSON string back into a usable PHP array or object. Understanding this two-way conversion is what allows your backend to expose data as an API endpoint that any frontend, mobile app, or third-party client can consume.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 2: Fetch response parsing and state updates</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Parse JSON response streams in JavaScript.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>On the client side, the response from a fetch() call must be parsed with response.json() before its contents can be used in JavaScript. This parsing step returns a Promise, so it is typically awaited alongside the initial fetch call, and the resulting JavaScript object or array is then ready to be read, filtered, or displayed.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 3: Client-side rendering from JSON payloads</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Integrate real-time updates into frontend views.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>Real-time-feeling updates - like a search filter or a live list refresh - work by fetching JSON data based on user interaction and then re-rendering only the relevant part of the DOM with the parsed data, rather than reloading the entire page. This pattern is the foundation of nearly every dynamic feature in modern web applications.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
@@ -126,6 +126,12 @@
 const payload = await response.json();
 updateUI(payload.items);</code></pre>
                 </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>JSON is the common language that lets your PHP backend and your JavaScript frontend exchange structured data cleanly. This lesson closes the loop between the server-side skills of earlier weeks and the client-side fetch skills from Week 5.</p>
+                <p>In short, this week asks you to connect the lecture concepts directly to the listed outcomes: understand each core topic well enough to explain it, apply it in the worked example pattern, and be ready to reproduce a similar output independently during the assessment task below.</p>
             </div>
 
             <div class="section-card">
@@ -162,4 +168,3 @@ updateUI(payload.items);</code></pre>
     <script src="../js/pdf-download.js"></script>
 </body>
 </html>
-

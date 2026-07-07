@@ -48,7 +48,7 @@
                 <div style="flex: 1;">
                     <span class="lesson-badge">Week 10</span>
                     <h2>Structured Query Language (SQL) Core</h2>
-                    <p>Use SQL statements to read, insert, update, and delete relational data.</p>
+                    <p>SQL is the language your PHP scripts will use to talk to MySQL for the rest of the course. This lesson builds fluency with the four core operations and the filtering and aggregation techniques that let you ask precise questions of your data instead of pulling everything and filtering in PHP.</p>
                 </div>
                 <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
                     Download PDF
@@ -70,7 +70,7 @@
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson focuses on practical integration skills required in IPT 1. Use the outcomes as your measurable targets, and use the listed topics as your execution path for both lecture and laboratory tasks.</p>
+                <p>SQL is the language your PHP scripts will use to talk to MySQL for the rest of the course. This lesson builds fluency with the four core operations and the filtering and aggregation techniques that let you ask precise questions of your data instead of pulling everything and filtering in PHP.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness, secure handling of data, and clear documentation of your decisions.
                 </div>
@@ -96,21 +96,21 @@
 
             <div class="section-card">
                 <h3>Topic 1: SELECT, INSERT, UPDATE, DELETE workflows</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Draft SQL for selection, insertion, and modification.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>SELECT retrieves rows, INSERT adds new rows, UPDATE modifies existing rows, and DELETE removes rows - together these four statements are called CRUD operations and form the backbone of nearly every data-driven feature you will build. Writing them correctly requires being explicit about which columns and which rows you intend to affect, since an UPDATE or DELETE without a proper WHERE clause can silently affect every row in a table.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 2: WHERE filters and logical operators</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Filter query output with operators and conditions.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>The WHERE clause filters which rows a query affects, using comparison operators (=, >, <, LIKE) combined with logical operators (AND, OR, NOT) to express precise conditions - for example, finding only second-year BSIT students enrolled in a specific course. Writing narrow, well-tested WHERE conditions is both a performance practice and a safety practice, since it directly limits the blast radius of UPDATE and DELETE statements.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
             </div>
             <div class="section-card">
                 <h3>Topic 3: Aggregate functions and grouped retrieval</h3>
-                <p>This topic builds the technical foundation needed to achieve the learning outcome: <strong>Aggregate result sets for better data insights.</strong>. During discussion and lab work, focus on correct structure, secure implementation, and clean integration with the other layers of the system.</p>
+                <p>Aggregate functions such as COUNT, SUM, AVG, MIN, and MAX summarize data across many rows, and are typically combined with GROUP BY to produce per-category summaries - for example, counting students per program. Being able to answer a business question directly in SQL, rather than pulling raw rows into PHP and looping to calculate a total, is both faster and less error-prone.</p>
                 <div class="info-box">
                     <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
                 </div>
@@ -126,6 +126,12 @@ FROM students
 WHERE year_level = 2
 GROUP BY program;</code></pre>
                 </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>SQL is the language your PHP scripts will use to talk to MySQL for the rest of the course. This lesson builds fluency with the four core operations and the filtering and aggregation techniques that let you ask precise questions of your data instead of pulling everything and filtering in PHP.</p>
+                <p>In short, this week asks you to connect the lecture concepts directly to the listed outcomes: understand each core topic well enough to explain it, apply it in the worked example pattern, and be ready to reproduce a similar output independently during the assessment task below.</p>
             </div>
 
             <div class="section-card">
@@ -162,4 +168,3 @@ GROUP BY program;</code></pre>
     <script src="../js/pdf-download.js"></script>
 </body>
 </html>
-
