@@ -64,7 +64,23 @@ async function downloadLessonAsPDF() {
     function getCourseInfo() {
         const pageTitle = document.title || '';
         const path = window.location.pathname || '';
+        const isIPT1 = /ipt1-/i.test(path) || /\bIPT\s*1\b/i.test(pageTitle) || /Integrative Programming and Technologies 1/i.test(pageTitle);
         const isCC2 = /cc2-/i.test(path) || /CC2 Computer Programming 1/i.test(pageTitle);
+
+        if (isIPT1) {
+            return {
+                coverLabel: 'IPT 1 - Integrative Programming and Technologies 1',
+                footerLabel: 'IPT 1: Integrative Programming and Technologies 1',
+                references: [
+                    'PHP Group. (n.d.). PHP Manual and Language Reference. https://www.php.net/docs.php',
+                    'Oracle Corporation. (n.d.). MySQL Reference Manual. https://dev.mysql.com/doc/',
+                    'Tailwind Labs. (n.d.). Tailwind CSS Documentation. https://tailwindcss.com/docs',
+                    'MDN Web Docs. (n.d.). Web Platform Documentation. https://developer.mozilla.org/',
+                    'Sommerville, I. (2016). Software Engineering (10th ed.). Pearson.',
+                    'Nixon, R. (2021). Learning PHP, MySQL and JavaScript: With jQuery, CSS and HTML5 (6th ed.). O\'Reilly Media.'
+                ]
+            };
+        }
 
         if (isCC2) {
             return {
