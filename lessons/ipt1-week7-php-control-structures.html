@@ -69,19 +69,22 @@
             </div>
 
             <div class="section-card">
-                <h3>Lesson Overview</h3>
-                <p>Control structures and functions are how you turn raw input into validated, decision-driven backend logic. This lesson builds the habit of writing small, named, reusable functions instead of long inline scripts, which pays off heavily once your application grows past a single page.</p>
+                <h3>Module Overview</h3>
+                <p>Week 6 established how a PHP script receives a single request and produces a single response. This module addresses what happens <em>inside</em> that script between arrival and response: the decision-making logic that determines which branch of code executes, and the reusable, named functions that keep that logic maintainable as your application grows beyond a handful of lines.</p>
+                <p><strong>Control structures</strong> (<code>if</code>/<code>elseif</code>/<code>else</code>, <code>switch</code>, and loops) are how a script branches based on conditions - rejecting an empty field, iterating over submitted array data, or choosing which SQL query to run. <strong>Functions</strong> let you name and isolate a piece of logic - such as an email-format check - so it can be reused across every form in your application rather than copy-pasted, tested independently of the rest of the script, and modified in exactly one place when requirements change. Mastering both is the difference between a script that merely "works once" and a codebase that survives being extended for the rest of the semester.</p>
                 <div class="info-box">
-                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness, secure handling of data, and clear documentation of your decisions.
+                    <strong>Architectural Note:</strong> The validation functions you write this week are the direct predecessor of the server-side checks that will guard every PDO INSERT/UPDATE statement from Week 11 onward. A discipline of "validate before you trust, and validate in one reusable place" formed now will prevent a large class of both functional bugs and security vulnerabilities later.
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Learning Outcomes</h3>
+                <h3>Intended Learning Outcomes (ILOs)</h3>
+                <p>By the end of this module, students must be able to:</p>
                 <ul class="outcomes-list">
-                    <li>Construct logic flows with PHP control structures.</li>
-                    <li>Create reusable functions for backend modules.</li>
-                    <li>Validate user input arrays with conditional filters.</li>
+                    <li><strong>ILO 1:</strong> <em>Construct</em> multi-branch control flow using <code>if</code>/<code>elseif</code>/<code>else</code> and <code>switch</code>, selecting the structure appropriate to the number and shape of conditions being evaluated. <span style="color:#4a5568;">[Maps to CO 2]</span></li>
+                    <li><strong>ILO 2:</strong> <em>Design</em> small, single-responsibility, reusable PHP functions - with explicit parameters, return types, and docblocks - that replace duplicated inline logic. <span style="color:#4a5568;">[Maps to CO 2]</span></li>
+                    <li><strong>ILO 3:</strong> <em>Apply</em> array-based validation patterns (<code>array_filter()</code>, <code>array_map()</code>, and custom validator functions) to check every element of a batch submission before it is trusted. <span style="color:#4a5568;">[Maps to CO 2]</span></li>
+                    <li><strong>ILO 4:</strong> <em>Evaluate</em> validation logic for security gaps - specifically type-juggling pitfalls and improperly ordered conditions - that could allow malformed or malicious input to bypass a check. <span style="color:#4a5568;">[Maps to CO 2]</span></li>
                 </ul>
             </div>
 
@@ -91,62 +94,236 @@
                     <li>Conditionals and control flow strategy</li>
                     <li>Function modularization for maintainable scripts</li>
                     <li>Input validation patterns and array checks</li>
+                    <li>Type safety and secure comparison in PHP</li>
                 </ul>
             </div>
 
             <div class="section-card">
-                <h3>Topic 1: Conditionals and control flow strategy</h3>
-                <p>PHP control flow (if/elseif/else, switch, and loops like foreach) lets your script branch based on conditions - for example, showing an error message if a field is empty, or looping through submitted array data. Planning your control flow strategy before coding (what conditions matter, and in what order they should be checked) prevents deeply nested, hard-to-read conditional blocks.</p>
-                <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
-                </div>
-            </div>
-            <div class="section-card">
-                <h3>Topic 2: Function modularization for maintainable scripts</h3>
-                <p>A function groups a piece of logic under a descriptive name so it can be reused and tested independently - for example, a single validateEmail() function used across every form in your application, instead of copy-pasting the same regular expression everywhere. Modularizing backend code this way is what makes a growing PHP project maintainable instead of a tangle of duplicated logic.</p>
-                <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
-                </div>
-            </div>
-            <div class="section-card">
-                <h3>Topic 3: Input validation patterns and array checks</h3>
-                <p>When user input arrives as an array (such as multiple checkbox values or a batch form submission), you must validate each element individually - checking types, required fields, and safe ranges - before trusting any of it. Combining array functions like array_filter() or array_map() with your own validation functions lets you cleanly reject or sanitize bad entries in a single readable pass.</p>
-                <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
-                </div>
-            </div>
-
-            <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <h3>Topic 1: Conditionals and Control Flow Strategy</h3>
+                <p>PHP's control flow constructs - <code>if</code>/<code>elseif</code>/<code>else</code>, <code>switch</code>, and loops such as <code>foreach</code> - let a script branch based on runtime conditions: rejecting an empty required field, looping through submitted array data, or dispatching to a different code path per request type. The <em>strategy</em> behind control flow matters as much as the syntax: conditions should generally be ordered from most restrictive/most likely to fail first, so that expensive or unnecessary checks are short-circuited early, and deeply nested <code>if</code> blocks (three or more levels) are a strong signal that the logic should be extracted into a separate function or restructured using early returns ("guard clauses").</p>
+                <table class="syntax-table">
+                    <tr><th>Structure</th><th>Best Suited For</th></tr>
+                    <tr><td><code>if</code> / <code>elseif</code> / <code>else</code></td><td>A small number of conditions, especially ones involving ranges, comparisons, or combined boolean logic (<code>&amp;&amp;</code>, <code>||</code>).</td></tr>
+                    <tr><td><code>switch</code></td><td>Many discrete, exact-match cases against a single variable (e.g., dispatching on <code>$_GET['action']</code>); pairs well with <code>match</code> in PHP 8+ for stricter, expression-based comparisons.</td></tr>
+                    <tr><td><code>foreach</code></td><td>Iterating over an array of submitted values (checkbox groups, batch form rows) to validate or transform each element.</td></tr>
+                </table>
                 <div class="code-example">
-                    <span class="code-label">Validation Function</span>
+                    <span class="code-label">Guard Clauses vs. Deep Nesting</span>
 <pre><code><?php
-function isValidAge($value) {
-  return is_numeric($value) && $value >= 18 && $value <= 120;
+// AVOID: deep nesting hides the "happy path" three levels deep.
+function processOrderNested($order) {
+    if (isset($order['items'])) {
+        if (count($order['items']) > 0) {
+            if ($order['total'] > 0) {
+                return 'Order accepted';
+            }
+        }
+    }
+    return 'Order rejected';
+}
+
+// PREFER: guard clauses exit early on failure, keeping the happy path flat.
+function processOrder($order) {
+    if (!isset($order['items'])) {
+        return 'Order rejected: no items key';
+    }
+    if (count($order['items']) === 0) {
+        return 'Order rejected: empty cart';
+    }
+    if ($order['total'] <= 0) {
+        return 'Order rejected: invalid total';
+    }
+
+    return 'Order accepted';
 }
 ?></code></pre>
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Lesson Summary</h3>
-                <p>Control structures and functions are how you turn raw input into validated, decision-driven backend logic. This lesson builds the habit of writing small, named, reusable functions instead of long inline scripts, which pays off heavily once your application grows past a single page.</p>
-                <p>In short, this week asks you to connect the lecture concepts directly to the listed outcomes: understand each core topic well enough to explain it, apply it in the worked example pattern, and be ready to reproduce a similar output independently during the assessment task below.</p>
+                <h3>Topic 2: Function Modularization for Maintainable Scripts</h3>
+                <p>A function groups a piece of logic under a descriptive, reusable name, allowing it to be called from many places, tested in isolation, and modified in exactly one location when requirements change. The alternative - copy-pasting the same email-validation regular expression into every form handler in your project - guarantees that a future bug fix or requirement change must be replicated correctly across every copy, which is exactly how inconsistent validation bugs enter production systems.</p>
+                <p>A well-designed PHP function has a single, clearly named responsibility, declares explicit parameter and return types (PHP 7+ supports type declarations), and avoids relying on global state. This is directly analogous to the composed, single-responsibility event handlers you built in JavaScript back in Week 5 - the same engineering discipline applies on both sides of the request/response boundary.</p>
+                <div class="code-example">
+                    <span class="code-label">A Typed, Reusable Validator Function</span>
+<pre><code><?php
+/**
+ * Validates that a string is a syntactically well-formed email address.
+ *
+ * @param string $email The raw, untrusted input to validate.
+ * @return bool True if $email matches a valid email format.
+ */
+function isValidEmail(string $email): bool {
+    // filter_var() with FILTER_VALIDATE_EMAIL is PHP's built-in, battle-tested
+    // email format checker - prefer it over writing your own regex by hand.
+    return filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
+}
+
+// Reused identically across every form handler in the project:
+$errors = [];
+if (!isValidEmail($_POST['email'] ?? '')) {
+    $errors[] = 'Please provide a valid email address.';
+}
+?></code></pre>
+                </div>
+                <div class="info-box">
+                    <strong>Design Rationale:</strong> Declaring <code>string $email</code> and <code>: bool</code> return types is not merely stylistic - with <code>declare(strict_types=1);</code> at the top of a file, PHP will throw a <code>TypeError</code> if a caller passes the wrong type, catching a class of bugs at the function boundary instead of silently coercing bad data deeper into your program.
+                </div>
             </div>
 
             <div class="section-card">
-                <h3>Learning Activity and Assessment</h3>
-                <p><strong>Teaching-Learning Activity:</strong> Algorithmic problem solving labs</p>
-                <p><strong>Assessment Task:</strong> WOE: Server-side Input Validator Script</p>
+                <h3>Topic 3: Input Validation Patterns and Array Checks</h3>
+                <p>When user input arrives as an array - multiple checkbox values, a batch form submission, or a JSON payload decoded via <code>json_decode()</code> - every element must be validated individually before any of it is trusted. PHP's built-in array functions make this a single, readable pass rather than a manually written loop with accumulating side effects: <code>array_filter()</code> removes elements that fail a callback test, while <code>array_map()</code> transforms every element through a callback (useful for sanitizing, e.g., trimming whitespace from every submitted value).</p>
+                <div class="code-example">
+                    <span class="code-label">Validating a Batch of Submitted Ages</span>
+<pre><code><?php
+function isValidAge($value): bool {
+    // is_numeric() first, so the range comparison below never runs on a
+    // non-numeric string (which could otherwise behave unpredictably).
+    return is_numeric($value) && $value >= 18 && $value <= 120;
+}
+
+// Example input: multiple ages submitted as an array, e.g. from a
+// dynamically repeated form section (ages[]=22&ages[]=abc&ages[]=17).
+$submittedAges = $_POST['ages'] ?? [];
+
+// array_map() first trims stray whitespace from every raw string value.
+$trimmedAges = array_map('trim', $submittedAges);
+
+// array_filter() then keeps only the values that pass isValidAge().
+$validAges = array_filter($trimmedAges, 'isValidAge');
+
+// Anything removed by the filter is invalid and should be reported to the user.
+$invalidCount = count($trimmedAges) - count($validAges);
+if ($invalidCount > 0) {
+    echo htmlspecialchars($invalidCount) . ' submitted age value(s) were rejected.';
+}
+?></code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 4: Type Safety and Secure Comparison in PHP</h3>
+                <p>PHP's loose comparison operator (<code>==</code>) performs automatic <strong>type juggling</strong> before comparing two values, which has historically produced surprising and security-relevant results - most infamously, <code>0 == 'abc'</code> evaluates to <code>true</code> in older PHP versions because the string is coerced to the number 0. This matters directly for validation: an attacker who knows a comparison uses <code>==</code> against a secret token or hash may be able to submit a value engineered to "magically" satisfy the comparison without matching the real value.</p>
+                <p>The defensive default in this course - and in professional PHP - is to use the <strong>strict comparison operator (<code>===</code>)</strong> whenever comparing values for equality, unless loose comparison is a deliberate, documented choice. Strict comparison checks both value <em>and</em> type, eliminating type-juggling surprises entirely.</p>
+                <table class="syntax-table">
+                    <tr><th>Expression</th><th>Loose (<code>==</code>) Result</th><th>Strict (<code>===</code>) Result</th></tr>
+                    <tr><td><code>0 == 'abc'</code></td><td><code>false</code> in PHP 8+ (was <code>true</code> pre-8.0 - a well-known historical CVE-class bug)</td><td><code>false</code></td></tr>
+                    <tr><td><code>'123' == 123</code></td><td><code>true</code></td><td><code>false</code></td></tr>
+                    <tr><td><code>null == false</code></td><td><code>true</code></td><td><code>false</code></td></tr>
+                </table>
+                <div class="warning-box">
+                    <strong>Security Consideration:</strong> Never compare secrets (tokens, password hashes, CSRF tokens) with <code>==</code> or a plain string comparison at all - use PHP's <code>hash_equals()</code>, which performs a timing-attack-resistant comparison. A naive <code>===</code> string comparison, while type-safe, still leaks timing information an attacker could theoretically exploit to guess a secret byte-by-byte; <code>hash_equals()</code> exists specifically to close that side channel.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example: A Composed, Type-Safe Validation Function</h3>
+                <p>The following example combines all four topics: a guard-clause control flow, a small typed function, array-based validation, and strict comparison throughout.</p>
+                <div class="code-example">
+                    <span class="code-label">isValidAge() - Reusable, Strictly-Typed Validator</span>
+<pre><code><?php
+declare(strict_types=1);
+
+/**
+ * Validates that a value represents a plausible human age between 18 and 120.
+ *
+ * @param mixed $value The raw, untrusted input (often a string from $_POST).
+ * @return bool True if $value is numeric and within the accepted range.
+ */
+function isValidAge($value): bool {
+    // is_numeric() guards against non-numeric strings before the range check,
+    // and the range check itself uses strict-safe numeric comparisons.
+    return is_numeric($value) && (float) $value >= 18 && (float) $value <= 120;
+}
+?></code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Teaching and Learning Activity (TLA): Code-Tracing Exercise</h3>
+                <p><strong>Format:</strong> Individual trace, paired verification, 25 minutes.</p>
+                <ol style="padding-left: 20px; color: var(--text-color, #2d3748); line-height: 1.8;">
+                    <li><strong>Individual Trace (10 min):</strong> Students are given a short PHP function that validates a batch of submitted discount codes using <code>array_filter()</code> and a helper function containing a deliberate <code>==</code> comparison bug. Working alone, they manually trace the function's output for five specific input arrays provided on a worksheet (including edge cases like an empty string and the digit "0").</li>
+                    <li><strong>Predict &amp; Compare (10 min, pairs):</strong> Partners compare their traced predictions, then run the actual code (via the in-page code runner or a local PHP environment) to check their predictions against real output, discussing any discrepancies.</li>
+                    <li><strong>Diagnose (5 min):</strong> Pairs identify which specific input revealed the <code>==</code> type-juggling bug and rewrite the comparison using <code>===</code>, re-running to confirm the fix.</li>
+                </ol>
+                <div class="info-box">
+                    <strong>Instructor Note:</strong> This activity deliberately trains "prediction before execution" - a core debugging skill - rather than allowing students to run code first and reverse-engineer an explanation afterward.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Assessment Task (AT): Server-Side Batch Input Validator Script</h3>
+                <p><strong>Scenario:</strong> The Registrar's Office enrollment intake (Weeks 4-6) now needs to accept a <em>batch</em> of subject codes a student wishes to enroll in, submitted as a repeated form field (<code>subjects[]</code>).</p>
+                <p><strong>Requirements:</strong></p>
+                <ul class="outcomes-list">
+                    <li>Write a PHP script, <code>validate-subjects.php</code>, with <code>declare(strict_types=1);</code> at the top.</li>
+                    <li>Implement a typed function <code>isValidSubjectCode(string $code): bool</code> that accepts only codes matching the pattern of 2-4 uppercase letters followed by 3 digits (e.g., <code>CS101</code>, <code>MATH205</code>), using a regular expression - not manual character checks.</li>
+                    <li>Read <code>$_POST['subjects']</code> defensively (it may be missing entirely); treat a missing key as an empty array rather than triggering a warning.</li>
+                    <li>Use <code>array_map()</code> to trim whitespace from every submitted code, then <code>array_filter()</code> with your validator function to separate valid from invalid codes.</li>
+                    <li>Every comparison in your script (including any equality checks against constants such as a maximum-subjects limit) must use strict comparison operators (<code>===</code>, <code>!==</code>).</li>
+                    <li>Echo a summary: the count of valid codes, the count of rejected codes, and the list of rejected codes (each passed through <code>htmlspecialchars()</code> before being echoed).</li>
+                    <li>Reject the entire batch with HTTP 400 if more than 10 subject codes are submitted at once (a "maximum load" business rule), using a strict numeric comparison.</li>
+                </ul>
+                <p><strong>Expected Output:</strong> Submitting a mix of valid and malformed subject codes (e.g., <code>CS101</code>, <code>badcode</code>, <code>MATH205</code>, <code>123AB</code>) correctly separates them, echoing "2 valid, 2 rejected" along with the escaped list of rejected codes; submitting 11+ codes returns HTTP 400 before any validation logic runs.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>OBE Grading Rubric</h3>
+                <p>Assessment Task: <em>Server-Side Batch Input Validator Script</em> - scored against ILOs 1-4.</p>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Criteria</th>
+                        <th>Exemplary (4)</th>
+                        <th>Competent (3)</th>
+                        <th>Developing (2)</th>
+                        <th>Beginning (1)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Functional Logic</strong></td>
+                        <td>Correctly validates every code against the regex pattern, correctly counts valid/rejected, and enforces the 10-item limit with HTTP 400 in all tested cases.</td>
+                        <td>Validation and counting work correctly; the 10-item limit check is present but has a minor off-by-one or status-code error.</td>
+                        <td>Validation logic works for simple cases but fails on edge cases (empty array, all-invalid batch); limit check missing.</td>
+                        <td>Validator does not reliably distinguish valid from invalid codes, or crashes on missing/empty input.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Code Quality / Standards</strong></td>
+                        <td>Single-responsibility, typed function with a docblock; <code>array_map()</code>/<code>array_filter()</code> used idiomatically; no duplicated validation logic anywhere in the script.</td>
+                        <td>Typed function present and reasonably documented; array functions used correctly with minor style inconsistencies.</td>
+                        <td>Function exists but lacks type declarations or is not reused (validation logic duplicated inline elsewhere).</td>
+                        <td>No dedicated function; validation performed via ad hoc, repeated inline checks.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Security (Type Safety / Comparison)</strong></td>
+                        <td>Every comparison in the script uses <code>===</code>/<code>!==</code>; <code>declare(strict_types=1)</code> present; rejected-code output is escaped with <code>htmlspecialchars()</code>.</td>
+                        <td><code>declare(strict_types=1)</code> present and comparisons are mostly strict, with one minor lapse; output is escaped.</td>
+                        <td>Mix of <code>==</code> and <code>===</code> used inconsistently; output escaping present but incomplete.</td>
+                        <td>Loose comparison (<code>==</code>) used throughout; no output escaping applied to echoed rejected codes.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Error Handling / HTTP Semantics</strong></td>
+                        <td>Missing <code>subjects</code> key handled gracefully as an empty array with no warnings; over-limit submissions correctly return HTTP 400 before validation logic executes.</td>
+                        <td>Missing key handled gracefully; over-limit check returns an error but with an incorrect or generic status code.</td>
+                        <td>Missing key triggers a warning or notice; over-limit condition is not enforced.</td>
+                        <td>Script errors or produces undefined-key warnings when <code>subjects</code> is absent or malformed.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Module Summary</h3>
+                <p>This week you moved beyond single-value handling into structured decision-making and reusable logic. You practiced choosing the right control-flow construct for a given decision shape, extracted duplicated logic into small, typed, single-responsibility functions, validated entire arrays of submitted data in a single readable pass using <code>array_map()</code>/<code>array_filter()</code>, and adopted strict (<code>===</code>) comparison as the default to eliminate PHP's historical type-juggling pitfalls. These competencies - modular, strictly-typed, defensively validated backend logic - directly satisfy CO 2's requirement to enforce validation and control logic, and set up the schema design (Week 8) and PDO CRUD operations (Week 11) that will consume this validated data.</p>
             </div>
 
             <div class="section-card">
                 <h3>Performance Checklist</h3>
                 <ul class="outcomes-list">
-                    <li>I can explain the lesson workflow using correct technical terms.</li>
-                    <li>I can produce an output that satisfies the listed outcomes.</li>
-                    <li>I can justify design decisions and identify possible improvements.</li>
+                    <li>I can choose between <code>if</code>/<code>elseif</code>/<code>else</code>, <code>switch</code>, and <code>foreach</code> based on the shape of the decision being made.</li>
+                    <li>I can extract duplicated inline logic into a small, typed, well-named function.</li>
+                    <li>I can validate an entire array of submitted values using <code>array_map()</code> and <code>array_filter()</code> rather than a hand-rolled loop with side effects.</li>
+                    <li>I can explain why <code>===</code> is preferred over <code>==</code> and identify at least one type-juggling pitfall from memory.</li>
+                    <li>I can justify my design decisions and identify at least one further improvement to my own output.</li>
                 </ul>
             </div>
         </div>

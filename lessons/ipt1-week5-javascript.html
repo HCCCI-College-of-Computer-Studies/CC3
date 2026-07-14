@@ -69,19 +69,22 @@
             </div>
 
             <div class="section-card">
-                <h3>Lesson Overview</h3>
-                <p>JavaScript is what turns a static document into an application. This lesson focuses on the three skills that show up in almost every interactive feature you will build: responding to events, keeping track of state locally, and fetching data from a server without reloading the page.</p>
+                <h3>Module Overview</h3>
+                <p>Up to this point, the application you have been building is entirely static from the browser's perspective: HTML defines structure, Tailwind defines presentation, but nothing responds to the user. <strong>JavaScript is what turns a static document into an application.</strong> It is the only language that executes natively inside the browser, giving it a unique role in a multi-tier PHP/MySQL system: it is the sole layer capable of reacting to user input <em>instantly</em>, without a full page reload, and of talking back to the server asynchronously once PHP endpoints exist.</p>
+                <p>This module focuses on the three competencies that recur in almost every interactive feature you will build for the rest of the course: (1) responding to browser <strong>events</strong>, (2) managing <strong>local state</strong> using modern ES6+ syntax, and (3) issuing <strong>asynchronous requests</strong> with the Fetch API. Together, these form the client-side half of the request/response cycle whose server-side half (PHP, PDO, MySQL) you begin building in Weeks 6-11.</p>
                 <div class="info-box">
-                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness, secure handling of data, and clear documentation of your decisions.
+                    <strong>Architectural Note:</strong> Every <code>fetch()</code> call you write this week is a rehearsal for the real client-server integration coming in Week 11 (PDO CRUD) and Week 14 (JSON data exchange). The JavaScript patterns you establish now - handling loading states, parsing JSON, and gracefully handling errors - are exactly what will sit in front of your PHP API endpoints.
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Learning Outcomes</h3>
+                <h3>Intended Learning Outcomes (ILOs)</h3>
+                <p>By the end of this module, students must be able to:</p>
                 <ul class="outcomes-list">
-                    <li>Create JavaScript event-driven functions.</li>
-                    <li>Use ES6+ syntax to manage local data state.</li>
-                    <li>Execute asynchronous fetch requests for dynamic content.</li>
+                    <li><strong>ILO 1:</strong> <em>Construct</em> event-driven handler functions that respond to user interactions (click, submit, input, keyup) and correctly manipulate the DOM in response. <span style="color:#4a5568;">[Maps to CO 4]</span></li>
+                    <li><strong>ILO 2:</strong> <em>Apply</em> ES6+ syntax (<code>let</code>/<code>const</code>, arrow functions, template literals, destructuring) to manage local application state predictably and avoid scope-related bugs. <span style="color:#4a5568;">[Maps to CO 4]</span></li>
+                    <li><strong>ILO 3:</strong> <em>Implement</em> asynchronous data retrieval using the Fetch API with <code>async</code>/<code>await</code>, correctly handling pending, success, and error states of a network request. <span style="color:#4a5568;">[Maps to CO 3, CO 4]</span></li>
+                    <li><strong>ILO 4:</strong> <em>Evaluate</em> client-side input and output for common security pitfalls (DOM-based XSS, unsafe <code>innerHTML</code> usage) and apply safe DOM manipulation practices. <span style="color:#4a5568;">[Maps to CO 2, CO 4]</span></li>
                 </ul>
             </div>
 
@@ -91,62 +94,249 @@
                     <li>Events, handlers, and function composition</li>
                     <li>ES6+ syntax patterns and state variables</li>
                     <li>Fetch API and async data handling</li>
+                    <li>Client-side security: safe DOM updates and DOM-based XSS</li>
                 </ul>
             </div>
 
             <div class="section-card">
-                <h3>Topic 1: Events, handlers, and function composition</h3>
-                <p>Events are signals the browser emits when something happens - a click, a keystroke, a form submission. An event handler is a function you attach to an element so that your code runs in response. Composing small, focused handler functions (one for validation, one for updating the UI, one for sending data) rather than one giant function makes your interactive code easier to test and reuse.</p>
-                <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
+                <h3>Topic 1: Events, Handlers, and Function Composition</h3>
+                <p>Events are signals the browser emits when something happens in the page - a click, a keystroke, a form submission, the completion of a network request. An <strong>event handler</strong> is a function you attach to an element (via <code>addEventListener</code>) so that your code runs in response to that signal, rather than running once at page load. This is the foundation of interactivity: without event handlers, JavaScript would only ever run top-to-bottom once and stop.</p>
+                <p>A critical design discipline at this stage is <strong>function composition</strong>: instead of writing one large handler that validates a form, updates the UI, and sends data all in one block, you decompose the work into small, single-responsibility functions (one for validation, one for rendering, one for the network call) and have the event handler simply orchestrate calls between them. This mirrors the separation-of-concerns principle you will later apply on the server side when splitting PHP scripts into validation, business-logic, and data-access functions.</p>
+                <div class="code-example">
+                    <span class="code-label">Composed Event Handling</span>
+<pre><code>const form = document.querySelector('#enrollment-form');
+
+// Each function has exactly one responsibility.
+function validateForm(data) {
+  const errors = {};
+  if (!data.email.includes('@')) errors.email = 'Invalid email address.';
+  return errors;
+}
+
+function renderErrors(errors) {
+  document.querySelectorAll('.field-error').forEach(el => el.classList.add('hidden'));
+  for (const field in errors) {
+    const errorEl = document.querySelector(`#${field}-error`);
+    if (errorEl) {
+      errorEl.textContent = errors[field]; // textContent, NOT innerHTML - see Topic 4
+      errorEl.classList.remove('hidden');
+    }
+  }
+}
+
+// The handler ONLY orchestrates; it does not contain validation or rendering logic itself.
+form.addEventListener('submit', (event) => {
+  event.preventDefault(); // stop the native full-page form submission
+  const formData = new FormData(form);
+  const data = Object.fromEntries(formData.entries());
+
+  const errors = validateForm(data);
+  if (Object.keys(errors).length > 0) {
+    renderErrors(errors);
+    return;
+  }
+  submitEnrollment(data); // defined in Topic 3
+});</code></pre>
                 </div>
-            </div>
-            <div class="section-card">
-                <h3>Topic 2: ES6+ syntax patterns and state variables</h3>
-                <p>ES6+ introduced let and const for predictable variable scoping, arrow functions for concise callbacks, template literals for readable string building, and destructuring for cleanly extracting values from objects and arrays. Using const by default and only let when a value must change is a simple habit that prevents an entire category of accidental state bugs.</p>
                 <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
-                </div>
-            </div>
-            <div class="section-card">
-                <h3>Topic 3: Fetch API and async data handling</h3>
-                <p>The Fetch API lets JavaScript send HTTP requests to a server and receive a response - typically JSON - without a full page reload. Because network requests take time, fetch returns a Promise, and modern code typically consumes it using async and await so the logic reads top-to-bottom like synchronous code, while errors are handled with try/catch around the awaited call.</p>
-                <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
+                    <strong>Design Rationale:</strong> <code>event.preventDefault()</code> is essential whenever a form is submitted via JavaScript/AJAX - without it, the browser performs its default full-page navigation/reload, discarding your JS-managed state and defeating the purpose of an asynchronous submission.
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <h3>Topic 2: ES6+ Syntax Patterns and State Variables</h3>
+                <p>ECMAScript 2015 (ES6) and later versions introduced syntax that fundamentally changed how JavaScript state is managed. Understanding <em>why</em> each feature exists - not just its syntax - is what separates a competent developer from one who merely copies patterns.</p>
+                <table class="syntax-table">
+                    <tr><th>Feature</th><th>Purpose</th><th>Example</th></tr>
+                    <tr><td><code>let</code> / <code>const</code></td><td>Block-scoped declarations that replace the function-scoped, hoisting-prone <code>var</code>. <code>const</code> prevents accidental reassignment.</td><td><code>const MAX_ITEMS = 10; let count = 0;</code></td></tr>
+                    <tr><td>Arrow functions</td><td>Concise function syntax that also lexically binds <code>this</code>, avoiding a classic bug where callbacks lose their intended <code>this</code> context.</td><td><code>const double = n => n * 2;</code></td></tr>
+                    <tr><td>Template literals</td><td>Multi-line, interpolated strings that eliminate error-prone string concatenation with <code>+</code>.</td><td><code>`Hello, ${user.name}!`</code></td></tr>
+                    <tr><td>Destructuring</td><td>Extracts multiple values from an object/array in a single, readable statement.</td><td><code>const { id, name } = student;</code></td></tr>
+                </table>
+                <p>The habit of using <code>const</code> by default, and reaching for <code>let</code> only when a variable's value must genuinely change over time, prevents an entire category of state bugs where a value is unexpectedly reassigned somewhere deep in a large function. This same discipline of minimizing mutable state is a recurring theme you will see again in PHP variable scoping and in SQL transaction design.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 3: Fetch API and Asynchronous Data Handling</h3>
+                <p>The Fetch API lets JavaScript send an HTTP request to a server and receive a response - typically JSON - without triggering a full page reload. Because network requests are inherently non-instantaneous, <code>fetch()</code> returns a <strong>Promise</strong>: an object representing a value that will exist at some point in the future, either successfully (<em>resolved</em>) or with an error (<em>rejected</em>).</p>
+                <p>Modern code almost always consumes Promises using <code>async</code>/<code>await</code> rather than chained <code>.then()</code> calls, because <code>await</code> lets asynchronous logic read top-to-bottom like synchronous code, which is dramatically easier to reason about and debug. Correct error handling requires wrapping the awaited call in a <code>try/catch</code> block - a step students frequently skip, leaving the application with no graceful path when the network fails or the server returns an error status.</p>
                 <div class="code-example">
-                    <span class="code-label">Fetch Pattern</span>
+                    <span class="code-label">Robust Async Fetch Pattern with Full Error Handling</span>
+<pre><code>async function submitEnrollment(data) {
+  const submitBtn = document.querySelector('#submit-btn');
+  submitBtn.disabled = true; // prevent duplicate submissions while awaiting
+
+  try {
+    const response = await fetch('/api/enroll.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+
+    // fetch() only rejects on network failure, NOT on HTTP error codes (404, 500).
+    // You must explicitly check response.ok.
+    if (!response.ok) {
+      throw new Error(`Server responded with status ${response.status}`);
+    }
+
+    const result = await response.json();
+    renderSuccess(result);
+
+  } catch (error) {
+    // Catches both network failures AND the manually thrown error above.
+    console.error('Enrollment submission failed:', error);
+    renderErrors({ form: 'Unable to submit enrollment. Please try again.' });
+
+  } finally {
+    submitBtn.disabled = false; // always re-enable, whether success or failure
+  }
+}</code></pre>
+                </div>
+                <div class="warning-box">
+                    <strong>Common Pitfall:</strong> A rejected <code>fetch()</code> Promise only occurs on true network failure (e.g., DNS failure, no connectivity). An HTTP 404 or 500 response is still a "successful" fetch from the Promise's perspective - it resolves normally. Always check <code>response.ok</code> or <code>response.status</code> explicitly, or your error-handling code will silently never run for server-side errors.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 4: Client-Side Security - Safe DOM Updates and DOM-Based XSS</h3>
+                <p>Once JavaScript starts injecting server-returned or user-supplied data into the page, it becomes a potential vector for <strong>DOM-based Cross-Site Scripting (XSS)</strong>, listed under OWASP A03:2021 (Injection). This occurs when untrusted data is written into the DOM using an API that parses HTML - most commonly <code>element.innerHTML</code> - allowing an attacker-supplied <code>&lt;script&gt;</code> tag or event attribute (e.g., <code>&lt;img onerror="..."&gt;</code>) to execute in the victim's browser.</p>
+                <table class="syntax-table">
+                    <tr><th>API</th><th>Behavior</th><th>Safe for Untrusted Data?</th></tr>
+                    <tr><td><code>element.innerHTML = data</code></td><td>Parses <code>data</code> as HTML and renders any tags/scripts it contains.</td><td><strong>No</strong> - primary DOM-XSS vector.</td></tr>
+                    <tr><td><code>element.textContent = data</code></td><td>Inserts <code>data</code> as literal, escaped text; tags are displayed as plain text, not executed.</td><td>Yes</td></tr>
+                    <tr><td><code>document.createElement()</code> + <code>.textContent</code></td><td>Builds DOM nodes programmatically, setting text safely per node.</td><td>Yes</td></tr>
+                </table>
+                <p>The rule of thumb for this course: default to <code>textContent</code> for any value that ultimately originates from user input or a database record returned via <code>fetch()</code>. Only use <code>innerHTML</code> when the content is a fixed, developer-authored template string containing no interpolated user data - and even then, prefer building nodes explicitly when in doubt.</p>
+                <div class="warning-box">
+                    <strong>Security Consideration:</strong> This client-side discipline does not replace server-side output escaping. PHP must still apply <code>htmlspecialchars()</code> when rendering user data server-side (Week 6+), and MySQL queries must still use parameterized PDO statements to prevent SQL injection (Week 8+). Defense-in-depth means every layer sanitizes independently - never assume "the other layer already handled it."
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example: Rendering Fetched Data Safely</h3>
+                <p>The following example combines async fetch, ES6 destructuring, template literals, and safe DOM insertion into a single, realistic pattern for rendering a list of records retrieved from a (future) PHP/MySQL endpoint.</p>
+                <div class="code-example">
+                    <span class="code-label">Fetch-Render Pattern with Safe DOM Insertion</span>
 <pre><code>async function loadItems() {
-  const response = await fetch('/api/items');
-  const data = await response.json();
-  renderItems(data);
+  const listEl = document.querySelector('#item-list');
+  listEl.textContent = 'Loading...';
+
+  try {
+    const response = await fetch('/api/items.php');
+    if (!response.ok) throw new Error('Failed to load items.');
+
+    const items = await response.json();
+    listEl.textContent = ''; // clear the loading message
+
+    // Build each list item as a real DOM node; never string-concatenate HTML.
+    items.forEach(({ id, name, status }) => {
+      const li = document.createElement('li');
+      li.dataset.id = id;
+      li.className = 'flex justify-between p-2 border-b';
+
+      const nameSpan = document.createElement('span');
+      nameSpan.textContent = name; // safe: text, not parsed as HTML
+
+      const statusSpan = document.createElement('span');
+      statusSpan.textContent = status;
+      statusSpan.className = status === 'active'
+        ? 'text-green-600' : 'text-gray-400';
+
+      li.append(nameSpan, statusSpan);
+      listEl.appendChild(li);
+    });
+
+  } catch (error) {
+    listEl.textContent = `Error: ${error.message}`;
+  }
 }</code></pre>
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Lesson Summary</h3>
-                <p>JavaScript is what turns a static document into an application. This lesson focuses on the three skills that show up in almost every interactive feature you will build: responding to events, keeping track of state locally, and fetching data from a server without reloading the page.</p>
-                <p>In short, this week asks you to connect the lecture concepts directly to the listed outcomes: understand each core topic well enough to explain it, apply it in the worked example pattern, and be ready to reproduce a similar output independently during the assessment task below.</p>
+                <h3>Teaching and Learning Activity (TLA): Guided Debugging Session</h3>
+                <p><strong>Format:</strong> Instructor-led live debugging, followed by paired repair, 30-40 minutes.</p>
+                <ol style="padding-left: 20px; color: var(--text-color, #2d3748); line-height: 1.8;">
+                    <li><strong>Demonstration (10 min):</strong> The instructor presents a deliberately broken script containing four seeded bugs: (a) a missing <code>event.preventDefault()</code> causing an unwanted page reload, (b) a <code>fetch()</code> call with no <code>response.ok</code> check that silently swallows a 500 error, (c) an <code>innerHTML</code> assignment rendering raw user input, and (d) a <code>var</code>-related scoping bug inside a <code>for</code> loop with an async callback.</li>
+                    <li><strong>Trace (10 min, individually):</strong> Students open the browser DevTools Console and Network tab to observe the actual symptoms of each bug (no reload happening as expected vs. happening unexpectedly, a silent failure, an alert box firing from injected script, or all list items reporting the same index).</li>
+                    <li><strong>Pair Repair (15 min):</strong> In pairs, students fix each bug and must verbally justify, using correct technical terms ("Promise", "event bubbling", "block scope", "DOM-based XSS"), why their fix resolves the symptom.</li>
+                    <li><strong>Share (5 min):</strong> The instructor cold-calls 2 pairs to explain one bug/fix each to the class.</li>
+                </ol>
+                <div class="info-box">
+                    <strong>Instructor Note:</strong> Seeding real, common bugs (rather than contrived syntax errors) trains students to recognize the actual failure signatures they will encounter in their own capstone projects, and reinforces that browser DevTools is the primary diagnostic tool for client-side issues.
+                </div>
             </div>
 
             <div class="section-card">
-                <h3>Learning Activity and Assessment</h3>
-                <p><strong>Teaching-Learning Activity:</strong> Live code demonstrations</p>
-                <p><strong>Assessment Task:</strong> Laboratory Activity 1: Interactive Data Filter Module</p>
+                <h3>Assessment Task (AT): Interactive Data Filter Module</h3>
+                <p><strong>Scenario:</strong> Extend the enrollment form UI you built in Week 4 into a functioning client-side module that will later connect to a real PHP endpoint. For this lab, you will simulate the server using a local JSON array, but your code must be written as if it were already talking to a real API.</p>
+                <p><strong>Requirements:</strong></p>
+                <ul class="outcomes-list">
+                    <li>On page load, use an <code>async</code> function to "fetch" a local <code>students.json</code> file (or an inline array wrapped in a resolved Promise) containing at least 10 student records (<code>id</code>, <code>name</code>, <code>yearLevel</code>, <code>status</code>).</li>
+                    <li>Render the records into the DOM using <code>document.createElement</code> and <code>textContent</code> only - no <code>innerHTML</code> permitted anywhere in the submission.</li>
+                    <li>Provide a live search <code>&lt;input&gt;</code> that filters the rendered list by name on every <code>input</code> event, with no page reload.</li>
+                    <li>Provide a <code>&lt;select&gt;</code> that filters by <code>yearLevel</code>, combinable with the active search text (i.e., both filters apply simultaneously).</li>
+                    <li>Display a "No results found" message, using safe DOM insertion, when the combined filters produce zero matches.</li>
+                    <li>Wrap the simulated fetch in a <code>try/catch</code> and visibly render an error state if the Promise is rejected (test this by intentionally rejecting the Promise once during development).</li>
+                </ul>
+                <p><strong>Expected Output:</strong> A single HTML+JS file where typing in the search box and changing the year-level filter instantly and correctly narrows the visible student list, with zero full-page reloads and zero uses of <code>innerHTML</code>.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>OBE Grading Rubric</h3>
+                <p>Assessment Task: <em>Interactive Data Filter Module</em> - scored against ILOs 1-4.</p>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Criteria</th>
+                        <th>Exemplary (4)</th>
+                        <th>Competent (3)</th>
+                        <th>Developing (2)</th>
+                        <th>Beginning (1)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Functional Logic</strong></td>
+                        <td>Search and year-level filters work independently and in combination flawlessly; empty-state message appears/disappears correctly in all cases.</td>
+                        <td>Both filters work correctly on their own; combining them has a minor edge-case bug (e.g., empty-state message timing is slightly off).</td>
+                        <td>One filter works reliably; the other is unreliable or the two filters do not combine correctly.</td>
+                        <td>Filtering does not function, or the page reloads/breaks on interaction.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Code Quality / Standards</strong></td>
+                        <td>Fully composed, single-responsibility functions; consistent <code>const</code>/<code>let</code> usage; no global-scope pollution; clear naming throughout.</td>
+                        <td>Reasonably composed functions with minor mixing of concerns; mostly consistent <code>const</code>/<code>let</code> usage.</td>
+                        <td>Functions are large and mix multiple responsibilities; inconsistent or unnecessary <code>var</code>/<code>let</code> usage.</td>
+                        <td>Code is a single monolithic block with no function decomposition; unpredictable variable scoping.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Security (DOM-Based XSS Prevention)</strong></td>
+                        <td>Zero use of <code>innerHTML</code>; all dynamic content inserted via <code>textContent</code>/DOM node creation; error states also rendered safely.</td>
+                        <td>No <code>innerHTML</code> used for student data, but a non-critical UI element (e.g., a static label) uses it unnecessarily.</td>
+                        <td><code>innerHTML</code> used at least once for dynamic, user/data-driven content, creating a latent XSS risk.</td>
+                        <td>Dynamic content is consistently inserted via <code>innerHTML</code> with no safety consideration evident.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Async/Error Handling</strong></td>
+                        <td>Correct <code>async</code>/<code>await</code> usage with a complete <code>try/catch/finally</code>; loading and error states are both visibly rendered to the user.</td>
+                        <td><code>try/catch</code> present and functional; loading or error state rendering is present but incomplete.</td>
+                        <td><code>async</code>/<code>await</code> used but without meaningful error handling (empty or missing <code>catch</code>).</td>
+                        <td>No asynchronous pattern used correctly, or the app crashes/hangs when the simulated fetch fails.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Module Summary</h3>
+                <p>This week moved you from static presentation into genuine client-side application logic. You composed event-driven handler functions, adopted ES6+ syntax to manage state predictably, and implemented the asynchronous Fetch/Promise pattern - complete with proper error handling - that will connect directly to the PHP endpoints you build starting Week 6. Just as importantly, you practiced defense-in-depth thinking by defaulting to safe DOM insertion (<code>textContent</code>) over <code>innerHTML</code>, a habit that directly protects your future full-stack application against DOM-based XSS. These competencies collectively satisfy CO 4 and lay essential client-side groundwork for the secure, validated CRUD transactions required by CO 2 and CO 3.</p>
             </div>
 
             <div class="section-card">
                 <h3>Performance Checklist</h3>
                 <ul class="outcomes-list">
-                    <li>I can explain the lesson workflow using correct technical terms.</li>
-                    <li>I can produce an output that satisfies the listed outcomes.</li>
-                    <li>I can justify design decisions and identify possible improvements.</li>
+                    <li>I can attach event listeners and compose small, single-responsibility handler functions.</li>
+                    <li>I can explain the difference between <code>let</code>, <code>const</code>, and <code>var</code>, and choose correctly between them.</li>
+                    <li>I can write an <code>async</code> function using <code>fetch()</code> that correctly checks <code>response.ok</code> and handles errors with <code>try/catch</code>.</li>
+                    <li>I can explain what DOM-based XSS is and why <code>textContent</code> is preferred over <code>innerHTML</code> for untrusted data.</li>
+                    <li>I can justify my design decisions and identify at least one further improvement to my own output.</li>
                 </ul>
             </div>
         </div>

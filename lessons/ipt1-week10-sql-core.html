@@ -69,58 +69,152 @@
             </div>
 
             <div class="section-card">
-                <h3>Lesson Overview</h3>
-                <p>SQL is the language your PHP scripts will use to talk to MySQL for the rest of the course. This lesson builds fluency with the four core operations and the filtering and aggregation techniques that let you ask precise questions of your data instead of pulling everything and filtering in PHP.</p>
+                <h3>Module Overview</h3>
+                <p>With a normalized schema in place from Week 8, this module builds fluency in the language that will actually move data in and out of it for the rest of the course: <strong>Structured Query Language (SQL)</strong>. Every dynamic feature you build from here forward - a login check, a records dashboard, a report - ultimately reduces to one or more of four core operations, collectively known as <strong>CRUD</strong>: <code>SELECT</code> (retrieve), <code>INSERT</code> (create), <code>UPDATE</code> (modify), and <code>DELETE</code> (remove).</p>
+                <p>Fluency here means more than memorizing keyword order - it means developing the instinct to <strong>ask your question directly of the database</strong> using precise <code>WHERE</code> filtering, logical operators, and aggregate functions like <code>COUNT()</code> and <code>SUM()</code>, rather than retrieving an entire table into PHP and looping over it to filter or total values manually. The latter approach does not scale, wastes memory and network bandwidth, and - as you will see in Topic 4 - if done carelessly by concatenating raw input into a query string, becomes a direct SQL Injection vulnerability.</p>
                 <div class="info-box">
-                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness, secure handling of data, and clear documentation of your decisions.
+                    <strong>Architectural Note:</strong> Every SQL statement you write and test this week using the MySQL CLI or a GUI client is the exact same statement you will embed into a PDO prepared statement in Week 11. Getting the SQL logic correct now, in isolation, makes debugging the PHP/PDO integration afterward dramatically easier.
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Learning Outcomes</h3>
+                <h3>Intended Learning Outcomes (ILOs)</h3>
+                <p>By the end of this module, students must be able to:</p>
                 <ul class="outcomes-list">
-                    <li>Draft SQL for selection, insertion, and modification.</li>
-                    <li>Filter query output with operators and conditions.</li>
-                    <li>Aggregate result sets for better data insights.</li>
+                    <li><strong>ILO 1:</strong> <em>Draft</em> correct <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, and <code>DELETE</code> statements against a normalized multi-table schema, including joins across foreign-key relationships. <span style="color:#4a5568;">[Maps to CO 1, CO 3]</span></li>
+                    <li><strong>ILO 2:</strong> <em>Filter</em> query result sets precisely using <code>WHERE</code>, comparison operators, and logical operators (<code>AND</code>, <code>OR</code>, <code>NOT</code>), minimizing the "blast radius" of data-modifying statements. <span style="color:#4a5568;">[Maps to CO 1, CO 3]</span></li>
+                    <li><strong>ILO 3:</strong> <em>Aggregate</em> and summarize result sets using <code>COUNT()</code>, <code>SUM()</code>, <code>AVG()</code>, <code>MIN()</code>/<code>MAX()</code>, and <code>GROUP BY</code>/<code>HAVING</code> to answer business questions directly in SQL. <span style="color:#4a5568;">[Maps to CO 3]</span></li>
+                    <li><strong>ILO 4:</strong> <em>Explain</em> and <em>demonstrate</em> how unsanitized string concatenation into a SQL statement enables SQL Injection, and articulate why parameterized queries are the required mitigation. <span style="color:#4a5568;">[Maps to CO 2, CO 3]</span></li>
                 </ul>
             </div>
 
             <div class="section-card">
                 <h3>Core Topics</h3>
                 <ul class="outcomes-list">
-                    <li>SELECT, INSERT, UPDATE, DELETE workflows</li>
-                    <li>WHERE filters and logical operators</li>
+                    <li><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> workflows</li>
+                    <li><code>WHERE</code> filters and logical operators</li>
                     <li>Aggregate functions and grouped retrieval</li>
+                    <li>SQL Injection: root cause and the parameterized-query mitigation</li>
                 </ul>
             </div>
 
             <div class="section-card">
-                <h3>Topic 1: SELECT, INSERT, UPDATE, DELETE workflows</h3>
-                <p>SELECT retrieves rows, INSERT adds new rows, UPDATE modifies existing rows, and DELETE removes rows - together these four statements are called CRUD operations and form the backbone of nearly every data-driven feature you will build. Writing them correctly requires being explicit about which columns and which rows you intend to affect, since an UPDATE or DELETE without a proper WHERE clause can silently affect every row in a table.</p>
-                <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
+                <h3>Topic 1: SELECT, INSERT, UPDATE, DELETE Workflows</h3>
+                <p><code>SELECT</code> retrieves rows, <code>INSERT</code> adds new rows, <code>UPDATE</code> modifies existing rows, and <code>DELETE</code> removes rows. Together, these four statements are called <strong>CRUD operations</strong> and form the backbone of nearly every data-driven feature in this course. Writing them correctly requires being explicit about exactly which columns and which rows are affected - an <code>UPDATE</code> or <code>DELETE</code> statement issued without a <code>WHERE</code> clause does not fail or warn; it silently executes against <em>every single row</em> in the table, which is one of the most common causes of catastrophic, unrecoverable data-loss incidents in real production systems.</p>
+                <table class="syntax-table">
+                    <tr><th>Statement</th><th>Purpose</th><th>Danger Without <code>WHERE</code></th></tr>
+                    <tr><td><code>SELECT</code></td><td>Retrieve rows matching criteria</td><td>Low - retrieves every row (inefficient but not destructive)</td></tr>
+                    <tr><td><code>INSERT</code></td><td>Add a new row</td><td>N/A - always adds a specific, explicit row</td></tr>
+                    <tr><td><code>UPDATE</code></td><td>Modify existing row(s)</td><td><strong>High</strong> - overwrites the specified columns in every row of the table</td></tr>
+                    <tr><td><code>DELETE</code></td><td>Remove existing row(s)</td><td><strong>Critical</strong> - permanently removes every row in the table</td></tr>
+                </table>
+                <div class="code-example">
+                    <span class="code-label">Core CRUD Statements Against the Week 8 Schema</span>
+<pre><code>-- CREATE: add a new student row.
+INSERT INTO students (name, program_id)
+VALUES ('Maria Santos', 2);
+
+-- READ: retrieve a specific student's enrollment history, joined
+-- across the foreign-key relationships designed in Week 8.
+SELECT s.name, c.title, e.enrollment_date, e.grade
+FROM enrollments e
+JOIN students s ON e.student_id = s.student_id
+JOIN courses c ON e.course_id = c.course_id
+WHERE s.student_id = 5;
+
+-- UPDATE: correct a specific student's recorded grade.
+-- The WHERE clause narrows this to exactly one row.
+UPDATE enrollments
+SET grade = 1.75
+WHERE enrollment_id = 42;
+
+-- DELETE: remove a specific, no-longer-valid enrollment record.
+DELETE FROM enrollments
+WHERE enrollment_id = 42;</code></pre>
                 </div>
-            </div>
-            <div class="section-card">
-                <h3>Topic 2: WHERE filters and logical operators</h3>
-                <p>The WHERE clause filters which rows a query affects, using comparison operators (=, >, <, LIKE) combined with logical operators (AND, OR, NOT) to express precise conditions - for example, finding only second-year BSIT students enrolled in a specific course. Writing narrow, well-tested WHERE conditions is both a performance practice and a safety practice, since it directly limits the blast radius of UPDATE and DELETE statements.</p>
-                <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
-                </div>
-            </div>
-            <div class="section-card">
-                <h3>Topic 3: Aggregate functions and grouped retrieval</h3>
-                <p>Aggregate functions such as COUNT, SUM, AVG, MIN, and MAX summarize data across many rows, and are typically combined with GROUP BY to produce per-category summaries - for example, counting students per program. Being able to answer a business question directly in SQL, rather than pulling raw rows into PHP and looping to calculate a total, is both faster and less error-prone.</p>
-                <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
+                <div class="warning-box">
+                    <strong>Common Pitfall:</strong> Before running any <code>UPDATE</code> or <code>DELETE</code> in a real environment, first run the equivalent <code>SELECT ... WHERE ...</code> with the identical condition to confirm exactly which rows will be affected. This "dry run" habit is standard professional practice and costs nothing.
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <h3>Topic 2: WHERE Filters and Logical Operators</h3>
+                <p>The <code>WHERE</code> clause filters which rows a query affects, using comparison operators (<code>=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>LIKE</code>, <code>BETWEEN</code>, <code>IN</code>) combined with logical operators (<code>AND</code>, <code>OR</code>, <code>NOT</code>) to express precise conditions - for example, finding only second-year BSIT students enrolled in a specific course. Writing narrow, well-tested <code>WHERE</code> conditions is simultaneously a <strong>performance</strong> practice (fewer rows scanned or returned) and a <strong>safety</strong> practice, since it directly limits the blast radius of any <code>UPDATE</code>/<code>DELETE</code> built on top of the same condition.</p>
+                <p>Operator precedence matters: <code>AND</code> binds more tightly than <code>OR</code>, so combining them without parentheses can silently produce the wrong logical grouping. Always use explicit parentheses when mixing <code>AND</code> and <code>OR</code> in the same condition.</p>
                 <div class="code-example">
-                    <span class="code-label">SQL Core Commands</span>
+                    <span class="code-label">Precise Filtering with Explicit Grouping</span>
+<pre><code>-- AMBIGUOUS without parentheses: does this mean
+-- (program = 'BSIT' AND year_level = 2) OR (program = 'BSCS'),
+-- or 'BSIT' AND (year_level = 2 OR program = 'BSCS')?
+-- MySQL applies AND before OR, so it is actually the FIRST reading -
+-- but never rely on a reader knowing that; always parenthesize.
+SELECT * FROM students
+WHERE (program = 'BSIT' AND year_level = 2) OR program = 'BSCS';
+
+-- Precise range and set filtering:
+SELECT * FROM enrollments
+WHERE grade BETWEEN 1.00 AND 2.50   -- inclusive numeric range
+  AND course_id IN (101, 102, 105); -- matches any of a specific set</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 3: Aggregate Functions and Grouped Retrieval</h3>
+                <p>Aggregate functions - <code>COUNT()</code>, <code>SUM()</code>, <code>AVG()</code>, <code>MIN()</code>, <code>MAX()</code> - summarize data across many rows into a single value, and are typically combined with <code>GROUP BY</code> to produce per-category summaries (e.g., counting students per program). The <code>HAVING</code> clause then filters on the <em>aggregated</em> result, which is why it exists separately from <code>WHERE</code>: <code>WHERE</code> filters individual rows <em>before</em> grouping occurs, while <code>HAVING</code> filters groups <em>after</em> aggregation has already been computed.</p>
+                <p>Answering a business question directly in SQL - rather than pulling every raw row into PHP and looping to calculate a total - is both dramatically faster (the database engine is optimized for exactly this) and less error-prone, since it eliminates an entire category of "off-by-one" or "forgot to reset the accumulator" bugs that hand-written PHP aggregation loops are prone to.</p>
+                <div class="code-example">
+                    <span class="code-label">GROUP BY with HAVING - Filtering on an Aggregated Value</span>
+<pre><code>-- Count second-year students per program.
+SELECT program_id, COUNT(*) AS total
+FROM students
+WHERE year_level = 2      -- filters rows BEFORE grouping
+GROUP BY program_id
+HAVING COUNT(*) > 10;     -- filters GROUPS after aggregation
+
+-- Average grade per course, only for courses with at least 5 enrollees.
+SELECT course_id, AVG(grade) AS average_grade, COUNT(*) AS enrollee_count
+FROM enrollments
+GROUP BY course_id
+HAVING COUNT(*) >= 5;</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 4: SQL Injection - Root Cause and the Parameterized-Query Mitigation</h3>
+                <p><strong>SQL Injection (SQLi)</strong> is listed under OWASP A03:2021 (Injection) and remains one of the most damaging web application vulnerabilities in existence, precisely because it directly compromises the database - the single most sensitive component of nearly every system. SQLi occurs when untrusted, user-supplied input is concatenated directly into a SQL query string, allowing an attacker to alter the query's actual logic rather than merely supplying a data value.</p>
+                <div class="code-example">
+                    <span class="code-label">Anatomy of a SQL Injection (Illustrative Only - Never Write This)</span>
+<pre><code>-- The developer's INTENDED query, with $username coming from user input:
+-- SELECT * FROM users WHERE username = '$username' AND password = '$password';
+
+-- If $username is built by naive string concatenation and an attacker submits:
+--   username: admin' -- 
+-- the resulting query becomes:
+SELECT * FROM users WHERE username = 'admin' -- ' AND password = 'anything';
+-- Everything after '--' is treated as a SQL comment, so the password
+-- check is entirely removed from the executed query, authenticating
+-- as 'admin' with NO valid password at all.</code></pre>
+                </div>
+                <p>The root cause is the conflation of <strong>code</strong> (the SQL statement structure) and <strong>data</strong> (the user-supplied values) into a single string. The correct, industry-standard mitigation - which you will implement directly in Week 11 - is a <strong>parameterized query</strong> (a prepared statement), where the SQL structure is sent to the database separately from the data values, using placeholders (<code>?</code> or named parameters like <code>:username</code>). The database driver guarantees that a supplied value is always treated strictly as data, never as executable SQL syntax, regardless of what characters it contains.</p>
+                <div class="code-example">
+                    <span class="code-label">The Fix: Placeholders Instead of Concatenation</span>
+<pre><code>-- CONCEPTUALLY, a parameterized query separates structure from data:
+SELECT * FROM users WHERE username = ? AND password = ?;
+-- The values ('admin' -- ', 'anything') are bound to these placeholders
+-- as literal data by the driver - the "-- " sequence is never
+-- interpreted as a SQL comment, because it never re-enters the parser
+-- as part of the query STRUCTURE.</code></pre>
+                </div>
+                <div class="warning-box">
+                    <strong>Security Consideration:</strong> This week you may still write and test raw SQL directly in a MySQL client for learning purposes - that is expected and safe in an isolated learning environment. However, from Week 11 onward, <strong>every single SQL statement that includes any user-supplied or externally-sourced value must be executed as a PDO prepared statement</strong>. String-concatenating a value into a query string inside PHP is never acceptable in this course, in any assignment, regardless of how "trusted" the source of the value seems.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example: Combining Filtering and Aggregation</h3>
+                <p>The following example combines Topics 1-3 into a single, realistic reporting query against the Week 8 schema.</p>
+                <div class="code-example">
+                    <span class="code-label">Per-Program Enrollment Count for Second-Year Students</span>
 <pre><code>SELECT program, COUNT(*) AS total
 FROM students
 WHERE year_level = 2
@@ -129,23 +223,89 @@ GROUP BY program;</code></pre>
             </div>
 
             <div class="section-card">
-                <h3>Lesson Summary</h3>
-                <p>SQL is the language your PHP scripts will use to talk to MySQL for the rest of the course. This lesson builds fluency with the four core operations and the filtering and aggregation techniques that let you ask precise questions of your data instead of pulling everything and filtering in PHP.</p>
-                <p>In short, this week asks you to connect the lecture concepts directly to the listed outcomes: understand each core topic well enough to explain it, apply it in the worked example pattern, and be ready to reproduce a similar output independently during the assessment task below.</p>
+                <h3>Teaching and Learning Activity (TLA): Code-Tracing and Query-Repair Lab</h3>
+                <p><strong>Format:</strong> Individual trace, paired repair, CLI-based verification, 30 minutes.</p>
+                <ol style="padding-left: 20px; color: var(--text-color, #2d3748); line-height: 1.8;">
+                    <li><strong>Predict (10 min, individually):</strong> Students are given five SQL statements against a pre-loaded sample database (including one <code>UPDATE</code> with no <code>WHERE</code> clause, one <code>GROUP BY</code> missing a needed <code>HAVING</code>, and one query using <code>OR</code> without parentheses that returns unintended rows). Without running anything, students write their predicted output/effect for each.</li>
+                    <li><strong>Verify (10 min, individually):</strong> Students run each statement against a disposable practice database (never a shared/production one) via the MySQL CLI and compare actual results to their predictions, flagging any mismatch.</li>
+                    <li><strong>Pair Repair (10 min):</strong> In pairs, students correct each flawed statement and explain, using correct terminology ("blast radius," "operator precedence," "post-aggregation filter"), why the original statement produced the unintended result.</li>
+                </ol>
+                <div class="info-box">
+                    <strong>Instructor Note:</strong> Running the missing-<code>WHERE</code> <code>UPDATE</code> against an isolated, disposable practice database (with a pre-scripted reset command ready) makes the danger of an unscoped statement tangible without any real risk, which is far more memorable than a warning alone.
+                </div>
             </div>
 
             <div class="section-card">
-                <h3>Learning Activity and Assessment</h3>
-                <p><strong>Teaching-Learning Activity:</strong> Interactive CLI lab drill sessions</p>
-                <p><strong>Assessment Task:</strong> WOE: Database Query Writing Assessment</p>
+                <h3>Assessment Task (AT): Database Query Writing Assessment</h3>
+                <p><strong>Scenario:</strong> Using the faculty-advising schema you designed in Week 8 (faculty, students, departments, advising sessions), write the SQL required to support the following reporting and maintenance needs.</p>
+                <p><strong>Requirements:</strong> Submit a single <code>.sql</code> file containing correctly commented, working statements for each of the following:</p>
+                <ul class="outcomes-list">
+                    <li>Insert a new advising session record for a specific student-adviser pair, with today's date.</li>
+                    <li>Select all advising sessions for students in a specific department, joined across all necessary foreign keys, ordered by date descending.</li>
+                    <li>Update the "recommendation notes" of a specific advising session identified by its primary key only (must not affect any other row).</li>
+                    <li>Delete a specific advising session identified by its primary key only, and include the equivalent <code>SELECT ... WHERE ...</code> "dry run" statement directly above it, as a comment, that you used to verify it targets exactly one row.</li>
+                    <li>Write a query using <code>GROUP BY</code> and <code>HAVING</code> that lists each faculty member's employee number alongside their total number of advising sessions, but only for faculty members with more than 3 sessions logged.</li>
+                    <li>Write a query using <code>WHERE</code> with explicitly parenthesized <code>AND</code>/<code>OR</code> logic that finds all students in either the "BSIT" or "BSCS" program who are in year level 3 or 4.</li>
+                    <li>Include a short written paragraph (as a SQL comment block) explaining, using a concrete example from your own schema, how an attacker could exploit one of these queries via SQL Injection if it were built by string concatenation in PHP, and what placeholder-based mitigation would prevent it.</li>
+                </ul>
+                <p><strong>Expected Output:</strong> Every statement executes successfully against a fresh copy of your Week 8 schema with sample data loaded, the <code>UPDATE</code>/<code>DELETE</code> statements provably affect exactly one row each, and the <code>GROUP BY</code>/<code>HAVING</code> query correctly excludes faculty with 3 or fewer sessions.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>OBE Grading Rubric</h3>
+                <p>Assessment Task: <em>Database Query Writing Assessment</em> - scored against ILOs 1-4.</p>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Criteria</th>
+                        <th>Exemplary (4)</th>
+                        <th>Competent (3)</th>
+                        <th>Developing (2)</th>
+                        <th>Beginning (1)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Functional Logic</strong></td>
+                        <td>All seven required statements execute correctly and return/affect exactly the intended rows against the sample data, including correct joins and precedence.</td>
+                        <td>Six of seven statements are fully correct; one has a minor logical gap (e.g., a join condition slightly too broad) that does not cause data loss.</td>
+                        <td>Several statements run but return incorrect result sets or affect the wrong rows due to filtering/precedence errors.</td>
+                        <td>Statements fail to execute, or an <code>UPDATE</code>/<code>DELETE</code> would affect unintended rows.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Code Quality / Standards</strong></td>
+                        <td>Consistent SQL formatting and keyword casing; every statement clearly commented; explicit parentheses used in all mixed <code>AND</code>/<code>OR</code> conditions.</td>
+                        <td>Mostly consistent formatting and commenting; parentheses present in most but not all mixed conditions.</td>
+                        <td>Inconsistent formatting; comments are sparse or unclear; at least one ambiguous uncommented mixed condition.</td>
+                        <td>No consistent formatting or commenting; logic is difficult to follow.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Data Safety (Scoped Modifications)</strong></td>
+                        <td>Both the <code>UPDATE</code> and <code>DELETE</code> are scoped to their primary key exclusively; the required "dry run" <code>SELECT</code> comment is present and accurately describes the target row.</td>
+                        <td>Both statements are correctly scoped; the dry-run comment is present but minimal.</td>
+                        <td>At least one statement is scoped too broadly (e.g., filters on a non-unique column instead of the primary key).</td>
+                        <td><code>UPDATE</code> or <code>DELETE</code> lacks a <code>WHERE</code> clause, or would affect more rows than intended.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Security Awareness (SQL Injection)</strong></td>
+                        <td>Written explanation correctly identifies a concrete injection scenario specific to the submitted schema/queries and accurately describes the parameterized-query mitigation.</td>
+                        <td>Explanation correctly describes SQL Injection and the mitigation in general terms, without a schema-specific example.</td>
+                        <td>Explanation is present but contains a factual misunderstanding of how injection or the mitigation works.</td>
+                        <td>No written security explanation provided, or it is entirely unrelated to SQL Injection.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Module Summary</h3>
+                <p>This week you built direct fluency in the four CRUD operations, learned to scope every statement precisely with <code>WHERE</code> and explicit logical grouping, and summarized data efficiently using aggregate functions and <code>GROUP BY</code>/<code>HAVING</code> rather than looping in PHP. You also confronted SQL Injection at its root cause - the conflation of code and data in a concatenated query string - and previewed the parameterized-query mitigation you will implement as a hard requirement starting next week. This SQL fluency, paired with an internalized sense of the "blast radius" of data-modifying statements, directly satisfies CO 3's requirement to correctly perform CRUD transactions and sets up the secure PDO implementation in Week 11.</p>
             </div>
 
             <div class="section-card">
                 <h3>Performance Checklist</h3>
                 <ul class="outcomes-list">
-                    <li>I can explain the lesson workflow using correct technical terms.</li>
-                    <li>I can produce an output that satisfies the listed outcomes.</li>
-                    <li>I can justify design decisions and identify possible improvements.</li>
+                    <li>I can write correct <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, and <code>DELETE</code> statements, including joins across foreign keys.</li>
+                    <li>I always run a "dry run" <code>SELECT ... WHERE ...</code> before an <code>UPDATE</code>/<code>DELETE</code> to confirm the affected rows.</li>
+                    <li>I can explain the difference between <code>WHERE</code> (filters rows) and <code>HAVING</code> (filters aggregated groups).</li>
+                    <li>I can explain, with a concrete example, how string-concatenated SQL enables SQL Injection.</li>
+                    <li>I can justify my query design decisions and identify at least one further improvement to my own SQL.</li>
                 </ul>
             </div>
         </div>

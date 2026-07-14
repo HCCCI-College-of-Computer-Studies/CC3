@@ -69,83 +69,240 @@
             </div>
 
             <div class="section-card">
-                <h3>Lesson Overview</h3>
-                <p>Tailwind CSS trades hand-written custom CSS for a vocabulary of small, composable utility classes. Once you understand the naming conventions, you can style and make responsive an entire interface directly in your markup, without constantly switching files or inventing new class names.</p>
+                <h3>Module Overview</h3>
+                <p>In a multi-tier web application, the presentation layer is the only layer the end user directly perceives, and its perceived quality often determines whether a functionally correct system is judged usable. Historically, building a professional, responsive presentation layer required either hand-authoring hundreds of lines of custom CSS or importing a heavyweight component framework (e.g., Bootstrap) whose pre-styled components frequently had to be aggressively overridden to fit a custom brand.</p>
+                <p><strong>Tailwind CSS</strong> resolves this tension by providing a low-level, <em>utility-first</em> framework: rather than shipping pre-designed components, it ships thousands of small, single-purpose classes (<code>p-4</code>, <code>flex</code>, <code>text-lg</code>) that map almost one-to-one to individual CSS declarations. Composing these utilities directly in HTML markup allows a developer to construct an entirely custom design system without ever leaving the template file. For an IPT 1 student building the client-facing layer of a PHP/MySQL application, mastering Tailwind is what allows the "plumbing" built in later weeks (PHP scripts, PDO queries, CRUD forms) to be presented through an interface that is responsive, accessible, and visually credible.</p>
                 <div class="info-box">
-                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness, secure handling of data, and clear documentation of your decisions.
+                    <strong>Architectural Note:</strong> Tailwind operates purely at the presentation tier. It has no awareness of your PHP controllers or MySQL schema, but the state-driven class toggling patterns you learn here (e.g., conditionally applying <code>hidden</code>, <code>bg-red-100</code>, or <code>border-green-500</code> based on validation results) are exactly what you will wire to server-side and JavaScript logic in Weeks 5-7.
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Learning Outcomes</h3>
+                <h3>Intended Learning Outcomes (ILOs)</h3>
+                <p>By the end of this module, students must be able to:</p>
                 <ul class="outcomes-list">
-                    <li>Set up Tailwind CSS in a project environment.</li>
-                    <li>Implement responsive utility-based layouts.</li>
-                    <li>Develop adaptive components for multiple viewports.</li>
+                    <li><strong>ILO 1:</strong> <em>Configure</em> a Tailwind CSS build pipeline (via CDN for prototyping and via a content-scanning build process for production) that correctly purges unused utility classes. <span style="color:#4a5568;">[Maps to CO 4]</span></li>
+                    <li><strong>ILO 2:</strong> <em>Construct</em> semantic, accessible HTML5 markup styled entirely through composed Tailwind utility classes for spacing, typography, flexbox/grid layout, and color. <span style="color:#4a5568;">[Maps to CO 4]</span></li>
+                    <li><strong>ILO 3:</strong> <em>Design</em> mobile-first responsive components using Tailwind's breakpoint prefixes (<code>sm:</code>, <code>md:</code>, <code>lg:</code>, <code>xl:</code>) that adapt gracefully across viewport sizes without hand-written media queries. <span style="color:#4a5568;">[Maps to CO 4]</span></li>
+                    <li><strong>ILO 4:</strong> <em>Evaluate</em> and <em>apply</em> conditional/state-based styling (hover, focus, disabled, and JS-driven class toggling) to prepare form-based UI components for validation feedback that will later be driven by PHP and JavaScript logic. <span style="color:#4a5568;">[Maps to CO 2, CO 4]</span></li>
                 </ul>
             </div>
 
             <div class="section-card">
                 <h3>Core Topics</h3>
                 <ul class="outcomes-list">
-                    <li>Tailwind installation and configuration</li>
-                    <li>Utility classes for spacing, layout, and typography</li>
-                    <li>Responsive breakpoints and component adaptation</li>
+                    <li>Tailwind installation, configuration, and the utility-first design philosophy</li>
+                    <li>The utility class system: spacing, layout (Flexbox/Grid), typography, and color</li>
+                    <li>Mobile-first responsive design with breakpoint prefixes</li>
+                    <li>State variants and preparing UI for dynamic, PHP/JS-driven feedback</li>
                 </ul>
             </div>
 
             <div class="section-card">
-                <h3>Topic 1: Tailwind installation and configuration</h3>
-                <p>Setting up Tailwind involves installing it into your project (via a build tool or CDN for quick prototypes), configuring the content paths so unused styles are purged from your production build, and confirming the base, components, and utilities layers are correctly loaded. A correct setup keeps your final CSS bundle small even though Tailwind ships with thousands of possible utility classes.</p>
-                <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
+                <h3>Topic 1: Tailwind Installation and Configuration</h3>
+                <p>There are two common ways to bring Tailwind into a project, and choosing correctly matters for both performance and grading of your lab outputs:</p>
+                <table class="syntax-table">
+                    <tr><th>Method</th><th>Use Case</th><th>Trade-off</th></tr>
+                    <tr><td><code>&lt;script src="cdn.tailwindcss.com"&gt;</code></td><td>Rapid prototyping, single-file demos, classroom exercises</td><td>Compiles utilities in the browser at runtime; <strong>not acceptable for production</strong> due to large payload and no purging.</td></tr>
+                    <tr><td>PostCSS / CLI build (<code>npm install -D tailwindcss</code>)</td><td>Real projects, IPT 1 capstone deliverables</td><td>Requires a build step, but scans your source files (<code>content</code> array in <code>tailwind.config.js</code>) and emits only the CSS classes actually used - often under 10KB.</td></tr>
+                </table>
+                <p>The core configuration file, <code>tailwind.config.js</code>, is where you declare which files Tailwind should scan for class names (the <code>content</code> array) and where you extend the default design tokens (colors, spacing scale, fonts) to match your project's brand guidelines rather than fighting the defaults.</p>
+                <div class="code-example">
+                    <span class="code-label">tailwind.config.js - Minimal Production Configuration</span>
+<pre><code>/** @type {import('tailwindcss').Config} */
+module.exports = {
+  // 'content' tells Tailwind exactly which files to scan for class names.
+  // Anything NOT found in these files will be purged from the final CSS bundle.
+  content: [
+    "./*.html",
+    "./views/**/*.php",   // PHP templates also contain Tailwind classes
+    "./js/**/*.js"        // JS that injects classes dynamically must be scanned too
+  ],
+  theme: {
+    extend: {
+      colors: {
+        // Extending (not overwriting) the palette keeps Tailwind's defaults available
+        "hcci-blue": "#1a365d"
+      }
+    }
+  },
+  plugins: [],
+};</code></pre>
                 </div>
-            </div>
-            <div class="section-card">
-                <h3>Topic 2: Utility classes for spacing, layout, and typography</h3>
-                <p>Utility classes map directly to individual CSS properties - for example, p-4 sets padding, flex enables flexbox, and text-lg sets font size. Instead of writing a custom class and a separate stylesheet rule, you compose several utilities directly on the element. This speeds up iteration because you can see and adjust the effect of a style change immediately in the markup, without hunting through a large CSS file.</p>
-                <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
-                </div>
-            </div>
-            <div class="section-card">
-                <h3>Topic 3: Responsive breakpoints and component adaptation</h3>
-                <p>Responsive breakpoints in Tailwind (sm, md, lg, xl) let you apply different utilities depending on viewport width, using a mobile-first approach: base utilities apply to all screens, and prefixed utilities override them at larger widths. This lets a single component definition adapt its spacing, font size, or layout direction across phone, tablet, and desktop views without writing separate media queries by hand.</p>
-                <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
+                <div class="warning-box">
+                    <strong>Common Pitfall:</strong> If a class name is built dynamically in PHP or JS (e.g., <code>"text-" . $color</code>), Tailwind's static scanner cannot detect it and will purge the class from production CSS. Always write complete, literal class names (e.g., use a lookup map of full class strings) rather than string-concatenating utility fragments.
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <h3>Topic 2: The Utility Class System</h3>
+                <p>Tailwind's naming convention is deliberately systematic, which is what makes it learnable rather than memorized by rote. Utilities generally follow a <code>property-value</code> pattern drawn from a constrained design scale, which enforces visual consistency across the whole application - a benefit over free-form custom CSS where every developer might use a slightly different padding value.</p>
+                <table class="syntax-table">
+                    <tr><th>Category</th><th>Example Classes</th><th>CSS Equivalent</th></tr>
+                    <tr><td>Spacing</td><td><code>p-4</code>, <code>m-2</code>, <code>gap-6</code></td><td><code>padding: 1rem;</code>, <code>margin: 0.5rem;</code>, <code>gap: 1.5rem;</code></td></tr>
+                    <tr><td>Layout</td><td><code>flex</code>, <code>grid</code>, <code>grid-cols-3</code></td><td><code>display: flex;</code>, <code>display: grid;</code>, <code>grid-template-columns: repeat(3, minmax(0, 1fr));</code></td></tr>
+                    <tr><td>Typography</td><td><code>text-lg</code>, <code>font-semibold</code></td><td><code>font-size: 1.125rem;</code>, <code>font-weight: 600;</code></td></tr>
+                    <tr><td>Color &amp; Background</td><td><code>bg-blue-600</code>, <code>text-white</code></td><td><code>background-color: #2563eb;</code>, <code>color: #fff;</code></td></tr>
+                    <tr><td>Borders &amp; Radius</td><td><code>border</code>, <code>rounded-lg</code>, <code>border-red-500</code></td><td><code>border-width: 1px;</code>, <code>border-radius: 0.5rem;</code>, <code>border-color: #ef4444;</code></td></tr>
+                </table>
+                <p>Because these utilities are single-purpose, composing several of them on one element (e.g., <code>flex items-center justify-between p-4 rounded-lg shadow-md</code>) recreates what would otherwise require a bespoke, named CSS class and a separate stylesheet rule. The trade-off, and a frequent industry critique, is markup verbosity; the counter-argument favored by most teams today is that this verbosity is <em>local</em> and <em>explicit</em> - you never have to jump to another file to know exactly how an element is styled, which materially reduces the "which CSS rule is actually winning" debugging problem common with cascading, specificity-heavy custom stylesheets.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 3: Mobile-First Responsive Design</h3>
+                <p>Tailwind implements responsive design using a <strong>mobile-first</strong> methodology: unprefixed utilities apply to <em>all</em> screen sizes as the baseline, and breakpoint-prefixed utilities (<code>sm:</code>, <code>md:</code>, <code>lg:</code>, <code>xl:</code>, <code>2xl:</code>) only take effect at or above that breakpoint's minimum width, overriding the base utility. This is the inverse of a desktop-first approach and reflects the industry reality that most web traffic today originates from mobile devices - designing for the smallest viewport first forces you to prioritize essential content and progressively enhance the layout as space becomes available, rather than trying to awkwardly compress a desktop layout down.</p>
+                <table class="syntax-table">
+                    <tr><th>Prefix</th><th>Minimum Width</th><th>Typical Target Device</th></tr>
+                    <tr><td>(none)</td><td>0px</td><td>Small mobile phones (base case)</td></tr>
+                    <tr><td><code>sm:</code></td><td>640px</td><td>Large phones / small tablets</td></tr>
+                    <tr><td><code>md:</code></td><td>768px</td><td>Tablets</td></tr>
+                    <tr><td><code>lg:</code></td><td>1024px</td><td>Laptops / small desktops</td></tr>
+                    <tr><td><code>xl:</code></td><td>1280px</td><td>Desktop monitors</td></tr>
+                </table>
+                <div class="info-box">
+                    <strong>Design Rationale:</strong> In <code>class="p-4 md:p-8 lg:p-10"</code>, the browser applies <code>p-4</code> by default, then <code>md:p-8</code> overrides it once the viewport is 768px or wider, and <code>lg:p-10</code> overrides that again at 1024px+. Each rule only ever needs to specify the <em>change</em> from the previous breakpoint, not the full styling from scratch.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 4: State Variants and Preparing UI for Dynamic Feedback</h3>
+                <p>Beyond responsive prefixes, Tailwind supports <strong>state variants</strong> such as <code>hover:</code>, <code>focus:</code>, <code>disabled:</code>, and <code>invalid:</code>, which apply a utility only when the element is in that interaction state. This is directly relevant to IPT 1's later weeks: when a PHP script validates a login form and returns an error, or when client-side JavaScript checks a field on <code>blur</code>, the visual feedback (a red border, an error message becoming visible) is almost always implemented by toggling a small set of Tailwind classes on and off - <code>classList.add('border-red-500')</code>, <code>classList.remove('hidden')</code>, and so on, rather than writing bespoke CSS for every validation state.</p>
                 <div class="code-example">
-                    <span class="code-label">Tailwind Responsive Block</span>
+                    <span class="code-label">Preparing a Form Field for Server/JS-Driven Validation Feedback</span>
+<pre><code><label class="block text-sm font-medium text-gray-700 mb-1" for="email">
+  Email Address
+</label>
+<input
+  type="email"
+  id="email"
+  name="email"
+  class="w-full rounded-md border border-gray-300 px-3 py-2
+         focus:outline-none focus:ring-2 focus:ring-hcci-blue
+         invalid:border-red-500 invalid:text-red-700"
+  required
+>
+<!-- This span is hidden by default; a PHP-rendered error or a JS validator
+     later toggles the 'hidden' class off and injects the message text. -->
+<span id="email-error" class="hidden mt-1 text-sm text-red-600">
+  Please enter a valid email address.
+</span></code></pre>
+                </div>
+                <div class="warning-box">
+                    <strong>Security Consideration (XSS):</strong> Even at the purely presentational stage, be deliberate about how error text is injected into elements like <code>#email-error</code>. When this span is later populated dynamically (via PHP <code>echo</code> or JavaScript <code>innerText</code>), never use <code>innerHTML</code> with unsanitized, user-supplied input - doing so opens a reflected Cross-Site Scripting (XSS) vector under OWASP A03:2021 (Injection). Prefer <code>textContent</code>/<code>innerText</code> in JS and <code>htmlspecialchars()</code> around any PHP-echoed user data, even for "just styling" placeholders you build now.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example: A Responsive, State-Aware Card Component</h3>
+                <p>The following example combines all four topics: mobile-first layout, the utility system, responsive breakpoints, and state variants, into a single reusable component pattern typical of a student records dashboard.</p>
+                <div class="code-example">
+                    <span class="code-label">Responsive Student Record Card</span>
 <pre><code><div class="p-4 md:p-8 lg:p-10 max-w-4xl mx-auto">
-  <h1 class="text-xl md:text-3xl font-bold">IPT 1 Portal</h1>
-  <p class="mt-2 text-sm md:text-base">Responsive content sample</p>
+  <h1 class="text-xl md:text-3xl font-bold text-hcci-blue">IPT 1 Student Portal</h1>
+
+  <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <!-- Each card stacks on mobile, forms a 2-col grid on tablets, 3-col on desktop -->
+    <div class="rounded-lg border border-gray-200 p-4 shadow-sm
+                hover:shadow-md hover:border-hcci-blue transition
+                flex flex-col justify-between">
+      <div>
+        <h2 class="font-semibold text-gray-800">Juan Dela Cruz</h2>
+        <p class="text-sm text-gray-500">BSIT-3A</p>
+      </div>
+      <span class="mt-3 inline-block w-fit rounded-full bg-green-100
+                   text-green-700 text-xs font-medium px-3 py-1">
+        Enrolled
+      </span>
+    </div>
+  </div>
 </div></code></pre>
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Lesson Summary</h3>
-                <p>Tailwind CSS trades hand-written custom CSS for a vocabulary of small, composable utility classes. Once you understand the naming conventions, you can style and make responsive an entire interface directly in your markup, without constantly switching files or inventing new class names.</p>
-                <p>In short, this week asks you to connect the lecture concepts directly to the listed outcomes: understand each core topic well enough to explain it, apply it in the worked example pattern, and be ready to reproduce a similar output independently during the assessment task below.</p>
+                <h3>Teaching and Learning Activity (TLA): Guided Utility-Class Tracing</h3>
+                <p><strong>Format:</strong> Paired lab exercise (Think-Pair-Share variant), 20-30 minutes.</p>
+                <ol style="padding-left: 20px; color: var(--text-color, #2d3748); line-height: 1.8;">
+                    <li><strong>Individual (5 min):</strong> Each student is given an unstyled HTML fragment (a login form with a label, input, and submit button) and a screenshot of the target rendered design at three viewport widths (375px, 768px, 1280px).</li>
+                    <li><strong>Trace (10 min):</strong> Working alone, each student annotates, in comments above each element, which CSS property/value they believe is needed to reproduce the screenshot (not yet Tailwind classes - just plain CSS reasoning).</li>
+                    <li><strong>Pair (10 min):</strong> Partners compare annotations, then jointly translate their plain-CSS reasoning into the correct Tailwind utility classes, including responsive prefixes, using the reference tables from Topics 2-3.</li>
+                    <li><strong>Share (5-10 min):</strong> 2-3 pairs project their markup on-screen; the instructor live-toggles the browser viewport to verify the breakpoints actually engage as intended and highlights any classes that were purged or misspelled.</li>
+                </ol>
+                <div class="info-box">
+                    <strong>Instructor Note:</strong> This activity intentionally decouples "CSS reasoning" from "Tailwind syntax recall" to diagnose whether a struggling student has a conceptual gap (does not understand flexbox/box model) versus a syntax gap (understands the concept but has not memorized Tailwind's naming scheme). Remediate accordingly.
+                </div>
             </div>
 
             <div class="section-card">
-                <h3>Learning Activity and Assessment</h3>
-                <p><strong>Teaching-Learning Activity:</strong> Practical UI assembly labs</p>
-                <p><strong>Assessment Task:</strong> WOE: Responsive Form Layout Module</p>
+                <h3>Assessment Task (AT): Responsive Enrollment Form Module</h3>
+                <p><strong>Scenario:</strong> The HCCCI Registrar's Office needs a client-side enrollment intake form to be embedded in a future PHP page. You are tasked with building <em>only the presentation layer</em> this week; the PHP handler will be implemented in Week 6.</p>
+                <p><strong>Requirements:</strong></p>
+                <ul class="outcomes-list">
+                    <li>Build a single HTML file styled exclusively with Tailwind utility classes (CDN build is acceptable for this lab).</li>
+                    <li>The form must collect: Full Name, Student Number, Email, Year Level (select), and a Submit button.</li>
+                    <li>Layout must be single-column on mobile (&lt; 640px), and switch to a two-column grid (label/input pairs side-by-side) at the <code>md:</code> breakpoint and above.</li>
+                    <li>Every input must have visible <code>focus:</code> styling and a pre-built (but currently <code>hidden</code>) error <code>&lt;span&gt;</code> beneath it, matching the pattern shown in Topic 4, ready for future PHP/JS validation wiring.</li>
+                    <li>The submit button must have distinct <code>hover:</code> and <code>disabled:</code> states.</li>
+                    <li>No inline <code>style</code> attributes and no custom <code>&lt;style&gt;</code> block are permitted - all styling must be expressed through Tailwind utilities, to prove mastery of the utility-first approach.</li>
+                </ul>
+                <p><strong>Expected Output:</strong> A single <code>.html</code> file that, when opened in a browser and resized from 375px to 1280px, visibly reflows from a stacked single-column form to a two-column grid without any layout breakage, overlapping text, or unstyled/default-browser-looking form controls.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>OBE Grading Rubric</h3>
+                <p>Assessment Task: <em>Responsive Enrollment Form Module</em> - scored against ILOs 1-4.</p>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Criteria</th>
+                        <th>Exemplary (4)</th>
+                        <th>Competent (3)</th>
+                        <th>Developing (2)</th>
+                        <th>Beginning (1)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Functional Logic / Responsiveness</strong></td>
+                        <td>Layout reflows flawlessly across all required breakpoints with no visual defects; grid/flex logic is semantically correct.</td>
+                        <td>Layout reflows correctly at the two primary breakpoints (mobile/desktop) with only minor spacing inconsistencies.</td>
+                        <td>Layout partially adapts, but one breakpoint is missing, broken, or produces overlapping/clipped elements.</td>
+                        <td>Layout is static or breaks entirely at common viewport widths; no evidence of responsive prefixes used correctly.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Code Quality / Standards</strong></td>
+                        <td>Clean, semantic HTML5; utility classes are logically grouped and consistent; zero inline styles or redundant classes.</td>
+                        <td>Semantic HTML with minor lapses (e.g., a <code>div</code> used where a semantic tag was available); utilities are mostly consistent.</td>
+                        <td>Markup is functional but not semantic (div-soup); repeated/contradictory utility classes present.</td>
+                        <td>Markup is invalid or disorganized; inline styles or a custom <code>&lt;style&gt;</code> block used despite the constraint.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Security Readiness (XSS-Aware Design)</strong></td>
+                        <td>Error-message elements are correctly pre-built as hidden, text-only containers with no premature/unsafe HTML injection points; clear comments show awareness of future <code>textContent</code>/<code>htmlspecialchars()</code> handling.</td>
+                        <td>Error elements are correctly structured and hidden by default, with at least one comment indicating awareness of safe text injection.</td>
+                        <td>Error elements exist but are inconsistently structured (e.g., missing <code>id</code>s needed for future JS targeting).</td>
+                        <td>No error-message scaffolding provided, or elements are structured in a way that would require unsafe <code>innerHTML</code> injection later.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>UI/UX Polish</strong></td>
+                        <td>Distinct, purposeful <code>hover:</code>/<code>focus:</code>/<code>disabled:</code> states on all interactive elements; visual hierarchy and spacing feel professionally designed.</td>
+                        <td>Hover/focus states present on most interactive elements; spacing and hierarchy are generally clear.</td>
+                        <td>Only default browser states are visible on some elements; spacing is inconsistent or cramped.</td>
+                        <td>No interactive states styled; form is difficult to read or use.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Module Summary</h3>
+                <p>This week reframed CSS authoring around composable, single-purpose utility classes rather than hand-written, named rules. You configured a Tailwind build pipeline, learned the systematic naming conventions behind the spacing/layout/typography/color utilities, applied a mobile-first responsive strategy using breakpoint prefixes, and pre-built form scaffolding using state variants that anticipates the PHP validation and JavaScript interactivity introduced in the coming weeks. The presentation-layer discipline you practiced here - semantic markup, security-aware placeholder structuring, and consistent responsive behavior - is a direct prerequisite for CO 4 and supports the secure, validated data flows required by CO 2 and CO 3.</p>
             </div>
 
             <div class="section-card">
                 <h3>Performance Checklist</h3>
                 <ul class="outcomes-list">
-                    <li>I can explain the lesson workflow using correct technical terms.</li>
-                    <li>I can produce an output that satisfies the listed outcomes.</li>
-                    <li>I can justify design decisions and identify possible improvements.</li>
+                    <li>I can configure Tailwind's <code>content</code> array correctly so production builds purge unused classes.</li>
+                    <li>I can explain, in plain language, what each utility class in a given snippet does.</li>
+                    <li>I can build a mobile-first layout that adapts correctly at <code>sm:</code>, <code>md:</code>, and <code>lg:</code> breakpoints.</li>
+                    <li>I can pre-structure form error elements in a way that is safe for future dynamic text injection.</li>
+                    <li>I can justify my design decisions and identify at least one accessibility or security improvement to my own output.</li>
                 </ul>
             </div>
         </div>

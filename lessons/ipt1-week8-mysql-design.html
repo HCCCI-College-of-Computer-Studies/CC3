@@ -69,19 +69,22 @@
             </div>
 
             <div class="section-card">
-                <h3>Lesson Overview</h3>
-                <p>A poorly designed database will haunt every feature you try to build on top of it. This lesson slows down deliberately to make sure you can model real business rules - not just tables - correctly before you touch a single line of SQL in the following weeks.</p>
+                <h3>Module Overview</h3>
+                <p>Every PHP validation routine and every JavaScript UI component you have built so far in this course has been decoration around a single, unavoidable question: <em>where does the data actually live, and is its structure trustworthy?</em> A poorly designed database will haunt every feature built on top of it - duplicated data drifts out of sync, missing constraints allow orphaned records, and a schema that does not match the real business rules forces every subsequent PHP script to compensate with defensive workarounds that should never have been necessary.</p>
+                <p>This module deliberately slows down before a single line of SQL is written (that begins next week) to ensure you can correctly translate a real-world business scenario - students, courses, enrollments - into <strong>entities</strong>, <strong>relationships</strong>, and <strong>constraints</strong>, and can systematically eliminate redundancy through <strong>normalization</strong>. A database schema is effectively a contract that every layer of your application - PHP, PDO, and ultimately the UI - depends on; errors made here are the most expensive to fix later, because doing so requires migrating live data rather than simply editing a function.</p>
                 <div class="info-box">
-                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness, secure handling of data, and clear documentation of your decisions.
+                    <strong>Architectural Note:</strong> CO 1 explicitly requires you to "analyze data requirements and map business logic into normalized relational database structures." This week is where that outcome is directly and primarily assessed - everything from Week 10 onward assumes the schema you design here is sound.
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Learning Outcomes</h3>
+                <h3>Intended Learning Outcomes (ILOs)</h3>
+                <p>By the end of this module, students must be able to:</p>
                 <ul class="outcomes-list">
-                    <li>Design entities with proper primary and foreign keys.</li>
-                    <li>Apply normalization rules (1NF, 2NF, 3NF).</li>
-                    <li>Translate business scenarios into ER diagrams.</li>
+                    <li><strong>ILO 1:</strong> <em>Identify</em> real-world entities and their attributes from a business scenario, correctly distinguishing an entity that deserves its own table from an attribute that belongs on an existing one. <span style="color:#4a5568;">[Maps to CO 1]</span></li>
+                    <li><strong>ILO 2:</strong> <em>Design</em> primary and foreign key constraints that enforce referential integrity between related tables, including the correct choice of <code>ON DELETE</code>/<code>ON UPDATE</code> behavior. <span style="color:#4a5568;">[Maps to CO 1]</span></li>
+                    <li><strong>ILO 3:</strong> <em>Apply</em> First, Second, and Third Normal Form (1NF/2NF/3NF) rules to eliminate repeating groups, partial dependencies, and transitive dependencies from a candidate schema. <span style="color:#4a5568;">[Maps to CO 1]</span></li>
+                    <li><strong>ILO 4:</strong> <em>Translate</em> a written business scenario into a complete, normalized Entity Relationship Diagram (ERD) with correctly typed columns and documented constraints. <span style="color:#4a5568;">[Maps to CO 1]</span></li>
                 </ul>
             </div>
 
@@ -90,61 +93,215 @@
                 <ul class="outcomes-list">
                     <li>Relational entity modeling</li>
                     <li>Primary and foreign key constraints</li>
-                    <li>Normalization and redundancy reduction</li>
+                    <li>Normalization and redundancy reduction (1NF, 2NF, 3NF)</li>
+                    <li>Data integrity as a security and reliability boundary</li>
                 </ul>
             </div>
 
             <div class="section-card">
-                <h3>Topic 1: Relational entity modeling</h3>
-                <p>Relational entity modeling starts by identifying the real-world 'things' your system must remember (students, courses, enrollments) and the attributes that describe each one. Each entity becomes a table, and each attribute becomes a column, but the real skill is deciding where one entity ends and another begins - for example, recognizing that 'enrollment' is its own entity connecting students and courses, not just a column on the student table.</p>
+                <h3>Topic 1: Relational Entity Modeling</h3>
+                <p>Relational entity modeling begins by identifying the real-world "things" your system must remember - students, courses, enrollments - and the attributes that describe each one. Each entity typically becomes a table, and each attribute becomes a column, but the genuinely difficult skill is deciding <em>where one entity ends and another begins</em>. A common beginner mistake is treating a relationship as an attribute: for example, adding a <code>course_id</code> column directly to the <code>students</code> table assumes a student can only ever take one course, which is almost never true. Recognizing that "enrollment" is itself an entity - one that connects a student and a course, and may carry its own attributes like <code>enrollment_date</code> or <code>grade</code> - is the core insight that separates workable schemas from ones that require painful redesign later.</p>
                 <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
-                </div>
-            </div>
-            <div class="section-card">
-                <h3>Topic 2: Primary and foreign key constraints</h3>
-                <p>A primary key uniquely identifies each row in a table, and a foreign key references a primary key in another table to represent a relationship. These constraints are what allow MySQL to enforce data integrity automatically - for example, preventing an enrollment record from pointing to a student_id that does not exist. Designing keys correctly up front avoids painful data-cleanup work later.</p>
-                <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
-                </div>
-            </div>
-            <div class="section-card">
-                <h3>Topic 3: Normalization and redundancy reduction</h3>
-                <p>Normalization (1NF, 2NF, 3NF) is a set of rules for eliminating repeated and inconsistent data by splitting information into properly related tables. First Normal Form removes repeating groups, Second Normal Form removes partial dependency on part of a composite key, and Third Normal Form removes columns that depend on other non-key columns rather than the key itself. Applying these rules reduces storage waste and prevents update anomalies where the same fact must be changed in multiple places.</p>
-                <div class="info-box">
-                    <strong>Practice Focus:</strong> Build one small but complete output that proves this competency, then document your design and testing decisions.
+                    <strong>Design Rationale:</strong> A useful heuristic: if a "thing" can exist independently, has its own identity, and could relate to <em>multiple</em> instances of another thing (a student can enroll in many courses; a course can have many students), it deserves its own entity/table - specifically a <strong>junction table</strong> for many-to-many relationships like Students &lt;-&gt; Courses.
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <h3>Topic 2: Primary and Foreign Key Constraints</h3>
+                <p>A <strong>primary key (PK)</strong> uniquely identifies each row in a table and, by definition, cannot be <code>NULL</code> or duplicated. A <strong>foreign key (FK)</strong> is a column (or set of columns) in one table that references the primary key of another table, formally representing a relationship between the two entities. These constraints are not merely documentation - when declared in MySQL's <code>CREATE TABLE</code> statement, they are enforced automatically by the database engine itself, rejecting any INSERT or UPDATE that would create a foreign key value with no matching primary key row (an "orphaned" reference).</p>
+                <table class="syntax-table">
+                    <tr><th>Concept</th><th>Purpose</th><th>Example</th></tr>
+                    <tr><td>Primary Key</td><td>Uniquely identifies each row</td><td><code>student_id INT PRIMARY KEY AUTO_INCREMENT</code></td></tr>
+                    <tr><td>Foreign Key</td><td>References a PK in another table, enforcing that the relationship always points to a real row</td><td><code>FOREIGN KEY (student_id) REFERENCES students(student_id)</code></td></tr>
+                    <tr><td><code>ON DELETE CASCADE</code></td><td>Automatically deletes dependent rows when the referenced parent row is deleted</td><td>Deleting a student also removes their enrollment records</td></tr>
+                    <tr><td><code>ON DELETE RESTRICT</code></td><td>Prevents deletion of a parent row if dependent rows still reference it</td><td>A course cannot be deleted while students remain enrolled in it</td></tr>
+                </table>
                 <div class="code-example">
-                    <span class="code-label">Entity Relationship Mapping</span>
-<pre><code>Students(student_id PK, name, program)
-Courses(course_id PK, title)
-Enrollments(enrollment_id PK, student_id FK, course_id FK)</code></pre>
+                    <span class="code-label">Enforcing Referential Integrity in MySQL DDL</span>
+<pre><code>CREATE TABLE students (
+    student_id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    program VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE courses (
+    course_id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    units TINYINT NOT NULL
+);
+
+-- The junction/associative table resolves the many-to-many relationship
+-- between students and courses, and carries its own attributes.
+CREATE TABLE enrollments (
+    enrollment_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    course_id INT NOT NULL,
+    enrollment_date DATE NOT NULL,
+    grade DECIMAL(4,2) DEFAULT NULL,
+
+    -- Deleting a student cascades to their enrollment history.
+    FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE CASCADE,
+
+    -- A course with active enrollments cannot be deleted outright.
+    FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE RESTRICT,
+
+    -- Prevents the same student from being enrolled in the same course twice.
+    UNIQUE KEY unique_enrollment (student_id, course_id)
+);</code></pre>
+                </div>
+                <div class="warning-box">
+                    <strong>Design Rationale:</strong> The <code>UNIQUE KEY</code> constraint on <code>(student_id, course_id)</code> is a business-rule integrity check, not just a technical one - without it, MySQL would happily allow duplicate enrollment rows, silently corrupting downstream reports (e.g., a student appearing to be enrolled twice in the same course).
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Lesson Summary</h3>
-                <p>A poorly designed database will haunt every feature you try to build on top of it. This lesson slows down deliberately to make sure you can model real business rules - not just tables - correctly before you touch a single line of SQL in the following weeks.</p>
-                <p>In short, this week asks you to connect the lecture concepts directly to the listed outcomes: understand each core topic well enough to explain it, apply it in the worked example pattern, and be ready to reproduce a similar output independently during the assessment task below.</p>
+                <h3>Topic 3: Normalization and Redundancy Reduction (1NF, 2NF, 3NF)</h3>
+                <p><strong>Normalization</strong> is a systematic set of rules for eliminating repeated and inconsistent data by splitting information into properly related tables. Each successive normal form addresses a specific category of redundancy or dependency problem, and each assumes the previous form has already been satisfied.</p>
+                <table class="syntax-table">
+                    <tr><th>Form</th><th>Rule</th><th>Problem It Solves</th></tr>
+                    <tr><td><strong>1NF</strong></td><td>Every column holds a single, atomic value; no repeating groups or comma-separated lists in one cell.</td><td>Prevents an unqueryable, un-indexable column like <code>subjects = "CS101, MATH205, ENG101"</code>.</td></tr>
+                    <tr><td><strong>2NF</strong></td><td>Must satisfy 1NF, and every non-key column must depend on the <em>entire</em> composite primary key, not just part of it.</td><td>Prevents storing <code>course_title</code> in an <code>enrollments</code> table keyed by <code>(student_id, course_id)</code> - <code>course_title</code> only depends on <code>course_id</code>, not the full key.</td></tr>
+                    <tr><td><strong>3NF</strong></td><td>Must satisfy 2NF, and no non-key column may depend on another non-key column (no transitive dependency).</td><td>Prevents storing <code>program_name</code> directly on <code>students</code> when it could instead depend on a <code>program_id</code> lookup - avoiding update anomalies if a program's name changes.</td></tr>
+                </table>
+                <div class="code-example">
+                    <span class="code-label">Before/After: Applying 1NF and 3NF</span>
+<pre><code>-- VIOLATES 1NF: 'subjects' packs multiple values into one column.
+-- students_unnormalized(student_id, name, subjects)
+-- Row: (1, 'Juan Dela Cruz', 'CS101,MATH205')
+
+-- VIOLATES 3NF: 'program_name' transitively depends on 'program_id',
+-- not directly on the primary key 'student_id'.
+-- students_partial(student_id PK, name, program_id, program_name)
+
+-- CORRECTED (1NF + 3NF applied):
+CREATE TABLE programs (
+    program_id INT AUTO_INCREMENT PRIMARY KEY,
+    program_name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE students (
+    student_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    program_id INT NOT NULL,
+    FOREIGN KEY (program_id) REFERENCES programs(program_id)
+);
+-- 'subjects' is resolved via the separate enrollments junction table
+-- from Topic 2, satisfying 1NF by giving each subject its own row.</code></pre>
+                </div>
             </div>
 
             <div class="section-card">
-                <h3>Learning Activity and Assessment</h3>
-                <p><strong>Teaching-Learning Activity:</strong> Schema modeling interactive activities</p>
-                <p><strong>Assessment Task:</strong> WOE: Normalized Entity Relationship Diagram (ERD)</p>
+                <h3>Topic 4: Data Integrity as a Security and Reliability Boundary</h3>
+                <p>Schema-level constraints are frequently under-appreciated as a security control, but a well-normalized, properly constrained schema is your <strong>first line of defense</strong> against several classes of application bugs and vulnerabilities that would otherwise have to be caught entirely in PHP code. A <code>NOT NULL</code> constraint guarantees a required field can never silently become empty due to an application bug; a <code>UNIQUE</code> constraint guarantees a business rule (e.g., one email per account) even if a PHP validation check is accidentally bypassed or contains a logic error; and correctly typed columns (e.g., <code>DECIMAL(4,2)</code> for a grade, not <code>VARCHAR</code>) prevent invalid data from being stored at all, rather than merely being rejected by application-layer validation that a future developer might forget to call.</p>
+                <div class="warning-box">
+                    <strong>Security Consideration:</strong> Relying solely on PHP-side validation (Week 7) to enforce business rules is fragile - a future script, a direct database import, or an admin tool that bypasses your validation function will violate the rule with no schema-level safeguard. Defense-in-depth means the database schema enforces the same rules independently as a backstop, exactly as your PHP validation functions serve as a backstop for what you will later validate again with prepared PDO statements (Week 11).
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example: Complete Normalized Schema</h3>
+                <p>The following example applies all four topics to the HCCCI enrollment scenario used throughout this course, producing a schema in 3NF with properly enforced keys.</p>
+                <div class="code-example">
+                    <span class="code-label">Entity Relationship Mapping (3NF)</span>
+<pre><code>programs(program_id PK, program_name)
+students(student_id PK, name, program_id FK -> programs.program_id)
+courses(course_id PK, title, units)
+enrollments(enrollment_id PK,
+            student_id FK -> students.student_id,
+            course_id FK -> courses.course_id,
+            enrollment_date, grade,
+            UNIQUE(student_id, course_id))</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Teaching and Learning Activity (TLA): Think-Pair-Share on Normalization</h3>
+                <p><strong>Format:</strong> Think-Pair-Share, 25-30 minutes.</p>
+                <ol style="padding-left: 20px; color: var(--text-color, #2d3748); line-height: 1.8;">
+                    <li><strong>Think (8 min, individually):</strong> Each student receives a single, deliberately un-normalized table describing a bookstore's orders (columns include <code>order_id</code>, <code>customer_name</code>, <code>customer_email</code>, and a comma-separated <code>book_titles</code> column). Working alone, students write down every redundancy or update-anomaly problem they can identify (e.g., "if a customer's email changes, it must be updated in every one of their order rows").</li>
+                    <li><strong>Pair (10 min):</strong> Partners compare their identified problems, then jointly redesign the schema by applying 1NF, 2NF, and 3NF step by step, sketching the resulting tables and foreign keys on paper or a whiteboard.</li>
+                    <li><strong>Share (7-10 min):</strong> 2-3 pairs present their redesigned schema to the class; the instructor probes with "what happens if..." scenarios (e.g., "what if a customer orders the same book twice in one order?") to test whether the design holds up under edge cases.</li>
+                </ol>
+                <div class="info-box">
+                    <strong>Instructor Note:</strong> Deliberately choosing a bookstore scenario (rather than reusing the enrollment example) forces students to transfer the normalization <em>process</em> to a new domain, rather than pattern-matching a memorized answer.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Assessment Task (AT): Normalized Entity Relationship Diagram (ERD)</h3>
+                <p><strong>Scenario:</strong> HCCCI's College of Computer Studies wants to digitize its faculty advising records. You are given the following business rules to model:</p>
+                <ul class="outcomes-list">
+                    <li>Each <strong>faculty member</strong> has a name, employee number, and department.</li>
+                    <li>Each <strong>student</strong> has a name, student number, and year level.</li>
+                    <li>A faculty member may advise <strong>many</strong> students; a student has exactly <strong>one</strong> assigned adviser at a time.</li>
+                    <li>Each advising session between a faculty member and a student is logged with a <strong>date</strong>, a <strong>topic discussed</strong>, and <strong>recommendation notes</strong>; a given adviser-student pair may have many advising sessions over time.</li>
+                    <li>Each department has a name and a designated department head (who is also a faculty member).</li>
+                </ul>
+                <p><strong>Requirements:</strong></p>
+                <ul class="outcomes-list">
+                    <li>Produce a complete ERD (as a diagram or an equivalent structured text notation) identifying every entity, its attributes, its primary key, and every foreign key relationship.</li>
+                    <li>Explicitly justify, in writing, why "advising session" is modeled as its own entity rather than as columns on the student or faculty table.</li>
+                    <li>Write the full MySQL <code>CREATE TABLE</code> DDL for every table, including all primary keys, foreign keys, appropriate <code>ON DELETE</code> behavior, and at least one <code>UNIQUE</code> constraint that enforces a real business rule from the scenario.</li>
+                    <li>Verify and document, table by table, that your schema satisfies 1NF, 2NF, and 3NF - explicitly noting which rule would have been violated by a naive first draft and how you corrected it.</li>
+                </ul>
+                <p><strong>Expected Output:</strong> A submitted ERD diagram/notation plus a runnable <code>schema.sql</code> file that, when executed against a fresh MySQL database, creates all tables without foreign key errors, and correctly rejects an attempted duplicate/invalid row that violates one of your declared constraints (to be demonstrated with a sample failing <code>INSERT</code> statement and its resulting MySQL error).</p>
+            </div>
+
+            <div class="section-card">
+                <h3>OBE Grading Rubric</h3>
+                <p>Assessment Task: <em>Normalized Entity Relationship Diagram (ERD)</em> - scored against ILOs 1-4.</p>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Criteria</th>
+                        <th>Exemplary (4)</th>
+                        <th>Competent (3)</th>
+                        <th>Developing (2)</th>
+                        <th>Beginning (1)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Functional Logic (Schema Correctness)</strong></td>
+                        <td>All entities, relationships, and cardinalities (1:M, M:M via junction table) correctly identified and modeled; DDL runs cleanly with no foreign key errors.</td>
+                        <td>Entities and relationships mostly correct; one minor cardinality or key error that does not prevent the DDL from running.</td>
+                        <td>Major entity or relationship missing/misrepresented (e.g., advising sessions modeled as a column rather than a table); DDL requires debugging to run.</td>
+                        <td>Schema does not reflect the business scenario; DDL fails to execute or omits required relationships entirely.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Code Quality / Standards (DDL &amp; Naming)</strong></td>
+                        <td>Consistent, descriptive naming conventions; appropriate data types for every column (e.g., <code>DATE</code> for dates, not <code>VARCHAR</code>); well-organized, commented DDL.</td>
+                        <td>Naming and types are mostly appropriate with minor inconsistencies; DDL is organized but sparsely commented.</td>
+                        <td>Naming is inconsistent or unclear; several columns use inappropriate types (e.g., dates stored as text).</td>
+                        <td>No consistent naming convention; data types are frequently incorrect or absent.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Data Integrity (Keys &amp; Constraints)</strong></td>
+                        <td>Every table has a correct primary key; all foreign keys declared with justified <code>ON DELETE</code>/<code>ON UPDATE</code> behavior; at least one meaningful <code>UNIQUE</code> constraint enforces a real business rule, demonstrated with a failing test <code>INSERT</code>.</td>
+                        <td>Primary/foreign keys correctly declared; <code>ON DELETE</code> behavior present but not fully justified; unique constraint present but demonstration incomplete.</td>
+                        <td>Primary keys present but foreign keys are missing, incomplete, or lack referential actions.</td>
+                        <td>Missing or incorrect primary keys; no foreign key constraints declared, allowing orphaned data.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Normalization Rigor (1NF/2NF/3NF)</strong></td>
+                        <td>Written verification explicitly and correctly traces each table through 1NF, 2NF, and 3NF, including an honest account of a naive-draft violation and its correction.</td>
+                        <td>Schema is correctly normalized to 3NF, but the written justification is generic rather than table-specific.</td>
+                        <td>Schema has at least one unresolved normalization violation (e.g., a transitive dependency); little to no written justification provided.</td>
+                        <td>Schema exhibits multiple normalization violations (repeating groups, partial or transitive dependencies) with no evidence of normalization analysis.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Module Summary</h3>
+                <p>This week shifted your focus from writing code to designing the structure that all future code depends on. You practiced distinguishing entities from attributes, enforced relationships through primary and foreign keys backed by MySQL's own referential-integrity engine, and systematically eliminated redundancy through 1NF, 2NF, and 3NF. Just as importantly, you framed schema constraints as a defense-in-depth security and reliability boundary - not merely a modeling exercise - that backstops the PHP validation logic from Week 7 and the PDO CRUD operations to come in Week 11. This module is the primary assessment point for CO 1, and every subsequent SQL and PHP lesson in this course assumes the disciplined schema design practiced here.</p>
             </div>
 
             <div class="section-card">
                 <h3>Performance Checklist</h3>
                 <ul class="outcomes-list">
-                    <li>I can explain the lesson workflow using correct technical terms.</li>
-                    <li>I can produce an output that satisfies the listed outcomes.</li>
-                    <li>I can justify design decisions and identify possible improvements.</li>
+                    <li>I can distinguish an entity that deserves its own table from an attribute that belongs on an existing table.</li>
+                    <li>I can write MySQL DDL that declares primary keys, foreign keys, and appropriate <code>ON DELETE</code>/<code>ON UPDATE</code> behavior.</li>
+                    <li>I can trace a schema through 1NF, 2NF, and 3NF and identify which rule a given design flaw violates.</li>
+                    <li>I can explain why schema-level constraints are a security/reliability backstop, not a substitute for application-level validation.</li>
+                    <li>I can justify my design decisions and identify at least one further improvement to my own schema.</li>
                 </ul>
             </div>
         </div>
