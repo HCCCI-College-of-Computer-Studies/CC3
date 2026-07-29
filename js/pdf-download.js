@@ -64,8 +64,24 @@ async function downloadLessonAsPDF() {
     function getCourseInfo() {
         const pageTitle = document.title || '';
         const path = window.location.pathname || '';
+        const isPF1 = /pf1-/i.test(path) || /\bPF\s*1\b/i.test(pageTitle) || /Object-Oriented Programming/i.test(pageTitle);
         const isIPT1 = /ipt1-/i.test(path) || /\bIPT\s*1\b/i.test(pageTitle) || /Integrative Programming and Technologies 1/i.test(pageTitle);
         const isCC2 = /cc2-/i.test(path) || /CC2 Computer Programming 1/i.test(pageTitle);
+
+        if (isPF1) {
+            return {
+                coverLabel: 'PF 1 - Object-Oriented Programming (Python)',
+                footerLabel: 'PF 1: Object-Oriented Programming (Python)',
+                references: [
+                    'Gaddis, T. (2021). Starting Out with Python (5th ed.). Pearson.',
+                    'Matthes, E. (2023). Python Crash Course: A Hands-On, Project-Based Introduction to Programming (3rd ed.). No Starch Press.',
+                    'Phillips, D. (2018). Python 3 Object-Oriented Programming (3rd ed.). Packt Publishing.',
+                    'Lott, S. F. (2020). Object-Oriented Python: Master OOP by Building Games and GUIs. No Starch Press.',
+                    'Lutz, M. (2013). Learning Python (5th ed.). O\'Reilly Media.',
+                    'Python Software Foundation. (n.d.). Python Official Documentation. https://docs.python.org/3/'
+                ]
+            };
+        }
 
         if (isIPT1) {
             return {

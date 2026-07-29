@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 2-3: Iterative Structures - PF 1</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lessons.css">
+    <link rel="stylesheet" href="css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>CC3 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="pf1-oop-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 1 | Week 2-3</span>
+                    <h2>Iterative Structures</h2>
+                    <p>Master loops in Python: while loops for condition-based repetition, for loops with range() for counted iteration, nested loops for multi-dimensional patterns, and flow control with break and continue.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="pf1-week1.html">← Previous: Course Orientation</a></div>
+                <div class="nav-group"><a href="pf1-week4-5.html">Next: Python Collections →</a></div>
+            </div>
+
+            <!-- Lesson Overview -->
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <div class="info-box">
+                    <p><strong>Why Iterative Structures Matter:</strong> Loops are one of the most powerful constructs in programming. They allow you to execute a block of code repeatedly without writing the same instructions over and over. Whether you need to process thousands of records, validate user input until correct, generate patterns, or search through data — loops make it possible. Mastering iterative structures is essential for writing efficient, scalable, and maintainable programs.</p>
+                    <p>In this lesson, you will learn to use Python's two main loop constructs (<code>while</code> and <code>for</code>), combine them through nesting for complex tasks, and control their flow precisely using <code>break</code> and <code>continue</code> statements.</p>
+                </div>
+            </div>
+
+            <!-- Learning Outcomes -->
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <p>After completing this lesson, you should be able to:</p>
+                <ul class="outcomes-list">
+                    <li>Implement iterative structures (while/for loops).</li>
+                    <li>Construct nested loop architectures.</li>
+                    <li>Manage loop control (break/continue).</li>
+                </ul>
+            </div>
+
+            <!-- 1. The while Loop -->
+            <div class="section-card">
+                <h3>1. The while Loop</h3>
+                <p>The <code>while</code> loop repeats a block of code <strong>as long as a condition remains True</strong>. It is ideal when you don't know in advance how many times the loop needs to execute — the repetition depends on a condition being evaluated before each iteration.</p>
+
+                <h4>Syntax</h4>
+                <div class="code-example"><span class="code-label">Python</span><pre>while condition:
+    # code block to execute repeatedly
+    # must include something that eventually makes condition False</pre></div>
+
+                <p>The loop works as follows:</p>
+                <ol>
+                    <li>The <code>condition</code> is evaluated.</li>
+                    <li>If <code>True</code>, the indented code block executes.</li>
+                    <li>After the block executes, control returns to step 1.</li>
+                    <li>If <code>False</code>, the loop terminates and execution continues after the loop.</li>
+                </ol>
+
+                <h4>Example: Counting from 1 to 5</h4>
+                <div class="code-example"><span class="code-label">Python</span><pre>count = 1
+
+while count &lt;= 5:
+    print(f"Count: {count}")
+    count += 1
+
+print("Loop finished!")</pre></div>
+
+                <div class="info-box">
+                    <strong>Output:</strong>
+                    <pre>Count: 1
+Count: 2
+Count: 3
+Count: 4
+Count: 5
+Loop finished!</pre>
+                </div>
+
+                <p>Notice that <code>count += 1</code> is critical — it modifies the loop variable so the condition eventually becomes False.</p>
+
+                <h4>Example: Sum Numbers Until User Enters 0</h4>
+                <p>This example demonstrates a <strong>sentinel-controlled loop</strong> — the loop continues until a special value (sentinel) is entered:</p>
+                <div class="code-example"><span class="code-label">Python</span><pre># Sum numbers entered by the user until they enter 0
+total = 0
+number = int(input("Enter a number (0 to stop): "))
+
+while number != 0:
+    total += number
+    number = int(input("Enter a number (0 to stop): "))
+
+print(f"\nThe sum of all numbers entered: {total}")</pre></div>
+
+                <div class="info-box">
+                    <strong>Sample Run:</strong>
+                    <pre>Enter a number (0 to stop): 10
+Enter a number (0 to stop): 25
+Enter a number (0 to stop): 7
+Enter a number (0 to stop): 0
+
+The sum of all numbers entered: 42</pre>
+                </div>
+
+                <h4>Example: Password Validation with Limited Attempts</h4>
+                <p>A practical example combining a counter with input validation:</p>
+                <div class="code-example"><span class="code-label">Python</span><pre># Password validation with maximum 3 attempts
+correct_password = "python123"
+max_attempts = 3
+attempts = 0
+
+while attempts &lt; max_attempts:
+    password = input(f"Enter password (Attempt {attempts + 1}/{max_attempts}): ")
+    
+    if password == correct_password:
+        print("Access granted! Welcome.")
+        break
+    else:
+        attempts += 1
+        remaining = max_attempts - attempts
+        if remaining &gt; 0:
+            print(f"Incorrect. {remaining} attempt(s) remaining.\n")
+
+if attempts == max_attempts:
+    print("Account locked. Too many failed attempts.")</pre></div>
+
+                <div class="info-box">
+                    <strong>Sample Run (failed):</strong>
+                    <pre>Enter password (Attempt 1/3): hello
+Incorrect. 2 attempt(s) remaining.
+
+Enter password (Attempt 2/3): world
+Incorrect. 1 attempt(s) remaining.
+
+Enter password (Attempt 3/3): test
+Account locked. Too many failed attempts.</pre>
+                </div>
+
+                <div class="warning-box">
+                    <strong>Warning: Infinite Loops</strong>
+                    <p>An infinite loop occurs when the loop condition never becomes False. This causes your program to hang or run forever. Always ensure your loop has a way to terminate!</p>
+                    <div class="code-example"><span class="code-label">Python</span><pre># INFINITE LOOP - DO NOT RUN
+count = 1
+while count &lt;= 5:
+    print(count)
+    # Missing: count += 1  ← condition never becomes False!
+
+# ANOTHER INFINITE LOOP
+while True:
+    print("This runs forever!")
+    # Missing: a break statement or exit condition</pre></div>
+                    <p><strong>How to fix:</strong> Always include a statement inside the loop that modifies the condition variable, or use <code>break</code> to exit when appropriate. If your program gets stuck, press <code>Ctrl + C</code> to interrupt it.</p>
+                </div>
+
+                <h4>The while-else Clause</h4>
+                <p>Python supports an optional <code>else</code> block with <code>while</code>. The <code>else</code> block executes only when the loop condition becomes False naturally (not when exited via <code>break</code>):</p>
+                <div class="code-example"><span class="code-label">Python</span><pre># while-else: else runs only if loop completes without break
+count = 1
+
+while count &lt;= 5:
+    print(count)
+    count += 1
+else:
+    print("Loop completed normally (no break used).")</pre></div>
+            </div>
+
+            <!-- 2. The for Loop and range() -->
+            <div class="section-card">
+                <h3>2. The for Loop and range()</h3>
+                <p>The <code>for</code> loop iterates over a <strong>sequence</strong> (such as a range of numbers, a string, a list, etc.). It is ideal when you know in advance how many iterations are needed, or when you want to process each item in a collection.</p>
+
+                <h4>Syntax</h4>
+                <div class="code-example"><span class="code-label">Python</span><pre>for variable in sequence:
+    # code block executed once for each item in sequence</pre></div>
+
+                <p>The <code>variable</code> takes on the value of each item in the sequence, one at a time.</p>
+
+                <h4>The range() Function</h4>
+                <p>The <code>range()</code> function generates a sequence of numbers and is the most common way to control <code>for</code> loop iterations:</p>
+
+                <table class="syntax-table">
+                    <thead>
+                        <tr>
+                            <th>Syntax</th>
+                            <th>Generates</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>range(5)</code></td>
+                            <td>0, 1, 2, 3, 4</td>
+                            <td>Start at 0, stop before 5 (5 values)</td>
+                        </tr>
+                        <tr>
+                            <td><code>range(1, 6)</code></td>
+                            <td>1, 2, 3, 4, 5</td>
+                            <td>Start at 1, stop before 6</td>
+                        </tr>
+                        <tr>
+                            <td><code>range(0, 10, 2)</code></td>
+                            <td>0, 2, 4, 6, 8</td>
+                            <td>Start at 0, stop before 10, step by 2</td>
+                        </tr>
+                        <tr>
+                            <td><code>range(10, 0, -1)</code></td>
+                            <td>10, 9, 8, 7, 6, 5, 4, 3, 2, 1</td>
+                            <td>Count down from 10 to 1</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <strong>Key Points about range():</strong>
+                    <ul>
+                        <li><code>range(n)</code> generates <code>n</code> values starting from 0</li>
+                        <li>The stop value is <strong>exclusive</strong> (never included)</li>
+                        <li>The step can be negative for counting backwards</li>
+                        <li><code>range()</code> is memory-efficient — it generates values on demand</li>
+                    </ul>
+                </div>
+
+                <h4>Example: Print Numbers 1 to 10</h4>
+                <div class="code-example"><span class="code-label">Python</span><pre># Print numbers 1 to 10
+for i in range(1, 11):
+    print(i, end=" ")
+print()  # New line after loop</pre></div>
+
+                <div class="info-box">
+                    <strong>Output:</strong>
+                    <pre>1 2 3 4 5 6 7 8 9 10</pre>
+                </div>
+
+                <h4>Example: Sum of 1 to N</h4>
+                <div class="code-example"><span class="code-label">Python</span><pre># Calculate the sum of numbers from 1 to N
+n = int(input("Enter N: "))
+total = 0
+
+for i in range(1, n + 1):
+    total += i
+
+print(f"Sum of 1 to {n} = {total}")
+print(f"Verification using formula: {n * (n + 1) // 2}")</pre></div>
+
+                <div class="info-box">
+                    <strong>Sample Run:</strong>
+                    <pre>Enter N: 100
+Sum of 1 to 100 = 5050
+Verification using formula: 5050</pre>
+                </div>
+
+                <h4>Example: Multiplication Table for a Number</h4>
+                <div class="code-example"><span class="code-label">Python</span><pre># Display multiplication table for a given number
+num = int(input("Enter a number: "))
+
+print(f"\nMultiplication Table for {num}")
+print("-" * 25)
+
+for i in range(1, 11):
+    result = num * i
+    print(f"{num} x {i:2d} = {result}")</pre></div>
+
+                <div class="info-box">
+                    <strong>Sample Run (num = 7):</strong>
+                    <pre>Multiplication Table for 7
+-------------------------
+7 x  1 = 7
+7 x  2 = 14
+7 x  3 = 21
+7 x  4 = 28
+7 x  5 = 35
+7 x  6 = 42
+7 x  7 = 49
+7 x  8 = 56
+7 x  9 = 63
+7 x 10 = 70</pre>
+                </div>
+
+                <h4>Iterating Over Strings</h4>
+                <p>A <code>for</code> loop can iterate over each character in a string:</p>
+                <div class="code-example"><span class="code-label">Python</span><pre># Count vowels in a string
+text = input("Enter a string: ")
+vowels = "aeiouAEIOU"
+vowel_count = 0
+
+for char in text:
+    if char in vowels:
+        vowel_count += 1
+
+print(f"The string '{text}' has {vowel_count} vowel(s).")</pre></div>
+
+                <div class="info-box">
+                    <strong>Sample Run:</strong>
+                    <pre>Enter a string: Hello World
+The string 'Hello World' has 3 vowel(s).</pre>
+                </div>
+
+                <h4>Using enumerate() with for Loops</h4>
+                <p>When you need both the index and the value, use <code>enumerate()</code>:</p>
+                <div class="code-example"><span class="code-label">Python</span><pre># Print each character with its index
+word = "Python"
+
+for index, char in enumerate(word):
+    print(f"Index {index}: '{char}'")</pre></div>
+
+                <div class="info-box">
+                    <strong>Output:</strong>
+                    <pre>Index 0: 'P'
+Index 1: 'y'
+Index 2: 't'
+Index 3: 'h'
+Index 4: 'o'
+Index 5: 'n'</pre>
+                </div>
+            </div>
+
+            <!-- 3. Nested Loops -->
+            <div class="section-card">
+                <h3>3. Nested Loops</h3>
+                <p>A <strong>nested loop</strong> is a loop placed inside another loop. The inner loop completes all its iterations for each single iteration of the outer loop. This creates a multiplicative effect — if the outer loop runs <code>m</code> times and the inner loop runs <code>n</code> times, the inner code block executes <code>m × n</code> times total.</p>
+
+                <div class="info-box">
+                    <strong>How Nested Loops Work:</strong>
+                    <ol>
+                        <li>The outer loop starts its first iteration.</li>
+                        <li>The inner loop runs completely (all its iterations).</li>
+                        <li>The outer loop moves to its next iteration.</li>
+                        <li>The inner loop runs completely again from the beginning.</li>
+                        <li>This continues until the outer loop finishes.</li>
+                    </ol>
+                </div>
+
+                <h4>Example: Full Multiplication Table (1-10)</h4>
+                <div class="code-example"><span class="code-label">Python</span><pre># Complete multiplication table from 1 to 10
+print("=" * 55)
+print("         MULTIPLICATION TABLE (1-10)")
+print("=" * 55)
+
+# Print header row
+print("   |", end="")
+for i in range(1, 11):
+    print(f"{i:5d}", end="")
+print()
+print("-" * 55)
+
+# Print table body
+for i in range(1, 11):
+    print(f"{i:2d} |", end="")
+    for j in range(1, 11):
+        print(f"{i * j:5d}", end="")
+    print()  # New line after each row</pre></div>
+
+                <div class="info-box">
+                    <strong>Output (partial):</strong>
+                    <pre>=======================================================
+         MULTIPLICATION TABLE (1-10)
+=======================================================
+   |    1    2    3    4    5    6    7    8    9   10
+-------------------------------------------------------
+ 1 |    1    2    3    4    5    6    7    8    9   10
+ 2 |    2    4    6    8   10   12   14   16   18   20
+ 3 |    3    6    9   12   15   18   21   24   27   30
+...
+10 |   10   20   30   40   50   60   70   80   90  100</pre>
+                </div>
+
+                <h4>Example: Star Pattern (Right Triangle)</h4>
+                <div class="code-example"><span class="code-label">Python</span><pre># Right triangle star pattern
+rows = int(input("Enter number of rows: "))
+
+print(f"\nRight Triangle ({rows} rows):")
+for i in range(1, rows + 1):
+    for j in range(i):
+        print("*", end=" ")
+    print()  # Move to next line</pre></div>
+
+                <div class="info-box">
+                    <strong>Output (rows = 5):</strong>
+                    <pre>Right Triangle (5 rows):
+* 
+* * 
+* * * 
+* * * * 
+* * * * *</pre>
+                </div>
+
+                <h4>Example: Inverted Triangle</h4>
+                <div class="code-example"><span class="code-label">Python</span><pre># Inverted right triangle
+rows = 5
+
+for i in range(rows, 0, -1):
+    for j in range(i):
+        print("*", end=" ")
+    print()</pre></div>
+
+                <div class="info-box">
+                    <strong>Output:</strong>
+                    <pre>* * * * * 
+* * * * 
+* * * 
+* * 
+*</pre>
+                </div>
+
+                <h4>Example: Number Pyramid (Centered)</h4>
+                <div class="code-example"><span class="code-label">Python</span><pre># Number pyramid pattern
+rows = 5
+
+for i in range(1, rows + 1):
+    # Print leading spaces for centering
+    for s in range(rows - i):
+        print(" ", end=" ")
+    # Print numbers ascending
+    for j in range(1, i + 1):
+        print(j, end=" ")
+    # Print numbers descending
+    for j in range(i - 1, 0, -1):
+        print(j, end=" ")
+    print()  # New line</pre></div>
+
+                <div class="info-box">
+                    <strong>Output:</strong>
+                    <pre>        1 
+      1 2 1 
+    1 2 3 2 1 
+  1 2 3 4 3 2 1 
+1 2 3 4 5 4 3 2 1</pre>
+                </div>
+
+                <h4>Example: Diamond Pattern</h4>
+                <div class="code-example"><span class="code-label">Python</span><pre># Diamond pattern using nested loops
+n = 5
+
+# Upper half (including middle)
+for i in range(1, n + 1):
+    print(" " * (n - i) + "* " * i)
+
+# Lower half
+for i in range(n - 1, 0, -1):
+    print(" " * (n - i) + "* " * i)</pre></div>
+
+                <div class="info-box">
+                    <strong>Output:</strong>
+                    <pre>    * 
+   * * 
+  * * * 
+ * * * * 
+* * * * * 
+ * * * * 
+  * * * 
+   * * 
+    *</pre>
+                </div>
+            </div>
+
+            <!-- 4. Break and Continue -->
+            <div class="section-card">
+                <h3>4. Break and Continue</h3>
+                <p>Python provides two statements to alter the normal flow of a loop:</p>
+                <ul>
+                    <li><code>break</code> — immediately exits the loop entirely</li>
+                    <li><code>continue</code> — skips the rest of the current iteration and jumps to the next one</li>
+                </ul>
+
+                <h4>The break Statement</h4>
+                <p><code>break</code> terminates the innermost loop immediately. Execution continues with the first statement after the loop.</p>
+                <div class="code-example"><span class="code-label">Python</span><pre># Find the first number divisible by both 3 and 7
+for num in range(1, 100):
+    if num % 3 == 0 and num % 7 == 0:
+        print(f"First number divisible by both 3 and 7: {num}")
+        break</pre></div>
+
+                <div class="info-box">
+                    <strong>Output:</strong>
+                    <pre>First number divisible by both 3 and 7: 21</pre>
+                </div>
+
+                <h4>Example: Search for an Item</h4>
+                <div class="code-example"><span class="code-label">Python</span><pre># Search for a target value in a sequence
+numbers = [45, 22, 87, 13, 56, 91, 34, 68]
+target = int(input("Enter number to find: "))
+
+found = False
+for index, value in enumerate(numbers):
+    if value == target:
+        print(f"Found {target} at index {index}!")
+        found = True
+        break
+
+if not found:
+    print(f"{target} not found in the list.")</pre></div>
+
+                <h4>The continue Statement</h4>
+                <p><code>continue</code> skips the remaining code in the current iteration and moves to the next iteration of the loop.</p>
+                <div class="code-example"><span class="code-label">Python</span><pre># Print only odd numbers from 1 to 20
+print("Odd numbers from 1 to 20:")
+for i in range(1, 21):
+    if i % 2 == 0:
+        continue  # Skip even numbers
+    print(i, end=" ")
+print()</pre></div>
+
+                <div class="info-box">
+                    <strong>Output:</strong>
+                    <pre>Odd numbers from 1 to 20:
+1 3 5 7 9 11 13 15 17 19</pre>
+                </div>
+
+                <h4>Example: Skip Invalid Data</h4>
+                <div class="code-example"><span class="code-label">Python</span><pre># Process grades, skipping invalid entries
+grades = [85, -5, 92, 110, 78, 65, 200, 88, 95, -10]
+valid_grades = []
+
+print("Processing grades...")
+for grade in grades:
+    if grade &lt; 0 or grade &gt; 100:
+        print(f"  Skipping invalid grade: {grade}")
+        continue
+    valid_grades.append(grade)
+    print(f"  Accepted: {grade}")
+
+average = sum(valid_grades) / len(valid_grades)
+print(f"\nValid grades: {valid_grades}")
+print(f"Average of valid grades: {average:.2f}")</pre></div>
+
+                <div class="info-box">
+                    <strong>Output:</strong>
+                    <pre>Processing grades...
+  Accepted: 85
+  Skipping invalid grade: -5
+  Accepted: 92
+  Skipping invalid grade: 110
+  Accepted: 78
+  Accepted: 65
+  Skipping invalid grade: 200
+  Accepted: 88
+  Accepted: 95
+  Skipping invalid grade: -10
+
+Valid grades: [85, 92, 78, 65, 88, 95]
+Average of valid grades: 83.83</pre>
+                </div>
+
+                <h4>Combined Example: Using break and continue Together</h4>
+                <div class="code-example"><span class="code-label">Python</span><pre># Number guessing game with skip and quit options
+import random
+
+secret = random.randint(1, 50)
+max_guesses = 7
+print("=== Number Guessing Game ===")
+print(f"Guess a number between 1 and 50 (you have {max_guesses} attempts)")
+print("Enter 0 to skip a turn, -1 to quit\n")
+
+attempts = 0
+for turn in range(1, max_guesses + 1):
+    guess = int(input(f"Attempt {turn}: "))
+    
+    # Quit the game
+    if guess == -1:
+        print(f"\nYou quit! The number was {secret}.")
+        break
+    
+    # Skip this turn
+    if guess == 0:
+        print("  Skipped this turn.\n")
+        continue
+    
+    attempts += 1
+    
+    if guess == secret:
+        print(f"\nCorrect! You found {secret} in {attempts} guess(es)!")
+        break
+    elif guess &lt; secret:
+        print("  Too low! Try higher.\n")
+    else:
+        print("  Too high! Try lower.\n")
+else:
+    # This runs if loop completes without break
+    print(f"\nOut of attempts! The number was {secret}.")</pre></div>
+
+                <div class="warning-box">
+                    <strong>Best Practices for break and continue:</strong>
+                    <ul>
+                        <li>Use <code>break</code> sparingly — it can make code harder to follow if overused.</li>
+                        <li>Use <code>continue</code> to reduce nesting — instead of wrapping code in an <code>if</code>, skip invalid cases early.</li>
+                        <li>In nested loops, <code>break</code> only exits the <strong>innermost</strong> loop.</li>
+                        <li>Avoid using <code>break</code> and <code>continue</code> in the same loop unless the logic is clear.</li>
+                    </ul>
+                </div>
+
+                <h4>break in Nested Loops</h4>
+                <p>When <code>break</code> is used inside a nested loop, it only exits the inner loop:</p>
+                <div class="code-example"><span class="code-label">Python</span><pre># break only exits the innermost loop
+for i in range(1, 4):
+    print(f"Outer loop i = {i}:")
+    for j in range(1, 6):
+        if j == 4:
+            break  # Only exits inner loop
+        print(f"  j = {j}", end="")
+    print()  # New line after inner loop breaks</pre></div>
+
+                <div class="info-box">
+                    <strong>Output:</strong>
+                    <pre>Outer loop i = 1:
+  j = 1  j = 2  j = 3
+Outer loop i = 2:
+  j = 1  j = 2  j = 3
+Outer loop i = 3:
+  j = 1  j = 2  j = 3</pre>
+                </div>
+            </div>
+
+            <!-- 5. Practical Applications -->
+            <div class="section-card">
+                <h3>5. Practical Applications</h3>
+                <p>Let's combine everything we've learned into real-world programs that demonstrate the power of loops.</p>
+
+                <h4>Example: Menu-Driven Calculator</h4>
+                <p>This program uses a <code>while</code> loop to keep the program running until the user chooses to exit:</p>
+                <div class="code-example"><span class="code-label">Python</span><pre># Menu-driven calculator using a while loop
+def calculator():
+    print("=" * 40)
+    print("       SIMPLE CALCULATOR")
+    print("=" * 40)
+    
+    while True:
+        print("\nOperations:")
+        print("  1. Addition (+)")
+        print("  2. Subtraction (-)")
+        print("  3. Multiplication (*)")
+        print("  4. Division (/)")
+        print("  5. Modulus (%)")
+        print("  6. Power (**)")
+        print("  7. Exit")
+        
+        choice = input("\nSelect operation (1-7): ")
+        
+        if choice == '7':
+            print("\nThank you for using the calculator. Goodbye!")
+            break
+        
+        if choice not in ('1', '2', '3', '4', '5', '6'):
+            print("Invalid choice! Please select 1-7.")
+            continue
+        
+        num1 = float(input("Enter first number: "))
+        num2 = float(input("Enter second number: "))
+        
+        if choice == '1':
+            result = num1 + num2
+            operator = '+'
+        elif choice == '2':
+            result = num1 - num2
+            operator = '-'
+        elif choice == '3':
+            result = num1 * num2
+            operator = '*'
+        elif choice == '4':
+            if num2 == 0:
+                print("Error: Division by zero!")
+                continue
+            result = num1 / num2
+            operator = '/'
+        elif choice == '5':
+            if num2 == 0:
+                print("Error: Division by zero!")
+                continue
+            result = num1 % num2
+            operator = '%'
+        elif choice == '6':
+            result = num1 ** num2
+            operator = '**'
+        
+        print(f"\nResult: {num1} {operator} {num2} = {result}")
+
+# Run the calculator
+calculator()</pre></div>
+
+                <div class="info-box">
+                    <strong>Sample Run:</strong>
+                    <pre>========================================
+       SIMPLE CALCULATOR
+========================================
+
+Operations:
+  1. Addition (+)
+  2. Subtraction (-)
+  3. Multiplication (*)
+  4. Division (/)
+  5. Modulus (%)
+  6. Power (**)
+  7. Exit
+
+Select operation (1-7): 1
+Enter first number: 15
+Enter second number: 27
+
+Result: 15.0 + 27.0 = 42.0
+
+Operations:
+  ...
+
+Select operation (1-7): 7
+
+Thank you for using the calculator. Goodbye!</pre>
+                </div>
+
+                <h4>Example: Finding Prime Numbers</h4>
+                <p>A prime number is a number greater than 1 that has no divisors other than 1 and itself. This program finds all primes in a given range using nested loops:</p>
+                <div class="code-example"><span class="code-label">Python</span><pre># Find all prime numbers in a given range
+start = int(input("Enter start of range: "))
+end = int(input("Enter end of range: "))
+
+print(f"\nPrime numbers between {start} and {end}:")
+print("-" * 40)
+
+count = 0
+
+for num in range(start, end + 1):
+    if num &lt; 2:
+        continue  # Skip numbers less than 2
+    
+    is_prime = True
+    
+    # Check divisibility from 2 to sqrt(num)
+    for i in range(2, int(num ** 0.5) + 1):
+        if num % i == 0:
+            is_prime = False
+            break  # No need to check further
+    
+    if is_prime:
+        print(f"{num:4d}", end="")
+        count += 1
+        if count % 10 == 0:  # New line every 10 primes
+            print()
+
+print(f"\n\nTotal prime numbers found: {count}")</pre></div>
+
+                <div class="info-box">
+                    <strong>Sample Run:</strong>
+                    <pre>Enter start of range: 1
+Enter end of range: 50
+
+Prime numbers between 1 and 50:
+----------------------------------------
+   2   3   5   7  11  13  17  19  23  29
+  31  37  41  43  47
+
+Total prime numbers found: 15</pre>
+                </div>
+
+                <h4>Example: FizzBuzz Challenge</h4>
+                <p>A classic programming challenge that combines loops with conditional logic:</p>
+                <div class="code-example"><span class="code-label">Python</span><pre># FizzBuzz: Print numbers 1-30 with rules:
+# - Divisible by 3: print "Fizz"
+# - Divisible by 5: print "Buzz"  
+# - Divisible by both: print "FizzBuzz"
+# - Otherwise: print the number
+
+for i in range(1, 31):
+    if i % 3 == 0 and i % 5 == 0:
+        print("FizzBuzz", end="\t")
+    elif i % 3 == 0:
+        print("Fizz", end="\t")
+    elif i % 5 == 0:
+        print("Buzz", end="\t")
+    else:
+        print(i, end="\t")
+    
+    if i % 5 == 0:
+        print()  # New line every 5 items</pre></div>
+
+                <div class="info-box">
+                    <strong>Output:</strong>
+                    <pre>1	2	Fizz	4	Buzz	
+Fizz	7	8	Fizz	Buzz	
+11	Fizz	13	14	FizzBuzz	
+16	17	Fizz	19	Buzz	
+Fizz	22	23	Fizz	Buzz	
+26	Fizz	28	29	FizzBuzz</pre>
+                </div>
+
+                <h4>Summary: Choosing the Right Loop</h4>
+                <table class="syntax-table">
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Best Loop</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Known number of iterations</td>
+                            <td><code>for</code></td>
+                            <td>Use range() with exact count</td>
+                        </tr>
+                        <tr>
+                            <td>Condition-based repetition</td>
+                            <td><code>while</code></td>
+                            <td>Loop until condition changes</td>
+                        </tr>
+                        <tr>
+                            <td>Processing each item in a sequence</td>
+                            <td><code>for</code></td>
+                            <td>Iterates directly over items</td>
+                        </tr>
+                        <tr>
+                            <td>User input validation</td>
+                            <td><code>while</code></td>
+                            <td>Unknown how many attempts needed</td>
+                        </tr>
+                        <tr>
+                            <td>Menu-driven programs</td>
+                            <td><code>while True</code> + <code>break</code></td>
+                            <td>Runs until user chooses to exit</td>
+                        </tr>
+                        <tr>
+                            <td>2D patterns/tables</td>
+                            <td>Nested <code>for</code></td>
+                            <td>Row and column iteration</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Lesson Navigation -->
+            <nav class="lesson-nav">
+                <a href="pf1-week1.html">← Previous: Course Orientation</a>
+                <a href="pf1-week4-5.html">Next: Python Collections →</a>
+            </nav>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">◈</span>
+                        <span>CC3 Learning Platform</span>
+                    </div>
+                    <p>An interactive learning platform for Computer Programming courses, designed to support BSIT and ACT students in developing strong programming foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Courses</h4>
+                        <ul>
+                            <li><a href="oop-syllabus.html">Object-Oriented Programming (Java)</a></li>
+                            <li><a href="programming2-syllabus.html">Programming 2 (Java)</a></li>
+                            <li><a href="programming1-syllabus.html">Programming 1 (Python)</a></li>
+                            <li><a href="pf1-oop-syllabus.html">PF 1: OOP (Python)</a></li>
+                            <li><a href="ipt1-syllabus.html">IPT 1: Integrative Programming</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Lecture Notes</a></li>
+                            <li><a href="#">Coding Standards</a></li>
+                            <li><a href="#">Reference Books</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contact Instructor</h4>
+                        <ul>
+                            <li><strong>Jastine M. Gatdula</strong></li>
+                            <li>College Instructor</li>
+                            <li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="main.js"></script>
+    <script src="lessons.js"></script>
+    <script src="js/code-runner.js"></script>
+    <script src="js/pdf-fonts.js"></script>
+    <script src="js/pdf-download.js"></script>
+</body>
+</html>

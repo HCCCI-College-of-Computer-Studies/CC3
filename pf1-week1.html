@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 1: Course Orientation - PF 1</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lessons.css">
+    <link rel="stylesheet" href="css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo">
+                    <span class="logo-icon">◈</span>
+                </div>
+                <div class="system-title">
+                    <h1>CC3 Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="pf1-oop-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 1</span>
+                    <h2>Course Orientation</h2>
+                    <p>Welcome to PF 1: Object-Oriented Programming! Discover course structure, expectations, grading system, and how HCCCI values shape your learning journey.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="12" y1="18" x2="12" y2="12"></line>
+                        <line x1="9" y1="15" x2="15" y2="15"></line>
+                    </svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <!-- Top Navigation -->
+            <div class="lesson-top-nav">
+                <div class="nav-group">
+                    <a href="pf1-oop-syllabus.html">← Back to Syllabus</a>
+                </div>
+                <div class="nav-group">
+                    <a href="pf1-week2-3.html">Next: Iterative Structures →</a>
+                </div>
+            </div>
+
+            <!-- Overview Section -->
+            <div class="section-card">
+                <h3>Welcome to PF 1: Object-Oriented Programming</h3>
+                <p>This is an exciting journey into Python programming and object-oriented design! Over the next 18 weeks, you'll build a solid foundation in Python programming fundamentals, master OOP principles, and create fully functional desktop applications with graphical interfaces and database connectivity.</p>
+                
+                <div class="info-box">
+                    <strong>Why This Course Matters:</strong> Object-Oriented Programming is the dominant paradigm in modern software development. Mastering OOP with Python—a language used in web development, data science, and automation—opens doors to countless career opportunities and makes you a better programmer across all languages.
+                </div>
+            </div>
+
+            <!-- HCCCI Values Section -->
+            <div class="section-card">
+                <h3>HCCCI Vision, Mission, and Core Values</h3>
+                
+                <h4>Vision</h4>
+                <p><em>A leading provider of highly-skilled professionals who are globally competitive.</em></p>
+                
+                <h4>Mission</h4>
+                <p><em>Nurturing and training technologically-advanced individuals to improve people's lives in the community and the world.</em></p>
+                
+                <h4>Core Values (S.T.A.I.R.S.)</h4>
+                <ul class="outcomes-list">
+                    <li><strong>S – Spiritual Growth:</strong> Developing character and ethical foundations</li>
+                    <li><strong>T – Teamwork and Creativity:</strong> Collaborating and innovating together</li>
+                    <li><strong>A – Accountability and Discipline:</strong> Taking responsibility for your work</li>
+                    <li><strong>I – Integrity and Trust:</strong> Maintaining honesty and reliability</li>
+                    <li><strong>R – Reliability:</strong> Being dependable and consistent</li>
+                    <li><strong>S – Serviceability and Social Responsibility:</strong> Contributing to society</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>In This Course:</strong> These values are woven into everything we do—from academic integrity policies to collaborative projects. Every line of code you write, every project you complete, and every interaction with classmates reflects these principles.
+                </div>
+            </div>
+
+            <!-- Course Information -->
+            <div class="section-card">
+                <h3>Course Information</h3>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Field</th>
+                        <th>Details</th>
+                    </tr>
+                    <tr>
+                        <td>Course Code</td>
+                        <td>PF 1</td>
+                    </tr>
+                    <tr>
+                        <td>Course Title</td>
+                        <td>Object-Oriented Programming</td>
+                    </tr>
+                    <tr>
+                        <td>Credits</td>
+                        <td>3.0 (Lecture: 2 hrs/week, Lab: 1 hr/week)</td>
+                    </tr>
+                    <tr>
+                        <td>Total Contact Hours</td>
+                        <td>54 hours per semester</td>
+                    </tr>
+                    <tr>
+                        <td>Pre-requisite</td>
+                        <td>CC3 (Programming Fundamentals)</td>
+                    </tr>
+                    <tr>
+                        <td>Level</td>
+                        <td>2nd Year BSIT</td>
+                    </tr>
+                    <tr>
+                        <td>Semester</td>
+                        <td>First</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Course Description -->
+            <div class="section-card">
+                <h3>Course Description</h3>
+                <p>This course introduces students to the fundamental concepts and principles of Object-Oriented Programming (OOP) using Python as the primary language. It covers basic programming logic, including iterative structures, collections (lists, tuples, sets), and modular programming through functions. Students will dive into core OOP pillars: encapsulation, inheritance, and polymorphism. Additionally, the course introduces graphical user interface (GUI) development using Tkinter and database connectivity with MySQL, culminating in the design and implementation of a fully functional, data-driven desktop application.</p>
+                <p>This course addresses <strong>SDG 4: Quality Education</strong> and <strong>SDG 9: Industry, Innovation, and Infrastructure</strong> by providing industry-relevant computing skills.</p>
+            </div>
+
+            <!-- Course Outcomes -->
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <p>By the end of this course, you will be able to:</p>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Outcome Code</th>
+                        <th>Learning Outcome</th>
+                    </tr>
+                    <tr>
+                        <td><strong>CO1</strong></td>
+                        <td>Explain Python OOP concepts, iterative controls, and collection structures</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CO2</strong></td>
+                        <td>Apply encapsulation, inheritance, polymorphism, and modular functions in program design</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CO3</strong></td>
+                        <td>Develop, debug, and integrate Python Tkinter GUIs with a MySQL CRUD backend using an IDE</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CO4</strong></td>
+                        <td>Collaborate in a group to design, document, and present an end-to-end Python OOP database application</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Grading System -->
+            <div class="section-card">
+                <h3>Grading System</h3>
+                <p><strong>Grading Scale:</strong> 40-based scale | <strong>Passing Grade:</strong> 3.00 (75%)</p>
+                
+                <h4>Grade Components</h4>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Assessment Component</th>
+                        <th>Midterm %</th>
+                        <th>Final %</th>
+                    </tr>
+                    <tr>
+                        <td>Major Assessments (MA1)</td>
+                        <td>40%</td>
+                        <td>40%</td>
+                    </tr>
+                    <tr>
+                        <td>Written Works (WW)</td>
+                        <td>20%</td>
+                        <td>20%</td>
+                    </tr>
+                    <tr>
+                        <td>Midterm Examination</td>
+                        <td>40%</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>Final Examination</td>
+                        <td>—</td>
+                        <td>40%</td>
+                    </tr>
+                </table>
+
+                <h4>Major Assessments</h4>
+                <ul class="outcomes-list">
+                    <li><strong>MA1 – Python OOP Mini-Project (Midterm):</strong> Team-based design and implementation of an OOP application with UML diagrams and functional prototype</li>
+                    <li><strong>MA2 – Final Python DB Application (Finals):</strong> Complete integration of Tkinter GUI with MySQL database backend supporting CRUD operations</li>
+                    <li><strong>MA3 – Practical Programming Exam:</strong> Individual timed coding challenge (administered at Midterm and Finals)</li>
+                </ul>
+            </div>
+
+            <!-- Academic Integrity -->
+            <div class="section-card">
+                <h3>Academic Integrity & Classroom Policies</h3>
+                <ul class="outcomes-list">
+                    <li><strong>Attendance:</strong> Students arriving 15 minutes late are marked absent. Cumulative absence of 20% results in course dismissal.</li>
+                    <li><strong>Assignments:</strong> All work must be submitted on time. No extensions without instructor approval.</li>
+                    <li><strong>Academic Honesty:</strong> Plagiarism and unauthorized collaboration are strictly prohibited. AI-generated content must not exceed 15% of total output.</li>
+                    <li><strong>Classroom Conduct:</strong> Be respectful, participate actively, and maintain a positive learning environment.</li>
+                </ul>
+            </div>
+
+            <!-- Faculty Information -->
+            <div class="section-card">
+                <h3>Faculty Information</h3>
+                <div class="info-box">
+                    <p><strong>Instructor:</strong> Jastine M. Gatdula</p>
+                    <p><strong>Email:</strong> <a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></p>
+                    <p><strong>Contact:</strong> +639076579853</p>
+                    <p><strong>Office:</strong> College of Computer Studies</p>
+                    <p><strong>Consultation Schedule:</strong> Monday & Wednesday, 4:00 PM – 5:00 PM</p>
+                    <p><strong>Campus:</strong> Surallah</p>
+                </div>
+            </div>
+
+            <!-- What's Next -->
+            <div class="section-card">
+                <h3>What to Expect This Week</h3>
+                <p>This orientation week covers:</p>
+                <ul class="outcomes-list">
+                    <li>Course structure and how to navigate the platform</li>
+                    <li>Grading system and assessment requirements</li>
+                    <li>HCCCI values and institutional expectations</li>
+                    <li>Python environment setup and your first program</li>
+                    <li>Introduction to OOP concepts and why they matter</li>
+                </ul>
+                <p style="margin-top: 20px;"><strong>Reflection Task:</strong> Write a brief reflection (200-300 words) on how HCCCI's core values and the learning outcomes align with your career goals. This helps connect course objectives to your personal development.</p>
+            </div>
+
+            <!-- Lesson Navigation -->
+            <nav class="lesson-nav">
+                <a href="pf1-oop-syllabus.html">← Back to Syllabus</a>
+                <a href="pf1-week2-3.html">Next: Iterative Structures →</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">◈</span>
+                        <span>CC3 Learning Platform</span>
+                    </div>
+                    <p>An interactive learning platform for Computer Programming courses, designed to support BSIT and ACT students in developing strong programming foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Courses</h4>
+                        <ul>
+                            <li><a href="oop-syllabus.html">Object-Oriented Programming (Java)</a></li>
+                            <li><a href="programming2-syllabus.html">Programming 2 (Java)</a></li>
+                            <li><a href="programming1-syllabus.html">Programming 1 (Python)</a></li>
+                            <li><a href="pf1-oop-syllabus.html">PF 1: OOP (Python)</a></li>
+                            <li><a href="ipt1-syllabus.html">IPT 1: Integrative Programming</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Lecture Notes</a></li>
+                            <li><a href="#">Coding Standards</a></li>
+                            <li><a href="#">Reference Books</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contact Instructor</h4>
+                        <ul>
+                            <li><strong>Jastine M. Gatdula</strong></li>
+                            <li>College Instructor</li>
+                            <li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="main.js"></script>
+    <script src="lessons.js"></script>
+    <script src="js/code-runner.js"></script>
+    <script src="js/pdf-fonts.js"></script>
+    <script src="js/pdf-download.js"></script>
+</body>
+</html>

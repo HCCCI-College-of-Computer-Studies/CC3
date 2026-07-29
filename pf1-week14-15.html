@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 14-15: Tkinter Advanced and Python MySQL - PF 1</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lessons.css">
+    <link rel="stylesheet" href="css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>CC3 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="pf1-oop-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 7 | Week 14-15</span>
+                    <h2>Tkinter Advanced and Python MySQL</h2>
+                    <p>Build complex UI navigation with advanced widgets and connect Python applications to MySQL databases. Execute foundational CRUD operations.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="pf1-week12-13.html">← Previous: Tkinter GUI Basics</a></div>
+                <div class="nav-group"><a href="pf1-week16-17.html">Next: Tkinter Application with Database →</a></div>
+            </div>
+
+            <!-- Overview -->
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>This lesson combines Tkinter's advanced widgets (Listbox, Menu, Radiobutton, Text) with MySQL database connectivity. You will learn to build data-driven desktop applications where the GUI interacts with a persistent database backend, performing Create, Read, Update, and Delete (CRUD) operations.</p>
+                <div class="info-box">
+                    <strong>Why This Matters:</strong> Real-world applications require persistent data storage. Connecting GUIs to databases is a fundamental skill for building professional desktop applications. Understanding CRUD operations prepares you for any data-driven software project.
+                </div>
+            </div>
+
+            <!-- Learning Outcomes -->
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <p>At the end of this lesson, you should be able to:</p>
+                <ul class="outcomes-list">
+                    <li>Build complex navigation systems using lists, menus, and choices.</li>
+                    <li>Connect a Python application to a MySQL database backend.</li>
+                    <li>Execute foundational CRUD database routines.</li>
+                </ul>
+            </div>
+
+            <!-- 1. Advanced Tkinter Widgets -->
+            <div class="section-card">
+                <h3>1. Advanced Tkinter Widgets</h3>
+
+                <h4>Listbox</h4>
+                <p>A Listbox displays a list of items from which the user can select one or more.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import tkinter as tk
+
+root = tk.Tk()
+root.title("Listbox Demo")
+
+# Create Listbox
+listbox = tk.Listbox(root, width=30, height=8, selectmode="single")
+listbox.pack(padx=20, pady=10)
+
+# Add items
+courses = ["PF 1: OOP", "CC3: Programming 2", "IPT 1", "Database Systems"]
+for course in courses:
+    listbox.insert(tk.END, course)
+
+# Get selected item
+def show_selection():
+    selected = listbox.curselection()  # Returns tuple of indices
+    if selected:
+        item = listbox.get(selected[0])
+        result_label.config(text=f"Selected: {item}")
+
+tk.Button(root, text="Show Selection", command=show_selection).pack(pady=5)
+result_label = tk.Label(root, text="")
+result_label.pack(pady=5)
+
+root.mainloop()</pre>
+                </div>
+
+                <h4>Radiobutton</h4>
+                <p>Radiobuttons allow the user to select exactly one option from a group.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import tkinter as tk
+
+root = tk.Tk()
+root.title("Radiobutton Demo")
+
+selected_year = tk.StringVar(value="1st")
+
+years = [("1st Year", "1st"), ("2nd Year", "2nd"),
+         ("3rd Year", "3rd"), ("4th Year", "4th")]
+
+tk.Label(root, text="Select Year Level:", font=("Arial", 12)).pack(pady=10)
+
+for text, value in years:
+    tk.Radiobutton(
+        root, text=text, variable=selected_year,
+        value=value, font=("Arial", 11)
+    ).pack(anchor="w", padx=40)
+
+def show_year():
+    print(f"Selected: {selected_year.get()}")
+
+tk.Button(root, text="Confirm", command=show_year).pack(pady=15)
+
+root.mainloop()</pre>
+                </div>
+
+                <h4>Menu and Menubar</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import tkinter as tk
+from tkinter import messagebox
+
+root = tk.Tk()
+root.title("Menu Demo")
+root.geometry("400x300")
+
+# Create menubar
+menubar = tk.Menu(root)
+
+# File menu
+file_menu = tk.Menu(menubar, tearoff=0)
+file_menu.add_command(label="New", command=lambda: print("New file"))
+file_menu.add_command(label="Open", command=lambda: print("Open file"))
+file_menu.add_command(label="Save", command=lambda: print("Save file"))
+file_menu.add_separator()
+file_menu.add_command(label="Exit", command=root.quit)
+menubar.add_cascade(label="File", menu=file_menu)
+
+# Help menu
+help_menu = tk.Menu(menubar, tearoff=0)
+help_menu.add_command(
+    label="About",
+    command=lambda: messagebox.showinfo("About", "PF1 App v1.0")
+)
+menubar.add_cascade(label="Help", menu=help_menu)
+
+# Attach menubar to window
+root.config(menu=menubar)
+
+root.mainloop()</pre>
+                </div>
+
+                <h4>Text Widget (Multi-line Input)</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import tkinter as tk
+
+root = tk.Tk()
+root.title("Text Widget Demo")
+
+# Multi-line text area with scrollbar
+frame = tk.Frame(root)
+frame.pack(padx=10, pady=10, fill="both", expand=True)
+
+scrollbar = tk.Scrollbar(frame)
+scrollbar.pack(side="right", fill="y")
+
+text_widget = tk.Text(frame, wrap="word", font=("Courier", 11),
+                      yscrollcommand=scrollbar.set)
+text_widget.pack(fill="both", expand=True)
+scrollbar.config(command=text_widget.yview)
+
+# Insert text
+text_widget.insert("1.0", "Type your notes here...\n")
+
+# Get all text
+def get_text():
+    content = text_widget.get("1.0", "end-1c")  # Start to end
+    print(f"Content ({len(content)} chars): {content[:50]}...")
+
+tk.Button(root, text="Get Text", command=get_text).pack(pady=5)
+
+root.mainloop()</pre>
+                </div>
+
+                <h4>Advanced Widgets Summary</h4>
+                <table class="syntax-table">
+                    <tr><th>Widget</th><th>Purpose</th><th>Key Methods</th></tr>
+                    <tr><td>Listbox</td><td>Select from list of items</td><td>insert(), get(), curselection(), delete()</td></tr>
+                    <tr><td>Radiobutton</td><td>Single selection from group</td><td>Uses shared variable (StringVar/IntVar)</td></tr>
+                    <tr><td>Menu</td><td>Dropdown menus</td><td>add_command(), add_separator(), add_cascade()</td></tr>
+                    <tr><td>Text</td><td>Multi-line text input</td><td>insert(), get(), delete()</td></tr>
+                    <tr><td>Messagebox</td><td>Popup dialogs</td><td>showinfo(), showwarning(), askyesno()</td></tr>
+                </table>
+            </div>
+
+            <!-- 2. Python MySQL Setup -->
+            <div class="section-card">
+                <h3>2. Python MySQL: Setup and Connection</h3>
+                <p>The <code>mysql-connector-python</code> package allows Python to communicate with MySQL databases.</p>
+
+                <h4>Installation</h4>
+                <div class="code-example">
+                    <span class="code-label">Terminal</span>
+<pre>pip install mysql-connector-python</pre>
+                </div>
+
+                <h4>Establishing a Connection</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import mysql.connector
+
+# Connect to MySQL server
+conn = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="your_password",
+    database="school_db"
+)
+
+# Check connection
+if conn.is_connected():
+    print("Connected to MySQL database.")
+
+# Always close when done
+conn.close()</pre>
+                </div>
+
+                <h4>Creating a Database and Table</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import mysql.connector
+
+conn = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="your_password"
+)
+cursor = conn.cursor()
+
+# Create database
+cursor.execute("CREATE DATABASE IF NOT EXISTS school_db")
+cursor.execute("USE school_db")
+
+# Create table
+cursor.execute("""
+    CREATE TABLE IF NOT EXISTS students (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        name VARCHAR(100) NOT NULL,
+        course VARCHAR(50) NOT NULL,
+        year_level INT NOT NULL,
+        email VARCHAR(100) UNIQUE
+    )
+""")
+
+conn.commit()
+print("Database and table created.")
+conn.close()</pre>
+                </div>
+            </div>
+
+            <!-- 3. CRUD Operations -->
+            <div class="section-card">
+                <h3>3. CRUD Operations</h3>
+                <p>CRUD stands for Create, Read, Update, Delete -- the four fundamental operations for persistent data storage.</p>
+
+                <h4>Create (INSERT)</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import mysql.connector
+
+conn = mysql.connector.connect(
+    host="localhost", user="root",
+    password="your_password", database="school_db"
+)
+cursor = conn.cursor()
+
+# Insert a single record (use parameterized queries for safety)
+sql = "INSERT INTO students (name, course, year_level, email) VALUES (%s, %s, %s, %s)"
+values = ("Alice Santos", "BSIT", 2, "alice@hccci.edu.ph")
+
+cursor.execute(sql, values)
+conn.commit()
+print(f"Inserted record. ID: {cursor.lastrowid}")
+
+# Insert multiple records
+records = [
+    ("Bob Cruz", "BSIT", 1, "bob@hccci.edu.ph"),
+    ("Carol Reyes", "BSIT", 2, "carol@hccci.edu.ph"),
+    ("David Lim", "ACT", 3, "david@hccci.edu.ph"),
+]
+cursor.executemany(sql, records)
+conn.commit()
+print(f"Inserted {cursor.rowcount} records.")
+
+conn.close()</pre>
+                </div>
+                <div class="warning-box">
+                    <strong>Security:</strong> Always use parameterized queries (<code>%s</code> placeholders) instead of string concatenation. This prevents SQL injection attacks.
+                </div>
+
+                <h4>Read (SELECT)</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>conn = mysql.connector.connect(
+    host="localhost", user="root",
+    password="your_password", database="school_db"
+)
+cursor = conn.cursor()
+
+# Fetch all records
+cursor.execute("SELECT * FROM students")
+all_students = cursor.fetchall()
+for row in all_students:
+    print(f"ID: {row[0]}, Name: {row[1]}, Course: {row[2]}")
+
+# Fetch with condition
+cursor.execute("SELECT * FROM students WHERE year_level = %s", (2,))
+second_year = cursor.fetchall()
+print(f"\nSecond year students: {len(second_year)}")
+
+# Fetch one record
+cursor.execute("SELECT * FROM students WHERE id = %s", (1,))
+student = cursor.fetchone()
+if student:
+    print(f"Found: {student[1]}")
+
+conn.close()</pre>
+                </div>
+
+                <h4>Update (UPDATE)</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>conn = mysql.connector.connect(
+    host="localhost", user="root",
+    password="your_password", database="school_db"
+)
+cursor = conn.cursor()
+
+# Update a record
+sql = "UPDATE students SET year_level = %s WHERE id = %s"
+cursor.execute(sql, (3, 1))
+conn.commit()
+
+print(f"Updated {cursor.rowcount} record(s).")
+
+conn.close()</pre>
+                </div>
+
+                <h4>Delete (DELETE)</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>conn = mysql.connector.connect(
+    host="localhost", user="root",
+    password="your_password", database="school_db"
+)
+cursor = conn.cursor()
+
+# Delete a record
+sql = "DELETE FROM students WHERE id = %s"
+cursor.execute(sql, (4,))
+conn.commit()
+
+print(f"Deleted {cursor.rowcount} record(s).")
+
+conn.close()</pre>
+                </div>
+
+                <h4>CRUD Summary</h4>
+                <table class="syntax-table">
+                    <tr><th>Operation</th><th>SQL</th><th>Cursor Method</th></tr>
+                    <tr><td>Create</td><td><code>INSERT INTO ... VALUES ...</code></td><td>execute() + commit()</td></tr>
+                    <tr><td>Read</td><td><code>SELECT ... FROM ... WHERE ...</code></td><td>execute() + fetchall()/fetchone()</td></tr>
+                    <tr><td>Update</td><td><code>UPDATE ... SET ... WHERE ...</code></td><td>execute() + commit()</td></tr>
+                    <tr><td>Delete</td><td><code>DELETE FROM ... WHERE ...</code></td><td>execute() + commit()</td></tr>
+                </table>
+            </div>
+
+            <!-- 4. Error Handling with Database -->
+            <div class="section-card">
+                <h3>4. Database Error Handling</h3>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import mysql.connector
+from mysql.connector import Error
+
+def get_connection():
+    try:
+        conn = mysql.connector.connect(
+            host="localhost",
+            user="root",
+            password="your_password",
+            database="school_db"
+        )
+        if conn.is_connected():
+            return conn
+    except Error as e:
+        print(f"Database connection failed: {e}")
+        return None
+
+def add_student(name, course, year_level, email):
+    conn = get_connection()
+    if not conn:
+        return False
+
+    try:
+        cursor = conn.cursor()
+        sql = "INSERT INTO students (name, course, year_level, email) VALUES (%s, %s, %s, %s)"
+        cursor.execute(sql, (name, course, year_level, email))
+        conn.commit()
+        return True
+    except Error as e:
+        print(f"Insert failed: {e}")
+        conn.rollback()  # Undo changes on error
+        return False
+    finally:
+        conn.close()  # Always close connection</pre>
+                </div>
+            </div>
+
+            <!-- 5. Practical Application -->
+            <div class="section-card">
+                <h3>5. Practical Application: Student List with Database</h3>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import tkinter as tk
+from tkinter import messagebox
+import mysql.connector
+from mysql.connector import Error
+
+class StudentApp:
+    def __init__(self):
+        self.root = tk.Tk()
+        self.root.title("Student Manager")
+        self.root.geometry("500x400")
+        self.setup_ui()
+        self.load_students()
+
+    def get_connection(self):
+        try:
+            return mysql.connector.connect(
+                host="localhost", user="root",
+                password="your_password", database="school_db"
+            )
+        except Error as e:
+            messagebox.showerror("Database Error", str(e))
+            return None
+
+    def setup_ui(self):
+        # Input frame
+        input_frame = tk.Frame(self.root, padx=10, pady=10)
+        input_frame.pack(fill="x")
+
+        tk.Label(input_frame, text="Name:").grid(row=0, column=0, sticky="e")
+        self.name_entry = tk.Entry(input_frame, width=30)
+        self.name_entry.grid(row=0, column=1, padx=5, pady=3)
+
+        tk.Label(input_frame, text="Course:").grid(row=1, column=0, sticky="e")
+        self.course_entry = tk.Entry(input_frame, width=30)
+        self.course_entry.grid(row=1, column=1, padx=5, pady=3)
+
+        # Buttons
+        btn_frame = tk.Frame(self.root)
+        btn_frame.pack(fill="x", padx=10)
+
+        tk.Button(btn_frame, text="Add", command=self.add_student, width=10).pack(side="left", padx=3)
+        tk.Button(btn_frame, text="Delete", command=self.delete_student, width=10).pack(side="left", padx=3)
+        tk.Button(btn_frame, text="Refresh", command=self.load_students, width=10).pack(side="left", padx=3)
+
+        # Listbox
+        list_frame = tk.Frame(self.root, padx=10, pady=10)
+        list_frame.pack(fill="both", expand=True)
+
+        self.listbox = tk.Listbox(list_frame, font=("Courier", 10))
+        self.listbox.pack(fill="both", expand=True)
+
+    def load_students(self):
+        self.listbox.delete(0, tk.END)
+        conn = self.get_connection()
+        if conn:
+            cursor = conn.cursor()
+            cursor.execute("SELECT id, name, course FROM students")
+            for row in cursor.fetchall():
+                self.listbox.insert(tk.END, f"{row[0]:4d} | {row[1]:20s} | {row[2]}")
+            conn.close()
+
+    def add_student(self):
+        name = self.name_entry.get().strip()
+        course = self.course_entry.get().strip()
+        if not name or not course:
+            messagebox.showwarning("Input Error", "Please fill all fields.")
+            return
+
+        conn = self.get_connection()
+        if conn:
+            try:
+                cursor = conn.cursor()
+                sql = "INSERT INTO students (name, course, year_level, email) VALUES (%s, %s, %s, %s)"
+                cursor.execute(sql, (name, course, 2, ""))
+                conn.commit()
+                self.name_entry.delete(0, tk.END)
+                self.course_entry.delete(0, tk.END)
+                self.load_students()
+            except Error as e:
+                messagebox.showerror("Error", str(e))
+            finally:
+                conn.close()
+
+    def delete_student(self):
+        selected = self.listbox.curselection()
+        if not selected:
+            messagebox.showwarning("Selection", "Select a student to delete.")
+            return
+
+        item_text = self.listbox.get(selected[0])
+        student_id = int(item_text.split("|")[0].strip())
+
+        if messagebox.askyesno("Confirm", "Delete this student?"):
+            conn = self.get_connection()
+            if conn:
+                cursor = conn.cursor()
+                cursor.execute("DELETE FROM students WHERE id = %s", (student_id,))
+                conn.commit()
+                conn.close()
+                self.load_students()
+
+    def run(self):
+        self.root.mainloop()
+
+if __name__ == "__main__":
+    app = StudentApp()
+    app.run()</pre>
+                </div>
+            </div>
+
+            <!-- Lesson Navigation -->
+            <nav class="lesson-nav">
+                <a href="pf1-week12-13.html">← Previous: Tkinter GUI Basics</a>
+                <a href="pf1-week16-17.html">Next: Full-Stack Application →</a>
+            </nav>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">◈</span>
+                        <span>CC3 Learning Platform</span>
+                    </div>
+                    <p>An interactive learning platform for Computer Programming courses, designed to support BSIT and ACT students in developing strong programming foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Courses</h4>
+                        <ul>
+                            <li><a href="oop-syllabus.html">Object-Oriented Programming (Java)</a></li>
+                            <li><a href="programming2-syllabus.html">Programming 2 (Java)</a></li>
+                            <li><a href="programming1-syllabus.html">Programming 1 (Python)</a></li>
+                            <li><a href="pf1-oop-syllabus.html">PF 1: OOP (Python)</a></li>
+                            <li><a href="ipt1-syllabus.html">IPT 1: Integrative Programming</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Lecture Notes</a></li>
+                            <li><a href="#">Coding Standards</a></li>
+                            <li><a href="#">Reference Books</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contact Instructor</h4>
+                        <ul>
+                            <li><strong>Jastine M. Gatdula</strong></li>
+                            <li>College Instructor</li>
+                            <li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="main.js"></script>
+    <script src="lessons.js"></script>
+    <script src="js/code-runner.js"></script>
+    <script src="js/pdf-fonts.js"></script>
+    <script src="js/pdf-download.js"></script>
+</body>
+</html>

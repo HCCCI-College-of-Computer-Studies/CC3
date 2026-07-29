@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 12-13: Tkinter GUI Basics - PF 1</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lessons.css">
+    <link rel="stylesheet" href="css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>CC3 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="pf1-oop-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 6 | Week 12-13</span>
+                    <h2>Tkinter GUI Basics</h2>
+                    <p>Build graphical user interfaces using Python's standard Tkinter toolkit. Learn widgets, event handling, and layout managers to create interactive desktop applications.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="pf1-week10-11.html">← Previous: OOP Concepts (Part 2)</a></div>
+                <div class="nav-group"><a href="pf1-week14-15.html">Next: Tkinter Advanced and MySQL →</a></div>
+            </div>
+
+            <!-- Overview -->
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p><strong>Tkinter</strong> (Tk interface) is Python's built-in standard library for creating graphical user interfaces. It provides a fast and easy way to create GUI applications without installing additional packages. This lesson covers the fundamentals: creating windows, adding widgets, handling events, and managing layout.</p>
+                <div class="info-box">
+                    <strong>Why This Matters:</strong> GUIs make software accessible to non-technical users. Tkinter is bundled with Python, making it the simplest way to create desktop applications. Understanding event-driven programming is also fundamental for web and mobile development.
+                </div>
+            </div>
+
+            <!-- Learning Outcomes -->
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <p>At the end of this lesson, you should be able to:</p>
+                <ul class="outcomes-list">
+                    <li>Construct GUIs using the Tkinter framework.</li>
+                    <li>Map UI widgets to event-driven execution loops.</li>
+                    <li>Embed fundamental layout controls and input fields.</li>
+                </ul>
+            </div>
+
+            <!-- 1. Introduction to Tkinter -->
+            <div class="section-card">
+                <h3>1. Introduction to Tkinter</h3>
+                <p>Tkinter follows an <strong>event-driven</strong> programming model. Instead of running top-to-bottom, the program waits for user interactions (clicks, key presses) and responds to them through callback functions.</p>
+
+                <h4>Basic Window Structure</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import tkinter as tk
+
+# Create the main (root) window
+root = tk.Tk()
+root.title("My First App")
+root.geometry("400x300")        # Width x Height in pixels
+root.resizable(True, True)      # Allow resizing (width, height)
+
+# Start the event loop (keeps the window open)
+root.mainloop()</pre>
+                </div>
+                <div class="info-box">
+                    <strong>Key Concept:</strong> <code>mainloop()</code> starts the Tkinter event loop. It listens for events (clicks, keypresses, window changes) and dispatches them to the appropriate handlers. Your code after mainloop() will not execute until the window is closed.
+                </div>
+
+                <h4>Window Configuration Options</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>root = tk.Tk()
+root.title("Configured Window")
+root.geometry("500x400+100+50")  # Width x Height + X offset + Y offset
+root.minsize(300, 200)           # Minimum window size
+root.maxsize(800, 600)           # Maximum window size
+root.configure(bg="#f0f0f0")     # Background color
+root.iconbitmap("icon.ico")      # Window icon (optional)</pre>
+                </div>
+            </div>
+
+            <!-- 2. Core Widgets -->
+            <div class="section-card">
+                <h3>2. Core Widgets</h3>
+                <p>Widgets are the building blocks of a GUI. Each widget is a Python object that represents a visual element on screen.</p>
+
+                <h4>Widget Reference Table</h4>
+                <table class="syntax-table">
+                    <tr><th>Widget</th><th>Purpose</th><th>Constructor</th></tr>
+                    <tr><td>Label</td><td>Display text or images</td><td><code>tk.Label(parent, text="...")</code></td></tr>
+                    <tr><td>Button</td><td>Clickable action trigger</td><td><code>tk.Button(parent, text="...", command=func)</code></td></tr>
+                    <tr><td>Entry</td><td>Single-line text input</td><td><code>tk.Entry(parent)</code></td></tr>
+                    <tr><td>Frame</td><td>Container for grouping widgets</td><td><code>tk.Frame(parent)</code></td></tr>
+                    <tr><td>Checkbutton</td><td>Toggle on/off option</td><td><code>tk.Checkbutton(parent, text="...")</code></td></tr>
+                    <tr><td>Canvas</td><td>Drawing area for shapes/images</td><td><code>tk.Canvas(parent, width=w, height=h)</code></td></tr>
+                </table>
+
+                <h4>Label Widget</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import tkinter as tk
+
+root = tk.Tk()
+root.title("Label Demo")
+
+# Simple text label
+title_label = tk.Label(
+    root,
+    text="Welcome to HCCCI",
+    font=("Arial", 18, "bold"),
+    fg="#1a365d",           # Text color (foreground)
+    bg="#e8f0fe",           # Background color
+    padx=20, pady=10        # Internal padding
+)
+title_label.pack(pady=20)
+
+# Label with wrapping
+info_label = tk.Label(
+    root,
+    text="This is a multi-line label that wraps automatically when the text is too long.",
+    wraplength=300,
+    justify="left"
+)
+info_label.pack()
+
+root.mainloop()</pre>
+                </div>
+
+                <h4>Button Widget</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import tkinter as tk
+
+def on_click():
+    result_label.config(text="Button was clicked!")
+
+def on_reset():
+    result_label.config(text="")
+
+root = tk.Tk()
+root.title("Button Demo")
+
+# Button with command callback
+click_btn = tk.Button(
+    root,
+    text="Click Me",
+    command=on_click,       # Function to call on click
+    font=("Arial", 12),
+    bg="#2c5282",
+    fg="white",
+    width=15,
+    cursor="hand2"
+)
+click_btn.pack(pady=10)
+
+reset_btn = tk.Button(root, text="Reset", command=on_reset)
+reset_btn.pack(pady=5)
+
+result_label = tk.Label(root, text="", font=("Arial", 14))
+result_label.pack(pady=20)
+
+root.mainloop()</pre>
+                </div>
+
+                <h4>Entry Widget (Text Input)</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import tkinter as tk
+
+def greet():
+    name = name_entry.get()  # Get text from Entry
+    if name:
+        greeting_label.config(text=f"Hello, {name}!")
+    else:
+        greeting_label.config(text="Please enter your name.")
+
+root = tk.Tk()
+root.title("Entry Demo")
+
+tk.Label(root, text="Enter your name:").pack(pady=5)
+
+name_entry = tk.Entry(root, width=30, font=("Arial", 12))
+name_entry.pack(pady=5)
+name_entry.focus()  # Auto-focus on this field
+
+tk.Button(root, text="Greet", command=greet).pack(pady=10)
+
+greeting_label = tk.Label(root, text="", font=("Arial", 14, "bold"))
+greeting_label.pack(pady=10)
+
+root.mainloop()</pre>
+                </div>
+
+                <h4>Checkbutton Widget</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import tkinter as tk
+
+root = tk.Tk()
+root.title("Checkbutton Demo")
+
+# Variables to track checkbox state
+bold_var = tk.BooleanVar()
+italic_var = tk.BooleanVar()
+
+def update_text():
+    style = ""
+    if bold_var.get():
+        style += "bold "
+    if italic_var.get():
+        style += "italic"
+    sample_label.config(font=("Arial", 14, style.strip() or "normal"))
+
+tk.Checkbutton(root, text="Bold", variable=bold_var, command=update_text).pack()
+tk.Checkbutton(root, text="Italic", variable=italic_var, command=update_text).pack()
+
+sample_label = tk.Label(root, text="Sample Text", font=("Arial", 14))
+sample_label.pack(pady=20)
+
+root.mainloop()</pre>
+                </div>
+
+                <h4>Frame Widget (Container)</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import tkinter as tk
+
+root = tk.Tk()
+root.title("Frame Demo")
+
+# Create frames to organize layout
+header_frame = tk.Frame(root, bg="#1a365d", height=60)
+header_frame.pack(fill="x")
+
+content_frame = tk.Frame(root, padx=20, pady=20)
+content_frame.pack(fill="both", expand=True)
+
+footer_frame = tk.Frame(root, bg="#e2e8f0", height=40)
+footer_frame.pack(fill="x", side="bottom")
+
+# Add widgets to frames
+tk.Label(header_frame, text="My App", fg="white", bg="#1a365d",
+         font=("Arial", 16, "bold")).pack(pady=15)
+tk.Label(content_frame, text="Main content area").pack()
+tk.Label(footer_frame, text="Status: Ready", bg="#e2e8f0").pack(pady=10)
+
+root.mainloop()</pre>
+                </div>
+            </div>
+
+            <!-- 3. Layout Managers -->
+            <div class="section-card">
+                <h3>3. Layout Managers</h3>
+                <p>Layout managers control how widgets are positioned within their parent container. Tkinter provides three layout managers: <code>pack()</code>, <code>grid()</code>, and <code>place()</code>.</p>
+
+                <h4>Comparison Table</h4>
+                <table class="syntax-table">
+                    <tr><th>Manager</th><th>Best For</th><th>Approach</th></tr>
+                    <tr><td><code>pack()</code></td><td>Simple stacking (top/bottom/left/right)</td><td>Packs widgets in order</td></tr>
+                    <tr><td><code>grid()</code></td><td>Form layouts, tables, structured grids</td><td>Row/column positioning</td></tr>
+                    <tr><td><code>place()</code></td><td>Precise pixel positioning</td><td>Absolute x, y coordinates</td></tr>
+                </table>
+                <div class="warning-box">
+                    <strong>Important:</strong> Do not mix pack() and grid() in the same parent container. This will cause layout errors. Choose one manager per frame.
+                </div>
+
+                <h4>pack() Layout</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import tkinter as tk
+
+root = tk.Tk()
+
+# side options: "top" (default), "bottom", "left", "right"
+tk.Button(root, text="Top").pack(side="top", fill="x")
+tk.Button(root, text="Bottom").pack(side="bottom", fill="x")
+tk.Button(root, text="Left").pack(side="left", fill="y")
+tk.Button(root, text="Right").pack(side="right", fill="y")
+
+# fill="x" expands horizontally, "y" vertically, "both" both
+# expand=True allocates extra space to this widget
+
+root.mainloop()</pre>
+                </div>
+
+                <h4>grid() Layout</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import tkinter as tk
+
+root = tk.Tk()
+root.title("Login Form")
+
+# Row 0
+tk.Label(root, text="Username:").grid(row=0, column=0, padx=10, pady=5, sticky="e")
+tk.Entry(root, width=25).grid(row=0, column=1, padx=10, pady=5)
+
+# Row 1
+tk.Label(root, text="Password:").grid(row=1, column=0, padx=10, pady=5, sticky="e")
+tk.Entry(root, width=25, show="*").grid(row=1, column=1, padx=10, pady=5)
+
+# Row 2 - span two columns
+tk.Button(root, text="Login", width=20).grid(row=2, column=0, columnspan=2, pady=15)
+
+# sticky options: "n", "s", "e", "w" (or combinations like "ew")
+
+root.mainloop()</pre>
+                </div>
+
+                <h4>place() Layout</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import tkinter as tk
+
+root = tk.Tk()
+root.geometry("300x200")
+
+# Absolute positioning
+tk.Label(root, text="X=50, Y=30").place(x=50, y=30)
+tk.Button(root, text="Centered").place(relx=0.5, rely=0.5, anchor="center")
+
+# relx/rely use relative positioning (0.0 to 1.0)
+
+root.mainloop()</pre>
+                </div>
+            </div>
+
+            <!-- 4. Event Handling -->
+            <div class="section-card">
+                <h3>4. Event Handling</h3>
+                <p>Event handling connects user interactions to Python functions. The <code>command</code> parameter handles button clicks, while <code>bind()</code> handles keyboard and mouse events.</p>
+
+                <h4>The command Parameter</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre># For buttons, use the command parameter
+def say_hello():
+    print("Hello!")
+
+btn = tk.Button(root, text="Click", command=say_hello)
+
+# To pass arguments, use lambda
+def greet(name):
+    print(f"Hello, {name}!")
+
+btn = tk.Button(root, text="Greet", command=lambda: greet("Alice"))</pre>
+                </div>
+
+                <h4>The bind() Method</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import tkinter as tk
+
+root = tk.Tk()
+root.title("Event Binding")
+
+def on_key_press(event):
+    label.config(text=f"Key pressed: {event.char}")
+
+def on_mouse_click(event):
+    label.config(text=f"Clicked at ({event.x}, {event.y})")
+
+def on_enter_key(event):
+    label.config(text=f"Enter pressed! Entry value: {entry.get()}")
+
+label = tk.Label(root, text="Interact with this window", font=("Arial", 12))
+label.pack(pady=20)
+
+entry = tk.Entry(root)
+entry.pack(pady=10)
+
+# Bind events
+root.bind("&lt;Key&gt;", on_key_press)           # Any key press
+root.bind("&lt;Button-1&gt;", on_mouse_click)    # Left mouse click
+entry.bind("&lt;Return&gt;", on_enter_key)       # Enter key in entry
+
+root.mainloop()</pre>
+                </div>
+
+                <h4>Common Event Types</h4>
+                <table class="syntax-table">
+                    <tr><th>Event</th><th>Description</th></tr>
+                    <tr><td><code>&lt;Button-1&gt;</code></td><td>Left mouse click</td></tr>
+                    <tr><td><code>&lt;Button-3&gt;</code></td><td>Right mouse click</td></tr>
+                    <tr><td><code>&lt;Double-Button-1&gt;</code></td><td>Double left click</td></tr>
+                    <tr><td><code>&lt;Key&gt;</code></td><td>Any key press</td></tr>
+                    <tr><td><code>&lt;Return&gt;</code></td><td>Enter key</td></tr>
+                    <tr><td><code>&lt;Escape&gt;</code></td><td>Escape key</td></tr>
+                    <tr><td><code>&lt;FocusIn&gt;</code></td><td>Widget gains focus</td></tr>
+                    <tr><td><code>&lt;FocusOut&gt;</code></td><td>Widget loses focus</td></tr>
+                </table>
+            </div>
+
+            <!-- 5. Tkinter Variables -->
+            <div class="section-card">
+                <h3>5. Tkinter Variables</h3>
+                <p>Tkinter provides special variable classes that automatically update connected widgets when their value changes.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import tkinter as tk
+
+root = tk.Tk()
+
+# StringVar - for text
+name_var = tk.StringVar(value="Default")
+
+# IntVar - for integers
+count_var = tk.IntVar(value=0)
+
+# BooleanVar - for checkboxes
+active_var = tk.BooleanVar(value=False)
+
+# DoubleVar - for floats
+price_var = tk.DoubleVar(value=9.99)
+
+# Connect variable to widget
+entry = tk.Entry(root, textvariable=name_var)
+entry.pack()
+
+# Get and set values
+print(name_var.get())       # "Default"
+name_var.set("New Value")   # Updates the Entry widget automatically
+
+# Trace changes (callback when variable changes)
+def on_change(*args):
+    print(f"Name changed to: {name_var.get()}")
+
+name_var.trace_add("write", on_change)
+
+root.mainloop()</pre>
+                </div>
+            </div>
+
+            <!-- 6. Practical Application -->
+            <div class="section-card">
+                <h3>6. Practical Application: Simple Calculator</h3>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>import tkinter as tk
+
+class Calculator:
+    def __init__(self):
+        self.root = tk.Tk()
+        self.root.title("Simple Calculator")
+        self.root.geometry("300x400")
+        self.root.resizable(False, False)
+
+        # Display
+        self.display_var = tk.StringVar(value="0")
+        display = tk.Entry(
+            self.root, textvariable=self.display_var,
+            font=("Arial", 20), justify="right",
+            state="readonly", readonlybackground="white"
+        )
+        display.grid(row=0, column=0, columnspan=4, sticky="ew", padx=5, pady=5)
+
+        # Button layout
+        buttons = [
+            ("7", 1, 0), ("8", 1, 1), ("9", 1, 2), ("/", 1, 3),
+            ("4", 2, 0), ("5", 2, 1), ("6", 2, 2), ("*", 2, 3),
+            ("1", 3, 0), ("2", 3, 1), ("3", 3, 2), ("-", 3, 3),
+            ("0", 4, 0), (".", 4, 1), ("=", 4, 2), ("+", 4, 3),
+            ("C", 5, 0),
+        ]
+
+        for (text, row, col) in buttons:
+            btn = tk.Button(
+                self.root, text=text, font=("Arial", 14),
+                width=5, height=2,
+                command=lambda t=text: self.on_button(t)
+            )
+            if text == "C":
+                btn.grid(row=row, column=col, columnspan=4, sticky="ew", padx=2, pady=2)
+            else:
+                btn.grid(row=row, column=col, padx=2, pady=2)
+
+        self.current = ""
+
+    def on_button(self, char):
+        if char == "C":
+            self.current = ""
+            self.display_var.set("0")
+        elif char == "=":
+            try:
+                result = eval(self.current)
+                self.display_var.set(str(result))
+                self.current = str(result)
+            except Exception:
+                self.display_var.set("Error")
+                self.current = ""
+        else:
+            self.current += char
+            self.display_var.set(self.current)
+
+    def run(self):
+        self.root.mainloop()
+
+
+if __name__ == "__main__":
+    calc = Calculator()
+    calc.run()</pre>
+                </div>
+                <div class="info-box">
+                    <strong>Note:</strong> This example combines OOP (the Calculator class), event handling (button commands), grid layout, and Tkinter variables into a complete, functional application.
+                </div>
+            </div>
+
+            <!-- Lesson Navigation -->
+            <nav class="lesson-nav">
+                <a href="pf1-week10-11.html">← Previous: OOP Concepts (Part 2)</a>
+                <a href="pf1-week14-15.html">Next: Tkinter Advanced and MySQL →</a>
+            </nav>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">◈</span>
+                        <span>CC3 Learning Platform</span>
+                    </div>
+                    <p>An interactive learning platform for Computer Programming courses, designed to support BSIT and ACT students in developing strong programming foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Courses</h4>
+                        <ul>
+                            <li><a href="oop-syllabus.html">Object-Oriented Programming (Java)</a></li>
+                            <li><a href="programming2-syllabus.html">Programming 2 (Java)</a></li>
+                            <li><a href="programming1-syllabus.html">Programming 1 (Python)</a></li>
+                            <li><a href="pf1-oop-syllabus.html">PF 1: OOP (Python)</a></li>
+                            <li><a href="ipt1-syllabus.html">IPT 1: Integrative Programming</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Lecture Notes</a></li>
+                            <li><a href="#">Coding Standards</a></li>
+                            <li><a href="#">Reference Books</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contact Instructor</h4>
+                        <ul>
+                            <li><strong>Jastine M. Gatdula</strong></li>
+                            <li>College Instructor</li>
+                            <li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="main.js"></script>
+    <script src="lessons.js"></script>
+    <script src="js/code-runner.js"></script>
+    <script src="js/pdf-fonts.js"></script>
+    <script src="js/pdf-download.js"></script>
+</body>
+</html>

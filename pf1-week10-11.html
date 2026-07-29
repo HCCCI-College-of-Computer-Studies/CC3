@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 10-11: OOP Concepts (Part 2) and Exception Handling - PF 1</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lessons.css">
+    <link rel="stylesheet" href="css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>CC3 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="pf1-oop-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 5 | Week 10-11</span>
+                    <h2>OOP Concepts (Part 2) and Exception Handling</h2>
+                    <p>Master inheritance hierarchies, polymorphism through method overriding, and build resilient applications with structured exception handling.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="pf1-week8.html">← Previous: OOP Concepts (Part 1)</a></div>
+                <div class="nav-group"><a href="pf1-week12-13.html">Next: Tkinter GUI Basics →</a></div>
+            </div>
+
+            <!-- Overview -->
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Building on Part 1's foundation of classes and encapsulation, this lesson introduces two more OOP pillars: <strong>inheritance</strong> (creating class hierarchies for code reuse) and <strong>polymorphism</strong> (allowing objects of different classes to respond to the same method call in their own way). We also cover <strong>exception handling</strong>, which lets your programs recover gracefully from runtime errors instead of crashing.</p>
+                <div class="info-box">
+                    <strong>Why This Matters:</strong> Inheritance and polymorphism reduce code duplication and make programs scalable. Exception handling prevents crashes and provides a better user experience. Together, these concepts are essential for building professional-quality software.
+                </div>
+            </div>
+
+            <!-- Learning Outcomes -->
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <p>At the end of this lesson, you should be able to:</p>
+                <ul class="outcomes-list">
+                    <li>Apply single and multiple inheritance hierarchies.</li>
+                    <li>Implement polymorphism via method overriding.</li>
+                    <li>Construct try-except-finally blocks for graceful error handling.</li>
+                </ul>
+            </div>
+
+            <!-- 1. Inheritance -->
+            <div class="section-card">
+                <h3>1. Inheritance</h3>
+                <p><strong>Inheritance</strong> allows a new class (child/subclass) to acquire attributes and methods from an existing class (parent/superclass). This promotes code reuse and establishes an "is-a" relationship between classes.</p>
+
+                <h4>Syntax</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>class ParentClass:
+    # Parent attributes and methods
+    pass
+
+class ChildClass(ParentClass):
+    # Inherits everything from ParentClass
+    # Can add new or override existing methods
+    pass</pre>
+                </div>
+
+                <h4>Example: Animal Hierarchy</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>class Animal:
+    def __init__(self, name, species):
+        self.name = name
+        self.species = species
+
+    def speak(self):
+        return f"{self.name} makes a sound."
+
+    def info(self):
+        return f"{self.name} is a {self.species}."
+
+
+class Dog(Animal):
+    def __init__(self, name, breed):
+        super().__init__(name, "Dog")  # Call parent constructor
+        self.breed = breed
+
+    def speak(self):  # Override parent method
+        return f"{self.name} barks!"
+
+    def fetch(self):  # New method unique to Dog
+        return f"{self.name} fetches the ball."
+
+
+class Cat(Animal):
+    def __init__(self, name, color):
+        super().__init__(name, "Cat")
+        self.color = color
+
+    def speak(self):  # Override parent method
+        return f"{self.name} meows!"
+
+
+# Usage
+dog = Dog("Buddy", "Golden Retriever")
+cat = Cat("Whiskers", "Orange")
+
+print(dog.info())    # Inherited from Animal
+print(dog.speak())   # Overridden in Dog
+print(dog.fetch())   # Unique to Dog
+print(cat.speak())   # Overridden in Cat</pre>
+                </div>
+                <div class="info-box">
+                    <strong>Output:</strong><br>
+                    <code>Buddy is a Dog.</code><br>
+                    <code>Buddy barks!</code><br>
+                    <code>Buddy fetches the ball.</code><br>
+                    <code>Whiskers meows!</code>
+                </div>
+
+                <h4>The super() Function</h4>
+                <p><code>super()</code> returns a proxy object that delegates method calls to the parent class. It is most commonly used inside <code>__init__</code> to call the parent constructor, ensuring parent attributes are properly initialized.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>class Employee:
+    def __init__(self, name, emp_id):
+        self.name = name
+        self.emp_id = emp_id
+
+class Manager(Employee):
+    def __init__(self, name, emp_id, department):
+        super().__init__(name, emp_id)  # Initialize parent attrs
+        self.department = department    # Add new attribute
+        self.team = []
+
+    def add_to_team(self, employee):
+        self.team.append(employee)
+        return f"{employee.name} added to {self.department}."</pre>
+                </div>
+
+                <h4>Checking Inheritance Relationships</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre># isinstance() checks if an object is an instance of a class
+print(isinstance(dog, Dog))     # True
+print(isinstance(dog, Animal))  # True (Dog inherits Animal)
+print(isinstance(dog, Cat))     # False
+
+# issubclass() checks class relationships
+print(issubclass(Dog, Animal))  # True
+print(issubclass(Cat, Dog))     # False</pre>
+                </div>
+            </div>
+
+            <!-- 2. Multiple Inheritance -->
+            <div class="section-card">
+                <h3>2. Multiple Inheritance</h3>
+                <p>Python supports <strong>multiple inheritance</strong>, where a class inherits from more than one parent class. This allows combining behaviors from different sources.</p>
+
+                <h4>Example: Abilities System</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>class Flyer:
+    def fly(self):
+        return f"{self.name} is flying!"
+
+class Swimmer:
+    def swim(self):
+        return f"{self.name} is swimming!"
+
+class Duck(Animal, Flyer, Swimmer):
+    def __init__(self, name):
+        super().__init__(name, "Duck")
+
+    def speak(self):
+        return f"{self.name} quacks!"
+
+donald = Duck("Donald")
+print(donald.speak())  # Donald quacks!
+print(donald.fly())    # Donald is flying!
+print(donald.swim())   # Donald is swimming!</pre>
+                </div>
+
+                <h4>Method Resolution Order (MRO)</h4>
+                <p>When multiple parent classes have the same method, Python uses the <strong>MRO</strong> to determine which one to call. Python follows C3 linearization, searching left to right.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre># View the MRO of a class
+print(Duck.__mro__)
+# (Duck, Animal, Flyer, Swimmer, object)</pre>
+                </div>
+                <div class="warning-box">
+                    <strong>Caution:</strong> Multiple inheritance can make code harder to understand. Use it sparingly and prefer composition (objects as attributes) over complex inheritance trees when possible.
+                </div>
+            </div>
+
+            <!-- 3. Polymorphism -->
+            <div class="section-card">
+                <h3>3. Polymorphism</h3>
+                <p><strong>Polymorphism</strong> means "many forms." It allows objects of different classes to be treated uniformly through a shared interface. The same method call produces different behavior depending on the object's actual class.</p>
+
+                <h4>Method Overriding</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>class Shape:
+    def __init__(self, name):
+        self.name = name
+
+    def area(self):
+        raise NotImplementedError("Subclasses must implement area()")
+
+    def describe(self):
+        return f"{self.name}: area = {self.area():.2f}"
+
+
+class Circle(Shape):
+    def __init__(self, radius):
+        super().__init__("Circle")
+        self.radius = radius
+
+    def area(self):
+        return 3.14159 * self.radius ** 2
+
+
+class Rectangle(Shape):
+    def __init__(self, width, height):
+        super().__init__("Rectangle")
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+
+class Triangle(Shape):
+    def __init__(self, base, height):
+        super().__init__("Triangle")
+        self.base = base
+        self.height = height
+
+    def area(self):
+        return 0.5 * self.base * self.height</pre>
+                </div>
+
+                <h4>Polymorphism in Action</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre># List of different shapes
+shapes = [Circle(5), Rectangle(4, 6), Triangle(3, 8)]
+
+# Same method call, different behavior
+for shape in shapes:
+    print(shape.describe())
+
+total = sum(shape.area() for shape in shapes)
+print(f"Total area: {total:.2f}")</pre>
+                </div>
+                <div class="info-box">
+                    <strong>Output:</strong><br>
+                    <code>Circle: area = 78.54</code><br>
+                    <code>Rectangle: area = 24.00</code><br>
+                    <code>Triangle: area = 12.00</code><br>
+                    <code>Total area: 114.54</code>
+                </div>
+
+                <h4>Duck Typing</h4>
+                <p>Python uses <strong>duck typing</strong>: "If it walks like a duck and quacks like a duck, it is a duck." Objects do not need to share a parent class -- they just need to have the required method.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>class Printer:
+    def output(self):
+        return "Printing document..."
+
+class Speaker:
+    def output(self):
+        return "Playing audio..."
+
+def activate(device):
+    print(device.output())
+
+activate(Printer())  # Printing document...
+activate(Speaker())  # Playing audio...</pre>
+                </div>
+            </div>
+
+            <!-- 4. Exception Handling -->
+            <div class="section-card">
+                <h3>4. Exception Handling</h3>
+                <p><strong>Exceptions</strong> are runtime errors that interrupt normal program flow. Python allows you to catch exceptions and respond gracefully using <code>try-except</code> blocks.</p>
+
+                <h4>Common Built-in Exceptions</h4>
+                <table class="syntax-table">
+                    <tr><th>Exception</th><th>Cause</th></tr>
+                    <tr><td><code>ValueError</code></td><td>Invalid value (e.g., int("abc"))</td></tr>
+                    <tr><td><code>TypeError</code></td><td>Incompatible types (e.g., "2" + 2)</td></tr>
+                    <tr><td><code>ZeroDivisionError</code></td><td>Division by zero</td></tr>
+                    <tr><td><code>IndexError</code></td><td>List index out of range</td></tr>
+                    <tr><td><code>KeyError</code></td><td>Dictionary key not found</td></tr>
+                    <tr><td><code>FileNotFoundError</code></td><td>File does not exist</td></tr>
+                    <tr><td><code>AttributeError</code></td><td>Non-existent attribute</td></tr>
+                </table>
+
+                <h4>Basic try-except</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>try:
+    number = int(input("Enter a number: "))
+    result = 100 / number
+    print(f"Result: {result}")
+except ValueError:
+    print("Error: Please enter a valid integer.")
+except ZeroDivisionError:
+    print("Error: Cannot divide by zero.")</pre>
+                </div>
+
+                <h4>The else and finally Clauses</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>try:
+    file = open("data.txt", "r")
+    content = file.read()
+except FileNotFoundError:
+    print("Error: File not found.")
+else:
+    # Runs ONLY if no exception occurred
+    print(f"Read {len(content)} characters.")
+finally:
+    # Runs ALWAYS (cleanup code)
+    print("Operation complete.")</pre>
+                </div>
+                <div class="info-box">
+                    <strong>Structure:</strong><br>
+                    <code>try:</code> -- Code that might raise an exception<br>
+                    <code>except:</code> -- Handle the exception<br>
+                    <code>else:</code> -- Runs if NO exception occurred<br>
+                    <code>finally:</code> -- Runs ALWAYS (cleanup)
+                </div>
+
+                <h4>Raising Exceptions</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>def set_age(age):
+    if not isinstance(age, int):
+        raise TypeError("Age must be an integer.")
+    if age < 0 or age > 150:
+        raise ValueError("Age must be between 0 and 150.")
+    return age
+
+try:
+    user_age = set_age(-5)
+except ValueError as e:
+    print(f"Invalid: {e}")
+# Output: Invalid: Age must be between 0 and 150.</pre>
+                </div>
+
+                <h4>Custom Exceptions</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>class InsufficientFundsError(Exception):
+    def __init__(self, balance, amount):
+        self.balance = balance
+        self.amount = amount
+        super().__init__(
+            f"Cannot withdraw {amount}. Balance: {balance}"
+        )
+
+class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.__balance = balance
+
+    def withdraw(self, amount):
+        if amount > self.__balance:
+            raise InsufficientFundsError(self.__balance, amount)
+        self.__balance -= amount
+        return self.__balance
+
+# Usage
+account = BankAccount("Alice", 500)
+try:
+    account.withdraw(700)
+except InsufficientFundsError as e:
+    print(f"Failed: {e}")
+# Output: Failed: Cannot withdraw 700. Balance: 500</pre>
+                </div>
+            </div>
+
+            <!-- 5. Practical Application -->
+            <div class="section-card">
+                <h3>5. Practical Application: Library System</h3>
+                <p>Combining inheritance, polymorphism, and exception handling:</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>class LibraryItem:
+    def __init__(self, title, item_id):
+        self.title = title
+        self.item_id = item_id
+        self.is_available = True
+
+    def checkout(self):
+        if not self.is_available:
+            raise Exception(f"'{self.title}' is already checked out.")
+        self.is_available = False
+        return f"Checked out: {self.title}"
+
+    def return_item(self):
+        self.is_available = True
+        return f"Returned: {self.title}"
+
+    def display(self):
+        status = "Available" if self.is_available else "Checked Out"
+        return f"[{self.item_id}] {self.title} - {status}"
+
+
+class Book(LibraryItem):
+    def __init__(self, title, item_id, author, pages):
+        super().__init__(title, item_id)
+        self.author = author
+        self.pages = pages
+
+    def display(self):
+        base = super().display()
+        return f"{base} | by {self.author} ({self.pages}p)"
+
+
+class EBook(Book):
+    def __init__(self, title, item_id, author, pages, file_size):
+        super().__init__(title, item_id, author, pages)
+        self.file_size = file_size
+
+    def display(self):
+        base = super().display()
+        return f"{base} [{self.file_size}MB]"
+
+
+# Polymorphic usage
+catalog = [
+    Book("Python Crash Course", "B001", "Eric Matthes", 544),
+    EBook("Learning Python", "E001", "Mark Lutz", 1648, 12.5),
+]
+
+for item in catalog:
+    print(item.display())
+
+# Exception handling
+try:
+    print(catalog[0].checkout())
+    print(catalog[0].checkout())  # Raises exception
+except Exception as e:
+    print(f"Error: {e}")</pre>
+                </div>
+            </div>
+
+            <!-- Key Takeaways -->
+            <div class="section-card">
+                <h3>Key Takeaways</h3>
+                <table class="syntax-table">
+                    <tr><th>Concept</th><th>Purpose</th><th>Syntax</th></tr>
+                    <tr><td>Inheritance</td><td>Reuse code from parent classes</td><td><code>class Child(Parent):</code></td></tr>
+                    <tr><td>super()</td><td>Call parent class methods</td><td><code>super().__init__(args)</code></td></tr>
+                    <tr><td>Multiple Inheritance</td><td>Inherit from multiple parents</td><td><code>class C(A, B):</code></td></tr>
+                    <tr><td>Polymorphism</td><td>Same interface, different behavior</td><td>Override methods in subclasses</td></tr>
+                    <tr><td>try-except</td><td>Catch and handle errors</td><td><code>try: ... except Error:</code></td></tr>
+                    <tr><td>finally</td><td>Always-run cleanup code</td><td><code>finally: ...</code></td></tr>
+                    <tr><td>raise</td><td>Trigger an exception</td><td><code>raise ValueError("msg")</code></td></tr>
+                    <tr><td>Custom Exception</td><td>Domain-specific errors</td><td><code>class MyError(Exception):</code></td></tr>
+                </table>
+            </div>
+
+            <!-- Lesson Navigation -->
+            <nav class="lesson-nav">
+                <a href="pf1-week8.html">← Previous: OOP Concepts (Part 1)</a>
+                <a href="pf1-week12-13.html">Next: Tkinter GUI Basics →</a>
+            </nav>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">◈</span>
+                        <span>CC3 Learning Platform</span>
+                    </div>
+                    <p>An interactive learning platform for Computer Programming courses, designed to support BSIT and ACT students in developing strong programming foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Courses</h4>
+                        <ul>
+                            <li><a href="oop-syllabus.html">Object-Oriented Programming (Java)</a></li>
+                            <li><a href="programming2-syllabus.html">Programming 2 (Java)</a></li>
+                            <li><a href="programming1-syllabus.html">Programming 1 (Python)</a></li>
+                            <li><a href="pf1-oop-syllabus.html">PF 1: OOP (Python)</a></li>
+                            <li><a href="ipt1-syllabus.html">IPT 1: Integrative Programming</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Lecture Notes</a></li>
+                            <li><a href="#">Coding Standards</a></li>
+                            <li><a href="#">Reference Books</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contact Instructor</h4>
+                        <ul>
+                            <li><strong>Jastine M. Gatdula</strong></li>
+                            <li>College Instructor</li>
+                            <li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="main.js"></script>
+    <script src="lessons.js"></script>
+    <script src="js/code-runner.js"></script>
+    <script src="js/pdf-fonts.js"></script>
+    <script src="js/pdf-download.js"></script>
+</body>
+</html>

@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 6-7: Functions and Methods - PF 1</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lessons.css">
+    <link rel="stylesheet" href="css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>CC3 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="pf1-oop-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 3 | Week 6-7</span>
+                    <h2>Functions and Methods</h2>
+                    <p>Master modular programming by learning to declare, call, and build functions with various parameter and return value configurations, including recursive problem-solving techniques.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="pf1-week4-5.html">← Previous: Python Collections</a></div>
+                <div class="nav-group"><a href="pf1-week8.html">Next: OOP Concepts (Part 1) →</a></div>
+            </div>
+
+        <!-- Lesson Overview -->
+        <div class="section-card">
+            <h3>Lesson Overview</h3>
+            <div class="info-box">
+                <p><strong>Why Functions Matter:</strong> Functions are the fundamental building blocks of modular programming. They allow you to break complex problems into smaller, manageable pieces, promote code reuse, improve readability, and make testing easier. In Python, functions are first-class objects — they can be assigned to variables, passed as arguments, and returned from other functions. Mastering functions is essential before moving into object-oriented programming, where methods (functions bound to objects) form the core of class behavior.</p>
+            </div>
+            <p>In this two-week module, you will learn how to define and call functions, explore the many ways parameters and return values can be configured, understand variable scope, and implement recursive solutions to classic problems.</p>
+        </div>
+
+        <!-- Learning Outcomes -->
+        <div class="section-card">
+            <h3>Learning Outcomes</h3>
+            <p>After completing this lesson, you should be able to:</p>
+            <ul class="outcomes-list">
+                <li>Declare and call Python functions.</li>
+                <li>Differentiate and build functions across parameter/return value variants.</li>
+                <li>Implement and trace recursive functions.</li>
+            </ul>
+        </div>
+
+        <!-- 1. Introduction to Functions -->
+        <div class="section-card">
+            <h3>1. Introduction to Functions</h3>
+
+            <h4>What is a Function?</h4>
+            <p>A <strong>function</strong> is a reusable block of code that performs a specific task. Instead of writing the same code multiple times, you define it once inside a function and call it whenever needed. Functions help organize code into logical units, making programs easier to read, debug, and maintain.</p>
+
+            <h4>Function Syntax</h4>
+            <p>Every Python function follows this general structure:</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def function_name(parameters):
+    """Docstring: describes what the function does."""
+    # Function body (indented code block)
+    statement1
+    statement2
+    return value  # Optional
+</pre>
+            </div>
+
+            <table class="syntax-table">
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>def</code></td>
+                        <td>Keyword that starts a function definition</td>
+                    </tr>
+                    <tr>
+                        <td><code>function_name</code></td>
+                        <td>Name following snake_case convention</td>
+                    </tr>
+                    <tr>
+                        <td><code>parameters</code></td>
+                        <td>Input values (comma-separated, in parentheses)</td>
+                    </tr>
+                    <tr>
+                        <td><code>:</code></td>
+                        <td>Colon marks the start of the function body</td>
+                    </tr>
+                    <tr>
+                        <td><code>docstring</code></td>
+                        <td>Optional string describing the function's purpose</td>
+                    </tr>
+                    <tr>
+                        <td><code>body</code></td>
+                        <td>Indented statements that execute when function is called</td>
+                    </tr>
+                    <tr>
+                        <td><code>return</code></td>
+                        <td>Optional statement that sends a value back to the caller</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Simple Function (No Parameters, No Return)</h4>
+            <p>The simplest function takes no input and returns nothing — it just performs an action:</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def greet():
+    """Display a greeting message."""
+    print("Hello! Welcome to Python programming.")
+    print("Let's learn about functions today!")
+
+# Calling the function
+greet()
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Hello! Welcome to Python programming.<br>
+                Let's learn about functions today!
+            </div>
+
+            <h4>Function with Parameters</h4>
+            <p>Parameters allow you to pass data into a function, making it more flexible:</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def greet_user(name, course):
+    """Greet a specific user with their course."""
+    print(f"Hello, {name}!")
+    print(f"Welcome to {course}.")
+
+# Calling with arguments
+greet_user("Alice", "PF 1: Object-Oriented Programming")
+greet_user("Bob", "Web Development")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Hello, Alice!<br>
+                Welcome to PF 1: Object-Oriented Programming.<br>
+                Hello, Bob!<br>
+                Welcome to Web Development.
+            </div>
+
+            <h4>Function with Return Value</h4>
+            <p>The <code>return</code> statement sends a result back to the caller so it can be used elsewhere:</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def add_numbers(a, b):
+    """Return the sum of two numbers."""
+    result = a + b
+    return result
+
+# Using the returned value
+total = add_numbers(15, 27)
+print(f"The sum is: {total}")
+
+# Can also use directly in expressions
+print(f"Double the sum: {add_numbers(15, 27) * 2}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                The sum is: 42<br>
+                Double the sum: 84
+            </div>
+
+            <h4>Calling Functions</h4>
+            <p>Key points about calling functions:</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def square(n):
+    """Return the square of a number."""
+    return n * n
+
+# 1. Call and store result
+result = square(5)
+print(result)           # 25
+
+# 2. Call inside print
+print(square(8))        # 64
+
+# 3. Call inside an expression
+area = square(4) + square(3)
+print(area)             # 25 (16 + 9)
+
+# 4. Call with a variable as argument
+side = 6
+print(square(side))     # 36
+
+# 5. Nested function calls
+print(square(square(2)))  # 16 (square(4))
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                25<br>
+                64<br>
+                25<br>
+                36<br>
+                16
+            </div>
+        </div>
+
+        <!-- 2. Parameter Variants -->
+        <div class="section-card">
+            <h3>2. Parameter Variants</h3>
+            <p>Python offers flexible ways to define and pass parameters. Understanding these variants is key to writing versatile functions.</p>
+
+            <h4>Positional Parameters</h4>
+            <p>The most basic form — arguments are matched to parameters by their position (order matters):</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def describe_pet(animal_type, pet_name):
+    """Display information about a pet."""
+    print(f"I have a {animal_type} named {pet_name}.")
+
+# Positional: order matters!
+describe_pet("dog", "Rex")       # Correct
+describe_pet("Rex", "dog")       # Wrong - Rex is not an animal type!
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                I have a dog named Rex.<br>
+                I have a Rex named dog.
+            </div>
+
+            <h4>Default Parameters</h4>
+            <p>You can assign default values to parameters. If no argument is provided, the default is used:</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def create_profile(name, age, city="Manila", country="Philippines"):
+    """Create a user profile with optional location."""
+    print(f"Name: {name}")
+    print(f"Age: {age}")
+    print(f"Location: {city}, {country}")
+    print("-" * 30)
+
+# All arguments provided
+create_profile("Alice", 20, "Cebu", "Philippines")
+
+# Using default for country
+create_profile("Bob", 22, "Tokyo")
+
+# Using defaults for both city and country
+create_profile("Charlie", 19)
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Name: Alice<br>
+                Age: 20<br>
+                Location: Cebu, Philippines<br>
+                ------------------------------<br>
+                Name: Bob<br>
+                Age: 22<br>
+                Location: Tokyo, Philippines<br>
+                ------------------------------<br>
+                Name: Charlie<br>
+                Age: 19<br>
+                Location: Manila, Philippines<br>
+                ------------------------------
+            </div>
+
+            <h4>Keyword Arguments</h4>
+            <p>You can specify arguments by name, making the call more readable and order-independent:</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def register_student(name, student_id, program, year_level):
+    """Register a student with their details."""
+    print(f"Student: {name} ({student_id})")
+    print(f"Program: {program}, Year {year_level}")
+
+# Using keyword arguments (order doesn't matter)
+register_student(
+    year_level=2,
+    name="Maria Santos",
+    program="BSIT",
+    student_id="2024-0001"
+)
+
+# Mixing positional and keyword (positional must come first)
+register_student("Juan Cruz", "2024-0002", program="BSCS", year_level=1)
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Student: Maria Santos (2024-0001)<br>
+                Program: BSIT, Year 2<br>
+                Student: Juan Cruz (2024-0002)<br>
+                Program: BSCS, Year 1
+            </div>
+
+            <h4>Arbitrary Arguments (*args)</h4>
+            <p>Use <code>*args</code> when you don't know how many positional arguments will be passed. They are collected into a tuple:</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def calculate_average(*scores):
+    """Calculate the average of any number of scores."""
+    if len(scores) == 0:
+        return 0
+    total = sum(scores)
+    average = total / len(scores)
+    return average
+
+# Call with different numbers of arguments
+print(calculate_average(85, 90, 78))          # 3 scores
+print(calculate_average(92, 88, 95, 87, 91))  # 5 scores
+print(calculate_average(100))                  # 1 score
+
+# Practical example: flexible print function
+def display_items(title, *items):
+    """Display a titled list of items."""
+    print(f"\n{title}:")
+    for i, item in enumerate(items, 1):
+        print(f"  {i}. {item}")
+
+display_items("Shopping List", "Milk", "Bread", "Eggs", "Butter")
+display_items("Top Languages", "Python", "Java", "JavaScript")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                84.33333333333333<br>
+                90.6<br>
+                100.0<br><br>
+                Shopping List:<br>
+                &nbsp;&nbsp;1. Milk<br>
+                &nbsp;&nbsp;2. Bread<br>
+                &nbsp;&nbsp;3. Eggs<br>
+                &nbsp;&nbsp;4. Butter<br><br>
+                Top Languages:<br>
+                &nbsp;&nbsp;1. Python<br>
+                &nbsp;&nbsp;2. Java<br>
+                &nbsp;&nbsp;3. JavaScript
+            </div>
+
+            <h4>Arbitrary Keyword Arguments (**kwargs)</h4>
+            <p>Use <code>**kwargs</code> when you don't know how many keyword arguments will be passed. They are collected into a dictionary:</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def build_profile(first_name, last_name, **details):
+    """Build a dictionary containing a user profile."""
+    profile = {
+        "first_name": first_name,
+        "last_name": last_name
+    }
+    # Add all additional keyword arguments
+    for key, value in details.items():
+        profile[key] = value
+    return profile
+
+# Call with varying keyword arguments
+student = build_profile(
+    "Maria", "Santos",
+    age=20,
+    program="BSIT",
+    gpa=1.5,
+    hobbies=["coding", "reading"]
+)
+
+for key, value in student.items():
+    print(f"  {key}: {value}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                &nbsp;&nbsp;first_name: Maria<br>
+                &nbsp;&nbsp;last_name: Santos<br>
+                &nbsp;&nbsp;age: 20<br>
+                &nbsp;&nbsp;program: BSIT<br>
+                &nbsp;&nbsp;gpa: 1.5<br>
+                &nbsp;&nbsp;hobbies: ['coding', 'reading']
+            </div>
+
+            <h4>Parameter Order Rules</h4>
+            <p>When combining different parameter types, they must follow a specific order:</p>
+            <table class="syntax-table">
+                <thead>
+                    <tr>
+                        <th>Position</th>
+                        <th>Parameter Type</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1st</td>
+                        <td>Positional parameters</td>
+                        <td><code>name, age</code></td>
+                    </tr>
+                    <tr>
+                        <td>2nd</td>
+                        <td>*args (arbitrary positional)</td>
+                        <td><code>*scores</code></td>
+                    </tr>
+                    <tr>
+                        <td>3rd</td>
+                        <td>Default parameters</td>
+                        <td><code>city="Manila"</code></td>
+                    </tr>
+                    <tr>
+                        <td>4th</td>
+                        <td>**kwargs (arbitrary keyword)</td>
+                        <td><code>**details</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def complex_function(name, *args, greeting="Hello", **kwargs):
+    """Demonstrates parameter order."""
+    print(f"{greeting}, {name}!")
+    if args:
+        print(f"  Extra args: {args}")
+    if kwargs:
+        print(f"  Extra kwargs: {kwargs}")
+
+complex_function("Alice", 1, 2, 3, greeting="Hi", role="admin", level=5)
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Hi, Alice!<br>
+                &nbsp;&nbsp;Extra args: (1, 2, 3)<br>
+                &nbsp;&nbsp;Extra kwargs: {'role': 'admin', 'level': 5}
+            </div>
+        </div>
+
+        <!-- 3. Return Value Variants -->
+        <div class="section-card">
+            <h3>3. Return Value Variants</h3>
+            <p>Functions can return values in several different ways depending on the situation.</p>
+
+            <h4>Functions Without Return (None)</h4>
+            <p>If a function has no <code>return</code> statement (or uses <code>return</code> without a value), it returns <code>None</code>:</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def print_header(title):
+    """Print a formatted header (no return value)."""
+    print("=" * 40)
+    print(f"  {title.upper()}")
+    print("=" * 40)
+
+# The function performs an action but returns None
+result = print_header("functions")
+print(f"Return value: {result}")
+print(f"Type: {type(result)}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                ========================================<br>
+                &nbsp;&nbsp;FUNCTIONS<br>
+                ========================================<br>
+                Return value: None<br>
+                Type: &lt;class 'NoneType'&gt;
+            </div>
+
+            <h4>Single Return Value</h4>
+            <p>The most common pattern — returning one computed value:</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def circle_area(radius):
+    """Calculate and return the area of a circle."""
+    import math
+    return math.pi * radius ** 2
+
+def is_passing(score):
+    """Return True if score is passing (75+)."""
+    return score >= 75
+
+# Using return values
+area = circle_area(5)
+print(f"Area: {area:.2f}")         # Area: 78.54
+
+print(is_passing(82))               # True
+print(is_passing(60))               # False
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Area: 78.54<br>
+                True<br>
+                False
+            </div>
+
+            <h4>Multiple Return Values (Tuple Unpacking)</h4>
+            <p>Python functions can return multiple values as a tuple, which can be unpacked into separate variables:</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def get_statistics(numbers):
+    """Return multiple statistics about a list of numbers."""
+    minimum = min(numbers)
+    maximum = max(numbers)
+    average = sum(numbers) / len(numbers)
+    count = len(numbers)
+    return minimum, maximum, average, count
+
+scores = [85, 92, 78, 95, 88, 73, 91]
+
+# Unpack all return values
+low, high, avg, total = get_statistics(scores)
+print(f"Lowest: {low}")
+print(f"Highest: {high}")
+print(f"Average: {avg:.2f}")
+print(f"Count: {total}")
+
+# Or receive as a tuple
+stats = get_statistics(scores)
+print(f"\nAs tuple: {stats}")
+print(f"Type: {type(stats)}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Lowest: 73<br>
+                Highest: 95<br>
+                Average: 86.00<br>
+                Count: 7<br><br>
+                As tuple: (73, 95, 86.0, 7)<br>
+                Type: &lt;class 'tuple'&gt;
+            </div>
+
+            <h4>Early Return (Guard Clauses)</h4>
+            <p>Use early returns to handle edge cases at the top of a function, keeping the main logic clean:</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def divide(a, b):
+    """Safely divide two numbers with guard clause."""
+    if b == 0:
+        return "Error: Division by zero!"  # Early return
+    return a / b
+
+def get_grade(score):
+    """Return letter grade with guard clauses for invalid input."""
+    if score < 0 or score > 100:
+        return "Invalid score"   # Guard clause
+    if score >= 90:
+        return "A"
+    if score >= 80:
+        return "B"
+    if score >= 70:
+        return "C"
+    if score >= 60:
+        return "D"
+    return "F"
+
+print(divide(10, 3))      # 3.333...
+print(divide(10, 0))      # Error message
+print(get_grade(85))       # B
+print(get_grade(105))      # Invalid score
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                3.3333333333333335<br>
+                Error: Division by zero!<br>
+                B<br>
+                Invalid score
+            </div>
+
+            <h4>Returning Different Types Conditionally</h4>
+            <p>Python allows returning different types depending on conditions (though use this carefully):</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def find_student(student_id, database):
+    """Find a student by ID. Returns dict if found, None if not."""
+    for student in database:
+        if student["id"] == student_id:
+            return student      # Returns a dictionary
+    return None                 # Returns None if not found
+
+# Example database
+students = [
+    {"id": "2024-001", "name": "Alice", "gpa": 1.5},
+    {"id": "2024-002", "name": "Bob", "gpa": 2.0},
+]
+
+result = find_student("2024-001", students)
+if result:
+    print(f"Found: {result['name']} (GPA: {result['gpa']})")
+else:
+    print("Student not found.")
+
+result = find_student("2024-999", students)
+if result:
+    print(f"Found: {result['name']}")
+else:
+    print("Student not found.")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Found: Alice (GPA: 1.5)<br>
+                Student not found.
+            </div>
+        </div>
+
+        <!-- 4. Variable Scope -->
+        <div class="section-card">
+            <h3>4. Variable Scope</h3>
+            <p>Scope determines where a variable is accessible in your code. Understanding scope prevents bugs and unexpected behavior.</p>
+
+            <h4>Local vs Global Variables</h4>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+# Global variable (defined outside any function)
+message = "I am global"
+counter = 0
+
+def demonstrate_scope():
+    # Local variable (defined inside the function)
+    message = "I am local"
+    local_var = "Only exists here"
+    print(f"Inside function: {message}")
+    print(f"Local variable: {local_var}")
+
+demonstrate_scope()
+print(f"Outside function: {message}")
+
+# This would cause an error:
+# print(local_var)  # NameError: name 'local_var' is not defined
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Inside function: I am local<br>
+                Local variable: Only exists here<br>
+                Outside function: I am global
+            </div>
+            <p>The local <code>message</code> inside the function <strong>shadows</strong> the global one but does not modify it.</p>
+
+            <h4>The <code>global</code> Keyword</h4>
+            <p>To modify a global variable from inside a function, use the <code>global</code> keyword:</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+score = 0
+
+def add_points(points):
+    global score         # Declare we want to modify the global variable
+    score += points
+    print(f"Score updated to: {score}")
+
+print(f"Initial score: {score}")
+add_points(10)
+add_points(25)
+add_points(5)
+print(f"Final score: {score}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Initial score: 0<br>
+                Score updated to: 10<br>
+                Score updated to: 35<br>
+                Score updated to: 40<br>
+                Final score: 40
+            </div>
+            <div class="warning-box">
+                <strong>Warning:</strong> Overusing <code>global</code> makes code harder to debug and test. Prefer passing values as parameters and returning results instead.
+            </div>
+
+            <h4>The LEGB Rule</h4>
+            <p>Python resolves variable names using the LEGB rule, searching in this order:</p>
+            <table class="syntax-table">
+                <thead>
+                    <tr>
+                        <th>Scope</th>
+                        <th>Description</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>L</strong>ocal</td>
+                        <td>Variables inside the current function</td>
+                        <td>Function parameters, local assignments</td>
+                    </tr>
+                    <tr>
+                        <td><strong>E</strong>nclosing</td>
+                        <td>Variables in enclosing (outer) functions</td>
+                        <td>Nested function accessing outer function's variables</td>
+                    </tr>
+                    <tr>
+                        <td><strong>G</strong>lobal</td>
+                        <td>Variables at the module/file level</td>
+                        <td>Top-level assignments in the script</td>
+                    </tr>
+                    <tr>
+                        <td><strong>B</strong>uilt-in</td>
+                        <td>Python's built-in names</td>
+                        <td><code>print</code>, <code>len</code>, <code>range</code>, <code>int</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Scope Example</h4>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+x = "global x"          # Global scope
+
+def outer():
+    x = "enclosing x"   # Enclosing scope
+    
+    def inner():
+        x = "local x"   # Local scope
+        print(f"inner: {x}")
+    
+    inner()
+    print(f"outer: {x}")
+
+outer()
+print(f"module: {x}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                inner: local x<br>
+                outer: enclosing x<br>
+                module: global x
+            </div>
+        </div>
+
+        <!-- 5. Recursive Functions -->
+        <div class="section-card">
+            <h3>5. Recursive Functions</h3>
+
+            <h4>What is Recursion?</h4>
+            <p><strong>Recursion</strong> is a technique where a function calls itself to solve a smaller version of the same problem. Every recursive function must have:</p>
+            <ul>
+                <li><strong>Base case:</strong> A condition that stops the recursion (prevents infinite calls)</li>
+                <li><strong>Recursive case:</strong> The function calls itself with a simpler/smaller input</li>
+            </ul>
+
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def countdown(n):
+    """Count down from n to 1 using recursion."""
+    if n <= 0:              # Base case
+        print("Go!")
+        return
+    print(n)
+    countdown(n - 1)       # Recursive case
+
+countdown(5)
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                5<br>
+                4<br>
+                3<br>
+                2<br>
+                1<br>
+                Go!
+            </div>
+
+            <h4>Example: Factorial</h4>
+            <p>The factorial of n (written n!) is the product of all positive integers from 1 to n:</p>
+            <p><code>5! = 5 × 4 × 3 × 2 × 1 = 120</code></p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def factorial(n):
+    """Calculate n! recursively."""
+    if n == 0 or n == 1:    # Base case
+        return 1
+    return n * factorial(n - 1)  # Recursive case
+
+# Test the function
+for i in range(8):
+    print(f"{i}! = {factorial(i)}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                0! = 1<br>
+                1! = 1<br>
+                2! = 2<br>
+                3! = 6<br>
+                4! = 24<br>
+                5! = 120<br>
+                6! = 720<br>
+                7! = 5040
+            </div>
+
+            <h4>Example: Fibonacci Sequence</h4>
+            <p>Each Fibonacci number is the sum of the two preceding ones: 0, 1, 1, 2, 3, 5, 8, 13, ...</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def fibonacci(n):
+    """Return the nth Fibonacci number (0-indexed)."""
+    if n == 0:              # Base case 1
+        return 0
+    if n == 1:              # Base case 2
+        return 1
+    return fibonacci(n - 1) + fibonacci(n - 2)  # Recursive case
+
+# Print first 10 Fibonacci numbers
+print("Fibonacci Sequence:")
+for i in range(10):
+    print(f"  F({i}) = {fibonacci(i)}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Fibonacci Sequence:<br>
+                &nbsp;&nbsp;F(0) = 0<br>
+                &nbsp;&nbsp;F(1) = 1<br>
+                &nbsp;&nbsp;F(2) = 1<br>
+                &nbsp;&nbsp;F(3) = 2<br>
+                &nbsp;&nbsp;F(4) = 3<br>
+                &nbsp;&nbsp;F(5) = 5<br>
+                &nbsp;&nbsp;F(6) = 8<br>
+                &nbsp;&nbsp;F(7) = 13<br>
+                &nbsp;&nbsp;F(8) = 21<br>
+                &nbsp;&nbsp;F(9) = 34
+            </div>
+
+            <h4>Example: Sum of Digits</h4>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def sum_of_digits(n):
+    """Recursively calculate the sum of digits of a positive integer."""
+    n = abs(n)              # Handle negative numbers
+    if n < 10:              # Base case: single digit
+        return n
+    return (n % 10) + sum_of_digits(n // 10)  # Last digit + sum of remaining
+
+# Test
+print(f"sum_of_digits(123) = {sum_of_digits(123)}")    # 1+2+3 = 6
+print(f"sum_of_digits(9875) = {sum_of_digits(9875)}")  # 9+8+7+5 = 29
+print(f"sum_of_digits(5) = {sum_of_digits(5)}")        # 5
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                sum_of_digits(123) = 6<br>
+                sum_of_digits(9875) = 29<br>
+                sum_of_digits(5) = 5
+            </div>
+
+            <h4>Tracing Recursion</h4>
+            <p>Understanding how recursive calls stack up is critical. Let's trace <code>factorial(4)</code>:</p>
+            <div class="info-box">
+                <strong>Call Stack Trace for factorial(4):</strong><br><br>
+                <code>factorial(4)</code> → returns 4 * factorial(3)<br>
+                &nbsp;&nbsp;<code>factorial(3)</code> → returns 3 * factorial(2)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<code>factorial(2)</code> → returns 2 * factorial(1)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>factorial(1)</code> → returns 1 (BASE CASE)<br><br>
+                <strong>Unwinding the stack:</strong><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>factorial(1)</code> = 1<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<code>factorial(2)</code> = 2 × 1 = 2<br>
+                &nbsp;&nbsp;<code>factorial(3)</code> = 3 × 2 = 6<br>
+                <code>factorial(4)</code> = 4 × 6 = <strong>24</strong>
+            </div>
+
+            <p>Here's a version that prints the trace so you can see it in action:</p>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def factorial_traced(n, depth=0):
+    """Factorial with visible call stack trace."""
+    indent = "  " * depth
+    print(f"{indent}factorial({n}) called")
+    
+    if n == 0 or n == 1:
+        print(f"{indent}factorial({n}) returns 1 (base case)")
+        return 1
+    
+    result = n * factorial_traced(n - 1, depth + 1)
+    print(f"{indent}factorial({n}) returns {result}")
+    return result
+
+print("Tracing factorial(4):")
+answer = factorial_traced(4)
+print(f"\nFinal answer: {answer}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Tracing factorial(4):<br>
+                factorial(4) called<br>
+                &nbsp;&nbsp;factorial(3) called<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;factorial(2) called<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;factorial(1) called<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;factorial(1) returns 1 (base case)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;factorial(2) returns 2<br>
+                &nbsp;&nbsp;factorial(3) returns 6<br>
+                factorial(4) returns 24<br><br>
+                Final answer: 24
+            </div>
+
+            <h4>Recursion Depth Warning</h4>
+            <div class="warning-box">
+                <strong>Maximum Recursion Depth:</strong> Python has a default recursion limit of 1000 calls. Exceeding this raises a <code>RecursionError</code>. Always ensure your base case is reachable and that the problem size decreases with each recursive call.
+            </div>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+import sys
+print(f"Default recursion limit: {sys.getrecursionlimit()}")
+
+# This would crash:
+# def infinite_recursion(n):
+#     return infinite_recursion(n + 1)  # No base case!
+# infinite_recursion(1)  # RecursionError!
+
+# You can increase the limit if needed (use cautiously):
+# sys.setrecursionlimit(5000)
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Default recursion limit: 1000
+            </div>
+        </div>
+
+        <!-- 6. Practical Applications -->
+        <div class="section-card">
+            <h3>6. Practical Applications</h3>
+            <p>Let's combine everything we've learned into practical, real-world examples.</p>
+
+            <h4>Temperature Converter Function</h4>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def convert_temperature(value, from_unit="C", to_unit="F"):
+    """
+    Convert temperature between Celsius, Fahrenheit, and Kelvin.
+    
+    Parameters:
+        value (float): Temperature value to convert
+        from_unit (str): Source unit - 'C', 'F', or 'K'
+        to_unit (str): Target unit - 'C', 'F', or 'K'
+    
+    Returns:
+        float: Converted temperature value
+    """
+    # First convert to Celsius as intermediate
+    if from_unit == "C":
+        celsius = value
+    elif from_unit == "F":
+        celsius = (value - 32) * 5 / 9
+    elif from_unit == "K":
+        celsius = value - 273.15
+    else:
+        return "Invalid source unit"
+    
+    # Then convert from Celsius to target
+    if to_unit == "C":
+        result = celsius
+    elif to_unit == "F":
+        result = (celsius * 9 / 5) + 32
+    elif to_unit == "K":
+        result = celsius + 273.15
+    else:
+        return "Invalid target unit"
+    
+    return round(result, 2)
+
+# Testing the converter
+print(f"100°C to °F: {convert_temperature(100, 'C', 'F')}°F")
+print(f"212°F to °C: {convert_temperature(212, 'F', 'C')}°C")
+print(f"0°C to K: {convert_temperature(0, 'C', 'K')} K")
+print(f"300 K to °F: {convert_temperature(300, 'K', 'F')}°F")
+print(f"98.6°F to °C: {convert_temperature(98.6, 'F', 'C')}°C")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                100°C to °F: 212.0°F<br>
+                212°F to °C: 100.0°C<br>
+                0°C to K: 273.15 K<br>
+                300 K to °F: 80.33°F<br>
+                98.6°F to °C: 37.0°C
+            </div>
+
+            <h4>Grade Calculator with Multiple Parameters</h4>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def calculate_grade(*scores, passing_score=75, include_stats=False):
+    """
+    Calculate final grade from multiple scores.
+    
+    Parameters:
+        *scores: Variable number of numeric scores
+        passing_score (int): Minimum passing score (default 75)
+        include_stats (bool): Whether to include detailed statistics
+    
+    Returns:
+        dict: Grade information including average, letter grade, and status
+    """
+    if not scores:
+        return {"error": "No scores provided"}
+    
+    average = sum(scores) / len(scores)
+    
+    # Determine letter grade
+    if average >= 95:
+        letter = "A+"
+    elif average >= 90:
+        letter = "A"
+    elif average >= 85:
+        letter = "B+"
+    elif average >= 80:
+        letter = "B"
+    elif average >= 75:
+        letter = "C"
+    elif average >= 70:
+        letter = "D"
+    else:
+        letter = "F"
+    
+    result = {
+        "average": round(average, 2),
+        "letter_grade": letter,
+        "status": "PASSED" if average >= passing_score else "FAILED",
+        "scores_count": len(scores)
+    }
+    
+    if include_stats:
+        result["highest"] = max(scores)
+        result["lowest"] = min(scores)
+        result["range"] = max(scores) - min(scores)
+    
+    return result
+
+# Example usage
+print("=== Student Grade Report ===\n")
+
+# Basic usage
+grades = calculate_grade(85, 92, 78, 88, 95)
+print(f"Average: {grades['average']}")
+print(f"Grade: {grades['letter_grade']}")
+print(f"Status: {grades['status']}")
+
+print("\n--- With Statistics ---\n")
+
+# With statistics enabled
+grades = calculate_grade(72, 68, 85, 90, 65, passing_score=70, include_stats=True)
+print(f"Average: {grades['average']}")
+print(f"Grade: {grades['letter_grade']}")
+print(f"Status: {grades['status']}")
+print(f"Highest: {grades['highest']}")
+print(f"Lowest: {grades['lowest']}")
+print(f"Range: {grades['range']}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                === Student Grade Report ===<br><br>
+                Average: 87.6<br>
+                Grade: B+<br>
+                Status: PASSED<br><br>
+                --- With Statistics ---<br><br>
+                Average: 76.0<br>
+                Grade: C<br>
+                Status: PASSED<br>
+                Highest: 90<br>
+                Lowest: 65<br>
+                Range: 25
+            </div>
+
+            <h4>Recursive Power Function</h4>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+def power(base, exponent):
+    """
+    Calculate base raised to exponent using recursion.
+    Handles positive, zero, and negative exponents.
+    
+    Mathematical basis:
+        base^0 = 1 (base case)
+        base^n = base * base^(n-1) (recursive case)
+        base^(-n) = 1 / base^n (negative exponent)
+    """
+    # Handle negative exponents
+    if exponent < 0:
+        return 1 / power(base, -exponent)
+    
+    # Base case
+    if exponent == 0:
+        return 1
+    
+    # Recursive case
+    return base * power(base, exponent - 1)
+
+# Testing the recursive power function
+print(f"2^10 = {power(2, 10)}")
+print(f"3^4 = {power(3, 4)}")
+print(f"5^0 = {power(5, 0)}")
+print(f"2^(-3) = {power(2, -3)}")
+print(f"10^3 = {power(10, 3)}")
+
+# Verify against Python's built-in
+print(f"\nVerification: 2**10 = {2**10}")
+print(f"Verification: 2**-3 = {2**-3}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                2^10 = 1024<br>
+                3^4 = 81<br>
+                5^0 = 1<br>
+                2^(-3) = 0.125<br>
+                10^3 = 1000<br><br>
+                Verification: 2**10 = 1024<br>
+                Verification: 2**-3 = 0.125
+            </div>
+        </div>
+
+            <!-- Lesson Navigation -->
+            <nav class="lesson-nav">
+                <a href="pf1-week4-5.html">← Previous: Python Collections</a>
+                <a href="pf1-week8.html">Next: OOP Concepts (Part 1) →</a>
+            </nav>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">◈</span>
+                        <span>CC3 Learning Platform</span>
+                    </div>
+                    <p>An interactive learning platform for Computer Programming courses, designed to support BSIT and ACT students in developing strong programming foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Courses</h4>
+                        <ul>
+                            <li><a href="oop-syllabus.html">Object-Oriented Programming (Java)</a></li>
+                            <li><a href="programming2-syllabus.html">Programming 2 (Java)</a></li>
+                            <li><a href="programming1-syllabus.html">Programming 1 (Python)</a></li>
+                            <li><a href="pf1-oop-syllabus.html">PF 1: OOP (Python)</a></li>
+                            <li><a href="ipt1-syllabus.html">IPT 1: Integrative Programming</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Lecture Notes</a></li>
+                            <li><a href="#">Coding Standards</a></li>
+                            <li><a href="#">Reference Books</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contact Instructor</h4>
+                        <ul>
+                            <li><strong>Jastine M. Gatdula</strong></li>
+                            <li>College Instructor</li>
+                            <li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="main.js"></script>
+    <script src="lessons.js"></script>
+    <script src="js/code-runner.js"></script>
+    <script src="js/pdf-fonts.js"></script>
+    <script src="js/pdf-download.js"></script>
+</body>
+</html>

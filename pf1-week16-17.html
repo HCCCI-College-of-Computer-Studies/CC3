@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 16-17: Tkinter Application with Database - PF 1</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lessons.css">
+    <link rel="stylesheet" href="css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>CC3 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="pf1-oop-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 8 | Week 16-17</span>
+                    <h2>Tkinter Application with Database Integration</h2>
+                    <p>Integrate Tkinter frontends with MySQL backends to build a complete, data-driven desktop application using a three-layer architecture.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="pf1-week14-15.html">← Previous: Tkinter Advanced and MySQL</a></div>
+                <div class="nav-group"><a href="pf1-oop-syllabus.html">Back to Syllabus →</a></div>
+            </div>
+
+            <!-- Overview -->
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>This capstone lesson brings everything together: OOP principles, Tkinter GUI development, and MySQL database operations. You will learn to architect a full-stack desktop application using a <strong>three-layer design</strong> that separates presentation (GUI), business logic (Python classes), and data persistence (MySQL). This is the foundation for your MA2 final project.</p>
+                <div class="info-box">
+                    <strong>Why This Matters:</strong> Professional software separates concerns into layers. This makes code easier to maintain, test, and extend. The skills you build here directly apply to your final project and to real-world software development.
+                </div>
+            </div>
+
+            <!-- Learning Outcomes -->
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <p>At the end of this lesson, you should be able to:</p>
+                <ul class="outcomes-list">
+                    <li>Integrate Tkinter frontends natively with MySQL backend databases.</li>
+                    <li>Collaborate within a development group to deploy and test an end-to-end data-driven application.</li>
+                </ul>
+            </div>
+
+            <!-- 1. Three-Layer Architecture -->
+            <div class="section-card">
+                <h3>1. Three-Layer Architecture</h3>
+                <p>A well-structured application separates responsibilities into distinct layers:</p>
+
+                <table class="syntax-table">
+                    <tr><th>Layer</th><th>Responsibility</th><th>Files</th></tr>
+                    <tr><td>Presentation Layer</td><td>GUI (Tkinter windows, widgets, user interaction)</td><td>app.py, views.py</td></tr>
+                    <tr><td>Business Logic Layer</td><td>Rules, validation, data processing (Python classes)</td><td>models.py, services.py</td></tr>
+                    <tr><td>Data Access Layer</td><td>Database connection and CRUD operations</td><td>database.py</td></tr>
+                </table>
+
+                <h4>Project Structure</h4>
+                <div class="code-example">
+                    <span class="code-label">File Structure</span>
+<pre>student_management/
+    main.py              # Entry point
+    database.py          # Data Access Layer
+    models.py            # Business Logic (Student class)
+    app.py               # Presentation Layer (Tkinter GUI)
+    config.py            # Database configuration</pre>
+                </div>
+            </div>
+
+            <!-- 2. Data Access Layer -->
+            <div class="section-card">
+                <h3>2. Data Access Layer (database.py)</h3>
+                <p>This layer handles all communication with the MySQL database. No SQL should appear in the GUI code.</p>
+                <div class="code-example">
+                    <span class="code-label">Python - database.py</span>
+<pre>import mysql.connector
+from mysql.connector import Error
+
+class Database:
+    def __init__(self, host, user, password, database):
+        self.config = {
+            "host": host,
+            "user": user,
+            "password": password,
+            "database": database
+        }
+
+    def get_connection(self):
+        try:
+            conn = mysql.connector.connect(**self.config)
+            return conn
+        except Error as e:
+            print(f"Connection error: {e}")
+            return None
+
+    def fetch_all(self, query, params=None):
+        conn = self.get_connection()
+        if not conn:
+            return []
+        try:
+            cursor = conn.cursor(dictionary=True)
+            cursor.execute(query, params or ())
+            return cursor.fetchall()
+        except Error as e:
+            print(f"Query error: {e}")
+            return []
+        finally:
+            conn.close()
+
+    def fetch_one(self, query, params=None):
+        conn = self.get_connection()
+        if not conn:
+            return None
+        try:
+            cursor = conn.cursor(dictionary=True)
+            cursor.execute(query, params or ())
+            return cursor.fetchone()
+        except Error as e:
+            print(f"Query error: {e}")
+            return None
+        finally:
+            conn.close()
+
+    def execute(self, query, params=None):
+        conn = self.get_connection()
+        if not conn:
+            return False
+        try:
+            cursor = conn.cursor()
+            cursor.execute(query, params or ())
+            conn.commit()
+            return True
+        except Error as e:
+            print(f"Execute error: {e}")
+            conn.rollback()
+            return False
+        finally:
+            conn.close()</pre>
+                </div>
+            </div>
+
+            <!-- 3. Business Logic Layer -->
+            <div class="section-card">
+                <h3>3. Business Logic Layer (models.py)</h3>
+                <p>This layer contains domain objects and validation logic.</p>
+                <div class="code-example">
+                    <span class="code-label">Python - models.py</span>
+<pre>class Student:
+    def __init__(self, student_id=None, name="", course="", year_level=1, email=""):
+        self.student_id = student_id
+        self.name = name
+        self.course = course
+        self.year_level = year_level
+        self.email = email
+
+    def validate(self):
+        errors = []
+        if not self.name or len(self.name) < 2:
+            errors.append("Name must be at least 2 characters.")
+        if not self.course:
+            errors.append("Course is required.")
+        if self.year_level not in [1, 2, 3, 4]:
+            errors.append("Year level must be 1-4.")
+        if self.email and "@" not in self.email:
+            errors.append("Invalid email format.")
+        return errors
+
+    def __str__(self):
+        return f"{self.name} ({self.course}, Year {self.year_level})"
+
+
+class StudentService:
+    def __init__(self, db):
+        self.db = db
+
+    def get_all_students(self):
+        rows = self.db.fetch_all("SELECT * FROM students ORDER BY name")
+        return [Student(**row) for row in rows]
+
+    def get_student(self, student_id):
+        row = self.db.fetch_one("SELECT * FROM students WHERE id = %s", (student_id,))
+        return Student(**row) if row else None
+
+    def add_student(self, student):
+        errors = student.validate()
+        if errors:
+            return False, errors
+
+        sql = "INSERT INTO students (name, course, year_level, email) VALUES (%s, %s, %s, %s)"
+        success = self.db.execute(sql, (student.name, student.course, student.year_level, student.email))
+        return success, [] if success else ["Database insert failed."]
+
+    def update_student(self, student):
+        errors = student.validate()
+        if errors:
+            return False, errors
+
+        sql = "UPDATE students SET name=%s, course=%s, year_level=%s, email=%s WHERE id=%s"
+        success = self.db.execute(sql, (student.name, student.course, student.year_level, student.email, student.student_id))
+        return success, [] if success else ["Database update failed."]
+
+    def delete_student(self, student_id):
+        return self.db.execute("DELETE FROM students WHERE id = %s", (student_id,))</pre>
+                </div>
+            </div>
+
+            <!-- 4. Presentation Layer -->
+            <div class="section-card">
+                <h3>4. Presentation Layer (app.py)</h3>
+                <p>The GUI layer only handles display and user interaction. It calls the service layer for all data operations.</p>
+                <div class="code-example">
+                    <span class="code-label">Python - app.py</span>
+<pre>import tkinter as tk
+from tkinter import messagebox, ttk
+
+class StudentApp:
+    def __init__(self, service):
+        self.service = service
+        self.root = tk.Tk()
+        self.root.title("Student Management System")
+        self.root.geometry("700x500")
+        self.setup_ui()
+        self.refresh_list()
+
+    def setup_ui(self):
+        # Input Section
+        form_frame = tk.LabelFrame(self.root, text="Student Information", padx=10, pady=10)
+        form_frame.pack(fill="x", padx=10, pady=5)
+
+        labels = ["Name:", "Course:", "Year:", "Email:"]
+        self.entries = {}
+        for i, label in enumerate(labels):
+            tk.Label(form_frame, text=label).grid(row=i, column=0, sticky="e", pady=2)
+            entry = tk.Entry(form_frame, width=40)
+            entry.grid(row=i, column=1, padx=5, pady=2)
+            self.entries[label] = entry
+
+        # Buttons
+        btn_frame = tk.Frame(self.root)
+        btn_frame.pack(fill="x", padx=10, pady=5)
+
+        tk.Button(btn_frame, text="Add", command=self.add_student, width=10).pack(side="left", padx=3)
+        tk.Button(btn_frame, text="Update", command=self.update_student, width=10).pack(side="left", padx=3)
+        tk.Button(btn_frame, text="Delete", command=self.delete_student, width=10).pack(side="left", padx=3)
+        tk.Button(btn_frame, text="Clear", command=self.clear_form, width=10).pack(side="left", padx=3)
+
+        # Treeview (table display)
+        tree_frame = tk.Frame(self.root)
+        tree_frame.pack(fill="both", expand=True, padx=10, pady=5)
+
+        columns = ("ID", "Name", "Course", "Year", "Email")
+        self.tree = ttk.Treeview(tree_frame, columns=columns, show="headings")
+        for col in columns:
+            self.tree.heading(col, text=col)
+            self.tree.column(col, width=100)
+        self.tree.column("ID", width=40)
+
+        scrollbar = ttk.Scrollbar(tree_frame, orient="vertical", command=self.tree.yview)
+        self.tree.configure(yscrollcommand=scrollbar.set)
+        self.tree.pack(side="left", fill="both", expand=True)
+        scrollbar.pack(side="right", fill="y")
+
+        self.tree.bind("&lt;&lt;TreeviewSelect&gt;&gt;", self.on_select)
+
+    def refresh_list(self):
+        for row in self.tree.get_children():
+            self.tree.delete(row)
+        students = self.service.get_all_students()
+        for s in students:
+            self.tree.insert("", "end", values=(s.student_id, s.name, s.course, s.year_level, s.email))
+
+    def on_select(self, event):
+        selected = self.tree.selection()
+        if selected:
+            values = self.tree.item(selected[0])["values"]
+            self.entries["Name:"].delete(0, tk.END)
+            self.entries["Name:"].insert(0, values[1])
+            self.entries["Course:"].delete(0, tk.END)
+            self.entries["Course:"].insert(0, values[2])
+            self.entries["Year:"].delete(0, tk.END)
+            self.entries["Year:"].insert(0, values[3])
+            self.entries["Email:"].delete(0, tk.END)
+            self.entries["Email:"].insert(0, values[4])
+            self.selected_id = values[0]
+
+    def get_form_data(self):
+        from models import Student
+        return Student(
+            name=self.entries["Name:"].get().strip(),
+            course=self.entries["Course:"].get().strip(),
+            year_level=int(self.entries["Year:"].get() or 1),
+            email=self.entries["Email:"].get().strip()
+        )
+
+    def add_student(self):
+        student = self.get_form_data()
+        success, errors = self.service.add_student(student)
+        if success:
+            self.clear_form()
+            self.refresh_list()
+            messagebox.showinfo("Success", "Student added.")
+        else:
+            messagebox.showerror("Error", "\n".join(errors))
+
+    def update_student(self):
+        if not hasattr(self, "selected_id"):
+            messagebox.showwarning("Warning", "Select a student first.")
+            return
+        student = self.get_form_data()
+        student.student_id = self.selected_id
+        success, errors = self.service.update_student(student)
+        if success:
+            self.clear_form()
+            self.refresh_list()
+            messagebox.showinfo("Success", "Student updated.")
+        else:
+            messagebox.showerror("Error", "\n".join(errors))
+
+    def delete_student(self):
+        if not hasattr(self, "selected_id"):
+            messagebox.showwarning("Warning", "Select a student first.")
+            return
+        if messagebox.askyesno("Confirm", "Delete this student?"):
+            self.service.delete_student(self.selected_id)
+            self.clear_form()
+            self.refresh_list()
+
+    def clear_form(self):
+        for entry in self.entries.values():
+            entry.delete(0, tk.END)
+        if hasattr(self, "selected_id"):
+            del self.selected_id
+
+    def run(self):
+        self.root.mainloop()</pre>
+                </div>
+            </div>
+
+            <!-- 5. Main Entry Point -->
+            <div class="section-card">
+                <h3>5. Main Entry Point (main.py)</h3>
+                <div class="code-example">
+                    <span class="code-label">Python - main.py</span>
+<pre>from database import Database
+from models import StudentService
+from app import StudentApp
+
+# Configuration
+db = Database(
+    host="localhost",
+    user="root",
+    password="your_password",
+    database="school_db"
+)
+
+# Initialize service and app
+service = StudentService(db)
+app = StudentApp(service)
+app.run()</pre>
+                </div>
+            </div>
+
+            <!-- 6. Project Requirements -->
+            <div class="section-card">
+                <h3>6. MA2 Final Project Requirements</h3>
+                <p>Your final project (MA2) must demonstrate the following:</p>
+
+                <table class="syntax-table">
+                    <tr><th>Requirement</th><th>Description</th></tr>
+                    <tr><td>Functionality</td><td>Full CRUD operations through GUI. All features work without crashes.</td></tr>
+                    <tr><td>OOP Design</td><td>Use classes with __init__, encapsulation (private attributes), and inheritance where appropriate.</td></tr>
+                    <tr><td>Three-Layer Architecture</td><td>Separate data access, business logic, and presentation code into different files/classes.</td></tr>
+                    <tr><td>Error Handling</td><td>try-except blocks around database operations. User-friendly error messages via messagebox.</td></tr>
+                    <tr><td>Input Validation</td><td>Validate all user inputs before database operations. Show clear error messages.</td></tr>
+                    <tr><td>Documentation</td><td>README file, UML class diagram, and docstrings in code.</td></tr>
+                    <tr><td>Presentation</td><td>Team demonstrates the application, explains architecture, and answers questions.</td></tr>
+                </table>
+
+                <h4>Rubric Summary (MA2)</h4>
+                <table class="syntax-table">
+                    <tr><th>Area</th><th>Weight</th></tr>
+                    <tr><td>Python OOP Application (classes, inheritance, encapsulation)</td><td>25%</td></tr>
+                    <tr><td>GUI and Database Functionality (Tkinter + MySQL CRUD)</td><td>25%</td></tr>
+                    <tr><td>Design and Structure (modular, layered architecture)</td><td>25%</td></tr>
+                    <tr><td>Documentation and Diagrams (README, UML, docstrings)</td><td>25%</td></tr>
+                </table>
+            </div>
+
+            <!-- 7. Best Practices -->
+            <div class="section-card">
+                <h3>7. Best Practices</h3>
+                <ul class="outcomes-list">
+                    <li><strong>Never put SQL in GUI code.</strong> Always go through a service or data access layer.</li>
+                    <li><strong>Always use parameterized queries.</strong> Never concatenate user input into SQL strings.</li>
+                    <li><strong>Close database connections</strong> in a finally block or use context managers.</li>
+                    <li><strong>Validate before saving.</strong> Check inputs in the business logic layer, not just the GUI.</li>
+                    <li><strong>Handle all exceptions.</strong> Show user-friendly messages, log technical details.</li>
+                    <li><strong>Use meaningful names.</strong> Classes, methods, and variables should describe their purpose.</li>
+                    <li><strong>Test incrementally.</strong> Build one feature at a time and verify it works before adding the next.</li>
+                </ul>
+            </div>
+
+            <!-- Lesson Navigation -->
+            <nav class="lesson-nav">
+                <a href="pf1-week14-15.html">← Previous: Tkinter Advanced and MySQL</a>
+                <a href="pf1-oop-syllabus.html">Next: Back to Syllabus →</a>
+            </nav>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">◈</span>
+                        <span>CC3 Learning Platform</span>
+                    </div>
+                    <p>An interactive learning platform for Computer Programming courses, designed to support BSIT and ACT students in developing strong programming foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Courses</h4>
+                        <ul>
+                            <li><a href="oop-syllabus.html">Object-Oriented Programming (Java)</a></li>
+                            <li><a href="programming2-syllabus.html">Programming 2 (Java)</a></li>
+                            <li><a href="programming1-syllabus.html">Programming 1 (Python)</a></li>
+                            <li><a href="pf1-oop-syllabus.html">PF 1: OOP (Python)</a></li>
+                            <li><a href="ipt1-syllabus.html">IPT 1: Integrative Programming</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Lecture Notes</a></li>
+                            <li><a href="#">Coding Standards</a></li>
+                            <li><a href="#">Reference Books</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contact Instructor</h4>
+                        <ul>
+                            <li><strong>Jastine M. Gatdula</strong></li>
+                            <li>College Instructor</li>
+                            <li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="main.js"></script>
+    <script src="lessons.js"></script>
+    <script src="js/code-runner.js"></script>
+    <script src="js/pdf-fonts.js"></script>
+    <script src="js/pdf-download.js"></script>
+</body>
+</html>

@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 8: OOP Concepts (Part 1) - PF 1</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lessons.css">
+    <link rel="stylesheet" href="css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>CC3 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="pf1-oop-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 4 | Week 8</span>
+                    <h2>OOP Concepts (Part 1): Classes, Objects &amp; Encapsulation</h2>
+                    <p>An introduction to the Object-Oriented Programming paradigm -- learn how to model real-world entities using classes and objects, define constructors and methods, and protect data through encapsulation.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="pf1-week6-7.html">← Previous: Functions and Methods</a></div>
+                <div class="nav-group"><a href="pf1-week10-11.html">Next: OOP Concepts (Part 2) →’</a></div>
+            </div>
+
+        <!-- Lesson Overview -->
+        <div class="section-card">
+            <h2>Lesson Overview</h2>
+            <div class="info-box">
+                <p>Object-Oriented Programming (OOP) is the dominant paradigm in modern software development. It allows you to structure programs around <strong>objects</strong> -- self-contained units that bundle data and the operations that act on that data. OOP makes code more modular, reusable, and easier to maintain, which is why it is used in virtually every large-scale application, from web frameworks to game engines to enterprise systems.</p>
+                <p>In this lesson, you will learn the foundational building blocks of OOP in Python: how to define classes, create objects, write methods, use constructors, and apply encapsulation to protect your data.</p>
+            </div>
+        </div>
+
+        <!-- Learning Outcomes -->
+        <div class="section-card">
+            <h2>Learning Outcomes</h2>
+            <p>By the end of this lesson, you should be able to:</p>
+            <ul class="outcomes-list">
+                <li>Explain the blueprint relationship between Classes and Objects.</li>
+                <li>Write class methods and implement the <code>__init__</code> constructor.</li>
+                <li>Apply basic data hiding principles (Encapsulation).</li>
+            </ul>
+        </div>
+
+        <!-- 1. Introduction to OOP -->
+        <div class="section-card">
+            <h2>1. Introduction to Object-Oriented Programming</h2>
+
+            <h3>What is Object-Oriented Programming?</h3>
+            <p>Object-Oriented Programming (OOP) is a programming paradigm that organizes software design around <strong>objects</strong> rather than functions and logic. An object is a data structure that contains both data (attributes) and code (methods) that operate on that data.</p>
+            <p>Instead of writing sequences of instructions that manipulate separate variables, OOP lets you model your program as a collection of interacting objects, each responsible for its own behavior and state.</p>
+
+            <h3>The Four Pillars of OOP</h3>
+            <p>OOP is built on four fundamental principles:</p>
+            <table class="syntax-table">
+                <thead>
+                    <tr>
+                        <th>Pillar</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Encapsulation</strong></td>
+                        <td>Bundling data and methods together, restricting direct access to internal state</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Inheritance</strong></td>
+                        <td>Creating new classes that inherit properties and methods from existing classes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Polymorphism</strong></td>
+                        <td>Using a single interface to represent different underlying data types or behaviors</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Abstraction</strong></td>
+                        <td>Hiding complex implementation details and exposing only necessary interfaces</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="info-box">
+                <p><strong>Note:</strong> This lesson focuses on Encapsulation. Inheritance, Polymorphism, and Abstraction will be covered in upcoming weeks.</p>
+            </div>
+
+            <h3>Procedural vs Object-Oriented Programming</h3>
+            <table class="syntax-table">
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Procedural Programming</th>
+                        <th>Object-Oriented Programming</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Structure</td>
+                        <td>Organized around functions/procedures</td>
+                        <td>Organized around objects and classes</td>
+                    </tr>
+                    <tr>
+                        <td>Data</td>
+                        <td>Data and functions are separate</td>
+                        <td>Data and methods are bundled together</td>
+                    </tr>
+                    <tr>
+                        <td>Reusability</td>
+                        <td>Functions can be reused</td>
+                        <td>Classes and objects promote higher reuse through inheritance</td>
+                    </tr>
+                    <tr>
+                        <td>Data Security</td>
+                        <td>Data is accessible from anywhere</td>
+                        <td>Data can be hidden and protected (encapsulation)</td>
+                    </tr>
+                    <tr>
+                        <td>Scalability</td>
+                        <td>Harder to manage as programs grow</td>
+                        <td>Easier to extend and maintain large programs</td>
+                    </tr>
+                    <tr>
+                        <td>Example</td>
+                        <td>C, Pascal, early Python scripts</td>
+                        <td>Java, C++, Python (with classes)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Real-World Analogies</h3>
+            <p><strong>Blueprint and House:</strong> A class is like an architectural blueprint. The blueprint defines the structure (number of rooms, dimensions, materials), but it is not a house itself. When you build a house from that blueprint, you create an <em>object</em> (an instance). You can build many houses from the same blueprint, each with its own address and occupants.</p>
+            <p><strong>Cookie Cutter and Cookies:</strong> A class is like a cookie cutter -- it defines the shape. Each cookie you stamp out is an object. All cookies share the same shape (class definition), but each is a separate entity that can have different decorations (attribute values).</p>
+        </div>
+
+        <!-- 2. Classes and Objects -->
+        <div class="section-card">
+            <h2>2. Classes and Objects</h2>
+
+            <h3>What is a Class?</h3>
+            <p>A <strong>class</strong> is a blueprint or template for creating objects. It defines:</p>
+            <ul>
+                <li><strong>Attributes</strong> -- the data (variables) that objects of this class will hold</li>
+                <li><strong>Methods</strong> -- the functions that objects of this class can perform</li>
+            </ul>
+
+            <h3>Defining a Class</h3>
+            <p>In Python, you define a class using the <code>class</code> keyword followed by the class name (conventionally in PascalCase):</p>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Dog:
+    # Class body
+    pass</pre></div>
+            <div class="info-box">
+                <p><strong>Naming Convention:</strong> Class names use PascalCase (e.g., <code>MyClass</code>, <code>BankAccount</code>, <code>StudentRecord</code>). This distinguishes them from functions and variables which use snake_case.</p>
+            </div>
+
+            <h3>Creating Objects (Instantiation)</h3>
+            <p>An <strong>object</strong> is a specific instance of a class. You create an object by calling the class name like a function:</p>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Dog:
+    pass
+
+# Creating objects (instances)
+dog1 = Dog()
+dog2 = Dog()
+
+print(type(dog1))
+print(dog1 is dog2)  # They are different objects</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>&lt;class '__main__.Dog'&gt;
+False</pre>
+            </div>
+
+            <h3>Class Attributes vs Instance Attributes</h3>
+            <p>There are two types of attributes in Python classes:</p>
+            <table class="syntax-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Definition</th>
+                        <th>Scope</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Class Attribute</strong></td>
+                        <td>Defined directly inside the class body</td>
+                        <td>Shared by ALL instances of the class</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Instance Attribute</strong></td>
+                        <td>Defined inside methods using <code>self</code></td>
+                        <td>Unique to each individual object</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Example: Student Class</h3>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Student:
+    # Class attribute - shared by all students
+    school = "Holy Child Central Colleges"
+    
+    def __init__(self, name, student_id):
+        # Instance attributes - unique to each student
+        self.name = name
+        self.student_id = student_id
+
+# Creating student objects
+student1 = Student("Alice", "2024-001")
+student2 = Student("Bob", "2024-002")
+
+# Accessing class attribute
+print(student1.school)
+print(student2.school)
+
+# Accessing instance attributes
+print(student1.name)
+print(student2.name)
+
+# Both share the same school
+print(student1.school == student2.school)</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>Holy Child Central Colleges
+Holy Child Central Colleges
+Alice
+Bob
+True</pre>
+            </div>
+
+            <h3>Example: Car Class</h3>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Car:
+    # Class attribute
+    wheels = 4
+    
+    def __init__(self, brand, model, year):
+        # Instance attributes
+        self.brand = brand
+        self.model = model
+        self.year = year
+        self.is_running = False
+
+# Creating car objects
+car1 = Car("Toyota", "Vios", 2023)
+car2 = Car("Honda", "Civic", 2024)
+
+print(f"{car1.brand} {car1.model} ({car1.year})")
+print(f"{car2.brand} {car2.model} ({car2.year})")
+print(f"All cars have {Car.wheels} wheels")</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>Toyota Vios (2023)
+Honda Civic (2024)
+All cars have 4 wheels</pre>
+            </div>
+
+            <h3>Accessing Attributes with Dot Notation</h3>
+            <p>You access an object's attributes and methods using <strong>dot notation</strong>:</p>
+            <div class="code-example"><span class="code-label">Python</span><pre># Syntax: object.attribute
+print(car1.brand)       # Access attribute
+car1.year = 2025        # Modify attribute
+print(car1.year)</pre></div>
+
+            <h3>The <code>self</code> Parameter</h3>
+            <p>The <code>self</code> parameter is a reference to the <strong>current instance</strong> of the class. It allows each object to keep track of its own data.</p>
+            <div class="warning-box">
+                <p><strong>Important:</strong> The <code>self</code> parameter must be the first parameter of every instance method. Python passes it automatically when you call a method on an object -- you never pass it manually.</p>
+            </div>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Person:
+    def __init__(self, name):
+        self.name = name    # self.name belongs to THIS specific object
+    
+    def greet(self):
+        # self refers to the object calling this method
+        return f"Hello, my name is {self.name}"
+
+p1 = Person("Alice")
+p2 = Person("Bob")
+
+# Python translates p1.greet() into Person.greet(p1)
+print(p1.greet())
+print(p2.greet())</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>Hello, my name is Alice
+Hello, my name is Bob</pre>
+            </div>
+        </div>
+
+        <!-- 3. Instance Methods -->
+        <div class="section-card">
+            <h2>3. Instance Methods</h2>
+
+            <h3>What are Methods?</h3>
+            <p>Methods are functions defined inside a class. They define the <strong>behavior</strong> of objects. Instance methods operate on instance data and always take <code>self</code> as their first parameter.</p>
+
+            <h3>Defining Methods Inside a Class</h3>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Circle:
+    def __init__(self, radius):
+        self.radius = radius
+    
+    # Instance method that returns a value
+    def area(self):
+        return 3.14159 * self.radius ** 2
+    
+    # Instance method that returns a value
+    def circumference(self):
+        return 2 * 3.14159 * self.radius
+    
+    # Instance method that returns a string
+    def describe(self):
+        return f"Circle with radius {self.radius}"</pre></div>
+
+            <h3>Calling Methods on Objects</h3>
+            <div class="code-example"><span class="code-label">Python</span><pre>c = Circle(5)
+
+print(c.describe())
+print(f"Area: {c.area():.2f}")
+print(f"Circumference: {c.circumference():.2f}")</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>Circle with radius 5
+Area: 78.54
+Circumference: 31.42</pre>
+            </div>
+
+            <h3>Example: BankAccount Class</h3>
+            <p>Here is a more practical example demonstrating methods that modify object state and return values:</p>
+            <div class="code-example"><span class="code-label">Python</span><pre>class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+    
+    def deposit(self, amount):
+        """Add money to the account"""
+        if amount > 0:
+            self.balance += amount
+            print(f"Deposited {amount}. New balance: {self.balance}")
+        else:
+            print("Deposit amount must be positive")
+    
+    def withdraw(self, amount):
+        """Remove money from the account"""
+        if amount > self.balance:
+            print("Insufficient funds!")
+        elif amount <= 0:
+            print("Withdrawal amount must be positive")
+        else:
+            self.balance -= amount
+            print(f"Withdrew {amount}. New balance: {self.balance}")
+    
+    def get_balance(self):
+        """Return the current balance"""
+        return self.balance
+
+# Using the BankAccount class
+account = BankAccount("Alice", 1000)
+account.deposit(500)
+account.withdraw(200)
+account.withdraw(2000)
+print(f"Final balance: {account.get_balance()}")</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>Deposited 500. New balance: 1500
+Withdrew 200. New balance: 1300
+Insufficient funds!
+Final balance: 1300</pre>
+            </div>
+
+            <h3>Methods that Modify State</h3>
+            <p>Methods can change the internal state of an object by modifying its attributes through <code>self</code>:</p>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Counter:
+    def __init__(self):
+        self.count = 0
+    
+    def increment(self):
+        self.count += 1
+    
+    def decrement(self):
+        if self.count > 0:
+            self.count -= 1
+    
+    def reset(self):
+        self.count = 0
+    
+    def get_count(self):
+        return self.count
+
+c = Counter()
+c.increment()
+c.increment()
+c.increment()
+print(f"Count: {c.get_count()}")
+c.decrement()
+print(f"Count: {c.get_count()}")
+c.reset()
+print(f"Count: {c.get_count()}")</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>Count: 3
+Count: 2
+Count: 0</pre>
+            </div>
+
+            <h3>Methods that Return Values</h3>
+            <p>Methods can perform calculations and return results without modifying the object:</p>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Temperature:
+    def __init__(self, celsius):
+        self.celsius = celsius
+    
+    def to_fahrenheit(self):
+        return (self.celsius * 9/5) + 32
+    
+    def to_kelvin(self):
+        return self.celsius + 273.15
+    
+    def is_freezing(self):
+        return self.celsius <= 0
+
+temp = Temperature(25)
+print(f"{temp.celsius}C = {temp.to_fahrenheit()}F")
+print(f"{temp.celsius}C = {temp.to_kelvin()}K")
+print(f"Is freezing? {temp.is_freezing()}")</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>25C = 77.0F
+25C = 298.15K
+Is freezing? False</pre>
+            </div>
+        </div>
+
+        <!-- 4. The __init__ Constructor -->
+        <div class="section-card">
+            <h2>4. The __init__ Constructor</h2>
+
+            <h3>What is a Constructor?</h3>
+            <p>A <strong>constructor</strong> is a special method that is automatically called when a new object is created. In Python, the constructor is the <code>__init__</code> method (short for "initialize"). Its purpose is to set up the initial state of the object by assigning values to its attributes.</p>
+
+            <div class="code-example"><span class="code-label">Python</span><pre># General syntax
+class ClassName:
+    def __init__(self, param1, param2, ...):
+        self.attribute1 = param1
+        self.attribute2 = param2</pre></div>
+
+            <h3>Automatic Initialization</h3>
+            <p>The <code>__init__</code> method runs automatically every time you create a new object. You never call it directly.</p>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Book:
+    def __init__(self, title, author, pages):
+        self.title = title
+        self.author = author
+        self.pages = pages
+        print(f"Book '{self.title}' created!")
+
+# __init__ is called automatically here
+book1 = Book("Python Crash Course", "Eric Matthes", 544)
+book2 = Book("Clean Code", "Robert Martin", 464)</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>Book 'Python Crash Course' created!
+Book 'Clean Code' created!</pre>
+            </div>
+
+            <h3>Parameters in __init__</h3>
+            <p>You can require any number of parameters in the constructor. These values are passed when creating the object:</p>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Product:
+    def __init__(self, name, price, quantity):
+        self.name = name
+        self.price = price
+        self.quantity = quantity
+    
+    def total_value(self):
+        return self.price * self.quantity
+
+item = Product("Laptop", 45000, 3)
+print(f"{item.name}: {item.total_value()}")</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>Laptop: 135000</pre>
+            </div>
+
+            <h3>Default Parameter Values in Constructors</h3>
+            <p>You can provide default values for constructor parameters, making them optional:</p>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Student:
+    def __init__(self, name, course="BSCS", year_level=1):
+        self.name = name
+        self.course = course
+        self.year_level = year_level
+    
+    def display(self):
+        print(f"{self.name} - {self.course}, Year {self.year_level}")
+
+# Using all defaults
+s1 = Student("Alice")
+s1.display()
+
+# Overriding some defaults
+s2 = Student("Bob", "BSIT", 2)
+s2.display()
+
+# Using keyword arguments
+s3 = Student("Charlie", year_level=3)
+s3.display()</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>Alice - BSCS, Year 1
+Bob - BSIT, Year 2
+Charlie - BSCS, Year 3</pre>
+            </div>
+
+            <h3>Example: Employee Class</h3>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Employee:
+    company = "TechCorp Inc."  # Class attribute
+    employee_count = 0
+    
+    def __init__(self, name, position, salary, department="General"):
+        self.name = name
+        self.position = position
+        self.salary = salary
+        self.department = department
+        self.is_active = True
+        Employee.employee_count += 1
+    
+    def get_annual_salary(self):
+        return self.salary * 12
+    
+    def promote(self, new_position, raise_amount):
+        self.position = new_position
+        self.salary += raise_amount
+        print(f"{self.name} promoted to {self.position}!")
+    
+    def display_info(self):
+        print(f"Name: {self.name}")
+        print(f"Position: {self.position}")
+        print(f"Department: {self.department}")
+        print(f"Monthly Salary: {self.salary}")
+        print(f"Annual Salary: {self.get_annual_salary()}")
+        print("-" * 30)
+
+# Creating employees
+emp1 = Employee("Alice", "Developer", 50000, "Engineering")
+emp2 = Employee("Bob", "Designer", 45000, "Creative")
+
+emp1.display_info()
+emp2.display_info()
+
+emp1.promote("Senior Developer", 10000)
+print(f"\nTotal employees: {Employee.employee_count}")</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>Name: Alice
+Position: Developer
+Department: Engineering
+Monthly Salary: 50000
+Annual Salary: 600000
+------------------------------
+Name: Bob
+Position: Designer
+Department: Creative
+Monthly Salary: 45000
+Annual Salary: 540000
+------------------------------
+Alice promoted to Senior Developer!
+
+Total employees: 2</pre>
+            </div>
+
+            <h3>Example: Rectangle Class</h3>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+    
+    def area(self):
+        return self.width * self.height
+    
+    def perimeter(self):
+        return 2 * (self.width + self.height)
+    
+    def is_square(self):
+        return self.width == self.height
+    
+    def scale(self, factor):
+        self.width *= factor
+        self.height *= factor
+    
+    def display(self):
+        print(f"Rectangle({self.width} x {self.height})")
+        print(f"  Area: {self.area()}")
+        print(f"  Perimeter: {self.perimeter()}")
+        print(f"  Is square: {self.is_square()}")
+
+rect = Rectangle(5, 3)
+rect.display()
+
+print("\nAfter scaling by 2:")
+rect.scale(2)
+rect.display()
+
+square = Rectangle(4, 4)
+print(f"\nIs 4x4 a square? {square.is_square()}")</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>Rectangle(5 x 3)
+  Area: 15
+  Perimeter: 16
+  Is square: False
+
+After scaling by 2:
+Rectangle(10 x 6)
+  Area: 60
+  Perimeter: 32
+  Is square: False
+
+Is 4x4 a square? True</pre>
+            </div>
+        </div>
+
+        <!-- 5. Encapsulation -->
+        <div class="section-card">
+            <h2>5. Encapsulation</h2>
+
+            <h3>What is Encapsulation?</h3>
+            <p>Encapsulation is one of the fundamental principles of OOP. It involves two key ideas:</p>
+            <ul>
+                <li><strong>Bundling</strong> -- grouping related data (attributes) and the methods that operate on that data into a single unit (class)</li>
+                <li><strong>Restricting access</strong> -- controlling how the internal state of an object can be accessed or modified from outside</li>
+            </ul>
+            <p>Think of encapsulation like a capsule (pill) -- the medicine is enclosed inside, and you interact with it through a controlled interface (swallowing it), not by directly touching the contents.</p>
+
+            <h3>Access Levels in Python</h3>
+            <p>Python uses naming conventions to indicate the intended access level of attributes:</p>
+            <table class="syntax-table">
+                <thead>
+                    <tr>
+                        <th>Convention</th>
+                        <th>Prefix</th>
+                        <th>Access Level</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Public</td>
+                        <td>No prefix</td>
+                        <td>Accessible from anywhere</td>
+                        <td><code>self.name</code></td>
+                    </tr>
+                    <tr>
+                        <td>Protected</td>
+                        <td>Single underscore <code>_</code></td>
+                        <td>Should not be accessed outside the class (convention only)</td>
+                        <td><code>self._age</code></td>
+                    </tr>
+                    <tr>
+                        <td>Private</td>
+                        <td>Double underscore <code>__</code></td>
+                        <td>Name mangling makes it harder to access from outside</td>
+                        <td><code>self.__balance</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Public Attributes</h3>
+            <p>Public attributes have no prefix and can be freely accessed and modified from anywhere:</p>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Person:
+    def __init__(self, name, age):
+        self.name = name    # Public
+        self.age = age      # Public
+
+p = Person("Alice", 25)
+print(p.name)       # Direct access - OK
+p.age = -5          # Can set to invalid value - no protection!
+print(p.age)</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>Alice
+-5</pre>
+            </div>
+            <div class="warning-box">
+                <p><strong>Problem:</strong> With public attributes, nothing prevents setting invalid values (like a negative age). This is why encapsulation is important.</p>
+            </div>
+
+            <h3>Protected Attributes (Single Underscore)</h3>
+            <p>A single underscore prefix signals that an attribute is intended for internal use only. This is a <strong>convention</strong> -- Python does not enforce it, but other developers will know not to access it directly.</p>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Employee:
+    def __init__(self, name, salary):
+        self.name = name           # Public
+        self._salary = salary      # Protected (convention)
+    
+    def get_salary(self):
+        return self._salary
+
+emp = Employee("Alice", 50000)
+print(emp.name)
+print(emp._salary)     # Still accessible, but considered bad practice
+print(emp.get_salary())  # Preferred way to access</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>Alice
+50000
+50000</pre>
+            </div>
+
+            <h3>Private Attributes (Double Underscore)</h3>
+            <p>A double underscore prefix triggers <strong>name mangling</strong>, which makes the attribute harder (but not impossible) to access from outside the class:</p>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Secret:
+    def __init__(self):
+        self.__hidden = "You cannot easily see me"
+    
+    def reveal(self):
+        return self.__hidden
+
+s = Secret()
+print(s.reveal())        # Works - accessing through method
+
+# print(s.__hidden)      # This would raise AttributeError!
+
+# Name mangling: Python renames __hidden to _Secret__hidden
+print(s._Secret__hidden)  # Works but strongly discouraged</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>You cannot easily see me
+You cannot easily see me</pre>
+            </div>
+
+            <h3>Name Mangling Explained</h3>
+            <p>When you use double underscores, Python internally renames the attribute by adding <code>_ClassName</code> before it. This is called <strong>name mangling</strong>.</p>
+            <div class="code-example"><span class="code-label">Python</span><pre>class MyClass:
+    def __init__(self):
+        self.public = "I am public"
+        self._protected = "I am protected"
+        self.__private = "I am private"
+
+obj = MyClass()
+
+# View all attributes
+print(dir(obj))
+# You will see: 'public', '_protected', '_MyClass__private'
+# Notice __private became _MyClass__private</pre></div>
+            <div class="warning-box">
+                <p><strong>Remember:</strong> Name mangling is not true security -- it is a mechanism to avoid accidental name conflicts in subclasses. Python trusts developers to follow conventions ("we are all consenting adults here").</p>
+            </div>
+
+            <h3>Getter and Setter Methods</h3>
+            <p>Getters and setters provide controlled access to private attributes. They allow you to add validation logic when getting or setting values:</p>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Student:
+    def __init__(self, name, grade):
+        self.__name = name
+        self.__grade = grade  # Private attribute
+    
+    # Getter method
+    def get_grade(self):
+        return self.__grade
+    
+    # Setter method with validation
+    def set_grade(self, new_grade):
+        if 0 <= new_grade <= 100:
+            self.__grade = new_grade
+            print(f"Grade updated to {new_grade}")
+        else:
+            print("Error: Grade must be between 0 and 100")
+    
+    # Getter for name
+    def get_name(self):
+        return self.__name
+
+student = Student("Alice", 85)
+print(f"{student.get_name()}'s grade: {student.get_grade()}")
+
+student.set_grade(92)       # Valid
+student.set_grade(150)      # Invalid - rejected
+print(f"Final grade: {student.get_grade()}")</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>Alice's grade: 85
+Grade updated to 92
+Error: Grade must be between 0 and 100
+Final grade: 92</pre>
+            </div>
+
+            <h3>Example: BankAccount with Encapsulation</h3>
+            <div class="code-example"><span class="code-label">Python</span><pre>class BankAccount:
+    def __init__(self, owner, initial_balance=0):
+        self.__owner = owner            # Private
+        self.__balance = initial_balance  # Private
+        self.__transactions = []         # Private transaction log
+    
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+            self.__transactions.append(f"+{amount}")
+            return True
+        return False
+    
+    def withdraw(self, amount):
+        if 0 < amount <= self.__balance:
+            self.__balance -= amount
+            self.__transactions.append(f"-{amount}")
+            return True
+        return False
+    
+    def get_balance(self):
+        return self.__balance
+    
+    def get_owner(self):
+        return self.__owner
+    
+    def get_statement(self):
+        print(f"Account Owner: {self.__owner}")
+        print(f"Current Balance: {self.__balance}")
+        print(f"Transactions: {', '.join(self.__transactions)}")
+
+# Usage
+acc = BankAccount("Alice", 5000)
+acc.deposit(2000)
+acc.withdraw(1500)
+acc.withdraw(10000)  # Fails silently - insufficient funds
+acc.get_statement()
+
+# Cannot access private attributes directly
+# acc.__balance = 999999  # This creates a NEW attribute, not modify the private one
+print(f"\nBalance via getter: {acc.get_balance()}")</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>Account Owner: Alice
+Current Balance: 5500
+Transactions: +2000, -1500
+
+Balance via getter: 5500</pre>
+            </div>
+
+            <h3>The @property Decorator</h3>
+            <p>Python provides the <code>@property</code> decorator as a more elegant way to implement getters and setters. It lets you access methods as if they were attributes:</p>
+            <div class="code-example"><span class="code-label">Python</span><pre>class Temperature:
+    def __init__(self, celsius):
+        self.__celsius = celsius
+    
+    @property
+    def celsius(self):
+        """Getter for celsius"""
+        return self.__celsius
+    
+    @celsius.setter
+    def celsius(self, value):
+        """Setter with validation"""
+        if value < -273.15:
+            raise ValueError("Temperature below absolute zero is not possible")
+        self.__celsius = value
+    
+    @property
+    def fahrenheit(self):
+        """Read-only property (no setter defined)"""
+        return (self.__celsius * 9/5) + 32
+
+# Usage - looks like attribute access, but uses methods internally
+temp = Temperature(25)
+print(f"Celsius: {temp.celsius}")
+print(f"Fahrenheit: {temp.fahrenheit}")
+
+temp.celsius = 100  # Uses the setter
+print(f"Celsius: {temp.celsius}")
+print(f"Fahrenheit: {temp.fahrenheit}")
+
+# temp.celsius = -300  # Would raise ValueError
+# temp.fahrenheit = 50  # Would raise AttributeError (read-only)</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>Celsius: 25
+Fahrenheit: 77.0
+Celsius: 100
+Fahrenheit: 212.0</pre>
+            </div>
+
+            <h3>Benefits of Encapsulation</h3>
+            <table class="syntax-table">
+                <thead>
+                    <tr>
+                        <th>Benefit</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Data Integrity</strong></td>
+                        <td>Validation in setters prevents invalid data from being stored</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Controlled Access</strong></td>
+                        <td>You decide exactly how external code can interact with your objects</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Flexibility</strong></td>
+                        <td>Internal implementation can change without affecting code that uses the class</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Debugging</strong></td>
+                        <td>Easier to track where and how data changes since all access goes through methods</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Security</strong></td>
+                        <td>Sensitive data (passwords, balances) cannot be accidentally modified</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 6. Practical Application -->
+        <div class="section-card">
+            <h2>6. Practical Application</h2>
+
+            <h3>Complete Example: Student Management System</h3>
+            <p>This example combines all the concepts covered in this lesson -- classes, objects, constructors, instance methods, and encapsulation:</p>
+            <div class="code-example"><span class="code-label">Python</span><pre>class StudentRecord:
+    # Class attribute
+    school_name = "Holy Child Central Colleges"
+    total_students = 0
+    
+    def __init__(self, name, student_id, course, year_level=1):
+        # Private attributes
+        self.__name = name
+        self.__student_id = student_id
+        self.__course = course
+        self.__year_level = year_level
+        self.__grades = {}          # Dictionary of subject: grade
+        self.__is_enrolled = True
+        
+        # Increment class counter
+        StudentRecord.total_students += 1
+    
+    # --- Getter Methods ---
+    
+    def get_name(self):
+        return self.__name
+    
+    def get_student_id(self):
+        return self.__student_id
+    
+    def get_course(self):
+        return self.__course
+    
+    def get_year_level(self):
+        return self.__year_level
+    
+    # --- Setter Methods with Validation ---
+    
+    def set_course(self, new_course):
+        valid_courses = ["BSCS", "BSIT", "BSIS", "ACT"]
+        if new_course in valid_courses:
+            self.__course = new_course
+            print(f"Course updated to {new_course}")
+        else:
+            print(f"Error: Invalid course. Choose from {valid_courses}")
+    
+    def set_year_level(self, level):
+        if 1 <= level <= 4:
+            self.__year_level = level
+        else:
+            print("Error: Year level must be between 1 and 4")
+    
+    # --- Business Logic Methods ---
+    
+    def add_grade(self, subject, grade):
+        """Add or update a grade for a subject"""
+        if 0 <= grade <= 100:
+            self.__grades[subject] = grade
+            print(f"Grade recorded: {subject} = {grade}")
+        else:
+            print("Error: Grade must be between 0 and 100")
+    
+    def get_gpa(self):
+        """Calculate the average of all grades"""
+        if not self.__grades:
+            return 0.0
+        return sum(self.__grades.values()) / len(self.__grades)
+    
+    def is_passing(self):
+        """Check if student is passing all subjects (grade >= 75)"""
+        if not self.__grades:
+            return False
+        return all(grade >= 75 for grade in self.__grades.values())
+    
+    def enroll(self):
+        """Enroll the student"""
+        self.__is_enrolled = True
+        print(f"{self.__name} is now enrolled")
+    
+    def drop(self):
+        """Drop the student from enrollment"""
+        self.__is_enrolled = False
+        print(f"{self.__name} has been dropped")
+    
+    def display_record(self):
+        """Display complete student record"""
+        print("=" * 40)
+        print(f"  STUDENT RECORD")
+        print("=" * 40)
+        print(f"  Name:       {self.__name}")
+        print(f"  ID:         {self.__student_id}")
+        print(f"  Course:     {self.__course}")
+        print(f"  Year Level: {self.__year_level}")
+        print(f"  Status:     {'Enrolled' if self.__is_enrolled else 'Not Enrolled'}")
+        print(f"  School:     {StudentRecord.school_name}")
+        print("-" * 40)
+        if self.__grades:
+            print("  Grades:")
+            for subject, grade in self.__grades.items():
+                status = "PASS" if grade >= 75 else "FAIL"
+                print(f"    {subject}: {grade} ({status})")
+            print(f"  GPA: {self.get_gpa():.2f}")
+            print(f"  Overall: {'PASSING' if self.is_passing() else 'HAS FAILING GRADES'}")
+        else:
+            print("  No grades recorded yet")
+        print("=" * 40)
+
+
+# --- Using the StudentRecord class ---
+
+# Create students
+student1 = StudentRecord("Alice Santos", "2024-0001", "BSCS", 2)
+student2 = StudentRecord("Bob Reyes", "2024-0002", "BSIT")
+
+# Add grades for student1
+student1.add_grade("Programming 1", 92)
+student1.add_grade("Data Structures", 88)
+student1.add_grade("Mathematics", 78)
+
+# Add grades for student2
+student2.add_grade("Web Development", 85)
+student2.add_grade("Networking", 70)
+
+# Display records
+student1.display_record()
+print()
+student2.display_record()
+
+# Demonstrate validation
+print()
+student1.set_course("BSIT")    # Valid
+student1.set_course("BSME")   # Invalid
+student1.add_grade("Ethics", 150)  # Invalid grade
+
+# Class-level information
+print(f"\nTotal students registered: {StudentRecord.total_students}")</pre></div>
+            <div class="info-box">
+                <p><strong>Output:</strong></p>
+                <pre>Grade recorded: Programming 1 = 92
+Grade recorded: Data Structures = 88
+Grade recorded: Mathematics = 78
+Grade recorded: Web Development = 85
+Grade recorded: Networking = 70
+========================================
+  STUDENT RECORD
+========================================
+  Name:       Alice Santos
+  ID:         2024-0001
+  Course:     BSCS
+  Year Level: 2
+  Status:     Enrolled
+  School:     Holy Child Central Colleges
+----------------------------------------
+  Grades:
+    Programming 1: 92 (PASS)
+    Data Structures: 88 (PASS)
+    Mathematics: 78 (PASS)
+  GPA: 86.00
+  Overall: PASSING
+========================================
+
+========================================
+  STUDENT RECORD
+========================================
+  Name:       Bob Reyes
+  ID:         2024-0002
+  Course:     BSIT
+  Year Level: 1
+  Status:     Enrolled
+  School:     Holy Child Central Colleges
+----------------------------------------
+  Grades:
+    Web Development: 85 (PASS)
+    Networking: 70 (FAIL)
+  GPA: 77.50
+  Overall: HAS FAILING GRADES
+========================================
+
+Course updated to BSIT
+Error: Invalid course. Choose from ['BSCS', 'BSIT', 'BSIS', 'ACT']
+Error: Grade must be between 0 and 100
+
+Total students registered: 2</pre>
+            </div>
+
+            <h3>Key Takeaways from the Example</h3>
+            <div class="info-box">
+                <ul>
+                    <li><strong>Class attributes</strong> (<code>school_name</code>, <code>total_students</code>) are shared across all instances</li>
+                    <li><strong>Private attributes</strong> (prefixed with <code>__</code>) protect sensitive data from direct modification</li>
+                    <li><strong>Getter methods</strong> provide controlled read access to private data</li>
+                    <li><strong>Setter methods</strong> include validation to ensure data integrity</li>
+                    <li><strong>Business logic methods</strong> (<code>get_gpa</code>, <code>is_passing</code>) encapsulate calculations within the class</li>
+                    <li>The constructor (<code>__init__</code>) sets up the complete initial state of each object</li>
+                </ul>
+            </div>
+        </div>
+
+            <!-- Lesson Navigation -->
+            <nav class="lesson-nav">
+                <a href="pf1-week6-7.html">← Previous: Functions and Methods</a>
+                <a href="pf1-week10-11.html">Next: OOP Concepts (Part 2) →</a>
+            </nav>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">◈</span>
+                        <span>CC3 Learning Platform</span>
+                    </div>
+                    <p>An interactive learning platform for Computer Programming courses, designed to support BSIT and ACT students in developing strong programming foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Courses</h4>
+                        <ul>
+                            <li><a href="oop-syllabus.html">Object-Oriented Programming (Java)</a></li>
+                            <li><a href="programming2-syllabus.html">Programming 2 (Java)</a></li>
+                            <li><a href="programming1-syllabus.html">Programming 1 (Python)</a></li>
+                            <li><a href="pf1-oop-syllabus.html">PF 1: OOP (Python)</a></li>
+                            <li><a href="ipt1-syllabus.html">IPT 1: Integrative Programming</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Lecture Notes</a></li>
+                            <li><a href="#">Coding Standards</a></li>
+                            <li><a href="#">Reference Books</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contact Instructor</h4>
+                        <ul>
+                            <li><strong>Jastine M. Gatdula</strong></li>
+                            <li>College Instructor</li>
+                            <li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+    <script src="lessons.js"></script>
+    <script src="js/code-runner.js"></script>
+    <script src="js/pdf-fonts.js"></script>
+    <script src="js/pdf-download.js"></script>
+</body>
+</html>

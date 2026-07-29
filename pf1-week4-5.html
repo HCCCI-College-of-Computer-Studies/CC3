@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 4-5: Python Collections - PF 1</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lessons.css">
+    <link rel="stylesheet" href="css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>CC3 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="pf1-oop-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 2 | Week 4-5</span>
+                    <h2>Python Collections: Lists, Tuples &amp; Sets</h2>
+                    <p>Master Python's built-in collection data structures. Learn how to store, organize, and manipulate groups of related data using lists, tuples, and sets — the backbone of efficient Python programming.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="pf1-week2-3.html">← Previous: Iterative Structures</a></div>
+                <div class="nav-group"><a href="pf1-week6-7.html">Next: Functions and Methods →</a></div>
+            </div>
+
+            <!-- Lesson Overview -->
+            <div class="section-card">
+            <h3>Lesson Overview</h3>
+            <div class="info-box">
+                <p><strong>Why do collections matter?</strong> In real-world programming, you rarely work with just a single value. You work with groups of data — a list of student names, a set of unique IDs, coordinates stored as a tuple. Python provides powerful built-in collection types that let you store, access, and manipulate groups of related data efficiently. Understanding when and how to use each collection type is fundamental to writing clean, effective Python code.</p>
+            </div>
+            <p>In this lesson, we will explore three core Python collection types:</p>
+            <ul>
+                <li><strong>Lists</strong> — ordered, mutable sequences that can hold any type of data</li>
+                <li><strong>Tuples</strong> — ordered, immutable sequences ideal for fixed data</li>
+                <li><strong>Sets</strong> — unordered collections of unique elements with powerful mathematical operations</li>
+            </ul>
+        </div>
+
+        <!-- Learning Outcomes -->
+        <div class="section-card">
+            <h3>Learning Outcomes</h3>
+            <p>By the end of this lesson, you will be able to:</p>
+            <ol>
+                <li>Create, manipulate, and iterate through Python Lists.</li>
+                <li>Define and utilize immutable Tuples.</li>
+                <li>Apply Set structures and operations.</li>
+            </ol>
+        </div>
+
+        <!-- Section 1: Lists -->
+        <div class="section-card">
+            <h3>1. Lists: Ordered, Mutable Collections</h3>
+            <p>A <strong>list</strong> is the most versatile collection type in Python. Lists are ordered (elements have a defined position), mutable (you can change their contents after creation), and can contain elements of any data type — including other lists.</p>
+
+            <h4>1.1 Creating Lists</h4>
+            <p>Lists are created using square brackets <code>[]</code> or the <code>list()</code> constructor.</p>
+
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+# Empty list
+empty_list = []
+also_empty = list()
+
+# List with values
+numbers = [1, 2, 3, 4, 5]
+fruits = ["apple", "banana", "cherry", "mango"]
+
+# Mixed types
+mixed = [42, "hello", 3.14, True, None]
+
+# Nested lists (list of lists)
+matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+
+# List from a range
+digits = list(range(10))
+
+print(numbers)
+print(mixed)
+print(matrix)
+print(digits)
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                [1, 2, 3, 4, 5]<br>
+                [42, 'hello', 3.14, True, None]<br>
+                [[1, 2, 3], [4, 5, 6], [7, 8, 9]]<br>
+                [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+            </div>
+
+            <h4>1.2 Accessing Elements (Indexing)</h4>
+            <p>Each element in a list has a position called an <strong>index</strong>. Python uses zero-based indexing, meaning the first element is at index 0.</p>
+
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+fruits = ["apple", "banana", "cherry", "mango", "grape"]
+
+# Positive indexing (from the beginning)
+print(fruits[0])    # First element
+print(fruits[1])    # Second element
+print(fruits[4])    # Fifth element (last)
+
+# Negative indexing (from the end)
+print(fruits[-1])   # Last element
+print(fruits[-2])   # Second to last
+print(fruits[-5])   # First element (same as fruits[0])
+
+# Accessing nested list elements
+matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+print(matrix[0])       # First row
+print(matrix[1][2])    # Second row, third element
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                apple<br>
+                banana<br>
+                grape<br>
+                grape<br>
+                mango<br>
+                apple<br>
+                [1, 2, 3]<br>
+                6
+            </div>
+
+            <div class="warning-box">
+                <strong>IndexError:</strong> Accessing an index that doesn't exist raises an <code>IndexError</code>. For a list with 5 elements, valid indices are 0-4 (or -1 to -5). Always check the list length if unsure.
+            </div>
+
+            <h4>1.3 List Slicing</h4>
+            <p>Slicing allows you to extract a portion (subsequence) of a list. The syntax is <code>list[start:end:step]</code>.</p>
+
+            <table class="syntax-table">
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Description</th>
+                        <th>Default</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>start</code></td>
+                        <td>Starting index (inclusive)</td>
+                        <td>0 (beginning)</td>
+                    </tr>
+                    <tr>
+                        <td><code>end</code></td>
+                        <td>Ending index (exclusive)</td>
+                        <td>Length of list</td>
+                    </tr>
+                    <tr>
+                        <td><code>step</code></td>
+                        <td>Increment between elements</td>
+                        <td>1</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+# Basic slicing
+print(numbers[2:6])     # Elements at index 2, 3, 4, 5
+print(numbers[:4])      # First four elements
+print(numbers[6:])      # From index 6 to end
+print(numbers[:])       # Complete copy of the list
+
+# Slicing with step
+print(numbers[0:10:2])  # Every other element
+print(numbers[1:10:2])  # Every other element starting at 1
+print(numbers[::3])     # Every third element
+
+# Negative slicing
+print(numbers[-3:])     # Last three elements
+print(numbers[:-3])     # Everything except last three
+
+# Reverse a list using slicing
+print(numbers[::-1])    # Entire list reversed
+print(numbers[7:2:-1])  # Reverse from index 7 down to index 3
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                [2, 3, 4, 5]<br>
+                [0, 1, 2, 3]<br>
+                [6, 7, 8, 9]<br>
+                [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]<br>
+                [0, 2, 4, 6, 8]<br>
+                [1, 3, 5, 7, 9]<br>
+                [0, 3, 6, 9]<br>
+                [7, 8, 9]<br>
+                [0, 1, 2, 3, 4, 5, 6]<br>
+                [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]<br>
+                [7, 6, 5, 4, 3]
+            </div>
+
+            <h4>1.4 Modifying Lists</h4>
+            <p>Since lists are mutable, you can change, add, and remove elements after the list is created.</p>
+
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+# Changing elements by index
+colors = ["red", "green", "blue"]
+colors[1] = "yellow"
+print(colors)  # ['red', 'yellow', 'blue']
+
+# Changing a slice
+numbers = [1, 2, 3, 4, 5]
+numbers[1:4] = [20, 30, 40]
+print(numbers)  # [1, 20, 30, 40, 5]
+
+# append() - adds ONE element to the end
+fruits = ["apple", "banana"]
+fruits.append("cherry")
+print(fruits)  # ['apple', 'banana', 'cherry']
+
+# insert() - adds element at specific position
+fruits.insert(1, "mango")
+print(fruits)  # ['apple', 'mango', 'banana', 'cherry']
+
+# extend() - adds ALL elements from another iterable
+fruits.extend(["grape", "kiwi"])
+print(fruits)  # ['apple', 'mango', 'banana', 'cherry', 'grape', 'kiwi']
+
+# remove() - removes FIRST occurrence of a value
+fruits.remove("banana")
+print(fruits)  # ['apple', 'mango', 'cherry', 'grape', 'kiwi']
+
+# pop() - removes and returns element at index (default: last)
+last = fruits.pop()
+print(last)    # kiwi
+print(fruits)  # ['apple', 'mango', 'cherry', 'grape']
+
+second = fruits.pop(1)
+print(second)  # mango
+print(fruits)  # ['apple', 'cherry', 'grape']
+
+# clear() - removes all elements
+fruits.clear()
+print(fruits)  # []
+</pre>
+            </div>
+
+            <div class="warning-box">
+                <strong>Common Mistake:</strong> <code>append()</code> vs <code>extend()</code> — <code>append([1,2,3])</code> adds the entire list as ONE element (nested), while <code>extend([1,2,3])</code> adds each element individually.
+            </div>
+
+            <h4>1.5 List Methods Reference</h4>
+            <table class="syntax-table">
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Description</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>append(x)</code></td>
+                        <td>Add element x to the end</td>
+                        <td><code>lst.append(5)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>insert(i, x)</code></td>
+                        <td>Insert x at position i</td>
+                        <td><code>lst.insert(0, "first")</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>extend(iter)</code></td>
+                        <td>Add all elements from iterable</td>
+                        <td><code>lst.extend([6, 7])</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>remove(x)</code></td>
+                        <td>Remove first occurrence of x</td>
+                        <td><code>lst.remove("banana")</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>pop(i)</code></td>
+                        <td>Remove &amp; return element at i (default: last)</td>
+                        <td><code>lst.pop()</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>clear()</code></td>
+                        <td>Remove all elements</td>
+                        <td><code>lst.clear()</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>index(x)</code></td>
+                        <td>Return index of first occurrence of x</td>
+                        <td><code>lst.index("cherry")</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>count(x)</code></td>
+                        <td>Count occurrences of x</td>
+                        <td><code>lst.count(3)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>sort()</code></td>
+                        <td>Sort list in place (ascending)</td>
+                        <td><code>lst.sort()</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>sort(reverse=True)</code></td>
+                        <td>Sort list in place (descending)</td>
+                        <td><code>lst.sort(reverse=True)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>reverse()</code></td>
+                        <td>Reverse list in place</td>
+                        <td><code>lst.reverse()</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>copy()</code></td>
+                        <td>Return a shallow copy</td>
+                        <td><code>new = lst.copy()</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>1.6 Iterating Through Lists</h4>
+            <p>There are several ways to loop through the elements of a list.</p>
+
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+students = ["Alice", "Bob", "Charlie", "Diana"]
+
+# Method 1: Simple for loop
+print("--- Simple for loop ---")
+for student in students:
+    print(f"Hello, {student}!")
+
+# Method 2: Using enumerate() for index + value
+print("\n--- Using enumerate ---")
+for index, student in enumerate(students):
+    print(f"{index + 1}. {student}")
+
+# Method 3: Using range and index
+print("\n--- Using range ---")
+for i in range(len(students)):
+    print(f"Student at index {i}: {students[i]}")
+
+# Method 4: Iterating with while loop
+print("\n--- While loop ---")
+i = 0
+while i < len(students):
+    print(students[i])
+    i += 1
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                --- Simple for loop ---<br>
+                Hello, Alice!<br>
+                Hello, Bob!<br>
+                Hello, Charlie!<br>
+                Hello, Diana!<br><br>
+                --- Using enumerate ---<br>
+                1. Alice<br>
+                2. Bob<br>
+                3. Charlie<br>
+                4. Diana<br><br>
+                --- Using range ---<br>
+                Student at index 0: Alice<br>
+                Student at index 1: Bob<br>
+                Student at index 2: Charlie<br>
+                Student at index 3: Diana<br><br>
+                --- While loop ---<br>
+                Alice<br>
+                Bob<br>
+                Charlie<br>
+                Diana
+            </div>
+
+            <h4>1.7 List Comprehensions</h4>
+            <p>List comprehensions provide a concise way to create new lists by applying an expression to each element of an iterable, optionally filtering elements.</p>
+            <p><strong>Syntax:</strong> <code>[expression for item in iterable if condition]</code></p>
+
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+# Basic: squares of numbers 1-10
+squares = [x**2 for x in range(1, 11)]
+print(squares)
+
+# With condition: only even squares
+even_squares = [x**2 for x in range(1, 11) if x % 2 == 0]
+print(even_squares)
+
+# String manipulation: uppercase first letters
+names = ["alice", "bob", "charlie"]
+capitalized = [name.capitalize() for name in names]
+print(capitalized)
+
+# Filtering: words longer than 3 characters
+words = ["hi", "hello", "hey", "greetings", "yo"]
+long_words = [w for w in words if len(w) > 3]
+print(long_words)
+
+# Nested comprehension: flatten a 2D list
+matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+flat = [num for row in matrix for num in row]
+print(flat)
+
+# With expression: convert temperatures F to C
+fahrenheit = [32, 68, 100, 212]
+celsius = [(f - 32) * 5/9 for f in fahrenheit]
+print([f"{c:.1f}°C" for c in celsius])
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]<br>
+                [4, 16, 36, 64, 100]<br>
+                ['Alice', 'Bob', 'Charlie']<br>
+                ['hello', 'greetings']<br>
+                [1, 2, 3, 4, 5, 6, 7, 8, 9]<br>
+                ['0.0°C', '20.0°C', '37.8°C', '100.0°C']
+            </div>
+
+            <h4>1.8 Sorting and Reversing</h4>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+# sort() modifies the list in place (returns None)
+numbers = [5, 2, 8, 1, 9, 3]
+numbers.sort()
+print("Sorted:", numbers)
+
+numbers.sort(reverse=True)
+print("Descending:", numbers)
+
+# sorted() returns a NEW sorted list (original unchanged)
+original = [5, 2, 8, 1, 9, 3]
+new_sorted = sorted(original)
+print("Original:", original)
+print("New sorted:", new_sorted)
+
+# Sorting strings (alphabetical)
+names = ["Charlie", "Alice", "Bob", "Diana"]
+names.sort()
+print("Alphabetical:", names)
+
+# Custom sorting with key parameter
+words = ["banana", "apple", "Cherry", "date"]
+words.sort(key=str.lower)  # Case-insensitive sort
+print("Case-insensitive:", words)
+
+# Sort by length
+words.sort(key=len)
+print("By length:", words)
+
+# reverse() method
+numbers = [1, 2, 3, 4, 5]
+numbers.reverse()
+print("Reversed:", numbers)
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Sorted: [1, 2, 3, 5, 8, 9]<br>
+                Descending: [9, 8, 5, 3, 2, 1]<br>
+                Original: [5, 2, 8, 1, 9, 3]<br>
+                New sorted: [1, 2, 3, 5, 8, 9]<br>
+                Alphabetical: ['Alice', 'Bob', 'Charlie', 'Diana']<br>
+                Case-insensitive: ['apple', 'banana', 'Cherry', 'date']<br>
+                By length: ['date', 'apple', 'Cherry', 'banana']<br>
+                Reversed: [5, 4, 3, 2, 1]
+            </div>
+
+            <h4>1.9 Common List Operations</h4>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+numbers = [4, 7, 2, 9, 1, 5, 8, 3, 6]
+
+# Built-in functions with lists
+print(f"Length: {len(numbers)}")
+print(f"Minimum: {min(numbers)}")
+print(f"Maximum: {max(numbers)}")
+print(f"Sum: {sum(numbers)}")
+print(f"Average: {sum(numbers) / len(numbers):.2f}")
+
+# Membership testing with 'in'
+print(f"Is 5 in the list? {5 in numbers}")
+print(f"Is 10 in the list? {10 in numbers}")
+print(f"Is 10 NOT in the list? {10 not in numbers}")
+
+# Concatenation and repetition
+list_a = [1, 2, 3]
+list_b = [4, 5, 6]
+combined = list_a + list_b
+print(f"Combined: {combined}")
+
+repeated = [0] * 5
+print(f"Repeated: {repeated}")
+
+# Count and index
+grades = [85, 92, 78, 92, 88, 92, 76]
+print(f"Count of 92: {grades.count(92)}")
+print(f"First index of 92: {grades.index(92)}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Length: 9<br>
+                Minimum: 1<br>
+                Maximum: 9<br>
+                Sum: 45<br>
+                Average: 5.00<br>
+                Is 5 in the list? True<br>
+                Is 10 in the list? False<br>
+                Is 10 NOT in the list? True<br>
+                Combined: [1, 2, 3, 4, 5, 6]<br>
+                Repeated: [0, 0, 0, 0, 0]<br>
+                Count of 92: 3<br>
+                First index of 92: 1
+            </div>
+        </div>
+
+        <!-- Section 2: Tuples -->
+        <div class="section-card">
+            <h3>2. Tuples: Ordered, Immutable Collections</h3>
+            <p>A <strong>tuple</strong> is similar to a list — it's an ordered sequence of elements — but with one key difference: tuples are <strong>immutable</strong>. Once created, you cannot change, add, or remove elements.</p>
+
+            <h4>2.1 Creating Tuples</h4>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+# Creating tuples with parentheses
+coordinates = (10, 20)
+rgb_color = (255, 128, 0)
+student = ("Alice", 20, "Computer Science", 3.85)
+
+# Tuple without parentheses (packing)
+point = 5, 10, 15
+print(type(point))  # &lt;class 'tuple'&gt;
+
+# Single-element tuple (trailing comma required!)
+single = (42,)
+not_a_tuple = (42)  # This is just an integer!
+print(type(single))      # &lt;class 'tuple'&gt;
+print(type(not_a_tuple)) # &lt;class 'int'&gt;
+
+# Empty tuple
+empty = ()
+also_empty = tuple()
+
+# Tuple from a list
+numbers = tuple([1, 2, 3, 4, 5])
+print(numbers)
+
+# Tuple from a string
+chars = tuple("Hello")
+print(chars)
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                &lt;class 'tuple'&gt;<br>
+                &lt;class 'tuple'&gt;<br>
+                &lt;class 'int'&gt;<br>
+                (1, 2, 3, 4, 5)<br>
+                ('H', 'e', 'l', 'l', 'o')
+            </div>
+
+            <div class="warning-box">
+                <strong>Single-Element Tuple:</strong> Always include a trailing comma for single-element tuples: <code>(42,)</code>. Without the comma, <code>(42)</code> is just the integer 42 in parentheses, not a tuple.
+            </div>
+
+            <h4>2.2 Why Tuples Exist: Benefits of Immutability</h4>
+            <div class="info-box">
+                <p><strong>Why use tuples instead of lists?</strong></p>
+                <ul>
+                    <li><strong>Data integrity:</strong> Prevents accidental modification of data that shouldn't change</li>
+                    <li><strong>Performance:</strong> Tuples are slightly faster than lists for iteration</li>
+                    <li><strong>Memory efficiency:</strong> Tuples use less memory than equivalent lists</li>
+                    <li><strong>Dictionary keys:</strong> Tuples can be used as dictionary keys (lists cannot)</li>
+                    <li><strong>Function returns:</strong> Functions naturally return multiple values as tuples</li>
+                    <li><strong>Code clarity:</strong> Using a tuple signals that the data is fixed/constant</li>
+                </ul>
+            </div>
+
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+# Tuples are immutable - cannot be modified
+coordinates = (10, 20, 30)
+
+# This will raise a TypeError:
+# coordinates[0] = 50  # TypeError: 'tuple' object does not support item assignment
+
+# Accessing elements works the same as lists
+print(coordinates[0])   # 10
+print(coordinates[-1])  # 30
+print(coordinates[1:])  # (20, 30)
+
+# Tuples CAN be used as dictionary keys
+locations = {
+    (40.7128, -74.0060): "New York City",
+    (34.0522, -118.2437): "Los Angeles",
+    (51.5074, -0.1278): "London"
+}
+print(locations[(40.7128, -74.0060)])
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                10<br>
+                30<br>
+                (20, 30)<br>
+                New York City
+            </div>
+
+            <h4>2.3 Tuple Unpacking</h4>
+            <p>Tuple unpacking (also called destructuring) lets you assign each element of a tuple to separate variables in a single statement.</p>
+
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+# Basic unpacking
+coordinates = (10, 20, 30)
+x, y, z = coordinates
+print(f"x={x}, y={y}, z={z}")
+
+# Unpacking in loops
+students = [
+    ("Alice", 92),
+    ("Bob", 85),
+    ("Charlie", 78),
+    ("Diana", 96)
+]
+
+for name, grade in students:
+    status = "Pass" if grade >= 75 else "Fail"
+    print(f"{name}: {grade} ({status})")
+
+# Swapping variables using tuple unpacking
+a = 10
+b = 20
+a, b = b, a
+print(f"a={a}, b={b}")  # a=20, b=10
+
+# Extended unpacking with * operator
+numbers = (1, 2, 3, 4, 5, 6, 7)
+first, second, *rest = numbers
+print(f"First: {first}")
+print(f"Second: {second}")
+print(f"Rest: {rest}")
+
+# * in the middle
+first, *middle, last = numbers
+print(f"First: {first}, Middle: {middle}, Last: {last}")
+
+# Function returning multiple values (tuple)
+def get_min_max(numbers):
+    return min(numbers), max(numbers)
+
+minimum, maximum = get_min_max([4, 7, 2, 9, 1])
+print(f"Min: {minimum}, Max: {maximum}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                x=10, y=20, z=30<br>
+                Alice: 92 (Pass)<br>
+                Bob: 85 (Pass)<br>
+                Charlie: 78 (Pass)<br>
+                Diana: 96 (Pass)<br>
+                a=20, b=10<br>
+                First: 1<br>
+                Second: 2<br>
+                Rest: [3, 4, 5, 6, 7]<br>
+                First: 1, Middle: [2, 3, 4, 5, 6], Last: 7<br>
+                Min: 1, Max: 9
+            </div>
+
+            <h4>2.4 Tuple Methods</h4>
+            <p>Since tuples are immutable, they have only two built-in methods:</p>
+
+            <table class="syntax-table">
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Description</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>count(x)</code></td>
+                        <td>Returns the number of times x appears</td>
+                        <td><code>(1,2,2,3).count(2)</code> → 2</td>
+                    </tr>
+                    <tr>
+                        <td><code>index(x)</code></td>
+                        <td>Returns the index of first occurrence of x</td>
+                        <td><code>(1,2,3).index(2)</code> → 1</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+grades = (85, 92, 78, 92, 88, 92, 76)
+
+# count() - how many times does 92 appear?
+print(f"Count of 92: {grades.count(92)}")
+
+# index() - where is the first 92?
+print(f"First index of 92: {grades.index(92)}")
+
+# Common operations that work with tuples
+print(f"Length: {len(grades)}")
+print(f"Max: {max(grades)}")
+print(f"Min: {min(grades)}")
+print(f"Sum: {sum(grades)}")
+print(f"88 in grades? {88 in grades}")
+
+# Concatenating tuples (creates a new tuple)
+tuple_a = (1, 2, 3)
+tuple_b = (4, 5, 6)
+combined = tuple_a + tuple_b
+print(f"Combined: {combined}")
+
+# Repeating tuples
+repeated = (0,) * 5
+print(f"Repeated: {repeated}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Count of 92: 3<br>
+                First index of 92: 1<br>
+                Length: 7<br>
+                Max: 92<br>
+                Min: 76<br>
+                Sum: 603<br>
+                88 in grades? True<br>
+                Combined: (1, 2, 3, 4, 5, 6)<br>
+                Repeated: (0, 0, 0, 0, 0)
+            </div>
+
+            <h4>2.5 When to Use Tuples vs Lists</h4>
+            <table class="syntax-table">
+                <thead>
+                    <tr>
+                        <th>Use a Tuple When...</th>
+                        <th>Use a List When...</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Data should not change (coordinates, RGB colors)</td>
+                        <td>Data needs to be modified (shopping cart items)</td>
+                    </tr>
+                    <tr>
+                        <td>Returning multiple values from a function</td>
+                        <td>Collecting user inputs over time</td>
+                    </tr>
+                    <tr>
+                        <td>Using as dictionary keys</td>
+                        <td>Maintaining a queue or stack</td>
+                    </tr>
+                    <tr>
+                        <td>Representing fixed records (name, age, ID)</td>
+                        <td>Sorting or reordering data</td>
+                    </tr>
+                    <tr>
+                        <td>Performance matters (large read-only data)</td>
+                        <td>Adding/removing elements frequently</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>2.6 Named Tuples (Brief Introduction)</h4>
+            <p>Python's <code>collections</code> module provides <code>namedtuple</code>, which creates tuple subclasses with named fields — combining the immutability of tuples with the readability of named attributes.</p>
+
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+from collections import namedtuple
+
+# Define a named tuple type
+Student = namedtuple("Student", ["name", "age", "course", "gpa"])
+
+# Create instances
+student1 = Student("Alice", 20, "Computer Science", 3.85)
+student2 = Student("Bob", 21, "Information Technology", 3.62)
+
+# Access by name (more readable) or index
+print(f"Name: {student1.name}")
+print(f"Course: {student1.course}")
+print(f"GPA: {student1.gpa}")
+print(f"By index: {student1[0]}")  # Same as student1.name
+
+# Still immutable like regular tuples
+# student1.gpa = 4.0  # AttributeError!
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Name: Alice<br>
+                Course: Computer Science<br>
+                GPA: 3.85<br>
+                By index: Alice
+            </div>
+        </div>
+
+        <!-- Section 3: Sets -->
+        <div class="section-card">
+            <h3>3. Sets: Unordered, Unique Collections</h3>
+            <p>A <strong>set</strong> is an unordered collection of <strong>unique</strong> elements. Sets automatically eliminate duplicates and support powerful mathematical operations like union, intersection, and difference.</p>
+
+            <h4>3.1 Creating Sets</h4>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+# Creating a set with curly braces
+fruits = {"apple", "banana", "cherry", "mango"}
+print(fruits)
+
+# Duplicates are automatically removed
+numbers = {1, 2, 2, 3, 3, 3, 4, 4, 4, 4}
+print(numbers)  # {1, 2, 3, 4}
+
+# Creating a set from a list (removes duplicates)
+grades = [85, 92, 78, 92, 88, 78, 85]
+unique_grades = set(grades)
+print(unique_grades)
+
+# Empty set (must use set(), NOT {})
+empty_set = set()
+empty_dict = {}  # This is an empty DICTIONARY, not a set!
+print(type(empty_set))   # &lt;class 'set'&gt;
+print(type(empty_dict))  # &lt;class 'dict'&gt;
+
+# Set from a string (unique characters)
+chars = set("mississippi")
+print(chars)
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                {'cherry', 'banana', 'mango', 'apple'}<br>
+                {1, 2, 3, 4}<br>
+                {78, 85, 88, 92}<br>
+                &lt;class 'set'&gt;<br>
+                &lt;class 'dict'&gt;<br>
+                {'m', 'i', 's', 'p'}
+            </div>
+
+            <div class="warning-box">
+                <strong>Important:</strong> Sets are <strong>unordered</strong> — elements have no fixed position. You cannot access set elements by index (<code>my_set[0]</code> will raise a TypeError). The order of elements when printed may vary between runs.
+            </div>
+
+            <h4>3.2 Set Operations</h4>
+            <p>Sets support powerful mathematical set operations that make them invaluable for comparing collections of data.</p>
+
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+# Define two sets
+python_students = {"Alice", "Bob", "Charlie", "Diana", "Eve"}
+java_students = {"Bob", "Diana", "Frank", "Grace", "Helen"}
+
+# UNION: students in EITHER course (or both)
+all_students = python_students | java_students
+# OR: python_students.union(java_students)
+print(f"All students: {all_students}")
+
+# INTERSECTION: students in BOTH courses
+both_courses = python_students &amp; java_students
+# OR: python_students.intersection(java_students)
+print(f"In both courses: {both_courses}")
+
+# DIFFERENCE: students in Python but NOT Java
+python_only = python_students - java_students
+# OR: python_students.difference(java_students)
+print(f"Python only: {python_only}")
+
+java_only = java_students - python_students
+print(f"Java only: {java_only}")
+
+# SYMMETRIC DIFFERENCE: students in one OR the other, but NOT both
+exclusive = python_students ^ java_students
+# OR: python_students.symmetric_difference(java_students)
+print(f"Exclusive (not both): {exclusive}")
+
+# Subset and superset checks
+set_a = {1, 2, 3}
+set_b = {1, 2, 3, 4, 5}
+print(f"Is A subset of B? {set_a.issubset(set_b)}")
+print(f"Is B superset of A? {set_b.issuperset(set_a)}")
+print(f"Are A and B disjoint? {set_a.isdisjoint({6, 7, 8})}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                All students: {'Alice', 'Bob', 'Charlie', 'Diana', 'Eve', 'Frank', 'Grace', 'Helen'}<br>
+                In both courses: {'Bob', 'Diana'}<br>
+                Python only: {'Alice', 'Charlie', 'Eve'}<br>
+                Java only: {'Frank', 'Grace', 'Helen'}<br>
+                Exclusive (not both): {'Alice', 'Charlie', 'Eve', 'Frank', 'Grace', 'Helen'}<br>
+                Is A subset of B? True<br>
+                Is B superset of A? True<br>
+                Are A and B disjoint? True
+            </div>
+
+            <h4>3.3 Set Methods Reference</h4>
+            <table class="syntax-table">
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Operator</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>add(x)</code></td>
+                        <td>—</td>
+                        <td>Add element x to the set</td>
+                    </tr>
+                    <tr>
+                        <td><code>remove(x)</code></td>
+                        <td>—</td>
+                        <td>Remove x (raises KeyError if not found)</td>
+                    </tr>
+                    <tr>
+                        <td><code>discard(x)</code></td>
+                        <td>—</td>
+                        <td>Remove x (no error if not found)</td>
+                    </tr>
+                    <tr>
+                        <td><code>pop()</code></td>
+                        <td>—</td>
+                        <td>Remove and return an arbitrary element</td>
+                    </tr>
+                    <tr>
+                        <td><code>clear()</code></td>
+                        <td>—</td>
+                        <td>Remove all elements</td>
+                    </tr>
+                    <tr>
+                        <td><code>union(other)</code></td>
+                        <td><code>|</code></td>
+                        <td>All elements from both sets</td>
+                    </tr>
+                    <tr>
+                        <td><code>intersection(other)</code></td>
+                        <td><code>&amp;</code></td>
+                        <td>Elements common to both sets</td>
+                    </tr>
+                    <tr>
+                        <td><code>difference(other)</code></td>
+                        <td><code>-</code></td>
+                        <td>Elements in self but not in other</td>
+                    </tr>
+                    <tr>
+                        <td><code>symmetric_difference(other)</code></td>
+                        <td><code>^</code></td>
+                        <td>Elements in either set, but not both</td>
+                    </tr>
+                    <tr>
+                        <td><code>issubset(other)</code></td>
+                        <td><code>&lt;=</code></td>
+                        <td>True if all elements are in other</td>
+                    </tr>
+                    <tr>
+                        <td><code>issuperset(other)</code></td>
+                        <td><code>&gt;=</code></td>
+                        <td>True if contains all elements of other</td>
+                    </tr>
+                    <tr>
+                        <td><code>isdisjoint(other)</code></td>
+                        <td>—</td>
+                        <td>True if no common elements</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+# Modifying sets
+skills = {"Python", "Java", "SQL"}
+
+# add() - add a single element
+skills.add("JavaScript")
+print(f"After add: {skills}")
+
+# Adding a duplicate has no effect
+skills.add("Python")
+print(f"After adding duplicate: {skills}")
+
+# remove() vs discard()
+skills.remove("Java")         # Raises KeyError if not found
+skills.discard("C++")         # No error even if not found
+print(f"After remove/discard: {skills}")
+
+# pop() - removes arbitrary element
+removed = skills.pop()
+print(f"Removed: {removed}")
+print(f"Remaining: {skills}")
+
+# Update (add multiple elements)
+skills.update(["React", "Node.js", "MongoDB"])
+print(f"After update: {skills}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                After add: {'Python', 'Java', 'SQL', 'JavaScript'}<br>
+                After adding duplicate: {'Python', 'Java', 'SQL', 'JavaScript'}<br>
+                After remove/discard: {'Python', 'SQL', 'JavaScript'}<br>
+                Removed: Python<br>
+                Remaining: {'SQL', 'JavaScript'}<br>
+                After update: {'SQL', 'JavaScript', 'React', 'Node.js', 'MongoDB'}
+            </div>
+
+            <h4>3.4 Practical Set Examples</h4>
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+# Example 1: Removing duplicates from a list
+raw_data = [5, 3, 8, 3, 5, 1, 8, 2, 5, 3, 1]
+unique_data = list(set(raw_data))
+print(f"Original: {raw_data}")
+print(f"Unique: {sorted(unique_data)}")
+
+# Example 2: Fast membership testing
+# Sets have O(1) lookup vs O(n) for lists
+valid_users = {"admin", "user1", "user2", "moderator", "editor"}
+
+username = "admin"
+if username in valid_users:
+    print(f"'{username}' is a valid user.")
+
+# Example 3: Finding common elements between datasets
+morning_shift = {"Alice", "Bob", "Charlie", "Diana"}
+evening_shift = {"Charlie", "Diana", "Eve", "Frank"}
+
+# Who works both shifts?
+both_shifts = morning_shift &amp; evening_shift
+print(f"Works both shifts: {both_shifts}")
+
+# Who is available at some point?
+all_workers = morning_shift | evening_shift
+print(f"All workers: {all_workers}")
+
+# Example 4: Removing banned words from text
+text_words = {"hello", "world", "spam", "python", "junk", "code"}
+banned = {"spam", "junk", "ads"}
+clean_words = text_words - banned
+print(f"Clean text: {clean_words}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                Original: [5, 3, 8, 3, 5, 1, 8, 2, 5, 3, 1]<br>
+                Unique: [1, 2, 3, 5, 8]<br>
+                'admin' is a valid user.<br>
+                Works both shifts: {'Charlie', 'Diana'}<br>
+                All workers: {'Alice', 'Bob', 'Charlie', 'Diana', 'Eve', 'Frank'}<br>
+                Clean text: {'hello', 'world', 'python', 'code'}
+            </div>
+        </div>
+
+        <!-- Section 4: Choosing the Right Collection -->
+        <div class="section-card">
+            <h3>4. Choosing the Right Collection</h3>
+            <p>Each collection type has distinct characteristics that make it suitable for different situations. Use this comparison table to guide your choice:</p>
+
+            <table class="syntax-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>List</th>
+                        <th>Tuple</th>
+                        <th>Set</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Ordered</strong></td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mutable</strong></td>
+                        <td>Yes</td>
+                        <td>No</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Allows Duplicates</strong></td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Indexable</strong></td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Syntax</strong></td>
+                        <td><code>[1, 2, 3]</code></td>
+                        <td><code>(1, 2, 3)</code></td>
+                        <td><code>{1, 2, 3}</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Use Case</strong></td>
+                        <td>Dynamic data, collections that change</td>
+                        <td>Fixed records, dictionary keys, constants</td>
+                        <td>Unique items, membership tests, math operations</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Performance (lookup)</strong></td>
+                        <td>O(n) — slower for large datasets</td>
+                        <td>O(n) — similar to list</td>
+                        <td>O(1) — very fast</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Can be dict key?</strong></td>
+                        <td>No</td>
+                        <td>Yes</td>
+                        <td>No</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <p><strong>Quick Decision Guide:</strong></p>
+                <ul>
+                    <li>Need to add/remove items? → <strong>List</strong></li>
+                    <li>Data should never change? → <strong>Tuple</strong></li>
+                    <li>Need unique values only? → <strong>Set</strong></li>
+                    <li>Need fast membership testing? → <strong>Set</strong></li>
+                    <li>Need to maintain insertion order? → <strong>List</strong> or <strong>Tuple</strong></li>
+                    <li>Returning multiple values from function? → <strong>Tuple</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 5: Practical Applications -->
+        <div class="section-card">
+            <h3>5. Practical Applications</h3>
+
+            <h4>5.1 Student Grade Manager (Using Lists)</h4>
+            <p>A complete example demonstrating list operations for managing student grades:</p>
+
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+# Student Grade Manager using Lists
+
+def grade_manager():
+    students = ["Alice", "Bob", "Charlie", "Diana", "Eve"]
+    grades = [88, 92, 75, 96, 84]
+    
+    # Display all students and grades
+    print("=" * 40)
+    print("       STUDENT GRADE REPORT")
+    print("=" * 40)
+    
+    for i, (name, grade) in enumerate(zip(students, grades)):
+        status = "Passed" if grade >= 75 else "Failed"
+        print(f"  {i+1}. {name:&lt;12} {grade:&gt;3}  [{status}]")
+    
+    print("-" * 40)
+    
+    # Statistics using list operations
+    print(f"  Class Size:    {len(grades)}")
+    print(f"  Highest Grade: {max(grades)} ({students[grades.index(max(grades))]})")
+    print(f"  Lowest Grade:  {min(grades)} ({students[grades.index(min(grades))]})")
+    print(f"  Class Average: {sum(grades) / len(grades):.2f}")
+    
+    # Find students above average
+    average = sum(grades) / len(grades)
+    above_avg = [name for name, grade in zip(students, grades) if grade > average]
+    print(f"  Above Average: {', '.join(above_avg)}")
+    
+    # Sort students by grade (descending)
+    paired = list(zip(grades, students))
+    paired.sort(reverse=True)
+    
+    print("\n  RANKINGS:")
+    for rank, (grade, name) in enumerate(paired, 1):
+        print(f"  #{rank} {name} - {grade}")
+
+grade_manager()
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                ========================================<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;STUDENT GRADE REPORT<br>
+                ========================================<br>
+                &nbsp;&nbsp;1. Alice&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 88&nbsp;&nbsp;[Passed]<br>
+                &nbsp;&nbsp;2. Bob&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 92&nbsp;&nbsp;[Passed]<br>
+                &nbsp;&nbsp;3. Charlie&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 75&nbsp;&nbsp;[Passed]<br>
+                &nbsp;&nbsp;4. Diana&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 96&nbsp;&nbsp;[Passed]<br>
+                &nbsp;&nbsp;5. Eve&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 84&nbsp;&nbsp;[Passed]<br>
+                ----------------------------------------<br>
+                &nbsp;&nbsp;Class Size:&nbsp;&nbsp;&nbsp;&nbsp;5<br>
+                &nbsp;&nbsp;Highest Grade: 96 (Diana)<br>
+                &nbsp;&nbsp;Lowest Grade:&nbsp;&nbsp;75 (Charlie)<br>
+                &nbsp;&nbsp;Class Average: 87.00<br>
+                &nbsp;&nbsp;Above Average: Alice, Bob, Diana<br><br>
+                &nbsp;&nbsp;RANKINGS:<br>
+                &nbsp;&nbsp;#1 Diana - 96<br>
+                &nbsp;&nbsp;#2 Bob - 92<br>
+                &nbsp;&nbsp;#3 Alice - 88<br>
+                &nbsp;&nbsp;#4 Eve - 84<br>
+                &nbsp;&nbsp;#5 Charlie - 75
+            </div>
+
+            <h4>5.2 Contact Information (Using Tuples)</h4>
+            <p>Tuples are perfect for storing fixed records where data integrity matters:</p>
+
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+# Contact Information System using Tuples
+from collections import namedtuple
+
+# Define a Contact named tuple
+Contact = namedtuple("Contact", ["name", "phone", "email", "department"])
+
+# Create contact records (immutable - cannot be accidentally modified)
+contacts = [
+    Contact("Alice Johnson", "09171234567", "alice@hccci.edu.ph", "CCS"),
+    Contact("Bob Smith", "09189876543", "bob@hccci.edu.ph", "CBA"),
+    Contact("Charlie Brown", "09201112233", "charlie@hccci.edu.ph", "CCS"),
+    Contact("Diana Prince", "09154445566", "diana@hccci.edu.ph", "COE"),
+    Contact("Eve Wilson", "09167778899", "eve@hccci.edu.ph", "CCS"),
+]
+
+# Display all contacts
+print("=" * 60)
+print("              CONTACT DIRECTORY")
+print("=" * 60)
+
+for i, contact in enumerate(contacts, 1):
+    print(f"\n  Contact #{i}")
+    print(f"    Name:       {contact.name}")
+    print(f"    Phone:      {contact.phone}")
+    print(f"    Email:      {contact.email}")
+    print(f"    Department: {contact.department}")
+
+# Filter by department using tuple unpacking
+print("\n" + "-" * 60)
+print("  CCS Department Members:")
+ccs_members = [c.name for c in contacts if c.department == "CCS"]
+for name in ccs_members:
+    print(f"    • {name}")
+
+# Return multiple values as tuple
+def get_contact_summary(contacts):
+    total = len(contacts)
+    departments = tuple(set(c.department for c in contacts))
+    return total, departments
+
+count, depts = get_contact_summary(contacts)
+print(f"\n  Total contacts: {count}")
+print(f"  Departments: {depts}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                ============================================================<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CONTACT DIRECTORY<br>
+                ============================================================<br><br>
+                &nbsp;&nbsp;Contact #1<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;Name:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Alice Johnson<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;Phone:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;09171234567<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;Email:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alice@hccci.edu.ph<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;Department: CCS<br>
+                ...<br>
+                ------------------------------------------------------------<br>
+                &nbsp;&nbsp;CCS Department Members:<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;• Alice Johnson<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;• Charlie Brown<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;• Eve Wilson<br><br>
+                &nbsp;&nbsp;Total contacts: 5<br>
+                &nbsp;&nbsp;Departments: ('CCS', 'CBA', 'COE')
+            </div>
+
+            <h4>5.3 Unique Username Tracker (Using Sets)</h4>
+            <p>Sets are ideal for tracking unique items and performing efficient comparisons:</p>
+
+            <div class="code-example">
+                <span class="code-label">Python</span>
+<pre>
+# Unique Username Registration System using Sets
+
+class UsernameTracker:
+    def __init__(self):
+        self.registered_users = set()
+        self.banned_words = {"admin", "root", "system", "null", "undefined"}
+    
+    def is_valid_username(self, username):
+        """Check if username meets requirements"""
+        if len(username) &lt; 3:
+            return False, "Username must be at least 3 characters"
+        if username.lower() in self.banned_words:
+            return False, "Username contains a banned word"
+        if username.lower() in self.registered_users:
+            return False, "Username already taken"
+        return True, "Username is available"
+    
+    def register(self, username):
+        """Attempt to register a username"""
+        valid, message = self.is_valid_username(username)
+        if valid:
+            self.registered_users.add(username.lower())
+            return f"[OK] '{username}' registered successfully!"
+        return f"[FAILED] Cannot register '{username}': {message}"
+    
+    def get_stats(self):
+        """Return registration statistics"""
+        return f"Total registered users: {len(self.registered_users)}"
+
+
+# Using the tracker
+tracker = UsernameTracker()
+
+# Attempt registrations
+attempts = ["alice", "bob", "Admin", "charlie", "bob", "ab", "diana"]
+
+print("=" * 45)
+print("     USERNAME REGISTRATION SYSTEM")
+print("=" * 45)
+
+for username in attempts:
+    result = tracker.register(username)
+    print(f"  {result}")
+
+print(f"\n  {tracker.get_stats()}")
+print(f"  Registered: {sorted(tracker.registered_users)}")
+
+# Set operations: find users across platforms
+platform_a = {"alice", "bob", "charlie", "diana"}
+platform_b = {"charlie", "diana", "eve", "frank"}
+
+print(f"\n  Users on both platforms: {platform_a &amp; platform_b}")
+print(f"  Users on Platform A only: {platform_a - platform_b}")
+print(f"  All unique users: {platform_a | platform_b}")
+</pre>
+            </div>
+            <div class="info-box">
+                <strong>Output:</strong><br>
+                =============================================<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;USERNAME REGISTRATION SYSTEM<br>
+                =============================================<br>
+                &nbsp;&nbsp;[OK] 'alice' registered successfully!<br>
+                &nbsp;&nbsp;[OK] 'bob' registered successfully!<br>
+                &nbsp;&nbsp;[FAILED] Cannot register 'Admin': Username contains a banned word<br>
+                &nbsp;&nbsp;[OK] 'charlie' registered successfully!<br>
+                &nbsp;&nbsp;[FAILED] Cannot register 'bob': Username already taken<br>
+                &nbsp;&nbsp;[FAILED] Cannot register 'ab': Username must be at least 3 characters<br>
+                &nbsp;&nbsp;[OK] 'diana' registered successfully!<br><br>
+                &nbsp;&nbsp;Total registered users: 4<br>
+                &nbsp;&nbsp;Registered: ['alice', 'bob', 'charlie', 'diana']<br><br>
+                &nbsp;&nbsp;Users on both platforms: {'charlie', 'diana'}<br>
+                &nbsp;&nbsp;Users on Platform A only: {'alice', 'bob'}<br>
+                &nbsp;&nbsp;All unique users: {'alice', 'bob', 'charlie', 'diana', 'eve', 'frank'}
+            </div>
+        </div>
+
+            <!-- Lesson Navigation -->
+            <nav class="lesson-nav">
+                <a href="pf1-week2-3.html">← Previous: Iterative Structures</a>
+                <a href="pf1-week6-7.html">Next: Functions and Methods →</a>
+            </nav>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">◈</span>
+                        <span>CC3 Learning Platform</span>
+                    </div>
+                    <p>An interactive learning platform for Computer Programming courses, designed to support BSIT and ACT students in developing strong programming foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Courses</h4>
+                        <ul>
+                            <li><a href="oop-syllabus.html">Object-Oriented Programming (Java)</a></li>
+                            <li><a href="programming2-syllabus.html">Programming 2 (Java)</a></li>
+                            <li><a href="programming1-syllabus.html">Programming 1 (Python)</a></li>
+                            <li><a href="pf1-oop-syllabus.html">PF 1: OOP (Python)</a></li>
+                            <li><a href="ipt1-syllabus.html">IPT 1: Integrative Programming</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Lecture Notes</a></li>
+                            <li><a href="#">Coding Standards</a></li>
+                            <li><a href="#">Reference Books</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contact Instructor</h4>
+                        <ul>
+                            <li><strong>Jastine M. Gatdula</strong></li>
+                            <li>College Instructor</li>
+                            <li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="main.js"></script>
+    <script src="lessons.js"></script>
+    <script src="js/code-runner.js"></script>
+    <script src="js/pdf-fonts.js"></script>
+    <script src="js/pdf-download.js"></script>
+</body>
+</html>
