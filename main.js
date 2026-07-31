@@ -15,6 +15,9 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Active Navigation Highlight
     initActiveNavigation();
+
+    // Back to Syllabus breadcrumb on lesson pages
+    initSyllabusBreadcrumb();
 });
 
 /**
@@ -224,4 +227,48 @@ if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', loadProgress);
 } else {
     loadProgress();
+}
+
+function initSyllabusBreadcrumb() {
+    // Skip syllabus and index pages
+    var path = location.pathname;
+    if (path.includes('syllabus') || path.endsWith('index.html') || path.endsWith('/') ||
+        path.endsWith('lab-exercises.html') || path.endsWith('quiz.html') ||
+        path.endsWith('code-playground.html') || path.endsWith('complete-code.html')) return;
+
+    // Find the syllabus link from the nav
+    var syllabusLink = document.querySelector('.nav-links a.active');
+    if (!syllabusLink) return;
+
+    var href = syllabusLink.getAttribute('href');
+    if (!href || href.includes('index.html') || href.includes('lab-exercises')) return;
+
+    // Map syllabus URLs to course names
+    var courseNames = {
+        'programming1-syllabus.html': 'Programming 1',
+        'programming2-syllabus.html': 'Programming 2',
+        'oop-syllabus.html': 'Object-Oriented Programming',
+        'pf1-oop-syllabus.html': 'PF 1: OOP',
+        'ipt1-syllabus.html': 'IPT 1',
+        'net1-syllabus.html': 'Networking 1'
+    };
+
+    var syllabusFile = href.replace('../', '');
+    var courseName = courseNames[syllabusFile] || 'Syllabus';
+
+    var breadcrumb = document.createElement('nav');
+    breadcrumb.className = 'syllabus-breadcrumb';
+    breadcrumb.setAttribute('aria-label', 'Breadcrumb');
+    breadcrumb.innerHTML =
+        '<div class="container">' +
+            '<a href="' + href + '">' +
+                '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                    '<path d="M10 12L6 8l4-4"/>' +
+                '</svg>' +
+                'Back to ' + courseName + ' Syllabus' +
+            '</a>' +
+        '</div>';
+
+    var header = document.querySelector('.main-header');
+    if (header) header.after(breadcrumb);
 }
