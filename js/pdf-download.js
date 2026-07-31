@@ -114,8 +114,8 @@ async function downloadLessonAsPDF() {
         }
 
         return {
-            coverLabel: 'CC3 - Computer Programming 2',
-            footerLabel: 'CC3: Computer Programming 2',
+            coverLabel: 'CCS - Computer Programming 2',
+            footerLabel: 'CCS: Computer Programming 2',
             references: [
                 'Deitel, P., & Deitel, H. (2020). Java How to Program, Early Objects (11th ed.). Pearson.',
                 'Liang, Y. D. (2019). Introduction to Java Programming and Data Structures (12th ed.). Pearson.',

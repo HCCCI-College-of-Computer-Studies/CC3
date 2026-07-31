@@ -1,5 +1,5 @@
 // ================================================
-// CC3: Computer Programming 2 - Interactive Features
+// CCS: Computer Programming 2 - Interactive Features
 // ================================================
 
 // Quiz functionality

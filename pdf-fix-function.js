@@ -105,7 +105,7 @@ function downloadLessonAsPDF() {
             <!-- Course & Lesson Info -->
             <div style="text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
                 <div style="font-size: 12pt; margin-bottom: 15px; color: #333;">
-                    <strong>Course:</strong> CC3 - Computer Programming 2
+                    <strong>Course:</strong> CCS - Computer Programming 2
                 </div>
                 <div style="font-size: 13pt; margin-bottom: 20px; color: #1a365d; font-weight: 600;">
                     LESSON ${lessonData.number}

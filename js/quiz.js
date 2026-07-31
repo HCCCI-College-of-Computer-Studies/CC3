@@ -1,6 +1,6 @@
 /**
  * Interactive Quiz System - W3Schools Style
- * CC3 Learning Platform
+ * College of Computer Studies Learning Platform
  */
 
 // Quiz Questions Database

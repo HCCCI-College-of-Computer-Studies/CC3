@@ -1,5 +1,5 @@
 /**
- * CC3 Learning Platform - Main JavaScript
+ * College of Computer Studies Learning Platform - Main JavaScript
  * Handles navigation, progress tracking, and interactive features
  */
 

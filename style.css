@@ -1,5 +1,5 @@
 /* =====================================================
-   CC3 Learning Platform - Academic Design System
+   College of Computer Studies Learning Platform - Academic Design System
    University-Level Interactive Learning Platform
    ===================================================== */
 
@@ -222,11 +222,15 @@ img {
 .university-logo {
     width: 44px;
     height: 44px;
-    background: linear-gradient(135deg, var(--color-navy-800), var(--color-primary));
-    border-radius: var(--radius-lg);
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.university-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .logo-icon {

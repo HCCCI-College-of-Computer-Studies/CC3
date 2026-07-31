@@ -1,5 +1,5 @@
 /**
- * Interactive Code Runner for CC3 Learning Platform
+ * Interactive Code Runner for College of Computer Studies Learning Platform
  * Allows students to edit and run code snippets directly in the browser
  * Uses multiple code execution APIs with automatic fallback
  *
