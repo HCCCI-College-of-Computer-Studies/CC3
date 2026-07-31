@@ -203,8 +203,8 @@ async function downloadLessonAsPDF() {
             pdf.setFontSize(fontSize);
             pdf.setTextColor(color[0], color[1], color[2]);
             const lines = pdf.splitTextToSize(text, contentWidth - indent);
-            const lineHeight = fontSize * 0.4;
-            
+            const lineHeight = fontSize * 0.45;
+
             lines.forEach(line => {
                 checkPageBreak(lineHeight + 2);
                 pdf.text(line, margin + indent, currentY);
@@ -216,60 +216,89 @@ async function downloadLessonAsPDF() {
         // Helper: Add code block
         function addCodeBlock(code, label = '') {
             const codeLines = code.split('\n').filter(l => l.trim());
-            const blockHeight = (codeLines.length * 3.5) + 12;
-            checkPageBreak(blockHeight);
+            const lineH = 3.5;
+            const blockHeight = (codeLines.length * lineH) + 12;
+            checkPageBreak(Math.min(blockHeight, 60));
 
-            // Label
+            // Label bar
             if (label) {
+                pdf.setFillColor(35, 39, 55);
+                pdf.roundedRect(margin, currentY - 2, contentWidth, 7, 1.5, 1.5, 'F');
+                // Cover bottom corners so code bg meets cleanly
+                pdf.setFillColor(35, 39, 55);
+                pdf.rect(margin, currentY + 2, contentWidth, 3, 'F');
                 pdf.setFont(textFont, 'bold');
-                pdf.setFontSize(8);
-                pdf.setTextColor(26, 54, 93);
-                pdf.text(label, margin, currentY);
-                currentY += 4;
+                pdf.setFontSize(7.5);
+                pdf.setTextColor(180, 185, 200);
+                pdf.text(label, margin + 4, currentY + 2.5);
+                currentY += 7;
             }
 
-            // Background
-            const bgHeight = Math.min(codeLines.length * 3.5 + 6, pageHeight - bottomMargin - currentY - 5);
-            pdf.setFillColor(245, 245, 245);
-            pdf.setDrawColor(200, 200, 200);
-            pdf.roundedRect(margin, currentY - 2, contentWidth, bgHeight, 1, 1, 'FD');
+            // Code background
+            const codeStartY = currentY - 2;
+            const bgHeight = Math.min(codeLines.length * lineH + 6, pageHeight - bottomMargin - currentY - 5);
+            pdf.setFillColor(30, 30, 46);
+            if (!label) {
+                pdf.roundedRect(margin, codeStartY, contentWidth, bgHeight, 1.5, 1.5, 'F');
+            } else {
+                pdf.rect(margin, codeStartY, contentWidth, bgHeight, 'F');
+                // Round only bottom corners
+                pdf.roundedRect(margin, codeStartY + bgHeight - 3, contentWidth, 3, 1.5, 1.5, 'F');
+            }
 
-            // Code text
+            // Line numbers + code
             pdf.setFont(codeFont, 'normal');
-            pdf.setFontSize(8);
-            pdf.setTextColor(0, 0, 0);
-            currentY += 3;
-            
-            codeLines.forEach(line => {
+            pdf.setFontSize(7.5);
+            currentY += 2;
+            const gutterWidth = 8;
+
+            codeLines.forEach((line, i) => {
                 if (currentY > pageHeight - bottomMargin - 5) {
                     pdf.addPage();
-                    currentY = topMargin;
-                    pdf.setFillColor(245, 245, 245);
-                    pdf.roundedRect(margin, currentY - 2, contentWidth, 20, 1, 1, 'FD');
-                    currentY += 3;
+                    currentY = topMargin + 5;
+                    // Draw continued code background for the new page
+                    const remainingLines = codeLines.length - i;
+                    const contBgH = Math.min(remainingLines * lineH + 6, pageHeight - topMargin - bottomMargin - 10);
+                    pdf.setFillColor(30, 30, 46);
+                    pdf.roundedRect(margin, currentY - 3, contentWidth, contBgH, 1.5, 1.5, 'F');
+                    pdf.setFont(codeFont, 'normal');
+                    pdf.setFontSize(7.5);
+                    currentY += 1;
                 }
-                pdf.text(line.substring(0, 90), margin + 3, currentY);
-                currentY += 3.5;
+                // Line number
+                pdf.setTextColor(100, 110, 130);
+                pdf.text(String(i + 1), margin + gutterWidth - 1, currentY, { align: 'right' });
+                // Code text
+                pdf.setTextColor(205, 214, 244);
+                pdf.text(line.substring(0, 85), margin + gutterWidth + 2, currentY);
+                currentY += lineH;
             });
             currentY += 5;
         }
 
         // Helper: Add section header
         function addSectionHeader(title) {
-            checkPageBreak(15);
-            
-            // Blue left border and background
-            pdf.setFillColor(248, 250, 252);
+            // Require room for header + at least some following content
+            checkPageBreak(50);
+
+            // Navy left accent bar
+            pdf.setFillColor(26, 54, 93);
+            pdf.rect(margin, currentY - 3, 1.2, 10, 'F');
+
+            // Light background
+            pdf.setFillColor(243, 246, 252);
+            pdf.rect(margin + 1.2, currentY - 3, contentWidth - 1.2, 10, 'F');
+
+            // Bottom border
             pdf.setDrawColor(26, 54, 93);
-            pdf.rect(margin, currentY - 3, contentWidth, 10, 'F');
-            pdf.setLineWidth(0.8);
-            pdf.line(margin, currentY - 3, margin, currentY + 7);
-            
+            pdf.setLineWidth(0.2);
+            pdf.line(margin, currentY + 7, margin + contentWidth, currentY + 7);
+
             pdf.setFont(textFont, 'bold');
             pdf.setFontSize(12);
             pdf.setTextColor(26, 54, 93);
-            pdf.text(title, margin + 4, currentY + 3);
-            currentY += 12;
+            pdf.text(title, margin + 4, currentY + 4);
+            currentY += 14;
         }
 
         // Helper: Add bullet point
@@ -295,6 +324,15 @@ async function downloadLessonAsPDF() {
         // PAGE 1: COVER PAGE
         // ============================================================
 
+        const navy = [26, 54, 93];
+        const gold = [180, 150, 60];
+
+        // Top decorative band
+        pdf.setFillColor(navy[0], navy[1], navy[2]);
+        pdf.rect(0, 0, pageWidth, 8, 'F');
+        pdf.setFillColor(gold[0], gold[1], gold[2]);
+        pdf.rect(0, 8, pageWidth, 1.5, 'F');
+
         // Load and add logo
         try {
             const logoImg = new Image();
@@ -304,57 +342,100 @@ async function downloadLessonAsPDF() {
                 logoImg.onerror = reject;
                 logoImg.src = '../assets/logo/HCCCI-Logo.png';
             });
-            const logoSize = 30; // mm
-            pdf.addImage(logoImg, 'PNG', (pageWidth - logoSize) / 2, 15, logoSize, logoSize);
+            const logoSize = 28;
+            pdf.addImage(logoImg, 'PNG', (pageWidth - logoSize) / 2, 18, logoSize, logoSize);
         } catch (e) {
             console.warn('Logo could not be loaded:', e);
         }
 
         pdf.setFont(textFont, 'bold');
-        pdf.setFontSize(18);
+        pdf.setFontSize(16);
+        pdf.setTextColor(navy[0], navy[1], navy[2]);
         pdf.text('HOLY CHILD CENTRAL COLLEGES, INC.', pageWidth / 2, 55, { align: 'center' });
-        
+
         pdf.setFont(textFont, 'normal');
-        pdf.setFontSize(14);
-        pdf.text('College of Computer Studies', pageWidth / 2, 65, { align: 'center' });
-        
         pdf.setFontSize(11);
-        pdf.text('Surallah, South Cotabato', pageWidth / 2, 73, { align: 'center' });
-        
-        pdf.setLineWidth(0.5);
-        pdf.line(50, 85, pageWidth - 50, 85);
-        
-        pdf.setFontSize(12);
-        pdf.text('Course: ' + courseInfo.coverLabel, pageWidth / 2, 115, { align: 'center' });
-        
+        pdf.setTextColor(80, 80, 80);
+        pdf.text('College of Computer Studies', pageWidth / 2, 63, { align: 'center' });
+        pdf.setFontSize(10);
+        pdf.text('Surallah, South Cotabato', pageWidth / 2, 70, { align: 'center' });
+
+        // Divider
+        pdf.setDrawColor(gold[0], gold[1], gold[2]);
+        pdf.setLineWidth(0.6);
+        pdf.line(55, 78, pageWidth - 55, 78);
+
+        // Course label
+        pdf.setFont(textFont, 'normal');
+        pdf.setFontSize(11);
+        pdf.setTextColor(80, 80, 80);
+        pdf.text(courseInfo.coverLabel, pageWidth / 2, 92, { align: 'center' });
+
+        // Lesson number badge
         pdf.setFont(textFont, 'bold');
-        pdf.setFontSize(14);
-        pdf.setTextColor(26, 54, 93);
-        pdf.text('LESSON ' + lessonData.number, pageWidth / 2, 130, { align: 'center' });
-        
-        pdf.setFontSize(22);
+        pdf.setFontSize(12);
+        pdf.setTextColor(navy[0], navy[1], navy[2]);
+        const lessonLabel = 'LESSON ' + lessonData.number;
+        const badgeW = pdf.getTextWidth(lessonLabel) + 14;
+        const badgeX = (pageWidth - badgeW) / 2;
+        pdf.setFillColor(240, 244, 250);
+        pdf.setDrawColor(navy[0], navy[1], navy[2]);
+        pdf.setLineWidth(0.4);
+        pdf.roundedRect(badgeX, 102, badgeW, 10, 2, 2, 'FD');
+        pdf.text(lessonLabel, pageWidth / 2, 109, { align: 'center' });
+
+        // Title
+        pdf.setFont(textFont, 'bold');
+        pdf.setFontSize(20);
         pdf.setTextColor(0, 0, 0);
-        pdf.text(lessonData.title, pageWidth / 2, 150, { align: 'center' });
-        
-        pdf.setFont(textFont, 'italic');
-        pdf.setFontSize(11);
-        pdf.setTextColor(100, 100, 100);
-        // Wrap subtitle if too long
-        const subtitleLines = pdf.splitTextToSize(lessonData.subtitle, 140);
-        let subtitleY = 163;
-        subtitleLines.forEach(line => {
-            pdf.text(line, pageWidth / 2, subtitleY, { align: 'center' });
-            subtitleY += 5;
+        const titleLines = pdf.splitTextToSize(lessonData.title, 150);
+        let titleY = 130;
+        titleLines.forEach(line => {
+            pdf.text(line, pageWidth / 2, titleY, { align: 'center' });
+            titleY += 9;
         });
-        
-        pdf.setTextColor(0, 0, 0);
-        pdf.line(50, 180, pageWidth - 50, 180);
-        
+
+        // Subtitle
+        if (lessonData.subtitle) {
+            pdf.setFont(textFont, 'italic');
+            pdf.setFontSize(10);
+            pdf.setTextColor(100, 100, 100);
+            const subtitleLines = pdf.splitTextToSize(lessonData.subtitle, 140);
+            let subtitleY = titleY + 4;
+            subtitleLines.forEach(line => {
+                pdf.text(line, pageWidth / 2, subtitleY, { align: 'center' });
+                subtitleY += 5;
+            });
+        }
+
+        // Lower divider
+        pdf.setDrawColor(gold[0], gold[1], gold[2]);
+        pdf.setLineWidth(0.6);
+        pdf.line(55, 185, pageWidth - 55, 185);
+
+        // Instructor info block
         pdf.setFont(textFont, 'normal');
-        pdf.setFontSize(11);
-        pdf.text('Instructor: Jastine M. Gatdula', pageWidth / 2, 210, { align: 'center' });
-        pdf.text('Academic Year: 2026-2027, First Semester', pageWidth / 2, 220, { align: 'center' });
-        //pdf.text('Campus: Surallah', pageWidth / 2, 230, { align: 'center' });
+        pdf.setFontSize(10);
+        pdf.setTextColor(60, 60, 60);
+        pdf.text('Prepared by:', pageWidth / 2, 198, { align: 'center' });
+        pdf.setFont(textFont, 'bold');
+        pdf.setFontSize(12);
+        pdf.setTextColor(0, 0, 0);
+        pdf.text('Jastine M. Gatdula', pageWidth / 2, 206, { align: 'center' });
+        pdf.setFont(textFont, 'normal');
+        pdf.setFontSize(10);
+        pdf.setTextColor(60, 60, 60);
+        pdf.text('Instructor, College of Computer Studies', pageWidth / 2, 213, { align: 'center' });
+
+        pdf.setFontSize(10);
+        pdf.setTextColor(100, 100, 100);
+        pdf.text('Academic Year 2026\u20132027  |  First Semester', pageWidth / 2, 228, { align: 'center' });
+
+        // Bottom decorative band
+        pdf.setFillColor(navy[0], navy[1], navy[2]);
+        pdf.rect(0, pageHeight - 8, pageWidth, 8, 'F');
+        pdf.setFillColor(gold[0], gold[1], gold[2]);
+        pdf.rect(0, pageHeight - 9.5, pageWidth, 1.5, 'F');
 
         // ============================================================
         // CONTENT PAGES - Extract and render text directly
@@ -391,7 +472,8 @@ async function downloadLessonAsPDF() {
                 if (el.closest('.try-it-section') || el.closest('.predict-output')) return;
 
                 if (el.tagName === 'H4') {
-                    checkPageBreak(10);
+                    // Keep heading with following content — require room for heading + ~40mm
+                    checkPageBreak(45);
                     pdf.setFont(textFont, 'bold');
                     pdf.setFontSize(11);
                     pdf.setTextColor(51, 51, 51);
@@ -418,8 +500,18 @@ async function downloadLessonAsPDF() {
                     const label = el.querySelector('.code-label');
                     const pre = el.querySelector('pre');
                     if (pre) {
-                        const code = pre.textContent.trim();
-                        addCodeBlock(code, label ? label.textContent.trim() : '');
+                        // Get code from .line-numbers-content if line numbers were added, else from pre directly
+                        const codeEl = pre.querySelector('.line-numbers-content') || pre.querySelector('code') || pre;
+                        const code = codeEl.textContent.trim();
+                        // Get label text without the Copy button text
+                        let labelText = '';
+                        if (label) {
+                            const clone = label.cloneNode(true);
+                            const btn = clone.querySelector('.code-copy-btn');
+                            if (btn) btn.remove();
+                            labelText = clone.textContent.trim();
+                        }
+                        addCodeBlock(code, labelText);
                     }
                 }
                 else if (el.tagName === 'TABLE') {
@@ -508,34 +600,99 @@ async function downloadLessonAsPDF() {
                     currentY = tableY + 5;
                 }
                 else if (el.classList.contains('info-box') || el.classList.contains('warning-box')) {
-                    const text = el.textContent.trim();
-                    checkPageBreak(15);
-                    
+                    // Use innerText to preserve <br> line breaks
+                    const text = el.innerText.trim();
                     const isWarning = el.classList.contains('warning-box');
-                    if (isWarning) {
-                        pdf.setFillColor(255, 245, 245);
-                        pdf.setDrawColor(229, 62, 62);
-                    } else {
-                        pdf.setFillColor(240, 247, 255);
-                        pdf.setDrawColor(49, 130, 206);
-                    }
-                    
-                    const lines = pdf.splitTextToSize(text, contentWidth - 10);
-                    const boxHeight = lines.length * 4 + 6;
-                    
-                    pdf.rect(margin, currentY - 2, contentWidth, boxHeight, 'F');
-                    pdf.setLineWidth(0.8);
-                    pdf.line(margin, currentY - 2, margin, currentY + boxHeight - 2);
-                    
-                    pdf.setFont(textFont, 'normal');
-                    pdf.setFontSize(9);
-                    pdf.setTextColor(0, 0, 0);
-                    currentY += 3;
-                    lines.forEach(line => {
-                        pdf.text(line, margin + 5, currentY);
-                        currentY += 4;
+                    const accent = isWarning ? [200, 50, 50] : [26, 54, 93];
+                    const bg = isWarning ? [255, 248, 248] : [243, 246, 252];
+
+                    // Split each source line individually, then wrap
+                    const sourceLines = text.split('\n');
+                    const lines = [];
+                    sourceLines.forEach(sl => {
+                        const trimmed = sl.trimEnd();
+                        if (trimmed === '') return;
+                        const wrapped = pdf.splitTextToSize(trimmed, contentWidth - 12);
+                        wrapped.forEach(w => lines.push(w));
                     });
-                    currentY += 5;
+                    const lineH = 4.2;
+                    const totalHeight = lines.length * lineH + 8;
+
+                    // If it fits on one page, draw it simply
+                    if (currentY + totalHeight < pageHeight - bottomMargin) {
+                        pdf.setFillColor(bg[0], bg[1], bg[2]);
+                        pdf.roundedRect(margin, currentY - 2, contentWidth, totalHeight, 1.5, 1.5, 'F');
+                        pdf.setFillColor(accent[0], accent[1], accent[2]);
+                        pdf.rect(margin, currentY - 2, 1.2, totalHeight, 'F');
+
+                        pdf.setFont(textFont, 'bold');
+                        pdf.setFontSize(9);
+                        pdf.setTextColor(accent[0], accent[1], accent[2]);
+                        pdf.text(isWarning ? 'Warning' : 'Note', margin + 5, currentY + 2);
+                        currentY += 6;
+
+                        pdf.setFont(textFont, 'normal');
+                        pdf.setFontSize(9);
+                        pdf.setTextColor(40, 40, 40);
+                        lines.forEach(line => {
+                            pdf.text(line, margin + 5, currentY);
+                            currentY += lineH;
+                        });
+                        currentY += 5;
+                    } else {
+                        // Multi-page: partition lines into page-sized chunks, draw bg then text per chunk
+                        const labelH = lineH + 1;
+                        const availFirst = pageHeight - bottomMargin - currentY - 2;
+                        const availFull = pageHeight - bottomMargin - topMargin - 7;
+
+                        // Partition lines into pages
+                        const pages = [];
+                        let remaining = [...lines];
+                        let isFirst = true;
+                        while (remaining.length > 0) {
+                            const avail = isFirst ? availFirst : availFull;
+                            const overhead = isFirst ? labelH : 0;
+                            const maxLines = Math.max(1, Math.floor((avail - overhead) / lineH));
+                            pages.push({ lines: remaining.splice(0, maxLines), hasLabel: isFirst });
+                            isFirst = false;
+                        }
+
+                        pages.forEach((page, pageIdx) => {
+                            if (pageIdx > 0) {
+                                pdf.addPage();
+                                currentY = topMargin + 5;
+                            }
+
+                            const overhead = page.hasLabel ? labelH : 0;
+                            const segH = page.lines.length * lineH + overhead + 4;
+
+                            // Draw background first
+                            pdf.setFillColor(bg[0], bg[1], bg[2]);
+                            pdf.roundedRect(margin, currentY - 2, contentWidth, segH, 1.5, 1.5, 'F');
+                            pdf.setFillColor(accent[0], accent[1], accent[2]);
+                            pdf.rect(margin, currentY - 2, 1.2, segH, 'F');
+
+                            // Label on first page
+                            if (page.hasLabel) {
+                                pdf.setFont(textFont, 'bold');
+                                pdf.setFontSize(9);
+                                pdf.setTextColor(accent[0], accent[1], accent[2]);
+                                pdf.text(isWarning ? 'Warning' : 'Note', margin + 5, currentY + 2);
+                                currentY += labelH;
+                            }
+
+                            // Text
+                            pdf.setFont(textFont, 'normal');
+                            pdf.setFontSize(9);
+                            pdf.setTextColor(40, 40, 40);
+                            page.lines.forEach(line => {
+                                pdf.text(line, margin + 5, currentY);
+                                currentY += lineH;
+                            });
+                            currentY += 4;
+                        });
+                        currentY += 3;
+                    }
                 }
             });
 
@@ -546,23 +703,26 @@ async function downloadLessonAsPDF() {
         // REFERENCES PAGE
         // ============================================================
         pdf.addPage();
-        currentY = topMargin;
-        
+        currentY = topMargin + 5;
+
+        pdf.setFillColor(26, 54, 93);
+        pdf.rect(margin, currentY - 5, 1.2, 12, 'F');
         pdf.setFont(textFont, 'bold');
         pdf.setFontSize(16);
         pdf.setTextColor(26, 54, 93);
-        pdf.text('References', margin, currentY);
-        currentY += 8;
-        
-        pdf.setLineWidth(0.5);
+        pdf.text('References', margin + 4, currentY + 3);
+        currentY += 14;
+
+        pdf.setDrawColor(180, 150, 60);
+        pdf.setLineWidth(0.4);
         pdf.line(margin, currentY, pageWidth - margin, currentY);
         currentY += 10;
-        
+
         const references = courseInfo.references;
-        
+
         pdf.setFont(textFont, 'normal');
-        pdf.setFontSize(11);
-        pdf.setTextColor(0, 0, 0);
+        pdf.setFontSize(10);
+        pdf.setTextColor(30, 30, 30);
         
         references.forEach((ref, i) => {
             const lines = pdf.splitTextToSize(`${i + 1}. ${ref}`, contentWidth - 5);
@@ -574,24 +734,32 @@ async function downloadLessonAsPDF() {
         });
 
         // ============================================================
-        // PAGE NUMBERS (skip cover)
+        // HEADERS & PAGE NUMBERS (skip cover)
         // ============================================================
         const totalPages = pdf.internal.getNumberOfPages();
         for (let i = 2; i <= totalPages; i++) {
             pdf.setPage(i);
+
+            // Running header
             pdf.setFont(textFont, 'normal');
-            pdf.setFontSize(9);
+            pdf.setFontSize(8);
             pdf.setTextColor(120, 120, 120);
-            
-            // Draw separator line
+            pdf.text(courseInfo.footerLabel, margin, 12);
+            pdf.text('Lesson ' + lessonData.number + ': ' + lessonData.title, pageWidth - margin, 12, { align: 'right' });
+            pdf.setDrawColor(200, 200, 200);
+            pdf.setLineWidth(0.2);
+            pdf.line(margin, 14, pageWidth - margin, 14);
+
+            // Footer separator
             pdf.setDrawColor(180, 180, 180);
             pdf.setLineWidth(0.3);
             pdf.line(margin, pageHeight - 15, pageWidth - margin, pageHeight - 15);
-            
-            // Left side: Course info
-            pdf.text(courseInfo.footerLabel + ' | Instructor: Jastine Gatdula', margin, pageHeight - 10);
-            
-            // Right side: Page number
+
+            // Footer text
+            pdf.setFont(textFont, 'normal');
+            pdf.setFontSize(8);
+            pdf.setTextColor(120, 120, 120);
+            pdf.text('HCCCI \u2022 College of Computer Studies', margin, pageHeight - 10);
             pdf.text(`Page ${i - 1} of ${totalPages - 1}`, pageWidth - margin, pageHeight - 10, { align: 'right' });
         }
 
