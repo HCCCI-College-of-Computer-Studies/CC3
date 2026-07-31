@@ -119,13 +119,13 @@
                 <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
                 <div class="code-example">
                     <span class="code-label">Session Guard</span>
-<pre><code><?php
+<pre><code>&lt;?php
 session_start();
 if (!isset($_SESSION['user_id'])) {
   header('Location: login.php');
   exit;
 }
-?></code></pre>
+?&gt;</code></pre>
                 </div>
             </div>
 
@@ -165,7 +165,7 @@ if (!isset($_SESSION['user_id'])) {
         </div>
     </footer>
 
-    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>`n    <script src="../main.js"></script>
     <script src="../js/pdf-download.js"></script>
 </body>
 </html>

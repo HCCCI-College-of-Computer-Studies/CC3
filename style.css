@@ -452,11 +452,12 @@ img {
     overflow-x: auto;
 }
 
-.code-content .kw { color: #c792ea; }
-.code-content .type { color: #82aaff; }
-.code-content .method { color: #82aaff; }
-.code-content .str { color: #c3e88d; }
-.code-content .comment { color: #676e95; font-style: italic; }
+.code-content .kw, .code-content .keyword { color: #cba6f7; }
+.code-content .type { color: #89dceb; }
+.code-content .method { color: #89b4fa; }
+.code-content .str, .code-content .string { color: #a6e3a1; }
+.code-content .comment { color: #6c7086; font-style: italic; }
+.code-content .num, .code-content .number { color: #fab387; }
 
 /* =====================================================
    Buttons
@@ -1114,6 +1115,12 @@ article.course-card > p {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.footer-logo-img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
 }
 
 .footer-brand p {

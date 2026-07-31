@@ -190,13 +190,13 @@
 }
 
 /* Syntax Highlighting in Fill Blanks */
-.code-fill-content .kw { color: #c678dd; }
-.code-fill-content .type { color: #e5c07b; }
-.code-fill-content .str { color: #98c379; }
-.code-fill-content .num { color: #d19a66; }
-.code-fill-content .comment { color: #5c6370; font-style: italic; }
-.code-fill-content .method { color: #61afef; }
-.code-fill-content .op { color: #abb2bf; }
+.code-fill-content .kw { color: #cba6f7; }
+.code-fill-content .type { color: #89dceb; }
+.code-fill-content .str { color: #a6e3a1; }
+.code-fill-content .num { color: #fab387; }
+.code-fill-content .comment { color: #6c7086; font-style: italic; }
+.code-fill-content .method { color: #89b4fa; }
+.code-fill-content .op { color: #94e2d5; }
 
 /* Feedback Box */
 .fill-feedback {

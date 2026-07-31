@@ -107,12 +107,12 @@
                 </table>
                 <div class="code-example">
                     <span class="code-label">Guard Clauses vs. Deep Nesting</span>
-<pre><code><?php
+<pre><code>&lt;?php
 // AVOID: deep nesting hides the "happy path" three levels deep.
 function processOrderNested($order) {
     if (isset($order['items'])) {
-        if (count($order['items']) > 0) {
-            if ($order['total'] > 0) {
+        if (count($order['items']) &gt; 0) {
+            if ($order['total'] &gt; 0) {
                 return 'Order accepted';
             }
         }
@@ -128,13 +128,13 @@ function processOrder($order) {
     if (count($order['items']) === 0) {
         return 'Order rejected: empty cart';
     }
-    if ($order['total'] <= 0) {
+    if ($order['total'] &lt;= 0) {
         return 'Order rejected: invalid total';
     }
 
     return 'Order accepted';
 }
-?></code></pre>
+?&gt;</code></pre>
                 </div>
             </div>
 
@@ -144,7 +144,7 @@ function processOrder($order) {
                 <p>A well-designed PHP function has a single, clearly named responsibility, declares explicit parameter and return types (PHP 7+ supports type declarations), and avoids relying on global state. This is directly analogous to the composed, single-responsibility event handlers you built in JavaScript back in Week 5 - the same engineering discipline applies on both sides of the request/response boundary.</p>
                 <div class="code-example">
                     <span class="code-label">A Typed, Reusable Validator Function</span>
-<pre><code><?php
+<pre><code>&lt;?php
 /**
  * Validates that a string is a syntactically well-formed email address.
  *
@@ -162,7 +162,7 @@ $errors = [];
 if (!isValidEmail($_POST['email'] ?? '')) {
     $errors[] = 'Please provide a valid email address.';
 }
-?></code></pre>
+?&gt;</code></pre>
                 </div>
                 <div class="info-box">
                     <strong>Design Rationale:</strong> Declaring <code>string $email</code> and <code>: bool</code> return types is not merely stylistic - with <code>declare(strict_types=1);</code> at the top of a file, PHP will throw a <code>TypeError</code> if a caller passes the wrong type, catching a class of bugs at the function boundary instead of silently coercing bad data deeper into your program.
@@ -174,15 +174,15 @@ if (!isValidEmail($_POST['email'] ?? '')) {
                 <p>When user input arrives as an array - multiple checkbox values, a batch form submission, or a JSON payload decoded via <code>json_decode()</code> - every element must be validated individually before any of it is trusted. PHP's built-in array functions make this a single, readable pass rather than a manually written loop with accumulating side effects: <code>array_filter()</code> removes elements that fail a callback test, while <code>array_map()</code> transforms every element through a callback (useful for sanitizing, e.g., trimming whitespace from every submitted value).</p>
                 <div class="code-example">
                     <span class="code-label">Validating a Batch of Submitted Ages</span>
-<pre><code><?php
+<pre><code>&lt;?php
 function isValidAge($value): bool {
     // is_numeric() first, so the range comparison below never runs on a
     // non-numeric string (which could otherwise behave unpredictably).
-    return is_numeric($value) && $value >= 18 && $value <= 120;
+    return is_numeric($value) &amp;&amp; $value &gt;= 18 &amp;&amp; $value &lt;= 120;
 }
 
 // Example input: multiple ages submitted as an array, e.g. from a
-// dynamically repeated form section (ages[]=22&ages[]=abc&ages[]=17).
+// dynamically repeated form section (ages[]=22&amp;ages[]=abc&amp;ages[]=17).
 $submittedAges = $_POST['ages'] ?? [];
 
 // array_map() first trims stray whitespace from every raw string value.
@@ -193,10 +193,10 @@ $validAges = array_filter($trimmedAges, 'isValidAge');
 
 // Anything removed by the filter is invalid and should be reported to the user.
 $invalidCount = count($trimmedAges) - count($validAges);
-if ($invalidCount > 0) {
+if ($invalidCount &gt; 0) {
     echo htmlspecialchars($invalidCount) . ' submitted age value(s) were rejected.';
 }
-?></code></pre>
+?&gt;</code></pre>
                 </div>
             </div>
 
@@ -220,7 +220,7 @@ if ($invalidCount > 0) {
                 <p>The following example combines all four topics: a guard-clause control flow, a small typed function, array-based validation, and strict comparison throughout.</p>
                 <div class="code-example">
                     <span class="code-label">isValidAge() - Reusable, Strictly-Typed Validator</span>
-<pre><code><?php
+<pre><code>&lt;?php
 declare(strict_types=1);
 
 /**
@@ -232,9 +232,9 @@ declare(strict_types=1);
 function isValidAge($value): bool {
     // is_numeric() guards against non-numeric strings before the range check,
     // and the range check itself uses strict-safe numeric comparisons.
-    return is_numeric($value) && (float) $value >= 18 && (float) $value <= 120;
+    return is_numeric($value) &amp;&amp; (float) $value &gt;= 18 &amp;&amp; (float) $value &lt;= 120;
 }
-?></code></pre>
+?&gt;</code></pre>
                 </div>
             </div>
 
@@ -340,7 +340,7 @@ function isValidAge($value): bool {
         </div>
     </footer>
 
-    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>`n    <script src="../main.js"></script>
     <script src="../js/pdf-download.js"></script>
 </body>
 </html>

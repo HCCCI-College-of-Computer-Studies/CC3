@@ -180,45 +180,74 @@ body {
 .code-example {
     margin: 20px 0;
     position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #2d3748;
 }
 
 .code-example .code-label {
-    background: var(--primary-color);
-    color: white;
-    padding: 8px 15px;
-    font-size: 0.85rem;
-    border-radius: 6px 6px 0 0;
-    display: inline-block;
+    background: #1a1a2e;
+    color: #a0aec0;
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #2d3748;
+    font-family: 'Inter', -apple-system, sans-serif;
+    letter-spacing: 0.02em;
+}
+
+.code-example .code-label::before {
+    content: '';
+    display: inline-flex;
+    gap: 6px;
+    width: 44px;
+    height: 12px;
+    background-image: radial-gradient(circle, #ff5f57 5px, transparent 5px),
+                      radial-gradient(circle, #febc2e 5px, transparent 5px),
+                      radial-gradient(circle, #28c840 5px, transparent 5px);
+    background-size: 14px 12px;
+    background-position: 0 0, 14px 0, 28px 0;
+    background-repeat: no-repeat;
 }
 
 /* Code Copy Button */
 .code-copy-btn {
     position: absolute;
-    top: 8px;
-    right: 8px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     color: #a0aec0;
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 0.75rem;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.72rem;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.15s ease;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     z-index: 10;
+    font-family: 'Inter', -apple-system, sans-serif;
 }
 
 .code-copy-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.code-copy-btn:focus-visible {
+    outline: 2px solid #3182ce;
+    outline-offset: 2px;
 }
 
 .code-copy-btn.copied {
-    background: #38a169;
+    background: #276749;
     color: white;
     border-color: #38a169;
 }
@@ -228,57 +257,100 @@ body {
 }
 
 pre {
-    background: var(--code-bg);
-    color: var(--code-text);
-    padding: 20px;
-    border-radius: 0 6px 6px 6px;
+    background: #1e1e2e;
+    color: #cdd6f4;
+    padding: 20px 20px 20px 20px;
     overflow-x: auto;
-    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-    font-size: 14px;
-    line-height: 1.6;
+    font-family: 'Source Code Pro', 'Consolas', 'Monaco', monospace;
+    font-size: 13.5px;
+    line-height: 1.7;
     margin: 0;
+    counter-reset: line;
+    tab-size: 4;
 }
 
-/* Syntax Highlighting */
-.keyword { color: #569cd6; }
-.type { color: #4ec9b0; }
-.string { color: #ce9178; }
-.number { color: #b5cea8; }
-.comment { color: #6a9955; font-style: italic; }
-.method { color: #dcdcaa; }
-.operator { color: #d4d4d4; }
-.bracket { color: #ffd700; }
+pre.line-numbers {
+    padding-left: 0;
+    display: flex;
+}
+
+.line-numbers-gutter {
+    user-select: none;
+    padding: 20px 12px 20px 16px;
+    text-align: right;
+    color: #585b70;
+    border-right: 1px solid #313244;
+    font-size: 13.5px;
+    line-height: 1.7;
+    min-width: 3em;
+    flex-shrink: 0;
+}
+
+.line-numbers-content {
+    padding: 20px;
+    overflow-x: auto;
+    flex: 1;
+}
+
+/* Syntax Highlighting — Catppuccin Mocha palette */
+.keyword, .kw { color: #cba6f7; }
+.type, .cls { color: #89dceb; }
+.string, .str { color: #a6e3a1; }
+.number, .num { color: #fab387; }
+.comment { color: #6c7086; font-style: italic; }
+.method, .func, .fn { color: #89b4fa; }
+.operator { color: #94e2d5; }
+.bracket { color: #f9e2af; }
+.decorator { color: #f38ba8; }
+.variable { color: #f5c2e7; }
 
 /* Interactive Section */
 .interactive-section {
-    background: #f0fff4;
-    border: 2px solid var(--success-color);
-    border-radius: 10px;
-    padding: 25px;
-    margin: 25px 0;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 24px;
+    margin: 24px 0;
 }
 
 .interactive-section h4 {
-    color: var(--success-color);
+    color: #166534;
     margin-top: 0;
+    font-size: 1.05rem;
 }
 
 .code-editor {
     width: 100%;
     min-height: 200px;
-    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-    font-size: 14px;
-    padding: 15px;
-    border: 2px solid var(--border-color);
+    font-family: 'Source Code Pro', 'Consolas', 'Monaco', monospace;
+    font-size: 13.5px;
+    line-height: 1.7;
+    padding: 16px;
+    border: 1px solid #313244;
     border-radius: 6px;
-    background: var(--code-bg);
-    color: var(--code-text);
+    background: #1e1e2e;
+    color: #cdd6f4;
     resize: vertical;
+    tab-size: 4;
 }
 
 .code-editor:focus {
     outline: none;
-    border-color: var(--accent-color);
+    border-color: #89b4fa;
+    box-shadow: 0 0 0 3px rgba(137, 180, 250, 0.15);
+}
+
+.output-area {
+    background: #11111b;
+    color: #a6e3a1;
+    padding: 16px;
+    border-radius: 6px;
+    font-family: 'Source Code Pro', 'Consolas', monospace;
+    font-size: 13px;
+    margin-top: 12px;
+    min-height: 48px;
+    white-space: pre-wrap;
+    border: 1px solid #313244;
 }
 
 .btn {
@@ -317,17 +389,6 @@ pre {
 
 .btn-secondary:hover {
     background: var(--text-color);
-}
-
-.output-area {
-    background: #1a1a1a;
-    color: #00ff00;
-    padding: 15px;
-    border-radius: 6px;
-    font-family: 'Consolas', monospace;
-    margin-top: 15px;
-    min-height: 60px;
-    white-space: pre-wrap;
 }
 
 /* Quiz Section */
@@ -710,7 +771,23 @@ pre {
     
     pre {
         font-size: 12px;
-        padding: 15px;
+        padding: 12px;
+    }
+
+    .line-numbers-gutter {
+        display: none;
+    }
+
+    pre.line-numbers {
+        display: block;
+    }
+
+    .line-numbers-content {
+        padding: 12px;
+    }
+
+    .code-example .code-label::before {
+        display: none;
     }
 }
 
