@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 14: The Transport Layer - NET 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title">
+                    <h1>College of Computer Studies Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../net1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 14</span>
+                    <h2>The Transport Layer</h2>
+                    <p>The transport layer ensures data arrives reliably and in order - or quickly without guarantees, depending on the application's needs. This lesson contrasts TCP and UDP, explains the TCP three-way handshake, and identifies well-known port numbers.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group">
+                    <a href="net1-week13-ipv6.html" class="btn btn-outline">← Previous: IPv6 Addressing</a>
+                </div>
+                <div class="nav-group">
+                    <a href="net1-week15-application-layer.html" class="btn btn-outline">Next: The Application Layer →</a>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>This lesson examines the transport layer of the TCP/IP model, focusing on the two primary protocols—TCP and UDP—and how they serve different application needs. You will learn how TCP establishes reliable connections through its three-way handshake and how port numbers map network traffic to the correct applications.</p>
+                <div class="info-box">
+                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Contrast the roles of the TCP and UDP protocols in the transport layer.</li>
+                    <li>Explain the TCP three-way handshake mechanism for reliable data delivery.</li>
+                    <li>Identify well-known port numbers associated with common network applications.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Core Topics</h3>
+                <ul class="outcomes-list">
+                    <li>TCP vs UDP characteristics</li>
+                    <li>TCP three-way handshake</li>
+                    <li>Well-known port numbers</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>TCP vs UDP Characteristics</h3>
+                <p>TCP (Transmission Control Protocol) provides reliable, ordered, connection-oriented delivery. It uses sequence numbers to track data segments, acknowledgments to confirm receipt, and flow control to prevent receiver overload. UDP (User Datagram Protocol) is connectionless and provides best-effort delivery with no guarantees of order or reliability - but with minimal overhead, making it ideal for real-time applications like video streaming, VoIP, and DNS queries.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>TCP Three-Way Handshake</h3>
+                <p>Before TCP data transfer begins, a three-way handshake establishes the connection: (1) the client sends a SYN (synchronize) segment to the server, (2) the server responds with SYN-ACK (synchronize-acknowledge), and (3) the client sends ACK (acknowledge). This exchange synchronizes sequence numbers and confirms both sides are ready. Connection termination uses a four-way process with FIN and ACK segments.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Well-Known Port Numbers</h3>
+                <p>Port numbers identify specific applications or services on a host. Well-known ports (0-1023) are assigned to common services: HTTP (80), HTTPS (443), FTP (20/21), SSH (22), Telnet (23), DNS (53), DHCP (67/68), SMTP (25). Registered ports (1024-49151) are used by vendor applications. Dynamic/private ports (49152-65535) are assigned temporarily by the OS for client sessions. The combination of IP address + port number forms a socket that uniquely identifies a communication endpoint.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example</h3>
+                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <div class="code-example">
+                    <span class="code-label">TCP Three-Way Handshake</span>
+<pre><code>Client                          Server
+  |                               |
+  |--- SYN (Seq=100) ----------->|
+  |                               |
+  |<-- SYN-ACK (Seq=300,Ack=101)-|
+  |                               |
+  |--- ACK (Seq=101,Ack=301) --->|
+  |                               |
+  |===== Connection Established ==|
+  |                               |
+  |--- Data Transfer Begins ----->|
+
+Common Ports:
+  22  SSH       80  HTTP      443 HTTPS
+  23  Telnet    53  DNS       25  SMTP
+  20  FTP-Data  21  FTP-Ctrl  67  DHCP</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>The transport layer provides end-to-end communication services through TCP (reliable, connection-oriented) and UDP (fast, connectionless). TCP's three-way handshake (SYN → SYN-ACK → ACK) ensures both endpoints are synchronized before data transfer. Port numbers allow multiple services to share a single IP address, with well-known ports identifying standard services like HTTP, DNS, and SSH.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Activity and Assessment</h3>
+                <p><strong>Teaching-Learning Activity:</strong> Traffic Analysis (Wireshark intro)</p>
+                <p><strong>Assessment Task:</strong> Laboratory Activity 2: Port/Traffic Analysis</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Performance Checklist</h3>
+                <ul class="outcomes-list">
+                    <li>I can explain the lesson topics using correct technical terms.</li>
+                    <li>I can produce an output that satisfies the listed outcomes.</li>
+                    <li>I can justify design decisions and identify possible improvements.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../lessons.js"></script>
+    <script src="../main.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 5: The Physical Layer - NET 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title">
+                    <h1>College of Computer Studies Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../net1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 5</span>
+                    <h2>The Physical Layer</h2>
+                    <p>The physical layer is where data becomes electrical signals, light pulses, or radio waves. This lesson covers the three main types of network media and the hands-on skill of terminating UTP cables to T568A and T568B standards.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group">
+                    <a href="net1-week3-4-network-models.html" class="btn btn-prev">← Previous: Network Models and Protocols</a>
+                </div>
+                <div class="nav-group">
+                    <a href="net1-week6-data-link-layer.html" class="btn btn-next">Next: The Data Link Layer and Ethernet →</a>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>This lesson explores the physical layer — the foundation of all network communication. You will learn about the three main types of transmission media (copper, fiber, wireless), understand their characteristics and trade-offs, and develop the practical skill of terminating UTP cables using T568A and T568B wiring standards.</p>
+                <div class="info-box">
+                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Describe the purpose of the physical layer in communications.</li>
+                    <li>Differentiate copper cabling, fiber optics, and wireless media.</li>
+                    <li>Terminate straight-through and crossover UTP cables (T568A/B standards).</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Core Topics</h3>
+                <ul class="outcomes-list">
+                    <li>Physical layer role and signaling</li>
+                    <li>Copper, fiber optic, and wireless media comparison</li>
+                    <li>UTP cable termination (T568A/B)</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 1: Physical Layer Role and Signaling</h3>
+                <p>The physical layer is responsible for the actual transmission of raw bit streams over a physical medium. It defines electrical, optical, and radio specifications including voltage levels, data rates, maximum transmission distances, and physical connectors. Without a functioning physical layer, no higher-layer communication can occur — making it the first thing to check when troubleshooting connectivity.</p>
+                <div class="info-box">
+                    <strong>Key Point:</strong> When a network connection fails, always start troubleshooting at Layer 1 — check cables, connectors, and link lights before investigating software issues.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 2: Copper, Fiber Optic, and Wireless Media Comparison</h3>
+                <p>Copper cabling (UTP — Unshielded Twisted Pair, and STP — Shielded Twisted Pair) is the most common LAN medium, affordable and easy to install but susceptible to electromagnetic interference (EMI) and limited to approximately 100 meters. Fiber optic cables use light pulses through glass or plastic strands, offering immunity to EMI, much longer distances (up to 70km for single-mode), and higher bandwidth — but at greater cost. Wireless media uses radio frequencies for mobility and convenience, though it is subject to interference, security concerns, and distance limitations.</p>
+                <div class="info-box">
+                    <strong>Key Point:</strong> Choose media based on requirements: copper for cost-effective short runs, fiber for long distances or high interference environments, wireless for mobility.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 3: UTP Cable Termination (T568A/B)</h3>
+                <p>UTP cables contain four twisted pairs of color-coded wires. The T568A and T568B wiring standards define the pin-to-wire color assignments at RJ-45 connectors. A straight-through cable uses the same standard on both ends (e.g., T568B to T568B) and connects different device types (PC to switch). A crossover cable uses T568A on one end and T568B on the other, connecting similar device types (switch to switch). Proper termination and testing ensures reliable physical connectivity.</p>
+                <div class="info-box">
+                    <strong>Key Point:</strong> T568B is the more commonly used standard in commercial installations. Always test cables with a cable tester after termination.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example</h3>
+                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <div class="code-example">
+                    <span class="code-label">T568B Pin-out Standard</span>
+<pre><code>RJ-45 Pin    Wire Color (T568B)
+─────────    ──────────────────
+Pin 1        White/Orange
+Pin 2        Orange
+Pin 3        White/Green
+Pin 4        Blue
+Pin 5        White/Blue
+Pin 6        Green
+Pin 7        White/Brown
+Pin 8        Brown
+
+Straight-through: T568B ↔ T568B
+Crossover:        T568A ↔ T568B</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>The physical layer transmits raw bits over copper, fiber, or wireless media, each with distinct advantages and limitations. UTP copper cabling is the most common LAN medium, terminated using T568A or T568B standards at RJ-45 connectors. Straight-through cables connect different device types while crossover cables connect similar devices. Proper cable termination is a fundamental hands-on networking skill.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Activity and Assessment</h3>
+                <p><strong>Teaching-Learning Activity:</strong> Physical Cabling Demonstration</p>
+                <p><strong>Assessment Task:</strong> MA1: Network Topology and Cabling Exercise</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Performance Checklist</h3>
+                <ul class="outcomes-list">
+                    <li>I can explain the lesson topics using correct technical terms.</li>
+                    <li>I can produce an output that satisfies the listed outcomes.</li>
+                    <li>I can justify design decisions and identify possible improvements.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../lessons.js"></script>
+    <script src="../main.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 15: The Application Layer - NET 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title">
+                    <h1>College of Computer Studies Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../net1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 15</span>
+                    <h2>The Application Layer</h2>
+                    <p>The application layer is where network services meet the end user. This lesson explores how DNS resolves domain names, how DHCP automatically assigns IP addresses, and how HTTP/HTTPS enable web communication.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group">
+                    <a href="net1-week14-transport-layer.html" class="btn btn-outline">← Previous: The Transport Layer</a>
+                </div>
+                <div class="nav-group">
+                    <a href="net1-week16-router-config.html" class="btn btn-outline">Next: Basic Router Configuration →</a>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>This lesson explores the application layer—the topmost layer of the networking model where protocols directly serve end-user processes. You will study how DNS translates domain names into IP addresses, how DHCP automates network configuration through the DORA process, and how protocols like HTTP and HTTPS power web communication.</p>
+                <div class="info-box">
+                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Explain how the Application layer provides services to end-user processes.</li>
+                    <li>Describe DNS operation resolving domain names to IP addresses.</li>
+                    <li>Trace the DHCP DORA process for automatic IP address allocation.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Core Topics</h3>
+                <ul class="outcomes-list">
+                    <li>Application layer services and protocols</li>
+                    <li>DNS resolution process</li>
+                    <li>DHCP DORA process</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Application Layer Services and Protocols</h3>
+                <p>The application layer is the closest layer to the end user in both the OSI and TCP/IP models. It provides the interface between the network and user applications. Key protocols include HTTP/HTTPS for web browsing, SMTP/POP3/IMAP for email, FTP/SFTP for file transfer, and SSH for secure remote access. Each protocol defines the rules for how clients and servers exchange data for a specific service.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>DNS Resolution Process</h3>
+                <p>The Domain Name System (DNS) translates human-readable domain names (www.example.com) into IP addresses (93.184.216.34). The resolution process: (1) client checks local cache, (2) queries the recursive DNS resolver (usually from the ISP), (3) the resolver queries root servers, TLD servers (.com), and finally the authoritative name server for the domain. The result is cached at multiple levels to speed up future queries. DNS uses port 53 and primarily UDP for queries.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>DHCP DORA Process</h3>
+                <p>DHCP (Dynamic Host Configuration Protocol) automates IP address assignment through the DORA process: (1) Discover - client broadcasts looking for a DHCP server, (2) Offer - server responds with an available IP address and configuration, (3) Request - client formally requests the offered address, (4) Acknowledge - server confirms the lease. DHCP assigns not just the IP address but also the subnet mask, default gateway, DNS server, and lease duration. This eliminates the need for manual IP configuration on every device.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example</h3>
+                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <div class="code-example">
+                    <span class="code-label">DHCP DORA Process</span>
+<pre><code>Client                          DHCP Server
+  |                               |
+  |-- DISCOVER (broadcast) ------>|
+  |   "I need an IP address"      |
+  |                               |
+  |<---- OFFER -------------------|
+  |   "Here's 192.168.1.50/24"   |
+  |                               |
+  |-- REQUEST (broadcast) ------->|
+  |   "I'll take 192.168.1.50"   |
+  |                               |
+  |<---- ACKNOWLEDGE -------------|
+  |   "Confirmed. Lease: 24hrs"  |
+  |                               |
+
+Assigned configuration:
+  IP:      192.168.1.50
+  Mask:    255.255.255.0
+  Gateway: 192.168.1.1
+  DNS:     8.8.8.8</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>The application layer provides the interface between network services and end-user applications through protocols like HTTP, DNS, DHCP, and SMTP. DNS resolves human-friendly domain names to IP addresses through a hierarchical query process involving root, TLD, and authoritative servers. DHCP automates IP configuration using the DORA process (Discover, Offer, Request, Acknowledge), assigning addresses, masks, gateways, and DNS servers to clients automatically.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Activity and Assessment</h3>
+                <p><strong>Teaching-Learning Activity:</strong> Client-server Simulation</p>
+                <p><strong>Assessment Task:</strong> WOE: Application Layer Quiz</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Performance Checklist</h3>
+                <ul class="outcomes-list">
+                    <li>I can explain the lesson topics using correct technical terms.</li>
+                    <li>I can produce an output that satisfies the listed outcomes.</li>
+                    <li>I can justify design decisions and identify possible improvements.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../lessons.js"></script>
+    <script src="../main.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

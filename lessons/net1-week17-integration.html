@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 17: Network Integration and Troubleshooting - NET 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title">
+                    <h1>College of Computer Studies Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../net1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 17</span>
+                    <h2>Network Integration and Troubleshooting</h2>
+                    <p>Building a complete network requires integrating all the concepts from the course - physical connectivity, addressing, switching, routing, and security. This lesson focuses on constructing a multi-device topology, testing end-to-end connectivity, and systematically troubleshooting common issues at Layers 1, 2, and 3.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group">
+                    <a href="net1-week16-router-config.html" class="btn btn-outline">← Previous: Basic Router Configuration</a>
+                </div>
+                <div class="nav-group">
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>This capstone lesson brings together all concepts covered in the course. You will integrate switches, routers, and end devices into a complete network, apply systematic troubleshooting techniques across OSI Layers 1-3, and document your design with professional-quality topology diagrams and addressing tables.</p>
+                <div class="info-box">
+                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Integrate switches, routers, and end devices into a cohesive network topology.</li>
+                    <li>Troubleshoot and resolve common Layer 1, 2, and 3 connectivity issues.</li>
+                    <li>Present and defend the logical and physical configuration of the designed network.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Core Topics</h3>
+                <ul class="outcomes-list">
+                    <li>Multi-device topology integration</li>
+                    <li>Layered troubleshooting methodology</li>
+                    <li>Network documentation and defense</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Multi-Device Topology Integration</h3>
+                <p>A complete network topology combines end devices (PCs, servers), switches for LAN connectivity, and routers for inter-network communication. Integration requires correct physical cabling (straight-through for different device types, crossover for similar), proper IP addressing and subnet assignment on all interfaces, default gateway configuration on hosts, and verified switch/router configurations. Each component must work together for end-to-end connectivity.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Layered Troubleshooting Methodology</h3>
+                <p>Systematic troubleshooting follows the OSI layers bottom-up. Layer 1 (Physical): check cables, link lights, interface status (show interfaces - look for "up/up"). Layer 2 (Data Link): verify MAC address tables (show mac address-table), check VLAN assignments, ensure correct cabling type. Layer 3 (Network): verify IP addresses and subnet masks (show ip interface brief), check routing tables (show ip route), test with ping and traceroute, confirm default gateways on hosts. Always start at the lowest layer - a Layer 1 problem will cause all higher layers to fail.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Network Documentation and Defense</h3>
+                <p>Professional network documentation includes a physical topology diagram (showing device locations, cable types, and port connections), a logical topology diagram (showing IP addressing, subnets, and routing), an addressing table (listing every device's IP, mask, gateway, and interface), and a configuration summary for each network device. Defending your design means explaining why you chose specific subnets, how your addressing supports future growth, and how your configuration provides security.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example</h3>
+                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <div class="code-example">
+                    <span class="code-label">Layered Troubleshooting Checklist</span>
+<pre><code>Problem: PC1 cannot reach Server1 across the network
+
+Layer 1 Checks:
+  □ Cable connected? Link lights on?
+  □ show interfaces → is the interface "up/up"?
+  □ Try a different cable or port
+
+Layer 2 Checks:
+  □ show mac address-table → is PC1's MAC learned?
+  □ Correct VLAN assignment?
+  □ Switch port not in err-disabled state?
+
+Layer 3 Checks:
+  □ PC1: ipconfig → correct IP, mask, gateway?
+  □ ping default gateway → success?
+  □ Router: show ip route → route to Server1 subnet?
+  □ traceroute Server1 → where does it stop?
+  □ Server1: correct IP, mask, gateway?
+
+Resolution: Fix the lowest-layer issue found first.</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>Network integration requires all components—end devices, switches, routers, cabling, and addressing—to work together cohesively. Troubleshooting should follow a systematic bottom-up approach through the OSI layers, always fixing the lowest-layer issue first. Professional documentation including physical and logical topology diagrams, addressing tables, and configuration summaries is essential for maintaining, defending, and scaling any network design.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Activity and Assessment</h3>
+                <p><strong>Teaching-Learning Activity:</strong> Practical Simulation Lab Exam</p>
+                <p><strong>Assessment Task:</strong> MA3: Final Network Configuration Practical</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Performance Checklist</h3>
+                <ul class="outcomes-list">
+                    <li>I can explain the lesson topics using correct technical terms.</li>
+                    <li>I can produce an output that satisfies the listed outcomes.</li>
+                    <li>I can justify design decisions and identify possible improvements.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../lessons.js"></script>
+    <script src="../main.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

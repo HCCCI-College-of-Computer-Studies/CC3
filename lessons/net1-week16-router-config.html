@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 16: Basic Router Configuration - NET 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title">
+                    <h1>College of Computer Studies Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../net1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 16</span>
+                    <h2>Basic Router Configuration</h2>
+                    <p>Routers are the critical devices that connect different networks together. This lesson covers configuring IPv4 and IPv6 addresses on router interfaces, implementing SSH for secure remote management, and verifying network connectivity.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group">
+                    <a href="net1-week15-application-layer.html" class="btn btn-outline">← Previous: The Application Layer</a>
+                </div>
+                <div class="nav-group">
+                    <a href="net1-week17-integration.html" class="btn btn-outline">Next: Network Integration and Troubleshooting →</a>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>This lesson introduces the hands-on configuration of Cisco routers. You will learn how to assign IPv4 and IPv6 addresses to router interfaces, set up SSH for secure remote management, and use ping and traceroute to verify end-to-end connectivity across your network.</p>
+                <div class="info-box">
+                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Configure IPv4 and IPv6 addresses on router interfaces.</li>
+                    <li>Implement basic remote access security using SSH.</li>
+                    <li>Verify end-to-end network connectivity using ping and traceroute utilities.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Core Topics</h3>
+                <ul class="outcomes-list">
+                    <li>Router interface configuration</li>
+                    <li>SSH remote access setup</li>
+                    <li>Connectivity verification with ping and traceroute</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Router Interface Configuration</h3>
+                <p>Router interfaces connect to different networks and must be configured with appropriate IP addresses. Each interface needs an IPv4 address and subnet mask (ip address [address] [mask]) and/or an IPv6 address (ipv6 address [address/prefix]). Interfaces are administratively down by default and must be activated with the no shutdown command. The show ip interface brief and show ipv6 interface brief commands display the status and addressing of all interfaces.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>SSH Remote Access Setup</h3>
+                <p>SSH (Secure Shell) provides encrypted remote access to network devices, replacing the insecure Telnet protocol. Configuration steps: (1) set a hostname and domain name, (2) generate RSA key pair (crypto key generate rsa), (3) create a local user account with a password, (4) configure the VTY lines to use SSH (transport input ssh) and local authentication (login local). SSH version 2 should be specified for stronger security (ip ssh version 2).</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Connectivity Verification with Ping and Traceroute</h3>
+                <p>The ping utility sends ICMP Echo Request messages to test reachability - a successful reply confirms Layer 1, 2, and 3 connectivity between source and destination. The traceroute (tracert on Windows) utility reveals the path packets take by identifying each router hop between source and destination, helping locate where connectivity fails. Extended ping and traceroute options allow specifying source interfaces, repeat counts, and timeouts for more detailed testing.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example</h3>
+                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <div class="code-example">
+                    <span class="code-label">Router Interface and SSH Configuration</span>
+<pre><code>Router> enable
+Router# configure terminal
+Router(config)# hostname R1
+R1(config)# interface GigabitEthernet0/0
+R1(config-if)# ip address 192.168.1.1 255.255.255.0
+R1(config-if)# ipv6 address 2001:DB8:ACAD:1::1/64
+R1(config-if)# no shutdown
+R1(config-if)# exit
+
+R1(config)# ip domain-name net1lab.local
+R1(config)# crypto key generate rsa general-keys modulus 2048
+R1(config)# username admin secret class
+R1(config)# line vty 0 4
+R1(config-line)# transport input ssh
+R1(config-line)# login local
+R1(config-line)# exit
+R1(config)# ip ssh version 2
+
+Verification:
+R1# show ip interface brief
+R1# ping 192.168.1.10
+R1# traceroute 10.0.0.1</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>Router configuration involves assigning IPv4 and IPv6 addresses to interfaces and activating them with no shutdown. SSH provides secure encrypted remote access and should always be used instead of Telnet—requiring a hostname, domain name, RSA keys, and local user authentication. Ping and traceroute are essential verification tools that confirm connectivity and reveal the path packets travel through the network.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Activity and Assessment</h3>
+                <p><strong>Teaching-Learning Activity:</strong> Interactive Lab Setup</p>
+                <p><strong>Assessment Task:</strong> Laboratory Activity 3: Router Configuration</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Performance Checklist</h3>
+                <ul class="outcomes-list">
+                    <li>I can explain the lesson topics using correct technical terms.</li>
+                    <li>I can produce an output that satisfies the listed outcomes.</li>
+                    <li>I can justify design decisions and identify possible improvements.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../lessons.js"></script>
+    <script src="../main.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

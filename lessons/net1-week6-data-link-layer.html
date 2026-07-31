@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 6: The Data Link Layer and Ethernet - NET 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title">
+                    <h1>College of Computer Studies Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../net1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 6</span>
+                    <h2>The Data Link Layer and Ethernet</h2>
+                    <p>The data link layer bridges the gap between raw physical transmission and logical network addressing. This lesson examines how MAC addresses identify devices, how Ethernet frames are structured, and how switches learn and forward traffic.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group">
+                    <a href="net1-week5-physical-layer.html" class="btn btn-prev">← Previous: The Physical Layer</a>
+                </div>
+                <div class="nav-group">
+                    <a href="net1-week7-switch-config.html" class="btn btn-next">Next: Basic Switch Configuration →</a>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>This lesson covers the Data Link layer — the bridge between raw physical signals and logical network communication. You will learn how MAC addresses uniquely identify devices on a local network, examine the structure of Ethernet frames, and understand how Layer 2 switches dynamically build MAC address tables to make intelligent forwarding decisions.</p>
+                <div class="info-box">
+                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Explain the role of the Data Link layer in preparing packets for transmission.</li>
+                    <li>Describe the structure and function of MAC addresses.</li>
+                    <li>Analyze how a Layer 2 switch builds its MAC address table and forwards frames.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Core Topics</h3>
+                <ul class="outcomes-list">
+                    <li>Data Link layer functions and sublayers</li>
+                    <li>MAC address structure and frame format</li>
+                    <li>Switch operation and MAC address table</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 1: Data Link Layer Functions and Sublayers</h3>
+                <p>The Data Link layer has two sublayers: the Logical Link Control (LLC) sublayer interfaces with the Network layer above, while the Media Access Control (MAC) sublayer interfaces with the Physical layer below. Together they encapsulate Network layer packets into frames, control access to the physical medium, and provide error detection through Frame Check Sequence (FCS) calculations.</p>
+                <div class="info-box">
+                    <strong>Key Point:</strong> The LLC sublayer handles protocol identification and flow control, while the MAC sublayer handles addressing and media access — together they form a complete Data Link layer.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 2: MAC Address Structure and Frame Format</h3>
+                <p>A MAC (Media Access Control) address is a 48-bit hardware address burned into every network interface card, written as six pairs of hexadecimal digits (e.g., AA:BB:CC:DD:EE:FF). The Ethernet frame includes a destination MAC, source MAC, type/length field, the data payload, and an FCS for error checking. MAC addresses operate at Layer 2 and are used for local delivery within a single network segment.</p>
+                <div class="info-box">
+                    <strong>Key Point:</strong> The first three octets of a MAC address identify the manufacturer (OUI — Organizationally Unique Identifier), while the last three are device-specific.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 3: Switch Operation and MAC Address Table</h3>
+                <p>A Layer 2 switch maintains a MAC address table (also called a CAM table) that maps MAC addresses to specific switch ports. When a frame arrives, the switch records the source MAC and incoming port. For forwarding, it looks up the destination MAC: if found, it forwards only to that port (unicast); if not found, it floods the frame out all ports except the source (unknown unicast flood). This process is dynamic and allows switches to make increasingly efficient forwarding decisions over time.</p>
+                <div class="info-box">
+                    <strong>Key Point:</strong> MAC address table entries are temporary — they age out after a period of inactivity (typically 300 seconds) and must be re-learned.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example</h3>
+                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <div class="code-example">
+                    <span class="code-label">Switch MAC Address Table Learning</span>
+<pre><code>Step 1: PC-A (MAC: AA:AA) sends frame to PC-B (MAC: BB:BB)
+        Switch receives on Port 1
+        → Learns: AA:AA is on Port 1
+
+Step 2: Destination BB:BB not in table
+        → Floods frame out Ports 2, 3, 4
+
+Step 3: PC-B (Port 3) replies to PC-A
+        → Learns: BB:BB is on Port 3
+
+Step 4: Destination AA:AA found in table
+        → Forwards only to Port 1
+
+MAC Address Table:
+MAC Address    Port
+───────────    ────
+AA:AA          1
+BB:BB          3</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>The Data Link layer uses LLC and MAC sublayers to encapsulate packets into frames for local delivery. MAC addresses provide unique hardware identification for every network device, and Ethernet frames carry data with source/destination addressing and error checking. Layer 2 switches dynamically learn MAC-to-port mappings and use this table to make efficient unicast forwarding decisions, flooding only when a destination is unknown.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Activity and Assessment</h3>
+                <p><strong>Teaching-Learning Activity:</strong> Lab: Inspecting MAC Tables</p>
+                <p><strong>Assessment Task:</strong> WOE: Ethernet Mechanics Quiz</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Performance Checklist</h3>
+                <ul class="outcomes-list">
+                    <li>I can explain the lesson topics using correct technical terms.</li>
+                    <li>I can produce an output that satisfies the listed outcomes.</li>
+                    <li>I can justify design decisions and identify possible improvements.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../lessons.js"></script>
+    <script src="../main.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

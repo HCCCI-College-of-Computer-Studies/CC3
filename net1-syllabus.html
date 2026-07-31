@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NET 1 Syllabus - Networking 1</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title">
+                    <h1>College of Computer Studies Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="net1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <h2>Networking 1</h2>
+            <p>Analyze the architecture, structure, functions, components, and models of modern computer networks. Master IP addressing, subnetting, and baseline device configuration.</p>
+            <a href="index.html" class="btn">&larr; Back to Home</a>
+        </div>
+    </section>
+
+    <section id="syllabus" class="container">
+        <h2>NET 1 Course Outline</h2>
+        <p class="syllabus-intro">Based on the official NET 1 learning plan. Click each week to open the dedicated lesson page.</p>
+
+        <div class="lesson">
+            <h3><a href="lessons/net1-week1-orientation.html">Week 1: Course Orientation</a></h3>
+            <ul>
+                <li>HCCCI Vision, Mission and Core Values alignment</li>
+                <li>Course structure, assessments, and expectations</li>
+                <li>Written reflection on learning goals</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/net1-week2-network-fundamentals.html">Week 2: Network Fundamentals</a></h3>
+            <ul>
+                <li>End devices, intermediary devices, and network media</li>
+                <li>LANs, WANs, and the Internet ecosystem</li>
+                <li>Basic network topology diagramming using standard symbols</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/net1-week3-4-network-models.html">Weeks 3–4: Network Models and Protocols</a></h3>
+            <ul>
+                <li>OSI (7-layer) vs TCP/IP (4-layer) model comparison</li>
+                <li>Data encapsulation and de-encapsulation process</li>
+                <li>Protocol Data Units (PDUs) at each layer</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/net1-week5-physical-layer.html">Week 5: The Physical Layer</a></h3>
+            <ul>
+                <li>Copper cabling (UTP/STP), fiber optics, and wireless media</li>
+                <li>Straight-through and crossover UTP cable termination (T568A/B)</li>
+                <li>Physical layer role in network communications</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/net1-week6-data-link-layer.html">Week 6: The Data Link Layer and Ethernet</a></h3>
+            <ul>
+                <li>MAC addresses and frame structure</li>
+                <li>CSMA/CD and Ethernet operation mechanics</li>
+                <li>Layer 2 switch MAC address table and frame forwarding</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/net1-week7-switch-config.html">Week 7: Basic Switch Configuration</a></h3>
+            <ul>
+                <li>Cisco IOS CLI navigation and modes</li>
+                <li>Hostname, password, and banner configuration</li>
+                <li>Saving and verifying running/startup configurations</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/net1-week8-network-layer.html">Week 8: The Network Layer</a></h3>
+            <ul>
+                <li>IPv4 vs IPv6 packet header structure and fields</li>
+                <li>Routing fundamentals and default gateways</li>
+                <li>How routers use routing tables for forwarding decisions</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3>Week 9: Midterm Examination</h3>
+            <ul>
+                <li>Coverage: Weeks 1–8 concepts, guidelines, and theories</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/net1-week10-ipv4-basics.html">Week 10: IPv4 Addressing Basics</a></h3>
+            <ul>
+                <li>IPv4 address structure and subnet masks</li>
+                <li>Unicast, broadcast, and multicast communication</li>
+                <li>Decimal-to-binary and binary-to-decimal conversions</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/net1-week11-12-subnetting.html">Weeks 11–12: Subnetting IPv4 Networks</a></h3>
+            <ul>
+                <li>Classful vs classless subnet calculation</li>
+                <li>Variable Length Subnet Masking (VLSM) design</li>
+                <li>IP address assignment and documentation in simulated topologies</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/net1-week13-ipv6.html">Week 13: IPv6 Addressing</a></h3>
+            <ul>
+                <li>IPv6 necessity and advantages over IPv4</li>
+                <li>Hexadecimal representation and address compression</li>
+                <li>Global Unicast vs Link-Local address types</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/net1-week14-transport-layer.html">Week 14: The Transport Layer</a></h3>
+            <ul>
+                <li>TCP vs UDP protocol roles and characteristics</li>
+                <li>TCP three-way handshake for reliable delivery</li>
+                <li>Well-known port numbers and common network applications</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/net1-week15-application-layer.html">Week 15: The Application Layer</a></h3>
+            <ul>
+                <li>DNS operation and domain name resolution</li>
+                <li>DHCP DORA process for automatic IP allocation</li>
+                <li>HTTP/HTTPS operations and client-server simulation</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/net1-week16-router-config.html">Week 16: Basic Router Configuration</a></h3>
+            <ul>
+                <li>Configuring IPv4 and IPv6 addresses on router interfaces</li>
+                <li>Implementing SSH for remote access security</li>
+                <li>Verifying connectivity with ping and traceroute</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/net1-week17-integration.html">Week 17: Network Integration and Troubleshooting</a></h3>
+            <ul>
+                <li>Integrating switches, routers, and end devices into a cohesive topology</li>
+                <li>Troubleshooting Layer 1, 2, and 3 connectivity issues</li>
+                <li>Presenting and defending network configuration design</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3>Week 18: Final Examination</h3>
+            <ul>
+                <li>Coverage: Weeks 10–17 concepts, guidelines, and theories</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="course-info" class="container">
+        <h2>Course Information</h2>
+
+        <div class="lesson">
+            <h3>Course Details</h3>
+            <ul>
+                <li><strong>Course Code:</strong> NET 1</li>
+                <li><strong>Course Title:</strong> Networking 1</li>
+                <li><strong>Units:</strong> Lec: 2 | Lab: 1 | Credit: 3</li>
+                <li><strong>Contact Hours:</strong> 54 hours/semester</li>
+                <li><strong>Program:</strong> BSIT</li>
+                <li><strong>Semester:</strong> First</li>
+                <li><strong>Level:</strong> Third Year</li>
+                <li><strong>Pre-requisite:</strong> CC 4</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3>Course Outcomes</h3>
+            <ul>
+                <li><strong>CO 1:</strong> Categorize the concepts, structural components, and functions of data networks, identifying the distinct roles of hardware and transmission media.</li>
+                <li><strong>CO 2:</strong> Analyze the layers of the OSI and TCP/IP models, diagramming how data is encapsulated and transmitted across digital pathways.</li>
+                <li><strong>CO 3:</strong> Design and compute CIDR and VLSM schemes for scalable IPv4 and IPv6 networks.</li>
+                <li><strong>CO 4:</strong> Configure foundational security settings, access passwords, and IP parameters on network switches and routers using CLI.</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3>Recommended References</h3>
+            <ul>
+                <li>Cisco Networking Academy. <em>Introduction to Networks (ITN) Companion Guide</em>. Cisco Press.</li>
+                <li>Kurose, J. F., &amp; Ross, K. W. (2020). <em>Computer Networking: A Top-Down Approach</em> (8th ed.). Pearson.</li>
+                <li>Lammle, T. (2020). <em>CCNA Certification Study Guide: Volume 2</em>. Sybex.</li>
+                <li>RFC Editor. <em>Internet Engineering Task Force (IETF) Standards</em>. <a href="https://www.rfc-editor.org/" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><img src="assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img">
+                        <span>College of Computer Studies Learning Platform</span>
+                    </div>
+                    <p>An interactive learning platform for Computer Programming courses, designed to support BSIT and ACT students in developing strong programming foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Courses</h4>
+                        <ul>
+                            <li><a href="oop-syllabus.html">Object-Oriented Programming (Java)</a></li>
+                            <li><a href="programming2-syllabus.html">Programming 2 (Java)</a></li>
+                            <li><a href="programming1-syllabus.html">Programming 1 (Python)</a></li>
+                            <li><a href="pf1-oop-syllabus.html">PF 1: OOP (Python)</a></li>
+                            <li><a href="ipt1-syllabus.html">IPT 1: Integrative Programming</a></li>
+                            <li><a href="net1-syllabus.html">NET 1: Networking 1</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Lecture Notes</a></li>
+                            <li><a href="#">Coding Standards</a></li>
+                            <li><a href="#">Reference Books</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contact Instructor</h4>
+                        <ul>
+                            <li><strong>Jastine M. Gatdula</strong></li>
+                            <li>College Instructor</li>
+                            <li>College Department</li>
+                            <li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                    <p class="academic-notice">Academic Integrity: All submitted work must be original. Plagiarism and unauthorized collaboration are violations of the student code of conduct.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 13: IPv6 Addressing - NET 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title">
+                    <h1>College of Computer Studies Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../net1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 13</span>
+                    <h2>IPv6 Addressing</h2>
+                    <p>With IPv4 address exhaustion a reality, IPv6 provides a vastly expanded address space and simplified operations. This lesson covers IPv6 notation, address compression rules, and the distinction between Global Unicast and Link-Local address types.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group">
+                    <a href="net1-week11-12-subnetting.html" class="btn btn-outline">← Previous: Subnetting IPv4 Networks</a>
+                </div>
+                <div class="nav-group">
+                    <a href="net1-week14-transport-layer.html" class="btn btn-outline">Next: The Transport Layer →</a>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>This lesson introduces IPv6 addressing, covering why it was developed, how its 128-bit hexadecimal addresses are written and compressed, and the key differences between Global Unicast Addresses and Link-Local addresses.</p>
+                <div class="info-box">
+                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Explain the necessity for IPv6 and its advantages over IPv4.</li>
+                    <li>Convert IPv6 addresses into their most compressed hexadecimal representations.</li>
+                    <li>Differentiate between IPv6 Global Unicast and Link-Local addresses.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Core Topics</h3>
+                <ul class="outcomes-list">
+                    <li>IPv6 motivation and advantages</li>
+                    <li>IPv6 hexadecimal notation and compression</li>
+                    <li>Global Unicast vs Link-Local addresses</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>IPv6 Motivation and Advantages</h3>
+                <p>IPv4's 32-bit address space provides approximately 4.3 billion addresses, which have been exhausted due to the explosive growth of internet-connected devices. IPv6 uses 128-bit addresses, providing 340 undecillion (3.4 × 10<sup>38</sup>) addresses. Beyond the larger address space, IPv6 offers a simplified header for faster processing, built-in IPsec support, no need for NAT, and Stateless Address Autoconfiguration (SLAAC) for automatic address assignment.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>IPv6 Hexadecimal Notation and Compression</h3>
+                <p>An IPv6 address is 128 bits written as eight groups of four hexadecimal digits separated by colons (e.g., 2001:0DB8:0000:0000:0000:0000:0000:0001). Two compression rules reduce length: (1) leading zeros in any group can be omitted (0DB8 → DB8), and (2) one consecutive sequence of all-zero groups can be replaced with :: (used only once). Example: 2001:0DB8:0000:0000:0000:0000:0000:0001 compresses to 2001:DB8::1.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Global Unicast vs Link-Local Addresses</h3>
+                <p>Global Unicast Addresses (GUA) are the IPv6 equivalent of public IPv4 addresses — globally routable and unique on the Internet. They typically start with 2000::/3. Link-Local addresses (FE80::/10) are automatically assigned to every IPv6-enabled interface and are used only for communication within a single network segment (link). They are essential for neighbor discovery, router solicitation, and are never forwarded by routers. Every IPv6 device must have a link-local address.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example</h3>
+                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <div class="code-example">
+                    <span class="code-label">IPv6 Address Compression</span>
+<pre><code>Full form:    2001:0DB8:0000:00A3:0000:0000:0000:0001
+
+Step 1 - Remove leading zeros:
+              2001:DB8:0:A3:0:0:0:1
+
+Step 2 - Replace longest zero sequence with ::
+              2001:DB8:0:A3::1
+
+Address types:
+  GUA:        2001:DB8:ACAD:1::1/64   (globally routable)
+  Link-Local: FE80::1                  (local segment only)</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>This lesson covered the motivation behind IPv6 adoption, the rules for writing and compressing 128-bit hexadecimal addresses, and the distinction between Global Unicast Addresses (for internet communication) and Link-Local addresses (for local segment operations). Understanding IPv6 is increasingly essential as networks transition from IPv4.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Activity and Assessment</h3>
+                <p><strong>Teaching-Learning Activity:</strong> Hexadecimal Conversion Exercises</p>
+                <p><strong>Assessment Task:</strong> WOE: IPv6 Configuration Drill</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Performance Checklist</h3>
+                <ul class="outcomes-list">
+                    <li>I can explain the lesson topics using correct technical terms.</li>
+                    <li>I can produce an output that satisfies the listed outcomes.</li>
+                    <li>I can justify design decisions and identify possible improvements.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../lessons.js"></script>
+    <script src="../main.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 10: IPv4 Addressing Basics - NET 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title">
+                    <h1>College of Computer Studies Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../net1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 10</span>
+                    <h2>IPv4 Addressing Basics</h2>
+                    <p>Understanding IPv4 addresses requires fluency in binary mathematics. This lesson covers the structure of IPv4 addresses and subnet masks, the difference between unicast, broadcast, and multicast communication, and the binary conversions that underpin all subnetting calculations.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group">
+                    <a href="net1-week8-network-layer.html" class="btn btn-outline">← Previous: The Network Layer</a>
+                </div>
+                <div class="nav-group">
+                    <a href="net1-week11-12-subnetting.html" class="btn btn-outline">Next: Subnetting IPv4 Networks →</a>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>This lesson covers the fundamentals of IPv4 addressing, including the structure of addresses and subnet masks, the three types of IP communication (unicast, broadcast, and multicast), and the binary conversion techniques essential for subnetting.</p>
+                <div class="info-box">
+                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Explain the structure and purpose of an IPv4 address and subnet mask.</li>
+                    <li>Differentiate unicast, broadcast, and multicast communication.</li>
+                    <li>Perform accurate conversions between decimal and binary numbering systems.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Core Topics</h3>
+                <ul class="outcomes-list">
+                    <li>IPv4 address and subnet mask structure</li>
+                    <li>Unicast, broadcast, and multicast types</li>
+                    <li>Decimal-binary conversion techniques</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>IPv4 Address and Subnet Mask Structure</h3>
+                <p>An IPv4 address is a 32-bit number written in dotted decimal notation (e.g., 192.168.1.10). It has two parts: the network portion (identifies the network) and the host portion (identifies the specific device). The subnet mask (e.g., 255.255.255.0 or /24) defines the boundary between these two portions. ANDing the IP address with the subnet mask reveals the network address, which is how devices determine if a destination is local or remote.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Unicast, Broadcast, and Multicast Types</h3>
+                <p>Unicast is one-to-one communication — a single source sends to a single destination. Broadcast is one-to-all communication within a subnet (destination: 255.255.255.255 for limited broadcast, or the subnet broadcast address for directed broadcast). Multicast is one-to-many communication where data is sent to a group of interested receivers (addresses in the 224.0.0.0 to 239.255.255.255 range). Understanding these types is essential for predicting network traffic behavior and configuring appropriate services.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Decimal-Binary Conversion Techniques</h3>
+                <p>Converting between decimal and binary is the foundation of subnetting. Each octet of an IPv4 address is an 8-bit binary number (0–255). The positional values are 128, 64, 32, 16, 8, 4, 2, 1. To convert decimal to binary, subtract the largest positional value that fits and mark a 1; otherwise mark 0. To convert binary to decimal, sum the positional values of all 1-bits. Speed and accuracy in these conversions is critical for subnet calculations.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example</h3>
+                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <div class="code-example">
+                    <span class="code-label">Decimal to Binary Conversion</span>
+<pre><code>Convert 192.168.1.10 to binary:
+
+192 = 128+64         = 11000000
+168 = 128+32+8       = 10101000
+  1 = 1              = 00000001
+ 10 = 8+2            = 00001010
+
+Result: 11000000.10101000.00000001.00001010
+
+Subnet mask /24 = 255.255.255.0
+Binary: 11111111.11111111.11111111.00000000
+        ├── Network (24 bits) ──┤├Host(8)┤</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>This lesson established the fundamentals of IPv4 addressing: the 32-bit address structure with network and host portions separated by the subnet mask, the three communication types (unicast, broadcast, multicast), and the binary conversion techniques that are prerequisite skills for subnetting. Mastery of these concepts is essential before proceeding to subnet calculations.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Activity and Assessment</h3>
+                <p><strong>Teaching-Learning Activity:</strong> Whiteboard Binary Drills</p>
+                <p><strong>Assessment Task:</strong> WOE: Binary Conversion Drill</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Performance Checklist</h3>
+                <ul class="outcomes-list">
+                    <li>I can explain the lesson topics using correct technical terms.</li>
+                    <li>I can produce an output that satisfies the listed outcomes.</li>
+                    <li>I can justify design decisions and identify possible improvements.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../lessons.js"></script>
+    <script src="../main.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

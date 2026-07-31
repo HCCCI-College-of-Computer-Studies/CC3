@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 8: The Network Layer - NET 1</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title">
+                    <h1>College of Computer Studies Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../net1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 8</span>
+                    <h2>The Network Layer</h2>
+                    <p>The network layer is responsible for routing data from source to destination across multiple networks. This lesson examines how IP addresses enable end-to-end delivery and how routers use routing tables to make forwarding decisions.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group">
+                    <a href="net1-week7-switch-config.html" class="btn btn-outline">← Previous: Basic Switch Configuration</a>
+                </div>
+                <div class="nav-group">
+                    <a href="net1-week10-ipv4-basics.html" class="btn btn-outline">Next: IPv4 Addressing Basics →</a>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>This lesson explores the Network layer of the OSI model, focusing on how IP addresses enable end-to-end routing, the differences between IPv4 and IPv6 packet headers, and how routers use routing tables to forward packets toward their destinations.</p>
+                <div class="info-box">
+                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Explain how the Network layer uses IP addresses for end-to-end routing.</li>
+                    <li>Compare structure and fields of IPv4 and IPv6 packet headers.</li>
+                    <li>Describe how a router uses routing tables to make forwarding decisions.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Core Topics</h3>
+                <ul class="outcomes-list">
+                    <li>Network layer role and IP addressing</li>
+                    <li>IPv4 vs IPv6 packet header comparison</li>
+                    <li>Routing tables and forwarding decisions</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Network Layer Role and IP Addressing</h3>
+                <p>While the Data Link layer handles hop-to-hop delivery using MAC addresses, the Network layer provides end-to-end delivery using logical IP addresses. Every device on a network needs a unique IP address and a default gateway (the router interface that provides the path to remote networks). The Network layer encapsulates transport segments into packets and relies on routing protocols or static routes to find the best path to the destination.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>IPv4 vs IPv6 Packet Header Comparison</h3>
+                <p>The IPv4 header is 20 bytes minimum and includes fields like Version, Header Length, TTL (Time to Live), Protocol, Source IP, and Destination IP. The IPv6 header is a simplified 40-byte fixed header that removes fields like Header Checksum and fragmentation (handled elsewhere), adds Flow Label for QoS, and replaces TTL with Hop Limit. IPv6's simplified header enables faster router processing.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Routing Tables and Forwarding Decisions</h3>
+                <p>A routing table contains entries that map destination network addresses to next-hop addresses or exit interfaces. When a router receives a packet, it examines the destination IP and performs a longest prefix match against its routing table. Routes can be directly connected (for attached networks), statically configured by an administrator, or dynamically learned through routing protocols like OSPF or EIGRP. If no match is found, the packet is forwarded to a default route or dropped.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example</h3>
+                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <div class="code-example">
+                    <span class="code-label">Router Routing Table</span>
+<pre><code>Router# show ip route
+C    192.168.1.0/24  is directly connected, GigabitEthernet0/0
+S    10.0.0.0/8      [1/0] via 192.168.1.1
+D    172.16.0.0/16   [90/2170112] via 192.168.1.2
+
+C = Connected    S = Static    D = EIGRP (Dynamic)
+
+Packet destination: 172.16.5.10
+→ Matches 172.16.0.0/16 → Forward via 192.168.1.2</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Summary</h3>
+                <p>This lesson examined the Network layer's role in providing end-to-end delivery through IP addressing, compared the structure of IPv4 and IPv6 packet headers, and explained how routers use routing tables with longest prefix matching to make forwarding decisions. These concepts form the foundation for understanding IP addressing and subnetting in subsequent lessons.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Activity and Assessment</h3>
+                <p><strong>Teaching-Learning Activity:</strong> Packet Tracing in Simulation Tools</p>
+                <p><strong>Assessment Task:</strong> WOE: Routing Table Basics</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Performance Checklist</h3>
+                <ul class="outcomes-list">
+                    <li>I can explain the lesson topics using correct technical terms.</li>
+                    <li>I can produce an output that satisfies the listed outcomes.</li>
+                    <li>I can justify design decisions and identify possible improvements.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | First Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../lessons.js"></script>
+    <script src="../main.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>
