@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -55,20 +55,22 @@
         </div>
     </section>
 
-    <main class="lesson-content">
+        <main class="lesson-content">
         <div class="container">
             <div class="lesson-top-nav">
                 <div class="nav-group">
-                    <a href="net1-week3-4-network-models.html" class="btn btn-prev">← Previous: Network Models and Protocols</a>
+                    <a href="net1-week3-4-network-models.html" class="btn btn-prev">&larr; Previous: Network Models and Protocols</a>
                 </div>
                 <div class="nav-group">
-                    <a href="net1-week6-data-link-layer.html" class="btn btn-next">Next: The Data Link Layer and Ethernet →</a>
+                    <a href="net1-week6-data-link-layer.html" class="btn btn-next">Next: The Data Link Layer and Ethernet &rarr;</a>
                 </div>
             </div>
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson explores the physical layer — the foundation of all network communication. You will learn about the three main types of transmission media (copper, fiber, wireless), understand their characteristics and trade-offs, and develop the practical skill of terminating UTP cables using T568A and T568B wiring standards.</p>
+                <p>This lesson explores the physical layer &mdash; the foundation of all network communication. You will learn about the three main types of transmission media (copper, fiber, wireless), understand their characteristics and trade-offs, and develop the practical skill of terminating UTP cables using T568A and T568B wiring standards.</p>
+                <p>The physical layer is where the abstract world of data becomes tangible &mdash; electrical voltages on copper wire, pulses of light through glass fiber, or radio waves propagating through the air. Every bit of data that traverses a network must ultimately be encoded into one of these physical signals. A failure at this layer means zero communication, regardless of how perfectly the upper layers are configured.</p>
+                <p>As a network technician, you will spend significant time working with physical media &mdash; running cables, terminating connectors, testing links, and troubleshooting connectivity issues. Mastering these skills is non-negotiable for any networking professional.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
                 </div>
@@ -80,6 +82,8 @@
                     <li>Describe the purpose of the physical layer in communications.</li>
                     <li>Differentiate copper cabling, fiber optics, and wireless media.</li>
                     <li>Terminate straight-through and crossover UTP cables (T568A/B standards).</li>
+                    <li>Identify cable categories and their specifications.</li>
+                    <li>Troubleshoot common physical layer problems.</li>
                 </ul>
             </div>
 
@@ -89,57 +93,380 @@
                     <li>Physical layer role and signaling</li>
                     <li>Copper, fiber optic, and wireless media comparison</li>
                     <li>UTP cable termination (T568A/B)</li>
+                    <li>Cable standards comparison</li>
+                    <li>Troubleshooting physical layer issues</li>
                 </ul>
             </div>
 
             <div class="section-card">
                 <h3>Topic 1: Physical Layer Role and Signaling</h3>
-                <p>The physical layer is responsible for the actual transmission of raw bit streams over a physical medium. It defines electrical, optical, and radio specifications including voltage levels, data rates, maximum transmission distances, and physical connectors. Without a functioning physical layer, no higher-layer communication can occur — making it the first thing to check when troubleshooting connectivity.</p>
+                <p>The physical layer (Layer 1 of the OSI model) is responsible for the actual transmission of raw bit streams over a physical medium. It defines the electrical, optical, and radio specifications including voltage levels, data rates, maximum transmission distances, physical connectors, and encoding schemes. Without a functioning physical layer, no higher-layer communication can occur.</p>
+
+                <p><strong>Signaling methods</strong> vary by media type. Copper cables use electrical voltage changes to represent 1s and 0s. Fiber optic cables use the presence or absence of light pulses. Wireless media uses modulated radio frequency waves. The physical layer must encode data in ways that allow the receiver to reliably distinguish between binary states even in the presence of noise and interference.</p>
+
+                <p><strong>Key physical layer concepts:</strong></p>
+                <ul class="outcomes-list">
+                    <li><strong>Bandwidth</strong> &mdash; The theoretical maximum capacity of a medium (e.g., 1 Gbps). This is like the number of lanes on a highway.</li>
+                    <li><strong>Throughput</strong> &mdash; The actual measured data rate achieved (always less than bandwidth due to overhead). This is the actual traffic flow.</li>
+                    <li><strong>Goodput</strong> &mdash; The usable data rate after removing protocol overhead (headers, retransmissions). This is the actual useful payload delivered.</li>
+                    <li><strong>Latency</strong> &mdash; The time delay for a bit to travel from source to destination.</li>
+                </ul>
+
+                <p><strong>Encoding schemes</strong> determine how bits are represented as signals. Common schemes include NRZ (Non-Return to Zero &mdash; simple high/low voltage), Manchester encoding (transition in the middle of each bit period for clock recovery), and 4B/5B or 8B/10B encoding (used in Fast Ethernet and Gigabit Ethernet to ensure sufficient signal transitions for synchronization).</p>
+
+                <h4>Cable Categories and Specifications</h4>
+                <div class="code-example">
+                    <span class="code-label">UTP Cable Category Reference</span>
+<pre><code>Category   Max Speed       Max Distance   Standard         Common Use
+---------------------------------------------------------------------------
+Cat 3      10 Mbps         100 m          10BASE-T         Legacy/Phone
+Cat 5      100 Mbps        100 m          100BASE-TX       Legacy Ethernet
+Cat 5e     1 Gbps          100 m          1000BASE-T       Still common
+Cat 6      1 Gbps (10G*)   100 m (55m*)   1000BASE-T       Current standard
+Cat 6a     10 Gbps         100 m          10GBASE-T        High performance
+Cat 7      10 Gbps         100 m          10GBASE-T        Data centers
+Cat 8      25/40 Gbps      30 m           25/40GBASE-T     Data centers
+
+* Cat 6 supports 10 Gbps only up to 55 meters
+
+Key: All categories use RJ-45 connectors (except Cat 7
+     which may use GG45 or TERA connectors).
+     All have a maximum distance of 100m for standard
+     Ethernet (except Cat 8 at 30m).</code></pre>
+                </div>
+
                 <div class="info-box">
-                    <strong>Key Point:</strong> When a network connection fails, always start troubleshooting at Layer 1 — check cables, connectors, and link lights before investigating software issues.
+                    <strong>Key Point:</strong> When a network connection fails, always start troubleshooting at Layer 1 &mdash; check cables, connectors, and link lights before investigating software issues. Over 70% of network problems originate at the physical layer.
+                </div>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> The twists in twisted-pair cable are not decorative &mdash; they cancel out electromagnetic interference (EMI) through a principle called "balanced pair" transmission. Each pair has a different twist rate to prevent crosstalk between pairs within the same cable!
                 </div>
             </div>
 
             <div class="section-card">
                 <h3>Topic 2: Copper, Fiber Optic, and Wireless Media Comparison</h3>
-                <p>Copper cabling (UTP — Unshielded Twisted Pair, and STP — Shielded Twisted Pair) is the most common LAN medium, affordable and easy to install but susceptible to electromagnetic interference (EMI) and limited to approximately 100 meters. Fiber optic cables use light pulses through glass or plastic strands, offering immunity to EMI, much longer distances (up to 70km for single-mode), and higher bandwidth — but at greater cost. Wireless media uses radio frequencies for mobility and convenience, though it is subject to interference, security concerns, and distance limitations.</p>
-                <div class="info-box">
-                    <strong>Key Point:</strong> Choose media based on requirements: copper for cost-effective short runs, fiber for long distances or high interference environments, wireless for mobility.
-                </div>
-            </div>
+                <p><strong>Copper Cabling</strong> &mdash; The most common LAN medium. UTP (Unshielded Twisted Pair) contains 4 pairs of color-coded twisted wires and is affordable, flexible, and easy to terminate. STP (Shielded Twisted Pair) adds metallic shielding around each pair or the entire cable for environments with high electromagnetic interference (near motors, fluorescent lights, or power lines). Both are limited to approximately 100 meters and use RJ-45 connectors.</p>
 
-            <div class="section-card">
-                <h3>Topic 3: UTP Cable Termination (T568A/B)</h3>
-                <p>UTP cables contain four twisted pairs of color-coded wires. The T568A and T568B wiring standards define the pin-to-wire color assignments at RJ-45 connectors. A straight-through cable uses the same standard on both ends (e.g., T568B to T568B) and connects different device types (PC to switch). A crossover cable uses T568A on one end and T568B on the other, connecting similar device types (switch to switch). Proper termination and testing ensures reliable physical connectivity.</p>
-                <div class="info-box">
-                    <strong>Key Point:</strong> T568B is the more commonly used standard in commercial installations. Always test cables with a cable tester after termination.
-                </div>
-            </div>
+                <p><strong>Fiber Optic Cabling</strong> &mdash; Uses pulses of light through a glass or plastic core. Completely immune to EMI, supports much longer distances, and offers higher bandwidth than copper. Two types exist: <strong>Single-mode (SMF)</strong> has a tiny core (8-10 microns) that allows only one ray of light, enabling distances up to 70+ km &mdash; used for long-haul WAN links and campus backbones. <strong>Multi-mode (MMF)</strong> has a larger core (50 or 62.5 microns) allowing multiple light rays, limited to about 550m at 10 Gbps &mdash; used for building backbones and data center connections. Fiber is more expensive and requires specialized tools for termination.</p>
 
-            <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <p><strong>Wireless Media</strong> &mdash; Uses radio frequencies (RF) to transmit data through the air, providing mobility and convenience. The IEEE 802.11 family of standards defines WiFi specifications. Wireless is subject to interference from other RF sources, walls and obstacles reduce range, security requires encryption (WPA3), and bandwidth is shared among all connected clients. Despite limitations, wireless is essential for mobile devices and locations where cabling is impractical.</p>
+
+                <h4>Complete Media Comparison Table</h4>
                 <div class="code-example">
-                    <span class="code-label">T568B Pin-out Standard</span>
-<pre><code>RJ-45 Pin    Wire Color (T568B)
-─────────    ──────────────────
-Pin 1        White/Orange
-Pin 2        Orange
-Pin 3        White/Green
-Pin 4        Blue
-Pin 5        White/Blue
-Pin 6        Green
-Pin 7        White/Brown
-Pin 8        Brown
+                    <span class="code-label">Network Media Types Detailed Comparison</span>
+<pre><code>Characteristic    UTP Copper       Fiber (SM)       Fiber (MM)       Wireless
+----------------------------------------------------------------------------------
+Max Distance      100 m            70+ km           550 m (10G)      ~100 m (indoor)
+Max Speed         10 Gbps (Cat6a)  100+ Gbps        10 Gbps          9.6 Gbps (WiFi 6)
+Cost              Low              High             Medium           Medium
+EMI Susceptible   Yes              No               No               Yes (RF)
+Security          Physical tap     Very difficult   Very difficult   Easiest to
+                  possible         to tap           to tap           intercept
+Installation      Easy - RJ-45     Difficult -      Moderate -       Easiest - no
+                  crimp tool       fusion splice    LC/SC connectors cable runs
+Connector         RJ-45            LC, SC           LC, SC, ST       N/A (antenna)
+Core Material     Copper wire      Glass (9um)      Glass (50/62.5)  Air (RF)
+Best Use Case     Desk-to-switch   Long WAN links   Building         Mobile devices
+                  connections      Campus backbone  backbone         Temporary setups</code></pre>
+                </div>
 
-Straight-through: T568B ↔ T568B
-Crossover:        T568A ↔ T568B</code></pre>
+                <h4>Wireless Standards (IEEE 802.11)</h4>
+                <div class="code-example">
+                    <span class="code-label">WiFi Standards Evolution</span>
+<pre><code>Standard    WiFi Gen   Frequency        Max Speed    Year   Notes
+---------------------------------------------------------------------------
+802.11b     -          2.4 GHz          11 Mbps      1999   First popular WiFi
+802.11a     -          5 GHz            54 Mbps      1999   Higher speed, less range
+802.11g     -          2.4 GHz          54 Mbps      2003   Backward compatible w/b
+802.11n     WiFi 4     2.4/5 GHz        600 Mbps     2009   MIMO technology
+802.11ac    WiFi 5     5 GHz            6.9 Gbps     2014   MU-MIMO, beamforming
+802.11ax    WiFi 6     2.4/5/6 GHz      9.6 Gbps     2020   OFDMA, better density
+802.11be    WiFi 7     2.4/5/6 GHz      46 Gbps      2024   MLO, 320 MHz channels
+
+Key terms:
+  MIMO = Multiple Input Multiple Output (multiple antennas)
+  MU-MIMO = Multi-User MIMO (serve multiple clients simultaneously)
+  OFDMA = Orthogonal Frequency Division Multiple Access
+  MLO = Multi-Link Operation (use multiple bands simultaneously)</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Key Point:</strong> Choose media based on requirements: copper for cost-effective short runs (&lt;100m), fiber for long distances or high-interference environments, wireless for mobility. Most enterprise networks use ALL THREE in different areas.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 3: UTP Cable Termination (T568A and T568B)</h3>
+                <p>UTP cables contain four twisted pairs of color-coded wires (8 wires total). The T568A and T568B wiring standards define exactly which wire goes to which pin on the RJ-45 connector. Proper termination is a fundamental hands-on skill for every network technician &mdash; a poorly terminated cable will cause intermittent connectivity issues, slow speeds, or complete link failure.</p>
+
+                <p>A <strong>straight-through cable</strong> uses the same standard on BOTH ends (either T568B-to-T568B or T568A-to-T568A) and connects DIFFERENT device types (PC to switch, router to switch). A <strong>crossover cable</strong> uses T568A on one end and T568B on the other, connecting SIMILAR device types (switch to switch, PC to PC). A <strong>rollover (console) cable</strong> reverses all pins (pin 1 to pin 8, pin 2 to pin 7, etc.) and is used for console management connections to Cisco devices.</p>
+
+                <p>Note: Modern devices with Auto-MDIX can automatically detect and adjust for cable type, making crossover cables less critical today. However, understanding the standards remains essential for certification exams and legacy equipment.</p>
+
+                <h4>T568A and T568B Pin Assignments</h4>
+                <div class="code-example">
+                    <span class="code-label">T568B Standard (Most Common in Commercial Installations)</span>
+<pre><code>RJ-45 Pin    Wire Color (T568B)     Function (Fast Ethernet)
+---------------------------------------------------------------
+Pin 1        White/Orange           Transmit Data + (TD+)
+Pin 2        Orange                 Transmit Data - (TD-)
+Pin 3        White/Green            Receive Data + (RD+)
+Pin 4        Blue                   Not used (Gigabit: BI_D3+)
+Pin 5        White/Blue             Not used (Gigabit: BI_D3-)
+Pin 6        Green                  Receive Data - (RD-)
+Pin 7        White/Brown            Not used (Gigabit: BI_D4+)
+Pin 8        Brown                  Not used (Gigabit: BI_D4-)
+
+Memory aid for T568B: "OG-Bb-gB" pattern
+  Orange pair (pins 1-2), Green split (pin 3),
+  Blue pair (pins 4-5), Green (pin 6),
+  Brown pair (pins 7-8)</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <span class="code-label">T568A Standard (Government/Residential Standard)</span>
+<pre><code>RJ-45 Pin    Wire Color (T568A)     Function (Fast Ethernet)
+---------------------------------------------------------------
+Pin 1        White/Green            Transmit Data + (TD+)
+Pin 2        Green                  Transmit Data - (TD-)
+Pin 3        White/Orange           Receive Data + (RD+)
+Pin 4        Blue                   Not used (Gigabit: BI_D3+)
+Pin 5        White/Blue             Not used (Gigabit: BI_D3-)
+Pin 6        Orange                 Receive Data - (RD-)
+Pin 7        White/Brown            Not used (Gigabit: BI_D4+)
+Pin 8        Brown                  Not used (Gigabit: BI_D4-)
+
+Difference from T568B: Orange and Green pairs swap positions
+  T568A: Green on pins 1,2 and Orange on pins 3,6
+  T568B: Orange on pins 1,2 and Green on pins 3,6</code></pre>
+                </div>
+
+                <h4>Cable Types and When to Use Them</h4>
+                <div class="code-example">
+                    <span class="code-label">Cable Type Selection Guide</span>
+<pre><code>Cable Type       Ends              Use When Connecting
+--------------------------------------------------------------
+Straight-thru    Same on both      PC -------- Switch
+(T568B-T568B)    ends              Router ---- Switch
+                                   Server ---- Switch
+                                   AP -------- Switch
+
+Crossover        Different on      Switch ---- Switch
+(T568A-T568B)    each end          Router ---- Router
+                                   PC -------- PC
+                                   Router ---- PC (direct)
+
+Rollover         Pin 1-to-8        PC (COM port) ---- Router/Switch
+(Console)        reversed                              Console port
+
+Simple rule: DIFFERENT devices = Straight-through
+             SAME devices = Crossover
+             Management = Rollover (console)
+
+Note: Auto-MDIX on modern switches makes this automatic,
+      but know it for exams and legacy gear!</code></pre>
+                </div>
+
+                <h4>Cable Making Process</h4>
+                <div class="code-example">
+                    <span class="code-label">Step-by-Step UTP Cable Termination</span>
+<pre><code>Tools needed: Cable stripper, RJ-45 crimping tool,
+              RJ-45 connectors, cable tester, UTP cable
+
+Step 1: MEASURE AND CUT
+  - Measure desired cable length + extra slack
+  - Cut cable cleanly with cutter
+
+Step 2: STRIP JACKET (approximately 2.5 cm / 1 inch)
+  - Use cable stripper - DO NOT nick inner wires!
+  - Remove only the outer jacket, not wire insulation
+  
+Step 3: UNTWIST AND ARRANGE
+  - Untwist all four pairs
+  - Arrange wires LEFT to RIGHT in T568B order:
+    W/O - O - W/G - BL - W/BL - G - W/BR - BR
+  - Hold firmly between thumb and finger
+
+Step 4: TRIM WIRES
+  - Cut all 8 wires to same length (~1.3 cm)
+  - Wires must be even and straight
+  - Jacket must reach inside the RJ-45 connector
+
+Step 5: INSERT INTO RJ-45
+  - Hold connector with clip facing DOWN
+  - Slide wires fully into connector
+  - Verify: all 8 wires visible at front of connector
+  - Verify: cable jacket is inside the connector
+
+Step 6: CRIMP
+  - Place connector firmly in crimping tool
+  - Squeeze hard once - do NOT re-crimp!
+  - Pins pierce wire insulation for contact
+
+Step 7: TEST
+  - Connect both ends to cable tester
+  - All 8 LEDs should light in sequence (1-8)
+  - If any LED missing or out of order = bad crimp
+  - Re-terminate the faulty end</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Key Point:</strong> T568B is the more commonly used standard in commercial installations. Always test cables with a cable tester after termination &mdash; a single misplaced wire will cause link failure or degraded performance.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Cable Standards Comparison: T568A vs T568B</h3>
+                <div class="code-example">
+                    <span class="code-label">Pin-by-Pin Comparison</span>
+<pre><code>Pin    T568A Color      T568B Color      Notes
+---------------------------------------------------
+1      White/Green      White/Orange     DIFFERENT (swapped)
+2      Green            Orange           DIFFERENT (swapped)
+3      White/Orange     White/Green      DIFFERENT (swapped)
+4      Blue             Blue             SAME
+5      White/Blue       White/Blue       SAME
+6      Orange           Green            DIFFERENT (swapped)
+7      White/Brown      White/Brown      SAME
+8      Brown            Brown            SAME
+
+Summary: Only the Orange and Green pairs swap between
+         T568A and T568B. Blue and Brown stay the same.
+
+Which to use?
+  - T568B: Most common in commercial/enterprise (EIA/TIA standard)
+  - T568A: Required by some government contracts, compatible with
+           older USOC telephone wiring
+  - BE CONSISTENT: Pick one standard for your entire installation!</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Troubleshooting Physical Layer Issues</h3>
+                <p>Physical layer problems are the most common cause of network outages. Systematic troubleshooting starts at Layer 1 before moving to higher layers. Here are the most frequent physical layer problems and their solutions:</p>
+
+                <div class="code-example">
+                    <span class="code-label">Common Physical Layer Problems and Solutions</span>
+<pre><code>Problem                   Symptoms                  Solution
+---------------------------------------------------------------------------
+Loose/damaged cable       Intermittent link drops,  Reseat or replace cable.
+                          link light flashing       Check for visible damage.
+
+Wrong cable type          No link light, no         Use correct cable type
+                          connectivity              (straight/crossover).
+                          
+Exceeded max distance     Slow speed, packet loss,  Add a switch/repeater to
+(over 100m for UTP)       CRC errors                extend, or use fiber.
+
+EMI interference          Intermittent errors,      Move cable away from EMI
+(near power lines,        slow throughput,          source. Use STP cable or
+motors, fluorescent       CRC errors                fiber instead of UTP.
+lights)
+
+Bent/broken pins in       Link down or partial      Replace the RJ-45 connector.
+RJ-45 connector           connectivity (some        Re-terminate the cable.
+                          pairs work, some don't)
+
+Incorrect termination     Link down or 10 Mbps      Re-terminate using correct
+(wrong wire order)        instead of 1 Gbps         T568A/B standard.
+
+Dirty fiber connector     High attenuation,         Clean with lint-free wipe
+                          intermittent link          and isopropyl alcohol.
+
+Fiber bend radius         Signal loss, link drops   Ensure fiber is not bent
+exceeded                                            beyond minimum bend radius.
+
+Troubleshooting Steps:
+  1. Check link lights (solid green = good, off = no link)
+  2. Try a known-good cable
+  3. Test the cable with a cable tester
+  4. Check for cable damage or excessive bends
+  5. Verify cable type matches requirements
+  6. Check distance limits
+  7. Look for EMI sources nearby</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> Gigabit Ethernet (1000BASE-T) uses ALL FOUR pairs for data transmission, while Fast Ethernet (100BASE-TX) only uses two pairs (pins 1,2 and 3,6). This is why a cable with a fault on pins 4,5,7, or 8 might work at 100 Mbps but fail at 1 Gbps!
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Key Terminology</h3>
+                <div class="code-example">
+                    <span class="code-label">Physical Layer Vocabulary</span>
+<pre><code>Term                 Definition
+--------------------------------------------------------------
+UTP                  Unshielded Twisted Pair cable
+STP                  Shielded Twisted Pair cable
+SMF                  Single-Mode Fiber (long distance)
+MMF                  Multi-Mode Fiber (shorter distance)
+RJ-45                Registered Jack 45 - standard connector
+T568A/B              TIA wiring standards for UTP
+Straight-through     Same standard both ends (unlike devices)
+Crossover            Different standard each end (like devices)
+Rollover             Console cable (pins reversed)
+Auto-MDIX            Automatic Medium-Dependent Interface Crossover
+Bandwidth            Maximum theoretical capacity
+Throughput           Actual achieved data rate
+Goodput              Usable data after overhead removed
+EMI                  Electromagnetic Interference
+Crosstalk            Signal bleeding between adjacent pairs
+Attenuation          Signal weakening over distance
+NRZ                  Non-Return to Zero encoding
+Manchester           Mid-bit transition encoding
+Full-duplex          Simultaneous send and receive
+Half-duplex          Send OR receive, not both at once</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Self-Check Questions</h3>
+                <p>Test your understanding of the physical layer:</p>
+                <div class="code-example">
+                    <span class="code-label">Practice Questions</span>
+<pre><code>1. What is the maximum distance for a Cat 6 UTP cable
+   running at 1 Gbps?
+   a) 55 meters
+   b) 100 meters  &lt;-- Correct
+   c) 300 meters
+   d) 2 kilometers
+
+2. Which fiber type supports the LONGEST transmission
+   distance?
+   a) Multi-mode fiber (62.5 micron)
+   b) Multi-mode fiber (50 micron)
+   c) Single-mode fiber  &lt;-- Correct
+   d) Plastic optical fiber
+
+3. To connect a PC directly to a SWITCH, you would use a:
+   a) Crossover cable
+   b) Straight-through cable  &lt;-- Correct
+   c) Rollover cable
+   d) Coaxial cable
+
+4. In the T568B standard, which wire colors are on pins
+   1 and 2?
+   a) White/Green and Green
+   b) White/Orange and Orange  &lt;-- Correct
+   c) White/Blue and Blue
+   d) White/Brown and Brown
+
+5. A cable tester shows LEDs lighting as 1-2-3-4-5-6-7-8
+   on both ends. This indicates:
+   a) A crossover cable
+   b) A straight-through cable  &lt;-- Correct
+   c) A faulty cable
+   d) A rollover cable</code></pre>
                 </div>
             </div>
 
             <div class="section-card">
                 <h3>Lesson Summary</h3>
-                <p>The physical layer transmits raw bits over copper, fiber, or wireless media, each with distinct advantages and limitations. UTP copper cabling is the most common LAN medium, terminated using T568A or T568B standards at RJ-45 connectors. Straight-through cables connect different device types while crossover cables connect similar devices. Proper cable termination is a fundamental hands-on networking skill.</p>
+                <p>The physical layer transmits raw bits over copper (electrical signals), fiber (light pulses), or wireless (radio waves) media. Key concepts include bandwidth (maximum capacity), throughput (actual speed achieved), and encoding schemes that represent binary data as physical signals.</p>
+                <p>UTP copper cabling is the most common LAN medium, available in categories from Cat 5e (1 Gbps) through Cat 8 (40 Gbps). Fiber optic cable provides immunity to EMI and supports much longer distances &mdash; single-mode for long-haul links, multi-mode for building backbones. Wireless (WiFi) provides mobility through IEEE 802.11 standards.</p>
+                <p>Cable termination using T568A or T568B standards is a fundamental skill. Straight-through cables connect different device types, crossover cables connect similar devices, and rollover cables provide console management access. Always test cables after termination and troubleshoot Layer 1 first when connectivity issues arise.</p>
             </div>
 
             <div class="section-card">

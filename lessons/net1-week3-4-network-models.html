@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weeks 3–4: Network Models and Protocols - NET 1</title>
+    <title>Weeks 3â€“4: Network Models and Protocols - NET 1</title>
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../lessons.css">
     <link rel="stylesheet" href="../css/code-runner.css">
@@ -44,7 +44,7 @@
         <div class="container">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
                 <div style="flex: 1;">
-                    <span class="lesson-badge">Weeks 3–4</span>
+                    <span class="lesson-badge">Weeks 3â€“4</span>
                     <h2>Network Models and Protocols</h2>
                     <p>The OSI and TCP/IP models provide the conceptual frameworks for understanding how data travels across networks. This lesson compares both models, traces the encapsulation process, and identifies Protocol Data Units at each layer.</p>
                 </div>
@@ -55,20 +55,22 @@
         </div>
     </section>
 
-    <main class="lesson-content">
+        <main class="lesson-content">
         <div class="container">
             <div class="lesson-top-nav">
                 <div class="nav-group">
-                    <a href="net1-week2-network-fundamentals.html" class="btn btn-prev">← Previous: Network Fundamentals</a>
+                    <a href="net1-week2-network-fundamentals.html" class="btn btn-prev">&larr; Previous: Network Fundamentals</a>
                 </div>
                 <div class="nav-group">
-                    <a href="net1-week5-physical-layer.html" class="btn btn-next">Next: The Physical Layer →</a>
+                    <a href="net1-week5-physical-layer.html" class="btn btn-next">Next: The Physical Layer &rarr;</a>
                 </div>
             </div>
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson examines the two foundational networking models — OSI and TCP/IP — that describe how data is prepared, transmitted, and received across networks. You will compare their layer structures, understand the encapsulation and de-encapsulation processes, and identify the Protocol Data Units (PDUs) at each layer.</p>
+                <p>This lesson examines the two foundational networking models &mdash; OSI and TCP/IP &mdash; that describe how data is prepared, transmitted, and received across networks. You will compare their layer structures, understand the encapsulation and de-encapsulation processes, and identify the Protocol Data Units (PDUs) at each layer.</p>
+                <p>Networking models provide a common language and framework for engineers to understand, design, and troubleshoot networks. Without these models, every vendor would implement networking differently, making interoperability impossible. The OSI model serves as the universal reference for learning, while the TCP/IP model reflects how the Internet actually works.</p>
+                <p>By mastering these models, you gain the ability to isolate problems to specific layers, understand how protocols interact, and communicate effectively with other network professionals using standardized terminology.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
                 </div>
@@ -79,8 +81,9 @@
                 <ul class="outcomes-list">
                     <li>Describe the functions of the OSI and TCP/IP networking models.</li>
                     <li>Compare the 7 layers of OSI with the 4 layers of TCP/IP.</li>
-                    <li>Trace data encapsulation and de-encapsulation.</li>
+                    <li>Trace data encapsulation and de-encapsulation step by step.</li>
                     <li>Identify PDUs used at each layer.</li>
+                    <li>Explain why layered models are essential for network interoperability.</li>
                 </ul>
             </div>
 
@@ -90,53 +93,367 @@
                     <li>OSI model layers and functions</li>
                     <li>TCP/IP model layers and functions</li>
                     <li>Data encapsulation and Protocol Data Units (PDUs)</li>
+                    <li>PDU headers deep dive</li>
                 </ul>
             </div>
 
             <div class="section-card">
-                <h3>Topic 1: OSI Model Layers and Functions</h3>
-                <p>The OSI (Open Systems Interconnection) model divides network communication into seven layers: Physical (bits), Data Link (frames), Network (packets), Transport (segments), Session (dialog control), Presentation (data formatting/encryption), and Application (user interface). Each layer provides services to the layer above it and relies on the layer below. This separation allows engineers to troubleshoot and develop each layer independently.</p>
-                <div class="info-box">
-                    <strong>Key Point:</strong> Remember the layers with the mnemonic "Please Do Not Throw Sausage Pizza Away" — Physical, Data Link, Network, Transport, Session, Presentation, Application.
-                </div>
-            </div>
+                <h3>Topic 1: The OSI Model &mdash; All 7 Layers in Detail</h3>
+                <p>The OSI (Open Systems Interconnection) model was developed by the International Organization for Standardization (ISO) in 1984 as a universal reference framework for network communication. It divides the complex task of networking into seven manageable layers, each with a specific function. This separation allows vendors to develop products for individual layers without needing to redesign the entire communication stack.</p>
 
-            <div class="section-card">
-                <h3>Topic 2: TCP/IP Model Layers and Functions</h3>
-                <p>The TCP/IP model condenses network communication into four practical layers: Network Access (combines OSI Physical and Data Link), Internet (maps to Network), Transport (maps to Transport), and Application (combines Session, Presentation, and Application). TCP/IP is the actual protocol suite used on the Internet and is the more operationally relevant model for modern networking.</p>
-                <div class="info-box">
-                    <strong>Key Point:</strong> While OSI is the reference model for learning, TCP/IP is the implementation model that runs the Internet.
-                </div>
-            </div>
+                <p>The most popular mnemonic for remembering the layers from bottom (1) to top (7) is: <strong>"Please Do Not Throw Sausage Pizza Away"</strong> &mdash; Physical, Data Link, Network, Transport, Session, Presentation, Application. From top to bottom: <strong>"All People Seem To Need Data Processing."</strong></p>
 
-            <div class="section-card">
-                <h3>Topic 3: Data Encapsulation and Protocol Data Units (PDUs)</h3>
-                <p>Encapsulation is the process of wrapping data with protocol information at each layer as it moves down the stack. Application data becomes a segment (Transport), then a packet (Network), then a frame (Data Link), then bits (Physical). Each wrapper is called a Protocol Data Unit (PDU). De-encapsulation reverses the process at the receiving host. Understanding this flow is critical for interpreting packet captures and diagnosing where communication fails.</p>
-                <div class="info-box">
-                    <strong>Key Point:</strong> Each layer adds its own header (and sometimes trailer) to the data from the layer above — this is what creates the distinct PDU at each level.
-                </div>
-            </div>
+                <p>Each layer communicates only with the layer directly above and below it. This principle of layer independence means that changes to one layer (such as switching from copper to fiber at the Physical layer) do not require changes to other layers (your applications still work the same way).</p>
 
-            <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <h4>Complete OSI Model Reference</h4>
                 <div class="code-example">
-                    <span class="code-label">OSI vs TCP/IP Layer Mapping</span>
-<pre><code>OSI Model              TCP/IP Model       PDU
-─────────────────      ──────────────     ──────────
-7. Application    ┐
-6. Presentation   ├──  Application        Data
-5. Session        ┘
-4. Transport      ───  Transport          Segment
-3. Network        ───  Internet           Packet
-2. Data Link      ┐
-1. Physical       ┘──  Network Access     Frame/Bits</code></pre>
+                    <span class="code-label">OSI Model &mdash; 7 Layers Detailed</span>
+<pre><code>Layer  Name           Function                    PDU       Protocols/Standards    Devices
+-----------------------------------------------------------------------------------------------
+7      Application    User interface, network     Data      HTTP, FTP, SMTP,       -
+                      services to applications              DNS, DHCP, Telnet
+
+6      Presentation   Data formatting, encrypt,   Data      SSL/TLS, JPEG, MPEG,   -
+                      compression, translation             ASCII, GIF, encryption
+
+5      Session        Dialog control, session     Data      NetBIOS, RPC, SQL,     -
+                      establishment/teardown               NFS, SIP
+
+4      Transport      End-to-end delivery,        Segment   TCP (reliable),        -
+                      segmentation, flow control  /Datagram UDP (fast)
+
+3      Network        Logical addressing,         Packet    IPv4, IPv6, ICMP,      Routers,
+                      path determination                   OSPF, BGP, ARP         L3 switches
+
+2      Data Link      Physical addressing,        Frame     Ethernet (802.3),      Switches,
+                      media access, error detect           WiFi (802.11), PPP     Bridges
+
+1      Physical       Bit transmission,           Bits      RS-232, RJ-45,         Hubs, NICs,
+                      electrical/optical signals           802.3 PHY, DSL         Cables, APs</code></pre>
+                </div>
+
+                <h4>Real-World Analogies for Each Layer</h4>
+                <div class="code-example">
+                    <span class="code-label">OSI Layers as a Postal System</span>
+<pre><code>Layer 7 - Application:
+  YOU writing a letter (the content/message)
+
+Layer 6 - Presentation:
+  Translating the letter to a common language,
+  or encoding it in a sealed (encrypted) format
+
+Layer 5 - Session:
+  Establishing the conversation - "Dear Sir..."
+  and "Sincerely yours" (start/end of dialog)
+
+Layer 4 - Transport:
+  Numbering pages of a long letter (1 of 5,
+  2 of 5...) so they can be reassembled.
+  Adding a tracking number for confirmation.
+
+Layer 3 - Network:
+  Writing the destination CITY and ZIP code.
+  The postal routing system deciding WHICH
+  route the letter takes across the country.
+
+Layer 2 - Data Link:
+  The LOCAL post office putting the letter
+  in the right mailbag for the next stop.
+  Like a street address for local delivery.
+
+Layer 1 - Physical:
+  The actual TRUCK, PLANE, or SHIP that
+  physically carries the mailbag. The road
+  or runway it travels on.</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> The OSI model was published in 1984, but it was largely a theoretical model. The Internet was already running on TCP/IP by then. Despite never being fully implemented as a protocol suite, OSI remains the universal teaching and troubleshooting reference because of its clean layer separation.
+                </div>
+
+                <div class="info-box">
+                    <strong>Key Point:</strong> When troubleshooting, always start at Layer 1 (Physical) and work your way up. If the cable is unplugged, no amount of application-level debugging will help!
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 2: The TCP/IP Model</h3>
+                <p>The TCP/IP model (also called the Internet Protocol Suite or DoD model) was developed by the U.S. Department of Defense in the 1970s &mdash; predating the OSI model. Unlike OSI, TCP/IP was designed as a practical, implementable protocol suite from the start. It condenses networking into four layers and is the model that actually runs the Internet today.</p>
+
+                <p>TCP/IP won over OSI in practice for several reasons: it was simpler (4 layers vs 7), it was already deployed and proven on ARPANET before OSI was standardized, it was freely available (not proprietary), and it followed the "rough consensus and running code" philosophy of Internet development. While OSI was being debated in committees, TCP/IP was being deployed in universities and government networks worldwide.</p>
+
+                <p>The four TCP/IP layers each encompass the functions of one or more OSI layers, providing a more practical (though less granular) view of network communication.</p>
+
+                <h4>TCP/IP Model Layers</h4>
+                <div class="code-example">
+                    <span class="code-label">TCP/IP 4-Layer Model Detail</span>
+<pre><code>TCP/IP Layer       Function                        Key Protocols
+------------------------------------------------------------------------
+4. Application     User-facing services,           HTTP, HTTPS, FTP,
+                   combines OSI layers 5-7.        SMTP, POP3, IMAP,
+                   Handles data representation,    DNS, DHCP, SSH,
+                   session management, and         Telnet, SNMP, NTP
+                   application interfaces.
+
+3. Transport       End-to-end communication,       TCP (connection-oriented,
+                   segmentation, reliability,      reliable, flow control)
+                   port numbering.                 UDP (connectionless,
+                                                   fast, no guarantee)
+
+2. Internet        Logical addressing (IP),        IPv4, IPv6, ICMP,
+                   routing between networks,       ICMPv6, ARP, IGMP,
+                   path determination.             OSPF, EIGRP, BGP
+
+1. Network Access  Physical transmission and       Ethernet (802.3),
+   (Link)          local delivery. Handles         WiFi (802.11),
+                   hardware addressing (MAC),      PPP, Frame Relay,
+                   media access, bit encoding.     HDLC, ARP (also here)</code></pre>
+                </div>
+
+                <h4>OSI vs TCP/IP Side-by-Side Comparison</h4>
+                <div class="code-example">
+                    <span class="code-label">Complete Model Comparison</span>
+<pre><code>OSI Layer              TCP/IP Layer       PDU        Protocols          Devices
+-----------------------------------------------------------------------------------
+7. Application   +
+6. Presentation  +--   Application        Data       HTTP, DNS,         End devices
+5. Session       +                                   FTP, SMTP
+
+4. Transport     ---   Transport          Segment    TCP, UDP           (Software)
+
+3. Network       ---   Internet           Packet     IP, ICMP, ARP     Routers
+
+2. Data Link     +
+1. Physical      +--   Network Access     Frame/     Ethernet, WiFi    Switches,
+                                          Bits                          NICs, Hubs
+
+Key Differences:
+  OSI: 7 layers, theoretical reference model, layer-strict
+  TCP/IP: 4 layers, practical implementation, protocol-based
+  
+  OSI clearly separates Session/Presentation/Application
+  TCP/IP merges them - most apps handle all three functions</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> The original TCP/IP specification (RFC 791 for IP and RFC 793 for TCP) was published in 1981. These core protocols have been running the Internet for over 40 years with remarkably few fundamental changes &mdash; a testament to their robust design.
+                </div>
+
+                <div class="info-box">
+                    <strong>Key Point:</strong> Use the OSI model for learning and troubleshooting (it gives precise layer identification). Use TCP/IP for understanding real-world implementations (it maps directly to actual protocols and software).
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 3: Data Encapsulation and De-Encapsulation</h3>
+                <p>Encapsulation is the process of wrapping data with protocol headers (and sometimes trailers) at each layer of the model as data moves DOWN the stack from Application to Physical. Each layer adds its own control information, creating a new Protocol Data Unit (PDU). This is analogous to putting a letter in an envelope, then putting that envelope in a larger package, then loading that package onto a delivery truck.</p>
+
+                <p>De-encapsulation is the reverse process at the receiving host. As data moves UP the stack from Physical to Application, each layer strips off its corresponding header, processes the control information, and passes the remaining data to the layer above. This continues until the original application data is delivered to the receiving application.</p>
+
+                <p>Understanding encapsulation is essential for packet analysis (using tools like Wireshark) and for diagnosing exactly where in the communication process a failure occurs.</p>
+
+                <h4>Step-by-Step: Sending an HTTP Request</h4>
+                <div class="code-example">
+                    <span class="code-label">Encapsulation Process &mdash; Web Browser to Web Server</span>
+<pre><code>User types: http://www.example.com in browser
+
+SENDING HOST (Your PC):
+========================
+
+Step 1: APPLICATION LAYER creates HTTP data
++------------------------------------------+
+| HTTP GET /index.html Host: www.example.com|   &lt;-- DATA
++------------------------------------------+
+
+Step 2: TRANSPORT LAYER adds TCP header (ports)
++----------+------------------------------------------+
+| TCP HDR  | HTTP GET /index.html Host: www.example.com|  &lt;-- SEGMENT
+| Src:49152|                                           |
+| Dst:80   |                                           |
++----------+------------------------------------------+
+
+Step 3: NETWORK LAYER adds IP header (addresses)
++----------+----------+----------------------------+
+| IP HDR   | TCP HDR  | HTTP Data                  |      &lt;-- PACKET
+| Src IP:  | Src:49152|                            |
+|192.168.1.|Dst:80    |                            |
+|10        |          |                            |
+| Dst IP:  |          |                            |
+|93.184.   |          |                            |
+|216.34    |          |                            |
++----------+----------+----------------------------+
+
+Step 4: DATA LINK LAYER adds frame header AND trailer
++----------+----------+----------+-----------+-----+
+|Frame HDR | IP HDR   | TCP HDR  | HTTP Data | FCS |  &lt;-- FRAME
+|Dst MAC:  |          |          |           |CRC  |
+|AA:BB:CC  |          |          |           |check|
+|Src MAC:  |          |          |           |     |
+|11:22:33  |          |          |           |     |
++----------+----------+----------+-----------+-----+
+
+Step 5: PHYSICAL LAYER converts entire frame to BITS
+01001010 11010010 10110100 01101001...          &lt;-- BITS
+(electrical signals on copper, light on fiber,
+ or radio waves for wireless)
+
+
+RECEIVING HOST (Web Server) - DE-ENCAPSULATION:
+================================================
+Bits --&gt; Frame (check FCS, strip L2 header)
+     --&gt; Packet (check dest IP, strip L3 header)
+     --&gt; Segment (check dest port, strip L4 header)
+     --&gt; Data (deliver HTTP request to web server app)</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Key Point:</strong> Each layer adds its own header (and sometimes trailer) to the data from the layer above. The frame is the only PDU that has BOTH a header and a trailer (the FCS for error detection).
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Protocol Data Units (PDUs) Deep Dive</h3>
+                <p>Each layer&rsquo;s PDU contains specific control information in its header that enables that layer&rsquo;s functions. Understanding what information is in each header explains WHY each layer exists and what problem it solves.</p>
+
+                <p>The reason each layer needs its own addressing is scope: MAC addresses work only within a single network segment (local delivery), while IP addresses work across the entire Internet (global routing). Port numbers identify specific applications on a host. This layered addressing system is what allows a single packet to traverse multiple networks and reach the correct application on the correct device.</p>
+
+                <div class="code-example">
+                    <span class="code-label">What Each PDU Header Contains</span>
+<pre><code>PDU Name     Layer    Header Contains                    Purpose
+---------------------------------------------------------------------------
+Data         L7-L5    Application-specific format        App communication
+                      (e.g., HTTP method, URL, headers)
+
+Segment      L4       Source port (16 bits)              Identify sending app
+(TCP)                 Destination port (16 bits)         Identify receiving app
+                      Sequence number (32 bits)          Order segments
+                      Acknowledgment number (32 bits)    Confirm receipt
+                      Flags (SYN, ACK, FIN, RST)        Control connection
+                      Window size (16 bits)              Flow control
+
+Packet       L3       Source IP address (32 bits)        Identify sender
+(IPv4)                Destination IP address (32 bits)   Identify receiver
+                      TTL - Time to Live (8 bits)        Prevent loops
+                      Protocol field (8 bits)            Identify L4 (TCP/UDP)
+                      Header checksum                    Error detection
+
+Frame        L2       Destination MAC (48 bits)          Local destination
+(Ethernet)            Source MAC (48 bits)               Local source
+                      Type/Length (16 bits)              Identify L3 (IPv4/v6)
+                      FCS Trailer (32 bits)              Error detection (CRC)
+
+Bits         L1       No header - raw signal encoding    Physical transmission
+                      (voltage levels, light pulses,
+                       radio frequencies)</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <span class="code-label">Why Layered Addressing is Necessary</span>
+<pre><code>Analogy: Sending a package internationally
+
+MAC Address = Room number in a building
+  (only meaningful WITHIN that building)
+  Changes at every hop!
+
+IP Address = Full street address + city + country
+  (globally unique, stays the same end-to-end)
+  Never changes during transit!
+
+Port Number = Name of the person in that room
+  (identifies the specific application)
+
+Example packet journey:
+  PC (MAC: AA) --&gt; Switch --&gt; Router (MAC: BB)
+  
+  At PC: Frame has Dst MAC = BB (router = next hop)
+         Packet has Dst IP = 93.184.216.34 (final dest)
+  
+  At Router: STRIPS old frame, creates NEW frame
+         New frame Dst MAC = CC (next router's MAC)
+         Packet IP addresses UNCHANGED!
+         
+  Key insight: MAC addresses change at every hop,
+  IP addresses remain constant source-to-destination.</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> A typical Wireshark capture of a single HTTP request shows all these layers nested inside each other like Russian dolls. The Ethernet frame wraps the IP packet, which wraps the TCP segment, which wraps the HTTP data. Wireshark can decode and display each layer separately!
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Key Terminology</h3>
+                <div class="code-example">
+                    <span class="code-label">Essential Networking Models Vocabulary</span>
+<pre><code>Term                  Definition
+--------------------------------------------------------------
+OSI Model             7-layer reference model by ISO
+TCP/IP Model          4-layer practical Internet model
+Encapsulation         Adding headers as data moves down layers
+De-encapsulation      Removing headers as data moves up layers
+PDU                   Protocol Data Unit - data + headers at a layer
+Segment               Layer 4 PDU (TCP)
+Datagram              Layer 4 PDU (UDP)
+Packet                Layer 3 PDU (IP)
+Frame                 Layer 2 PDU (Ethernet)
+Header                Control information prepended to data
+Trailer               Control information appended (FCS)
+FCS                   Frame Check Sequence - error detection
+CRC                   Cyclic Redundancy Check algorithm
+Same-layer interaction  Communication between same layers on
+                        different hosts (e.g., TCP to TCP)
+Adjacent-layer        Interaction between neighboring layers
+interaction           on the SAME host (e.g., L3 passes to L2)</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Self-Check Questions</h3>
+                <p>Test your understanding of network models and encapsulation:</p>
+                <div class="code-example">
+                    <span class="code-label">Practice Questions</span>
+<pre><code>1. Which OSI layer is responsible for logical addressing
+   and routing packets between networks?
+   a) Data Link (Layer 2)
+   b) Network (Layer 3)  &lt;-- Correct
+   c) Transport (Layer 4)
+   d) Session (Layer 5)
+
+2. What is the PDU at the Transport layer called when
+   using TCP?
+   a) Packet
+   b) Frame
+   c) Segment  &lt;-- Correct
+   d) Data
+
+3. Which TCP/IP layer combines the functions of OSI
+   layers 5, 6, and 7?
+   a) Network Access
+   b) Internet
+   c) Transport
+   d) Application  &lt;-- Correct
+
+4. During encapsulation, what information does the
+   Data Link layer add?
+   a) IP addresses
+   b) Port numbers
+   c) MAC addresses and FCS  &lt;-- Correct
+   d) HTTP headers
+
+5. What happens to MAC addresses as a packet traverses
+   multiple routers?
+   a) They remain the same end-to-end
+   b) They change at every hop  &lt;-- Correct
+   c) They are removed after the first router
+   d) Only the source MAC changes</code></pre>
                 </div>
             </div>
 
             <div class="section-card">
                 <h3>Lesson Summary</h3>
-                <p>The OSI model provides a detailed seven-layer reference framework, while the TCP/IP model offers a practical four-layer implementation used on the Internet. Data encapsulation wraps information with protocol headers at each layer, creating distinct PDUs — data, segments, packets, frames, and bits. Understanding these models is essential for troubleshooting network issues at the correct layer.</p>
+                <p>The OSI model provides a detailed seven-layer reference framework for understanding network communication, with each layer handling a specific function from physical bit transmission to user-facing applications. The TCP/IP model offers a practical four-layer implementation that actually runs the Internet, merging some OSI layers for simplicity.</p>
+                <p>Data encapsulation wraps information with protocol headers at each layer as it descends the stack, creating distinct PDUs &mdash; data, segments, packets, frames, and bits. De-encapsulation reverses this process at the receiving host. Each layer&rsquo;s header contains addressing and control information appropriate to that layer&rsquo;s scope.</p>
+                <p>Understanding these models is essential for troubleshooting network issues at the correct layer, interpreting packet captures, and communicating effectively with other network professionals.</p>
             </div>
 
             <div class="section-card">

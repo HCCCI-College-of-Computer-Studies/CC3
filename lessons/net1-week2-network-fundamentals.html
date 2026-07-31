@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -46,7 +46,7 @@
                 <div style="flex: 1;">
                     <span class="lesson-badge">Week 2</span>
                     <h2>Network Fundamentals</h2>
-                    <p>Networks are the backbone of modern communication. This lesson introduces the fundamental building blocks — end devices, intermediary devices, and transmission media — and how they interconnect to form LANs, WANs, and the Internet.</p>
+                    <p>Networks are the backbone of modern communication. This lesson introduces the fundamental building blocks â€” end devices, intermediary devices, and transmission media â€” and how they interconnect to form LANs, WANs, and the Internet.</p>
                 </div>
                 <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
                     Download PDF
@@ -55,20 +55,22 @@
         </div>
     </section>
 
-    <main class="lesson-content">
+        <main class="lesson-content">
         <div class="container">
             <div class="lesson-top-nav">
                 <div class="nav-group">
-                    <a href="net1-week1-orientation.html" class="btn btn-prev">← Previous: Course Orientation</a>
+                    <a href="net1-week1-orientation.html" class="btn btn-prev">&larr; Previous: Course Orientation</a>
                 </div>
                 <div class="nav-group">
-                    <a href="net1-week3-4-network-models.html" class="btn btn-next">Next: Network Models and Protocols →</a>
+                    <a href="net1-week3-4-network-models.html" class="btn btn-next">Next: Network Models and Protocols &rarr;</a>
                 </div>
             </div>
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
                 <p>This lesson introduces the core components of a computer network and how they combine to enable communication. You will learn to distinguish between end devices, intermediary devices, and network media, understand the differences between LANs, WANs, and the Internet, and practice diagramming network topologies using standard symbols.</p>
+                <p>Networks are the backbone of modern civilization. From simple home networks with a few devices to massive enterprise infrastructures spanning continents, every network shares the same fundamental building blocks. Understanding these components &mdash; what they do, how they interact, and how they are documented &mdash; is the essential first step for any networking professional.</p>
+                <p>By the end of this lesson, you will be able to walk into any network environment, identify the devices you see, classify the network type, and sketch a topology diagram that another engineer could understand immediately.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
                 </div>
@@ -80,6 +82,8 @@
                     <li>Identify fundamental components of a network (end devices, intermediary devices, media).</li>
                     <li>Differentiate between LANs, WANs, and the Internet.</li>
                     <li>Illustrate a basic network topology using standard networking symbols.</li>
+                    <li>Explain the role of each network component in enabling communication.</li>
+                    <li>Compare physical and logical network topologies.</li>
                 </ul>
             </div>
 
@@ -89,53 +93,383 @@
                     <li>Network components and their roles</li>
                     <li>LAN vs WAN vs Internet</li>
                     <li>Network topology diagramming</li>
+                    <li>Network representations and documentation</li>
                 </ul>
             </div>
 
             <div class="section-card">
                 <h3>Topic 1: Network Components and Their Roles</h3>
-                <p>End devices (hosts) are the source or destination of data — computers, smartphones, servers, and IoT sensors. Intermediary devices connect end devices and manage data flow: switches forward frames within a LAN, routers direct packets between networks, and firewalls filter traffic for security. Network media — copper cables, fiber optics, and wireless signals — provide the physical pathways for data transmission.</p>
+                <p>Every network consists of three fundamental categories of components: end devices, intermediary devices, and network media. Each plays a distinct and critical role in enabling communication between users, applications, and services across the network.</p>
+                <p><strong>End devices</strong> (also called hosts) are the source or destination of all network communication. These include personal computers (desktops and laptops), smartphones and tablets, servers (web, email, file, database), networked printers, IP phones (VoIP), security cameras, point-of-sale terminals, and IoT sensors (temperature, motion, humidity). End devices run applications that generate or consume data &mdash; a web browser requesting a page, an email client receiving messages, or a security camera streaming video. Each end device is identified by a unique address on the network.</p>
+                <p><strong>Intermediary devices</strong> connect end devices and manage data flow between them. They do not typically generate data themselves but rather facilitate its movement. Key intermediary devices include: <strong>Switches</strong> &mdash; forward frames within a LAN based on MAC addresses; <strong>Routers</strong> &mdash; direct packets between different networks using IP addresses; <strong>Wireless Access Points (APs)</strong> &mdash; provide wireless connectivity to wired networks; <strong>Firewalls</strong> &mdash; filter traffic based on security rules to protect the network; <strong>Multilayer switches</strong> &mdash; combine switching and routing functionality in one device; and <strong>Load balancers</strong> &mdash; distribute incoming traffic across multiple servers.</p>
+                <p><strong>Network media</strong> provides the physical pathways over which data travels. The three main categories are: copper cabling (UTP and STP using electrical signals), fiber optic cabling (single-mode and multi-mode using light pulses), and wireless (802.11 standards using radio frequency signals). The choice of media affects speed, distance, cost, and reliability of the network connection.</p>
+
                 <div class="info-box">
-                    <strong>Key Point:</strong> Every network communication involves at least one end device, one or more intermediary devices, and a transmission medium connecting them.
+                    <strong>Did You Know?</strong> The average modern home has over 25 connected devices &mdash; from smart TVs and game consoles to smart thermostats and voice assistants. Each of these is an end device on your home network!
+                </div>
+
+                <h4>Network Component Categories Table</h4>
+                <div class="code-example">
+                    <span class="code-label">Device Classification Reference</span>
+<pre><code>Category            Devices                  Primary Function
+-----------------------------------------------------------------
+End Devices         PCs, Laptops             Source/destination
+                    Smartphones, Tablets     of data
+                    Servers (Web, Email)
+                    IP Phones, Printers
+                    Security Cameras
+                    IoT Sensors
+-----------------------------------------------------------------
+Intermediary        Switches                 Forward frames (L2)
+Devices             Routers                  Route packets (L3)
+                    Wireless APs             Wireless connectivity
+                    Firewalls                Security filtering
+                    Multilayer Switches      Switch + Route
+-----------------------------------------------------------------
+Network Media       Copper (UTP/STP)         Electrical signals
+                    Fiber (SM/MM)            Light pulses
+                    Wireless (802.11)        Radio frequency</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Key Point:</strong> Every network communication involves at least one end device, one or more intermediary devices, and a transmission medium connecting them. If any one of these three components fails, communication stops.
                 </div>
             </div>
 
             <div class="section-card">
                 <h3>Topic 2: LAN vs WAN vs Internet</h3>
-                <p>A Local Area Network (LAN) connects devices in a limited geographic area such as a single building or campus, typically owned and managed by one organization. A Wide Area Network (WAN) spans large geographic distances, connecting multiple LANs — often through leased lines from service providers. The Internet is the largest WAN, a global network of interconnected networks using standardized protocols (TCP/IP) to enable worldwide communication.</p>
-                <div class="info-box">
-                    <strong>Key Point:</strong> LANs are high-speed and privately managed; WANs trade speed for geographic reach and typically involve third-party service providers.
-                </div>
-            </div>
+                <p>Networks are classified by their geographic scope, ownership model, and the technologies they employ. The three primary classifications &mdash; LAN, WAN, and Internet &mdash; represent increasingly larger spheres of connectivity, each with distinct characteristics that network engineers must understand.</p>
 
-            <div class="section-card">
-                <h3>Topic 3: Network Topology Diagramming</h3>
-                <p>Network topologies describe the arrangement of devices and connections. Physical topology shows the actual cable layout (star, bus, ring, mesh), while logical topology describes how data flows. Standard symbols (rectangles for switches, circles with arrows for routers, lines for connections) create universally understood diagrams that are essential for planning, documentation, and troubleshooting.</p>
-                <div class="info-box">
-                    <strong>Key Point:</strong> A well-drawn topology diagram is the first step in any network design or troubleshooting process.
-                </div>
-            </div>
+                <p><strong>Local Area Network (LAN)</strong> &mdash; A LAN connects devices within a limited geographic area such as a single office floor, building, school campus, or home. LANs are typically owned, deployed, and managed by a single organization or individual. They offer high speeds (1 Gbps to 10 Gbps is common today), low latency, and relatively low cost to implement. Examples include: a university computer lab with 30 PCs connected to a switch, a home network with a router connecting laptops, phones, and a smart TV, or a corporate office floor with 200 workstations connected via structured cabling.</p>
 
-            <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <p><strong>Wide Area Network (WAN)</strong> &mdash; A WAN connects multiple LANs that are geographically separated, potentially across cities, countries, or continents. WANs typically require leasing telecommunications circuits from Internet Service Providers (ISPs) or telecom carriers. Technologies include leased lines (dedicated point-to-point connections), MPLS (Multi-Protocol Label Switching for enterprise WANs), Metro Ethernet, and VPN tunnels over the public Internet. WANs generally have lower speeds than LANs (though modern WANs can be very fast), higher latency, and significantly higher costs. A multinational corporation connecting its offices in Manila, Singapore, and Tokyo uses a WAN.</p>
+
+                <p><strong>The Internet</strong> &mdash; The Internet is the largest WAN in existence &mdash; a global network of interconnected networks. It uses the standardized TCP/IP protocol suite to enable communication between billions of devices worldwide. ISPs interconnect at Internet Exchange Points (IXPs), and traffic is routed across autonomous systems using the Border Gateway Protocol (BGP). The Internet enables services like the World Wide Web, email, video streaming, cloud computing, and social media. Unlike a private WAN, the Internet is publicly accessible and not owned by any single entity.</p>
+
+                <h4>Network Type Comparison</h4>
                 <div class="code-example">
-                    <span class="code-label">Simple Star Topology Diagram</span>
-<pre><code>         [Router]
-            |
-         [Switch]
-        /   |   \
-     [PC1] [PC2] [Server]
+                    <span class="code-label">LAN vs WAN vs Internet Comparison Table</span>
+<pre><code>Characteristic    LAN               WAN                Internet
+------------------------------------------------------------------------
+Geographic Scope  Building/Campus   City/Country/      Global
+                                    Continent
+Typical Speed     1-10 Gbps         1 Mbps - 10 Gbps  Varies widely
+Ownership         Single org        ISP/Telecom +      No single owner
+                                    Organization
+Cost              Low               High               Moderate
+Administration    Single admin      Multiple admins    Distributed
+Latency           Very low (&lt;1ms)   Medium (5-100ms)   Variable
+Security          Easier to         Needs encryption   Public - highest
+                  control           (VPN/MPLS)         risk
+Technologies      Ethernet, WiFi    Leased lines,      TCP/IP, BGP,
+                                    MPLS, Metro-E      DNS, HTTP
+Example           School computer   Bank connecting    Browsing
+                  lab               50 branches        google.com</code></pre>
+                </div>
 
-Star topology: All devices connect
-to a central switch. The switch
-connects to a router for WAN access.</code></pre>
+                <div class="info-box">
+                    <strong>Did You Know?</strong> The Internet backbone consists of massive fiber optic cables, including undersea cables that span ocean floors. The longest submarine cable, 2Africa, stretches over 45,000 km and connects 33 countries across three continents!
+                </div>
+
+                <div class="info-box">
+                    <strong>Key Point:</strong> LANs are high-speed and privately managed; WANs trade speed for geographic reach and typically involve third-party service providers. The Internet is the ultimate public WAN connecting all networks globally.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 3: Network Topologies</h3>
+                <p>A network topology defines the arrangement of devices (nodes) and connections (links) in a network. Understanding topologies is critical for network design, troubleshooting, and performance optimization. There are two aspects to topology: <strong>physical topology</strong> (the actual physical layout of cables and devices) and <strong>logical topology</strong> (the path data takes through the network, regardless of physical layout).</p>
+
+                <p>For example, a network may be physically wired as a star (all cables connect to a central switch), but logically operate as a bus (data is broadcast to all devices on the same VLAN). Modern Ethernet LANs are almost universally physical stars but can have various logical topologies depending on configuration.</p>
+
+                <p>Each topology has specific advantages and disadvantages in terms of cost, reliability, scalability, and troubleshooting complexity. Network engineers must choose the appropriate topology based on organizational requirements, budget, and fault tolerance needs.</p>
+
+                <h4>Star Topology</h4>
+                <div class="code-example">
+                    <span class="code-label">Star Topology &mdash; Most Common LAN Topology</span>
+<pre><code>        [PC1]   [PC2]   [PC3]
+          \       |       /
+           \      |      /
+            \     |     /
+           +-------------+
+           |   SWITCH    |
+           +-------------+
+            /     |     \
+           /      |      \
+          /       |       \
+      [PC4]   [Server] [Printer]
+
+Advantages: Easy to add/remove devices,
+  single cable failure affects only one device,
+  easy to troubleshoot
+Disadvantages: Central device is single point
+  of failure, requires more cable than bus</code></pre>
+                </div>
+
+                <h4>Bus Topology</h4>
+                <div class="code-example">
+                    <span class="code-label">Bus Topology &mdash; Legacy Coaxial Networks</span>
+<pre><code>  ===|========|========|========|========|===
+     |        |        |        |        |
+   [PC1]    [PC2]    [PC3]   [PC4]    [PC5]
+
+  ==== = Backbone coaxial cable (terminated at both ends)
+
+Advantages: Simple, inexpensive, uses less cable
+Disadvantages: Single backbone failure brings
+  down entire network, difficult to troubleshoot,
+  limited cable length and number of stations</code></pre>
+                </div>
+
+                <h4>Ring Topology</h4>
+                <div class="code-example">
+                    <span class="code-label">Ring Topology &mdash; Token Ring / FDDI Networks</span>
+<pre><code>         [PC1]--------[PC2]
+          /                \
+         /                  \
+      [PC5]              [PC3]
+         \                  /
+          \                /
+         [PC4]--------[PC4]
+
+Data flows in one direction (unidirectional)
+or both directions (bidirectional/dual ring).
+
+Advantages: Equal access for all devices,
+  predictable performance under load
+Disadvantages: Single break disrupts entire ring
+  (unless dual ring), difficult to add devices</code></pre>
+                </div>
+
+                <h4>Mesh Topology</h4>
+                <div class="code-example">
+                    <span class="code-label">Full Mesh vs Partial Mesh Topology</span>
+<pre><code>Full Mesh (every device connects to every other):
+
+      [R1]-----------[R2]
+       | \           / |
+       |   \       /   |
+       |     \   /     |
+       |      \ /      |
+       |      / \      |
+       |    /     \    |
+       |  /         \  |
+      [R3]-----------[R4]
+
+Connections needed = n(n-1)/2
+For 4 devices: 4(3)/2 = 6 connections
+
+Advantages: Maximum redundancy and fault
+  tolerance, multiple paths for load balancing
+Disadvantages: Very expensive, complex cabling,
+  impractical for large networks
+Use case: WAN backbone connections between
+  core routers, data center interconnects</code></pre>
+                </div>
+
+                <h4>Hybrid Topology</h4>
+                <div class="code-example">
+                    <span class="code-label">Hybrid Topology &mdash; Combination of Multiple Types</span>
+<pre><code>          [Internet Cloud]
+                |
+           +--------+
+           | Router |
+           +--------+
+                |
+    +-----------+-----------+
+    |           |           |
++-------+  +-------+  +-------+
+| SW-1  |  | SW-2  |  | SW-3  |
++-------+  +-------+  +-------+
+ /  |  \      |  \       |
+PC  PC  PC   PC  PC   Server
+
+Star-of-stars (Extended Star):
+Most common enterprise topology.
+Each switch creates a star; switches
+connect to form a larger hierarchy.</code></pre>
+                </div>
+
+                <h4>Topology Comparison</h4>
+                <div class="code-example">
+                    <span class="code-label">Topology Advantages and Disadvantages Summary</span>
+<pre><code>Topology   Advantages            Disadvantages           Modern Use
+------------------------------------------------------------------------
+Star       Easy troubleshoot,    Central point of        LAN standard
+           scalable              failure
+Bus        Simple, cheap         One break = all down    Legacy only
+Ring       Equal access,         Break disrupts ring     SONET/SDH
+           predictable                                   backbones
+Mesh       Max redundancy        Very expensive,         WAN core,
+                                 complex                 data centers
+Hybrid     Flexible, combines    Complex design and      Enterprise
+           best features         management              networks</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Key Point:</strong> Modern enterprise LANs use the star topology (or extended star/hybrid) almost exclusively. The central device is typically a managed switch, and redundancy is achieved by connecting multiple switches together rather than using mesh or ring at the access layer.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Network Representations and Documentation</h3>
+                <p>Network documentation is a critical professional skill. Engineers use standardized symbols and diagram conventions to create network maps that anyone in the industry can understand immediately. Good documentation is essential for planning new deployments, troubleshooting outages, onboarding new team members, and maintaining security compliance.</p>
+
+                <p>Cisco developed a widely-adopted set of network icons that have become the industry standard. These symbols appear in topology diagrams, architecture documents, and network management tools worldwide.</p>
+
+                <p>A complete network diagram should include device hostnames, IP addresses, interface labels, connection types, and VLAN information. Both physical diagrams (showing actual cable runs and rack locations) and logical diagrams (showing addressing and data flow) should be maintained for any production network.</p>
+
+                <h4>Standard Network Diagram Symbols</h4>
+                <div class="code-example">
+                    <span class="code-label">Common Network Documentation Symbols</span>
+<pre><code>Symbol              Device               Description
+--------------------------------------------------------------
++---------+
+| ======= |         Switch               Rectangle with lines
++---------+
+
+   ( X )             Router               Circle with arrows
+
+  /      \
+ | Cloud  |          Internet/WAN         Cloud shape
+  \      /
+
+  +------+
+  | #### |           Server               Tower/rack shape
+  | #### |
+  +------+
+
+  +--+
+  |##|--             PC/Workstation       Monitor shape
+  +--+
+
+   )))
+    |                Wireless AP          Antenna symbol
+  +---+
+  +---+
+
+---------            Wired Connection     Solid line
+- - - - -            Wireless Connection  Dashed line
+=========            WAN Link             Double line</code></pre>
+                </div>
+
+                <p><strong>Best practices for network documentation:</strong></p>
+                <ul class="outcomes-list">
+                    <li>Always label devices with hostnames and IP addresses</li>
+                    <li>Include interface numbers on connections (e.g., Fa0/1, Gi0/0)</li>
+                    <li>Use consistent symbol sizes and spacing</li>
+                    <li>Include a legend for non-standard symbols</li>
+                    <li>Keep diagrams updated when changes occur</li>
+                    <li>Create both physical (cable layout) and logical (data flow) diagrams</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> According to a Gartner study, up to 80% of network outages are caused by human error &mdash; often due to poor or outdated documentation. Keeping topology diagrams current is one of the simplest ways to prevent costly downtime.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Key Terminology</h3>
+                <div class="code-example">
+                    <span class="code-label">Essential Network Fundamentals Vocabulary</span>
+<pre><code>Term                    Definition
+--------------------------------------------------------------
+End Device (Host)       Source or destination of network data
+Intermediary Device     Device that forwards data between hosts
+Network Media           Physical pathway for data transmission
+NIC                     Network Interface Card - connects device
+LAN                     Local Area Network - limited area
+WAN                     Wide Area Network - large distances
+ISP                     Internet Service Provider
+IXP                     Internet Exchange Point - ISPs connect
+Topology                Arrangement of devices and connections
+Physical Topology       Actual cable/device layout
+Logical Topology        How data flows through the network
+Bandwidth               Maximum data transfer capacity
+Throughput              Actual measured data transfer rate
+Scalability             Ability to grow without redesign
+Fault Tolerance         Ability to continue after failure</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example: Complete Small Office Network</h3>
+                <p>The following diagram shows a typical small office network with all three component categories clearly labeled:</p>
+                <div class="code-example">
+                    <span class="code-label">Small Office Network Topology Diagram</span>
+<pre><code>                    [Internet Cloud]
+                          |
+                    +-------------+
+                    |   ROUTER    |  &lt;-- Intermediary device
+                    |  (Gateway)  |      (routes between LAN &amp; WAN)
+                    +-------------+
+                          | Gi0/0
+                          | (Fiber uplink)
+                    +-------------+
+                    |   SWITCH    |  &lt;-- Intermediary device
+                    |  (24-port)  |      (forwards frames in LAN)
+                    +-------------+
+                   /    |    |    \
+                  /     |    |     \
+            +----+ +----+ +----+ +--------+
+            |PC-1| |PC-2| |PC-3| |Printer |  &lt;-- End devices
+            +----+ +----+ +----+ +--------+
+
+            ---- = UTP Copper Cable (Network Media)
+
+Network Components Identified:
+  End Devices: PC-1, PC-2, PC-3, Printer
+  Intermediary: Router, Switch
+  Media: Fiber (router uplink), UTP copper (to PCs)</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Self-Check Questions</h3>
+                <p>Test your understanding of network fundamentals:</p>
+                <div class="code-example">
+                    <span class="code-label">Practice Questions</span>
+<pre><code>1. Which device operates at Layer 3 and makes forwarding
+   decisions based on IP addresses?
+   a) Switch
+   b) Router  &lt;-- Correct
+   c) Wireless AP
+   d) Hub
+
+2. A school campus network connecting all buildings within
+   the campus is best classified as a:
+   a) WAN
+   b) Internet
+   c) LAN  &lt;-- Correct
+   d) MAN
+
+3. In a star topology, what is the single point of failure?
+   a) Any end device
+   b) The backbone cable
+   c) The central switch/hub  &lt;-- Correct
+   d) The network media
+
+4. Which network media type is IMMUNE to electromagnetic
+   interference (EMI)?
+   a) UTP copper
+   b) STP copper
+   c) Fiber optic  &lt;-- Correct
+   d) Coaxial
+
+5. A multinational company connecting offices in three
+   different countries would use a:
+   a) LAN
+   b) WAN  &lt;-- Correct
+   c) PAN
+   d) VLAN</code></pre>
                 </div>
             </div>
 
             <div class="section-card">
                 <h3>Lesson Summary</h3>
-                <p>Networks consist of end devices, intermediary devices, and media working together to enable communication. LANs serve local areas, WANs connect distant networks, and the Internet is the global interconnection of all networks. Topology diagrams using standard symbols are essential tools for designing and documenting network infrastructure.</p>
+                <p>Networks consist of end devices (sources/destinations of data), intermediary devices (switches, routers, firewalls that forward and manage traffic), and network media (copper, fiber, wireless pathways). These three categories work together to enable all network communication.</p>
+                <p>LANs serve local areas with high speed and low cost under single administration. WANs connect geographically separated LANs using service provider infrastructure. The Internet is the ultimate global WAN interconnecting billions of devices through standardized TCP/IP protocols.</p>
+                <p>Network topologies describe device arrangements &mdash; star topology dominates modern LANs while mesh provides redundancy for WAN cores. Professional network documentation using standard symbols is essential for design, troubleshooting, and team collaboration.</p>
             </div>
 
             <div class="section-card">

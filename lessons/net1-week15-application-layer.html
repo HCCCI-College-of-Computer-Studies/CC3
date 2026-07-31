@@ -69,6 +69,8 @@
             <div class="section-card">
                 <h3>Lesson Overview</h3>
                 <p>This lesson explores the application layer—the topmost layer of the networking model where protocols directly serve end-user processes. You will study how DNS translates domain names into IP addresses, how DHCP automates network configuration through the DORA process, and how protocols like HTTP and HTTPS power web communication.</p>
+                <p>The application layer is unique because it is where humans interact with the network. Every time you browse a website, send an email, or transfer a file, application layer protocols handle the communication details invisibly. Understanding these protocols helps you troubleshoot connectivity issues, configure servers, and secure network services.</p>
+                <p>We will examine the client-server and peer-to-peer communication models, dissect HTTP request/response exchanges, trace DNS queries through the global hierarchy, and walk through the complete DHCP lease lifecycle. By the end of this lesson, you should be able to explain what happens at the application layer when a user types a URL into a browser and presses Enter.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
                 </div>
@@ -80,64 +82,442 @@
                     <li>Explain how the Application layer provides services to end-user processes.</li>
                     <li>Describe DNS operation resolving domain names to IP addresses.</li>
                     <li>Trace the DHCP DORA process for automatic IP address allocation.</li>
+                    <li>Differentiate between client-server and peer-to-peer communication models.</li>
+                    <li>Identify common application layer protocols and their port numbers.</li>
+                    <li>Configure a Cisco router as a DHCP server.</li>
                 </ul>
             </div>
 
             <div class="section-card">
                 <h3>Core Topics</h3>
                 <ul class="outcomes-list">
-                    <li>Application layer services and protocols</li>
-                    <li>DNS resolution process</li>
-                    <li>DHCP DORA process</li>
+                    <li>Application layer services and protocols (HTTP, SMTP, FTP, SSH)</li>
+                    <li>DNS hierarchical namespace and resolution process</li>
+                    <li>DHCP DORA process and lease lifecycle</li>
+                    <li>DNS record types and lookup commands</li>
+                    <li>DHCP server configuration on Cisco IOS</li>
                 </ul>
             </div>
 
+            <!-- ==================== TOPIC 1: APPLICATION LAYER ==================== -->
             <div class="section-card">
-                <h3>Application Layer Services and Protocols</h3>
-                <p>The application layer is the closest layer to the end user in both the OSI and TCP/IP models. It provides the interface between the network and user applications. Key protocols include HTTP/HTTPS for web browsing, SMTP/POP3/IMAP for email, FTP/SFTP for file transfer, and SSH for secure remote access. Each protocol defines the rules for how clients and servers exchange data for a specific service.</p>
+                <h3>Topic 1: The Application Layer</h3>
+                <p>The application layer is the closest layer to the end user in both the OSI model (Layer 7) and the TCP/IP model (top layer). It does not refer to actual applications like web browsers or email clients—rather, it provides the <em>interface</em> between those applications and the underlying network services. Application layer protocols define the message format, message ordering, and actions taken on message transmission and receipt.</p>
+                <p>Communication at this layer follows one of two models. In the <strong>client-server model</strong>, a client initiates a request and a server responds with the requested resource. The server is always on, has a fixed IP address, and can handle multiple clients simultaneously (e.g., a web server). In the <strong>peer-to-peer (P2P) model</strong>, each device can act as both client and server. P2P is used in file sharing (BitTorrent), VoIP (early Skype), and some blockchain applications. Most enterprise networks use client-server architecture for reliability and centralized management.</p>
+                <p>The protocol stack for web communication works as follows: the browser (application) generates an HTTP request, which is passed to the transport layer (TCP port 80 or 443), then to the network layer (IP), data link, and physical layer for transmission. At each layer, a header is added (encapsulation). The receiving server strips headers at each layer (decapsulation) until the HTTP message reaches the web server application.</p>
+                <p>Key application layer protocols include HTTP/HTTPS for web browsing, SMTP/POP3/IMAP for email, FTP/SFTP for file transfer, DNS for name resolution, DHCP for automatic IP assignment, SSH for secure remote access, and Telnet for insecure remote access (deprecated).</p>
             </div>
 
             <div class="section-card">
-                <h3>DNS Resolution Process</h3>
-                <p>The Domain Name System (DNS) translates human-readable domain names (www.example.com) into IP addresses (93.184.216.34). The resolution process: (1) client checks local cache, (2) queries the recursive DNS resolver (usually from the ISP), (3) the resolver queries root servers, TLD servers (.com), and finally the authoritative name server for the domain. The result is cached at multiple levels to speed up future queries. DNS uses port 53 and primarily UDP for queries.</p>
+                <h3>Application Layer Protocol Reference</h3>
+                <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+                    <thead>
+                        <tr style="background: #1a365d; color: white;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Protocol</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Port(s)</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Transport</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">HTTP</td><td style="padding: 8px; border: 1px solid #ddd;">80</td><td style="padding: 8px; border: 1px solid #ddd;">TCP</td><td style="padding: 8px; border: 1px solid #ddd;">Web browsing (unencrypted)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">HTTPS</td><td style="padding: 8px; border: 1px solid #ddd;">443</td><td style="padding: 8px; border: 1px solid #ddd;">TCP</td><td style="padding: 8px; border: 1px solid #ddd;">Secure web browsing (TLS encrypted)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">FTP</td><td style="padding: 8px; border: 1px solid #ddd;">20 (data), 21 (control)</td><td style="padding: 8px; border: 1px solid #ddd;">TCP</td><td style="padding: 8px; border: 1px solid #ddd;">File transfer</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">SSH</td><td style="padding: 8px; border: 1px solid #ddd;">22</td><td style="padding: 8px; border: 1px solid #ddd;">TCP</td><td style="padding: 8px; border: 1px solid #ddd;">Secure remote access (replaces Telnet)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Telnet</td><td style="padding: 8px; border: 1px solid #ddd;">23</td><td style="padding: 8px; border: 1px solid #ddd;">TCP</td><td style="padding: 8px; border: 1px solid #ddd;">Remote access (plaintext - insecure)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">SMTP</td><td style="padding: 8px; border: 1px solid #ddd;">25, 587</td><td style="padding: 8px; border: 1px solid #ddd;">TCP</td><td style="padding: 8px; border: 1px solid #ddd;">Sending email</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">POP3</td><td style="padding: 8px; border: 1px solid #ddd;">110</td><td style="padding: 8px; border: 1px solid #ddd;">TCP</td><td style="padding: 8px; border: 1px solid #ddd;">Receiving email (downloads &amp; deletes)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">IMAP</td><td style="padding: 8px; border: 1px solid #ddd;">143</td><td style="padding: 8px; border: 1px solid #ddd;">TCP</td><td style="padding: 8px; border: 1px solid #ddd;">Receiving email (keeps on server)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">DNS</td><td style="padding: 8px; border: 1px solid #ddd;">53</td><td style="padding: 8px; border: 1px solid #ddd;">UDP/TCP</td><td style="padding: 8px; border: 1px solid #ddd;">Domain name resolution</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">DHCP</td><td style="padding: 8px; border: 1px solid #ddd;">67 (server), 68 (client)</td><td style="padding: 8px; border: 1px solid #ddd;">UDP</td><td style="padding: 8px; border: 1px solid #ddd;">Automatic IP configuration</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">TFTP</td><td style="padding: 8px; border: 1px solid #ddd;">69</td><td style="padding: 8px; border: 1px solid #ddd;">UDP</td><td style="padding: 8px; border: 1px solid #ddd;">Simple file transfer (no auth)</td></tr>
+                    </tbody>
+                </table>
             </div>
 
             <div class="section-card">
-                <h3>DHCP DORA Process</h3>
-                <p>DHCP (Dynamic Host Configuration Protocol) automates IP address assignment through the DORA process: (1) Discover - client broadcasts looking for a DHCP server, (2) Offer - server responds with an available IP address and configuration, (3) Request - client formally requests the offered address, (4) Acknowledge - server confirms the lease. DHCP assigns not just the IP address but also the subnet mask, default gateway, DNS server, and lease duration. This eliminates the need for manual IP configuration on every device.</p>
-            </div>
-
-            <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <h3>How Email Works</h3>
+                <p>Email delivery uses multiple protocols working together. When you send an email, your mail client uses <strong>SMTP (Simple Mail Transfer Protocol)</strong> on port 25 (server-to-server) or port 587 (client-to-server with authentication) to transmit the message to your outgoing mail server. That server then uses SMTP to relay the message to the recipient's mail server via DNS MX record lookup.</p>
+                <p>To retrieve email, the recipient uses either <strong>POP3 (Post Office Protocol v3)</strong> on port 110, which downloads messages and typically deletes them from the server, or <strong>IMAP (Internet Message Access Protocol)</strong> on port 143, which synchronizes messages across multiple devices by keeping them on the server. IMAP is preferred for modern multi-device usage.</p>
                 <div class="code-example">
-                    <span class="code-label">DHCP DORA Process</span>
-<pre><code>Client                          DHCP Server
-  |                               |
-  |-- DISCOVER (broadcast) ------>|
-  |   "I need an IP address"      |
-  |                               |
-  |<---- OFFER -------------------|
-  |   "Here's 192.168.1.50/24"   |
-  |                               |
-  |-- REQUEST (broadcast) ------->|
-  |   "I'll take 192.168.1.50"   |
-  |                               |
-  |<---- ACKNOWLEDGE -------------|
-  |   "Confirmed. Lease: 24hrs"  |
-  |                               |
+                    <span class="code-label">Email Delivery Flow</span>
+<pre><code>Sender (you@gmail.com) → Recipient (friend@yahoo.com)
 
-Assigned configuration:
-  IP:      192.168.1.50
-  Mask:    255.255.255.0
-  Gateway: 192.168.1.1
-  DNS:     8.8.8.8</code></pre>
+[Your PC]                [Gmail Server]           [Yahoo Server]          [Friend's PC]
+    |                         |                        |                       |
+    |--- SMTP (port 587) ---→|                        |                       |
+    |   "Send to friend@     |                        |                       |
+    |    yahoo.com"           |                        |                       |
+    |                         |--- SMTP (port 25) ---→|                       |
+    |                         |   Lookup MX record     |                       |
+    |                         |   for yahoo.com        |                       |
+    |                         |                        |--- POP3/IMAP -------→|
+    |                         |                        |   "You have new mail" |
+    |                         |                        |                       |</code></pre>
                 </div>
             </div>
 
             <div class="section-card">
+                <h3>FTP: Active vs Passive Mode</h3>
+                <p>FTP uses two connections: a <strong>control connection</strong> on port 21 (for commands like LIST, RETR, STOR) and a <strong>data connection</strong> on port 20 (for actual file transfer). The distinction between active and passive mode determines who initiates the data connection.</p>
+                <p>In <strong>active mode</strong>, the client opens a random high port and tells the server (via the PORT command). The server then initiates the data connection FROM port 20 TO the client's port. This often fails when the client is behind a firewall or NAT because the incoming connection is blocked.</p>
+                <p>In <strong>passive mode</strong> (PASV), the server opens a random high port and tells the client. The client then initiates the data connection TO that port. This works better with firewalls because both connections are initiated by the client (outbound).</p>
+                <div class="info-box">
+                    <strong>Did You Know?</strong> FTP was one of the first protocols defined for the Internet (RFC 114, 1971) — it predates TCP/IP itself! The protocol was later updated in RFC 959 (1985). Modern alternatives include SFTP (FTP over SSH) and FTPS (FTP over TLS).
+                </div>
+            </div>
+
+            <!-- ==================== TOPIC 2: DNS ==================== -->
+            <div class="section-card">
+                <h3>Topic 2: The Domain Name System (DNS)</h3>
+                <p>DNS is often called the "phonebook of the Internet." It translates human-readable domain names (like www.hccci.edu.ph) into machine-readable IP addresses (like 203.177.x.x). Without DNS, users would need to memorize IP addresses for every website they visit. DNS operates on port 53, using UDP for standard queries (fast, small packets) and TCP for zone transfers and responses larger than 512 bytes.</p>
+                <p>The DNS namespace is organized as a <strong>hierarchical tree structure</strong>. At the top is the root domain (represented by a dot "."), below which are Top-Level Domains (TLDs) like .com, .org, .net, .edu, .ph. Below TLDs are second-level domains (example.com, hccci.edu.ph), and further below are subdomains (www.hccci.edu.ph, mail.hccci.edu.ph). Each level is managed by different organizations — ICANN manages root servers, registries manage TLDs, and domain owners manage their own subdomains.</p>
+                <p>DNS supports two query types: <strong>recursive queries</strong> (the client asks its resolver to find the complete answer — the resolver does all the work) and <strong>iterative queries</strong> (the server responds with the best answer it has or a referral to another server — the querying device must follow up). Typically, the client makes a recursive query to its local resolver, and the resolver makes iterative queries to root/TLD/authoritative servers.</p>
+                <p>The 13 root server clusters (named A through M) are distributed globally using anycast addressing — there are actually hundreds of physical servers worldwide, but they share 13 IP addresses. This design provides redundancy and reduces latency for DNS resolution.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>DNS Record Types</h3>
+                <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+                    <thead>
+                        <tr style="background: #1a365d; color: white;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Record Type</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Purpose</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">A</td><td style="padding: 8px; border: 1px solid #ddd;">Maps hostname to IPv4 address</td><td style="padding: 8px; border: 1px solid #ddd;">www.hccci.edu.ph → 203.177.1.50</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">AAAA</td><td style="padding: 8px; border: 1px solid #ddd;">Maps hostname to IPv6 address</td><td style="padding: 8px; border: 1px solid #ddd;">www.hccci.edu.ph → 2001:db8::1</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">CNAME</td><td style="padding: 8px; border: 1px solid #ddd;">Alias (canonical name) for another domain</td><td style="padding: 8px; border: 1px solid #ddd;">portal.hccci.edu.ph → www.hccci.edu.ph</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">MX</td><td style="padding: 8px; border: 1px solid #ddd;">Mail exchange server for a domain</td><td style="padding: 8px; border: 1px solid #ddd;">hccci.edu.ph → mail.hccci.edu.ph (priority 10)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">NS</td><td style="padding: 8px; border: 1px solid #ddd;">Authoritative name server for a zone</td><td style="padding: 8px; border: 1px solid #ddd;">hccci.edu.ph → ns1.hostingprovider.com</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">PTR</td><td style="padding: 8px; border: 1px solid #ddd;">Reverse lookup (IP → hostname)</td><td style="padding: 8px; border: 1px solid #ddd;">50.1.177.203.in-addr.arpa → www.hccci.edu.ph</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">SOA</td><td style="padding: 8px; border: 1px solid #ddd;">Start of Authority (zone info)</td><td style="padding: 8px; border: 1px solid #ddd;">Primary NS, admin email, serial number, timers</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">TXT</td><td style="padding: 8px; border: 1px solid #ddd;">Arbitrary text (SPF, DKIM, verification)</td><td style="padding: 8px; border: 1px solid #ddd;">"v=spf1 include:_spf.google.com ~all"</td></tr>
+                    </tbody>
+                </table>
+                <div class="info-box">
+                    <strong>Did You Know?</strong> DNS caching uses a TTL (Time To Live) value set by the domain owner. A TTL of 3600 means the record can be cached for 1 hour. Lower TTL = faster propagation of changes but more DNS traffic. Higher TTL = less traffic but slower updates. When migrating servers, administrators often lower the TTL days in advance.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>DNS Resolution Step-by-Step</h3>
+                <p>When you type <code>www.example.com</code> in your browser, the following occurs:</p>
+                <div class="code-example">
+                    <span class="code-label">DNS Resolution Trace</span>
+<pre><code>Step 1: Browser checks its own DNS cache
+        → Not found
+
+Step 2: OS checks local DNS cache (and hosts file)
+        → Not found
+
+Step 3: OS sends RECURSIVE query to configured DNS resolver
+        (e.g., ISP resolver at 8.8.8.8)
+
+Step 4: Resolver checks its cache
+        → Not found, begins ITERATIVE queries:
+
+Step 5: Resolver queries Root Server (e.g., a.root-servers.net)
+        "Where is www.example.com?"
+        Root responds: "I don't know, but .com is handled by
+        these TLD servers: a.gtld-servers.net"
+
+Step 6: Resolver queries .com TLD Server
+        "Where is www.example.com?"
+        TLD responds: "I don't know, but example.com is handled by
+        ns1.example.com (93.184.216.34)"
+
+Step 7: Resolver queries Authoritative Server (ns1.example.com)
+        "What is the A record for www.example.com?"
+        Auth responds: "www.example.com = 93.184.216.34, TTL=3600"
+
+Step 8: Resolver caches the result and returns it to the client
+Step 9: Browser connects to 93.184.216.34 on port 80/443</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>DNS Lookup Walkthrough: Resolving mail.hccci.edu.ph</h3>
+                <p>Let us trace a DNS query for <code>mail.hccci.edu.ph</code> through the hierarchy:</p>
+                <div class="code-example">
+                    <span class="code-label">DNS Query Path - ASCII Diagram</span>
+<pre><code>                        [Root DNS "." ]
+                        (a.root-servers.net)
+                              |
+                    "Try .ph TLD servers"
+                              |
+                              v
+                      [.ph TLD Server]
+                     (ph.dns.server.net)
+                              |
+                   "Try .edu.ph servers"
+                              |
+                              v
+                    [.edu.ph NS Server]
+                   (ns1.edu.ph.registry)
+                              |
+                  "Try hccci.edu.ph servers"
+                              |
+                              v
+                [hccci.edu.ph Authoritative NS]
+                    (ns1.hostingprovider.com)
+                              |
+              "mail.hccci.edu.ph = 203.177.x.x"
+                              |
+                              v
+                    [Answer returned to client]
+
+Full hierarchy traversed:
+  . → .ph → .edu.ph → hccci.edu.ph → mail.hccci.edu.ph</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>DNS Commands: nslookup and dig</h3>
+                <div class="code-example">
+                    <span class="code-label">Using nslookup (Windows/Linux)</span>
+<pre><code>C:\&gt; nslookup www.google.com
+Server:  dns.google
+Address:  8.8.8.8
+
+Non-authoritative answer:
+Name:    www.google.com
+Addresses:  142.250.185.68
+          2607:f8b0:4004:800::2004
+
+C:\&gt; nslookup -type=MX gmail.com
+gmail.com       MX preference = 5, mail exchanger = gmail-smtp-in.l.google.com
+gmail.com       MX preference = 10, mail exchanger = alt1.gmail-smtp-in.l.google.com
+
+C:\&gt; nslookup -type=NS hccci.edu.ph
+hccci.edu.ph    nameserver = ns1.hostingprovider.com
+hccci.edu.ph    nameserver = ns2.hostingprovider.com</code></pre>
+                </div>
+                <div class="code-example">
+                    <span class="code-label">Using dig (Linux/macOS)</span>
+<pre><code>$ dig www.hccci.edu.ph A +short
+203.177.1.50
+
+$ dig hccci.edu.ph MX +short
+10 mail.hccci.edu.ph.
+
+$ dig hccci.edu.ph ANY +noall +answer
+hccci.edu.ph.    3600  IN  A      203.177.1.50
+hccci.edu.ph.    3600  IN  MX     10 mail.hccci.edu.ph.
+hccci.edu.ph.    3600  IN  NS     ns1.hostingprovider.com.
+hccci.edu.ph.    3600  IN  TXT    "v=spf1 include:_spf.google.com ~all"</code></pre>
+                </div>
+            </div>
+
+            <!-- ==================== TOPIC 3: DHCP ==================== -->
+            <div class="section-card">
+                <h3>Topic 3: DHCP (Dynamic Host Configuration Protocol)</h3>
+                <p>DHCP eliminates the need to manually configure IP addresses on every device in a network. Without DHCP, an administrator would need to visit each PC, server, and printer to assign a unique IP address, subnet mask, default gateway, and DNS server — an error-prone and time-consuming process, especially in networks with hundreds or thousands of devices.</p>
+                <p>DHCP operates on UDP ports 67 (server) and 68 (client). It uses broadcast communication during the initial discovery phase because the client has no IP address yet and cannot send unicast traffic. The protocol follows the <strong>DORA process</strong>: Discover, Offer, Request, Acknowledge.</p>
+                <p>A DHCP server maintains a <strong>pool</strong> of available addresses and a <strong>lease database</strong> tracking which addresses are assigned to which clients (identified by MAC address). Leases have a configurable duration — when 50% of the lease time expires (T1 timer), the client attempts to renew directly with the original server (unicast). If renewal fails, at 87.5% (T2 timer), the client broadcasts a rebind request to any available DHCP server. If the lease expires completely, the client must restart the DORA process.</p>
+                <p>For networks spanning multiple subnets, a <strong>DHCP relay agent</strong> (configured on the router with <code>ip helper-address</code>) forwards broadcast DHCP messages as unicast packets to a centralized DHCP server on another subnet. This avoids needing a DHCP server on every subnet.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>DHCP DORA Process in Detail</h3>
+                <div class="code-example">
+                    <span class="code-label">DHCP DORA - Complete Message Exchange</span>
+<pre><code>Client (MAC: AA:BB:CC:DD:EE:FF)              DHCP Server (192.168.1.1)
+  |                                                |
+  |  1. DHCPDISCOVER (Broadcast)                   |
+  |  Src IP: 0.0.0.0    Dst IP: 255.255.255.255   |
+  |  Src MAC: AA:BB:CC:DD:EE:FF                    |
+  |  Dst MAC: FF:FF:FF:FF:FF:FF                    |
+  |  "Any DHCP server out there?"                  |
+  |----------------------------------------------→|
+  |                                                |
+  |  2. DHCPOFFER (Broadcast or Unicast)           |
+  |  Src IP: 192.168.1.1  Dst IP: 255.255.255.255 |
+  |  Offered IP: 192.168.1.50                      |
+  |  Subnet Mask: 255.255.255.0                    |
+  |  Default Gateway: 192.168.1.1                  |
+  |  DNS Server: 8.8.8.8                           |
+  |  Lease Time: 86400 seconds (24 hours)          |
+  |←----------------------------------------------|
+  |                                                |
+  |  3. DHCPREQUEST (Broadcast)                    |
+  |  Src IP: 0.0.0.0    Dst IP: 255.255.255.255   |
+  |  Requested IP: 192.168.1.50                    |
+  |  Server ID: 192.168.1.1                        |
+  |  "I accept the offer from 192.168.1.1"        |
+  |----------------------------------------------→|
+  |                                                |
+  |  4. DHCPACK (Broadcast or Unicast)             |
+  |  "Confirmed! 192.168.1.50 is yours for 24hrs" |
+  |←----------------------------------------------|
+  |                                                |
+  Client now configures its interface with:
+    IP Address:      192.168.1.50
+    Subnet Mask:     255.255.255.0
+    Default Gateway: 192.168.1.1
+    DNS Server:      8.8.8.8
+    Lease Duration:  24 hours
+
+LEASE LIFECYCLE:
+  ├─── 0% ──── Lease begins
+  ├─── 50% ─── T1: Client tries UNICAST renewal to original server
+  ├─── 87.5% ─ T2: Client BROADCASTS rebind to any DHCP server
+  └─── 100% ── Lease expires: client loses IP, restarts DORA</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>DHCP Reservations</h3>
+                <p>A <strong>DHCP reservation</strong> (also called a static mapping) binds a specific MAC address to a specific IP address. This is useful for devices that need a consistent IP (servers, printers, access points) but still benefit from centralized DHCP management. The device always receives the same IP from DHCP, but the administrator only needs to manage it in one place.</p>
+                <div class="info-box">
+                    <strong>Did You Know?</strong> DHCP was defined in RFC 2131 (1997) as a successor to BOOTP (Bootstrap Protocol). A DHCP server can also provide additional options beyond basic addressing — including NTP server addresses, TFTP server for IP phones, VLAN information, and even custom vendor-specific options. There are over 250 defined DHCP option codes!
+                </div>
+            </div>
+
+            <!-- ==================== HTTP REQUEST/RESPONSE EXAMPLE ==================== -->
+            <div class="section-card">
+                <h3>HTTP Request/Response Example</h3>
+                <p>HTTP (HyperText Transfer Protocol) is a request-response protocol. The client sends a request with a method (GET, POST, PUT, DELETE), headers, and optionally a body. The server responds with a status code, headers, and the requested content.</p>
+                <div class="code-example">
+                    <span class="code-label">Complete HTTP GET Request and Response</span>
+<pre><code>═══════════════════════════════════════════════════════
+CLIENT REQUEST (Browser → Web Server)
+═══════════════════════════════════════════════════════
+GET /index.html HTTP/1.1
+Host: www.hccci.edu.ph
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+Accept: text/html,application/xhtml+xml
+Accept-Language: en-US,en;q=0.9
+Accept-Encoding: gzip, deflate, br
+Connection: keep-alive
+
+═══════════════════════════════════════════════════════
+SERVER RESPONSE (Web Server → Browser)
+═══════════════════════════════════════════════════════
+HTTP/1.1 200 OK
+Date: Sat, 01 Aug 2026 08:00:00 GMT
+Server: Apache/2.4.52
+Content-Type: text/html; charset=UTF-8
+Content-Length: 5432
+Connection: keep-alive
+Cache-Control: max-age=3600
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;HCCCI&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;...page content...&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+
+                <h4>Common HTTP Methods</h4>
+                <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+                    <thead>
+                        <tr style="background: #2d3748; color: white;">
+                            <th style="padding: 8px; border: 1px solid #ddd;">Method</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Purpose</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Has Body?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">GET</td><td style="padding: 8px; border: 1px solid #ddd;">Retrieve a resource</td><td style="padding: 8px; border: 1px solid #ddd;">No</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">POST</td><td style="padding: 8px; border: 1px solid #ddd;">Submit data (create resource)</td><td style="padding: 8px; border: 1px solid #ddd;">Yes</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">PUT</td><td style="padding: 8px; border: 1px solid #ddd;">Update/replace a resource</td><td style="padding: 8px; border: 1px solid #ddd;">Yes</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">DELETE</td><td style="padding: 8px; border: 1px solid #ddd;">Remove a resource</td><td style="padding: 8px; border: 1px solid #ddd;">No</td></tr>
+                    </tbody>
+                </table>
+
+                <h4>Common HTTP Status Codes</h4>
+                <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+                    <thead>
+                        <tr style="background: #2d3748; color: white;">
+                            <th style="padding: 8px; border: 1px solid #ddd;">Code</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Meaning</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Category</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">200</td><td style="padding: 8px; border: 1px solid #ddd;">OK - Request successful</td><td style="padding: 8px; border: 1px solid #ddd;">Success (2xx)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">301</td><td style="padding: 8px; border: 1px solid #ddd;">Moved Permanently</td><td style="padding: 8px; border: 1px solid #ddd;">Redirection (3xx)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">304</td><td style="padding: 8px; border: 1px solid #ddd;">Not Modified (use cache)</td><td style="padding: 8px; border: 1px solid #ddd;">Redirection (3xx)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">403</td><td style="padding: 8px; border: 1px solid #ddd;">Forbidden</td><td style="padding: 8px; border: 1px solid #ddd;">Client Error (4xx)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">404</td><td style="padding: 8px; border: 1px solid #ddd;">Not Found</td><td style="padding: 8px; border: 1px solid #ddd;">Client Error (4xx)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">500</td><td style="padding: 8px; border: 1px solid #ddd;">Internal Server Error</td><td style="padding: 8px; border: 1px solid #ddd;">Server Error (5xx)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">503</td><td style="padding: 8px; border: 1px solid #ddd;">Service Unavailable</td><td style="padding: 8px; border: 1px solid #ddd;">Server Error (5xx)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ==================== CONFIGURING DHCP ON CISCO ROUTER ==================== -->
+            <div class="section-card">
+                <h3>Configuring DHCP on a Cisco Router</h3>
+                <p>Cisco routers can function as DHCP servers for small to medium networks. The configuration involves excluding addresses reserved for static assignment (servers, router interfaces), creating a DHCP pool with the network range, and specifying options like default gateway and DNS server.</p>
+                <div class="code-example">
+                    <span class="code-label">Cisco IOS DHCP Server Configuration</span>
+<pre><code>! Step 1: Exclude addresses that should NOT be assigned dynamically
+! (Router interfaces, servers, printers, etc.)
+R1(config)# ip dhcp excluded-address 192.168.1.1 192.168.1.10
+
+! Step 2: Create a DHCP pool
+R1(config)# ip dhcp pool LAN_POOL
+R1(dhcp-config)# network 192.168.1.0 255.255.255.0
+R1(dhcp-config)# default-router 192.168.1.1
+R1(dhcp-config)# dns-server 8.8.8.8 8.8.4.4
+R1(dhcp-config)# domain-name hccci.local
+R1(dhcp-config)# lease 7
+R1(dhcp-config)# exit
+
+! Step 3: (Optional) Configure DHCP relay for remote subnets
+! On a router interface facing a subnet WITHOUT a DHCP server:
+R2(config)# interface GigabitEthernet0/1
+R2(config-if)# ip helper-address 192.168.1.1
+
+! Step 4: Verify DHCP operation
+R1# show ip dhcp binding
+IP address       Client-ID/Hardware address   Lease expiration
+192.168.1.11     00AA.BBCC.DDEE              Aug 08 2026 08:00 AM
+192.168.1.12     0011.2233.4455              Aug 08 2026 08:15 AM
+
+R1# show ip dhcp pool
+Pool LAN_POOL :
+ Utilization mark (high/low) : 100 / 0
+ Subnet size (first/next)    : 0 / 0
+ Total addresses              : 254
+ Leased addresses             : 2
+ Pending event                : none
+
+R1# show ip dhcp server statistics
+Memory usage         25404
+Address pools        1
+Database agents      0
+Automatic bindings   2
+Manual bindings      0
+Expired bindings     0
+Malformed messages   0</code></pre>
+                </div>
+            </div>
+
+            <!-- ==================== SELF-CHECK QUESTIONS ==================== -->
+            <div class="section-card">
+                <h3>Self-Check Questions</h3>
+                <div class="info-box">
+                    <strong>Test Your Understanding:</strong> Answer these questions to verify your comprehension of application layer concepts.
+                </div>
+                <ol class="outcomes-list">
+                    <li><strong>Question 1:</strong> A user reports they can ping 8.8.8.8 but cannot access www.google.com in their browser. Which application layer service is most likely failing, and what command would you use to verify?</li>
+                    <li><strong>Question 2:</strong> During the DHCP DORA process, why is the DHCPREQUEST message sent as a broadcast even though the client already knows the server's IP address from the OFFER?</li>
+                    <li><strong>Question 3:</strong> Explain the difference between a recursive DNS query and an iterative DNS query. Which type does your PC typically send to its configured DNS server?</li>
+                    <li><strong>Question 4:</strong> An organization has a single DHCP server on VLAN 10 but needs to provide DHCP services to hosts on VLAN 20 (a different subnet). What must be configured on the router interface facing VLAN 20, and what command is used?</li>
+                    <li><strong>Question 5:</strong> Why is IMAP generally preferred over POP3 in modern multi-device environments? What is the key behavioral difference between the two protocols regarding email storage?</li>
+                </ol>
+            </div>
+
+            <div class="section-card">
                 <h3>Lesson Summary</h3>
-                <p>The application layer provides the interface between network services and end-user applications through protocols like HTTP, DNS, DHCP, and SMTP. DNS resolves human-friendly domain names to IP addresses through a hierarchical query process involving root, TLD, and authoritative servers. DHCP automates IP configuration using the DORA process (Discover, Offer, Request, Acknowledge), assigning addresses, masks, gateways, and DNS servers to clients automatically.</p>
+                <p>The application layer provides the interface between network services and end-user applications through protocols like HTTP, DNS, DHCP, and SMTP. HTTP uses request methods (GET, POST, PUT, DELETE) and status codes (200, 404, 500) to enable web communication. Email relies on SMTP for sending (ports 25/587), and POP3 (port 110) or IMAP (port 143) for retrieval.</p>
+                <p>DNS resolves human-friendly domain names to IP addresses through a hierarchical query process involving root servers, TLD servers, and authoritative servers. Records types (A, AAAA, MX, CNAME, NS, PTR, TXT) serve different purposes. DNS caching with TTL values reduces query load.</p>
+                <p>DHCP automates IP configuration using the DORA process (Discover, Offer, Request, Acknowledge). The lease lifecycle includes renewal at 50% (T1) and rebinding at 87.5% (T2). DHCP relay agents extend service across subnets. Cisco routers can be configured as DHCP servers using ip dhcp pool commands.</p>
             </div>
 
             <div class="section-card">

@@ -68,9 +68,10 @@
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson covers the fundamentals of IPv4 addressing, including the structure of addresses and subnet masks, the three types of IP communication (unicast, broadcast, and multicast), and the binary conversion techniques essential for subnetting.</p>
+                <p>This lesson covers the fundamentals of IPv4 addressing — the addressing scheme that has been the backbone of the Internet for over 40 years. You will learn how a 32-bit binary number is represented in dotted decimal notation, how the subnet mask divides an address into network and host portions, and how classful addressing organized the entire IPv4 space into classes.</p>
+                <p>You will also master the three types of IPv4 communication (unicast, broadcast, and multicast), understand the difference between public and private addressing, and develop fluency in binary-to-decimal conversion — the mathematical foundation for all subnetting calculations in the next lesson.</p>
                 <div class="info-box">
-                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
+                    <strong>Key Concept:</strong> Every subnetting calculation ultimately comes down to binary math. Master the conversions in this lesson and subnetting will become straightforward arithmetic rather than mysterious magic.
                 </div>
             </div>
 
@@ -80,56 +81,388 @@
                     <li>Explain the structure and purpose of an IPv4 address and subnet mask.</li>
                     <li>Differentiate unicast, broadcast, and multicast communication.</li>
                     <li>Perform accurate conversions between decimal and binary numbering systems.</li>
+                    <li>Identify private vs public IP address ranges.</li>
+                    <li>Apply the AND operation to determine network addresses.</li>
                 </ul>
             </div>
 
             <div class="section-card">
                 <h3>Core Topics</h3>
                 <ul class="outcomes-list">
-                    <li>IPv4 address and subnet mask structure</li>
-                    <li>Unicast, broadcast, and multicast types</li>
-                    <li>Decimal-binary conversion techniques</li>
+                    <li>IPv4 address structure: 32 bits, 4 octets, dotted decimal</li>
+                    <li>Subnet mask and network/host boundary</li>
+                    <li>Classful addressing (A, B, C, D, E) and private ranges</li>
+                    <li>Unicast, broadcast, and multicast communication types</li>
+                    <li>Decimal-to-binary and binary-to-decimal conversion</li>
+                    <li>The AND operation for finding network addresses</li>
                 </ul>
             </div>
 
             <div class="section-card">
-                <h3>IPv4 Address and Subnet Mask Structure</h3>
-                <p>An IPv4 address is a 32-bit number written in dotted decimal notation (e.g., 192.168.1.10). It has two parts: the network portion (identifies the network) and the host portion (identifies the specific device). The subnet mask (e.g., 255.255.255.0 or /24) defines the boundary between these two portions. ANDing the IP address with the subnet mask reveals the network address, which is how devices determine if a destination is local or remote.</p>
-            </div>
+                <h3>Topic 1: IPv4 Address Structure</h3>
+                <p>An IPv4 address is a <strong>32-bit binary number</strong> divided into four 8-bit groups called <strong>octets</strong>. For human readability, each octet is converted to its decimal equivalent (0–255) and separated by dots — this is called <strong>dotted decimal notation</strong>. For example, the binary address 11000000.10101000.00000001.00001010 is written as 192.168.1.10.</p>
+                <p>Every IPv4 address has two logical parts: the <strong>network portion</strong> (identifies which network the device belongs to) and the <strong>host portion</strong> (identifies the specific device on that network). The <strong>subnet mask</strong> defines the boundary between these two portions. A 1-bit in the mask marks a network bit; a 0-bit marks a host bit.</p>
+                <p>The subnet mask can be written in dotted decimal (255.255.255.0) or in <strong>prefix notation</strong> (/24, meaning the first 24 bits are the network portion). Both representations convey the same information. Devices on the same network share the same network portion in their IP addresses.</p>
 
-            <div class="section-card">
-                <h3>Unicast, Broadcast, and Multicast Types</h3>
-                <p>Unicast is one-to-one communication — a single source sends to a single destination. Broadcast is one-to-all communication within a subnet (destination: 255.255.255.255 for limited broadcast, or the subnet broadcast address for directed broadcast). Multicast is one-to-many communication where data is sent to a group of interested receivers (addresses in the 224.0.0.0 to 239.255.255.255 range). Understanding these types is essential for predicting network traffic behavior and configuring appropriate services.</p>
-            </div>
-
-            <div class="section-card">
-                <h3>Decimal-Binary Conversion Techniques</h3>
-                <p>Converting between decimal and binary is the foundation of subnetting. Each octet of an IPv4 address is an 8-bit binary number (0–255). The positional values are 128, 64, 32, 16, 8, 4, 2, 1. To convert decimal to binary, subtract the largest positional value that fits and mark a 1; otherwise mark 0. To convert binary to decimal, sum the positional values of all 1-bits. Speed and accuracy in these conversions is critical for subnet calculations.</p>
-            </div>
-
-            <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
                 <div class="code-example">
-                    <span class="code-label">Decimal to Binary Conversion</span>
-<pre><code>Convert 192.168.1.10 to binary:
+                    <span class="code-label">IPv4 Address Anatomy</span>
+<pre><code>IPv4 Address: 192.168.1.10 / 255.255.255.0  (or /24)
 
-192 = 128+64         = 11000000
-168 = 128+32+8       = 10101000
-  1 = 1              = 00000001
- 10 = 8+2            = 00001010
+Dotted Decimal:  192    .    168    .     1     .    10
+Binary:       11000000 . 10101000 . 00000001 . 00001010
+              ├──── Network Portion (24 bits) ───┤├Host─┤
 
-Result: 11000000.10101000.00000001.00001010
+Subnet Mask:  255    .    255    .    255    .     0
+Binary:       11111111 . 11111111 . 11111111 . 00000000
+              ├────── 1s = Network ──────────┤├─ 0s=Host─┤
 
-Subnet mask /24 = 255.255.255.0
-Binary: 11111111.11111111.11111111.00000000
-        ├── Network (24 bits) ──┤├Host(8)┤</code></pre>
+Key Points:
+• 32 bits total = 4 octets × 8 bits each
+• Each octet ranges from 0 (00000000) to 255 (11111111)
+• The mask tells us WHERE network ends and host begins
+• All devices on the same subnet share the same network portion</code></pre>
+                </div>
+
+                <h4>Classful Addressing</h4>
+                <p>In the original design of IPv4 (before CIDR), addresses were divided into five classes based on the first few bits. While classful addressing is largely obsolete today (replaced by CIDR), understanding it is essential for the CCNA exam and for comprehending why modern classless routing was developed.</p>
+
+                <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                    <thead>
+                        <tr style="background: #f0f4f8;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Class</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">First Octet Range</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Default Mask</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Networks</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Hosts/Network</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>A</strong></td><td style="padding: 8px; border: 1px solid #ddd;">1–126</td><td style="padding: 8px; border: 1px solid #ddd;">/8 (255.0.0.0)</td><td style="padding: 8px; border: 1px solid #ddd;">126</td><td style="padding: 8px; border: 1px solid #ddd;">16,777,214</td><td style="padding: 8px; border: 1px solid #ddd;">Very large orgs</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>B</strong></td><td style="padding: 8px; border: 1px solid #ddd;">128–191</td><td style="padding: 8px; border: 1px solid #ddd;">/16 (255.255.0.0)</td><td style="padding: 8px; border: 1px solid #ddd;">16,384</td><td style="padding: 8px; border: 1px solid #ddd;">65,534</td><td style="padding: 8px; border: 1px solid #ddd;">Large orgs</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>C</strong></td><td style="padding: 8px; border: 1px solid #ddd;">192–223</td><td style="padding: 8px; border: 1px solid #ddd;">/24 (255.255.255.0)</td><td style="padding: 8px; border: 1px solid #ddd;">2,097,152</td><td style="padding: 8px; border: 1px solid #ddd;">254</td><td style="padding: 8px; border: 1px solid #ddd;">Small orgs</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>D</strong></td><td style="padding: 8px; border: 1px solid #ddd;">224–239</td><td style="padding: 8px; border: 1px solid #ddd;">N/A</td><td style="padding: 8px; border: 1px solid #ddd;">N/A</td><td style="padding: 8px; border: 1px solid #ddd;">N/A</td><td style="padding: 8px; border: 1px solid #ddd;">Multicast</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>E</strong></td><td style="padding: 8px; border: 1px solid #ddd;">240–255</td><td style="padding: 8px; border: 1px solid #ddd;">N/A</td><td style="padding: 8px; border: 1px solid #ddd;">N/A</td><td style="padding: 8px; border: 1px solid #ddd;">N/A</td><td style="padding: 8px; border: 1px solid #ddd;">Experimental</td></tr>
+                    </tbody>
+                </table>
+
+                <h4>Private IP Address Ranges (RFC 1918)</h4>
+                <p>These addresses are reserved for internal use and are NOT routable on the public Internet. Network Address Translation (NAT) is used to translate private addresses to public addresses for Internet access.</p>
+
+                <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                    <thead>
+                        <tr style="background: #f0f4f8;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Class</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Private Range</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">CIDR</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Number of Addresses</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">A</td><td style="padding: 8px; border: 1px solid #ddd;">10.0.0.0 – 10.255.255.255</td><td style="padding: 8px; border: 1px solid #ddd;">10.0.0.0/8</td><td style="padding: 8px; border: 1px solid #ddd;">16,777,216</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">B</td><td style="padding: 8px; border: 1px solid #ddd;">172.16.0.0 – 172.31.255.255</td><td style="padding: 8px; border: 1px solid #ddd;">172.16.0.0/12</td><td style="padding: 8px; border: 1px solid #ddd;">1,048,576</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">C</td><td style="padding: 8px; border: 1px solid #ddd;">192.168.0.0 – 192.168.255.255</td><td style="padding: 8px; border: 1px solid #ddd;">192.168.0.0/16</td><td style="padding: 8px; border: 1px solid #ddd;">65,536</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> The 127.0.0.0/8 range (over 16 million addresses!) is entirely reserved for loopback testing. When you ping 127.0.0.1, the packet never leaves your computer — it loops back internally. This is why the Class A range starts at 1, not 0 (0 is reserved for "this network") and skips 127.
                 </div>
             </div>
 
             <div class="section-card">
+                <h3>Topic 2: Communication Types</h3>
+                <p>IPv4 supports three fundamental types of communication, each designed for different scenarios. Understanding when each type is used helps you predict network traffic patterns and troubleshoot connectivity issues.</p>
+
+                <h4>Unicast (One-to-One)</h4>
+                <p>Unicast communication sends data from one source to one specific destination. The destination IP address identifies a single interface on a single device. This is the most common type of network communication — web browsing, email, file transfers, and SSH connections all use unicast.</p>
+
+                <h4>Broadcast (One-to-All)</h4>
+                <p>Broadcast communication sends data from one source to ALL devices on the local network segment. There are two types: <strong>Limited broadcast</strong> (255.255.255.255) which is never forwarded by routers, and <strong>Directed broadcast</strong> (e.g., 192.168.1.255 for a /24 network) which targets all hosts on a specific subnet. Broadcasts are used by protocols like ARP and DHCP Discover.</p>
+
+                <h4>Multicast (One-to-Many)</h4>
+                <p>Multicast sends data from one source to a group of interested receivers who have subscribed to a multicast group address (224.0.0.0 – 239.255.255.255). Only devices that join the group process the traffic. This is more efficient than broadcast for one-to-many communication because it doesn't burden uninterested hosts. Used for video streaming, OSPF routing updates (224.0.0.5), and RIPv2 (224.0.0.9).</p>
+
+                <div class="code-example">
+                    <span class="code-label">Communication Types — Visual Comparison</span>
+<pre><code>UNICAST (One-to-One):
+──────────────────────────────────────────────
+  [Source] ─────────────────→ [Destination]
+  192.168.1.10                 192.168.1.20
+  
+  Only ONE device receives the packet.
+  Examples: HTTP, SSH, FTP, Email
+
+BROADCAST (One-to-All):
+──────────────────────────────────────────────
+                              ┌→ [Host A] ✓
+  [Source] ───────────────────┼→ [Host B] ✓
+  192.168.1.10                ├→ [Host C] ✓
+  Dst: 255.255.255.255        └→ [Host D] ✓
+  
+  ALL devices on the subnet receive and process it.
+  Examples: ARP Request, DHCP Discover
+
+MULTICAST (One-to-Many):
+──────────────────────────────────────────────
+                              ┌→ [Host A] ✓ (subscribed)
+  [Source] ───────────────────┼→ [Host B] ✗ (not subscribed)
+  192.168.1.10                ├→ [Host C] ✓ (subscribed)
+  Dst: 224.0.0.5              └→ [Host D] ✗ (not subscribed)
+  
+  Only SUBSCRIBED devices process the packet.
+  Examples: OSPF Hello (224.0.0.5), Video Stream</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> Excessive broadcasts can degrade network performance — a condition called a "broadcast storm." This is one key reason networks are segmented into subnets. Each subnet is a separate broadcast domain, containing broadcasts within that segment and preventing them from affecting other parts of the network.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 3: Binary Conversion</h3>
+                <p>Binary conversion is the mathematical foundation of ALL subnetting. Every IPv4 address and subnet mask is a 32-bit binary number, and understanding how to convert between binary and decimal is essential for calculating subnets, determining network addresses, and identifying usable host ranges.</p>
+                <p>Each bit position in an octet has a fixed positional value based on powers of 2. From left to right, the values are: 128, 64, 32, 16, 8, 4, 2, 1. These always sum to 255 (which is why each octet maxes out at 255).</p>
+
+                <div class="code-example">
+                    <span class="code-label">Powers of 2 — The Foundation</span>
+<pre><code>Bit Position:    7     6     5     4     3     2     1     0
+Power of 2:     2^7   2^6   2^5   2^4   2^3   2^2   2^1   2^0
+Decimal Value:  128    64    32    16     8     4     2     1
+                ───────────────────────────────────────────────
+Total (all 1s):                  128+64+32+16+8+4+2+1 = 255
+
+Quick Reference:
+  2^0 = 1       2^4 = 16      2^8 = 256
+  2^1 = 2       2^5 = 32      2^9 = 512
+  2^2 = 4       2^6 = 64      2^10 = 1024
+  2^3 = 8       2^7 = 128     2^11 = 2048</code></pre>
+                </div>
+
+                <h4>Decimal to Binary Conversion Method</h4>
+                <p>To convert a decimal number (0–255) to binary: Compare the number to each positional value from left to right (128, 64, 32, 16, 8, 4, 2, 1). If the number is greater than or equal to the positional value, write a 1 and subtract it. Otherwise write a 0. Continue with the remainder.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Worked Examples: Decimal → Binary</span>
+<pre><code>Example 1: Convert 192 to binary
+─────────────────────────────────
+  128  64  32  16   8   4   2   1
+  ───  ──  ──  ──  ──  ──  ──  ──
+  192 ≥ 128? YES → 1, remainder = 192-128 = 64
+   64 ≥  64? YES → 1, remainder = 64-64 = 0
+    0 ≥  32? NO  → 0
+    0 ≥  16? NO  → 0
+    0 ≥   8? NO  → 0
+    0 ≥   4? NO  → 0
+    0 ≥   2? NO  → 0
+    0 ≥   1? NO  → 0
+  
+  Result: 192 = 11000000
+
+Example 2: Convert 172 to binary
+─────────────────────────────────
+  172 ≥ 128? YES → 1, remainder = 44
+   44 ≥  64? NO  → 0
+   44 ≥  32? YES → 1, remainder = 12
+   12 ≥  16? NO  → 0
+   12 ≥   8? YES → 1, remainder = 4
+    4 ≥   4? YES → 1, remainder = 0
+    0 ≥   2? NO  → 0
+    0 ≥   1? NO  → 0
+  
+  Result: 172 = 10101100
+
+Example 3: Convert 255 to binary
+─────────────────────────────────
+  255 ≥ 128? YES → 1, remainder = 127
+  127 ≥  64? YES → 1, remainder = 63
+   63 ≥  32? YES → 1, remainder = 31
+   31 ≥  16? YES → 1, remainder = 15
+   15 ≥   8? YES → 1, remainder = 7
+    7 ≥   4? YES → 1, remainder = 3
+    3 ≥   2? YES → 1, remainder = 1
+    1 ≥   1? YES → 1, remainder = 0
+  
+  Result: 255 = 11111111
+
+Example 4: Convert 10 to binary
+─────────────────────────────────
+   10 ≥ 128? NO  → 0
+   10 ≥  64? NO  → 0
+   10 ≥  32? NO  → 0
+   10 ≥  16? NO  → 0
+   10 ≥   8? YES → 1, remainder = 2
+    2 ≥   4? NO  → 0
+    2 ≥   2? YES → 1, remainder = 0
+    0 ≥   1? NO  → 0
+  
+  Result: 10 = 00001010
+
+Example 5: Convert 168 to binary
+─────────────────────────────────
+  168 ≥ 128? YES → 1, remainder = 40
+   40 ≥  64? NO  → 0
+   40 ≥  32? YES → 1, remainder = 8
+    8 ≥  16? NO  → 0
+    8 ≥   8? YES → 1, remainder = 0
+    0 ≥   4? NO  → 0
+    0 ≥   2? NO  → 0
+    0 ≥   1? NO  → 0
+  
+  Result: 168 = 10101000</code></pre>
+                </div>
+
+                <h4>Binary to Decimal Conversion</h4>
+                <p>To convert binary to decimal: Simply add the positional values of all bit positions that contain a 1.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Worked Examples: Binary → Decimal</span>
+<pre><code>Example 1: 11000000
+  Positions with 1: 128 + 64 = 192
+
+Example 2: 10110000
+  Positions with 1: 128 + 32 + 16 = 176
+
+Example 3: 01100100
+  Positions with 1: 64 + 32 + 4 = 100
+
+Example 4: 11111100
+  Positions with 1: 128 + 64 + 32 + 16 + 8 + 4 = 252
+
+Example 5: 00011011
+  Positions with 1: 16 + 8 + 2 + 1 = 27</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Special IPv4 Addresses</h3>
+                <p>Several IPv4 address ranges are reserved for special purposes and cannot be assigned to regular hosts. Knowing these is essential for network configuration and troubleshooting.</p>
+
+                <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                    <thead>
+                        <tr style="background: #f0f4f8;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Address/Range</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Name</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Host bits all 0s</td><td style="padding: 8px; border: 1px solid #ddd;">Network Address</td><td style="padding: 8px; border: 1px solid #ddd;">Identifies the subnet itself (not assignable to hosts)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Host bits all 1s</td><td style="padding: 8px; border: 1px solid #ddd;">Broadcast Address</td><td style="padding: 8px; border: 1px solid #ddd;">Sends to all hosts on the subnet (not assignable)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">127.0.0.0/8</td><td style="padding: 8px; border: 1px solid #ddd;">Loopback</td><td style="padding: 8px; border: 1px solid #ddd;">Tests local TCP/IP stack (never leaves the device)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">169.254.0.0/16</td><td style="padding: 8px; border: 1px solid #ddd;">Link-Local (APIPA)</td><td style="padding: 8px; border: 1px solid #ddd;">Auto-assigned when DHCP fails (Windows)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">192.0.2.0/24</td><td style="padding: 8px; border: 1px solid #ddd;">TEST-NET-1</td><td style="padding: 8px; border: 1px solid #ddd;">Documentation and examples only</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">198.51.100.0/24</td><td style="padding: 8px; border: 1px solid #ddd;">TEST-NET-2</td><td style="padding: 8px; border: 1px solid #ddd;">Documentation and examples only</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">203.0.113.0/24</td><td style="padding: 8px; border: 1px solid #ddd;">TEST-NET-3</td><td style="padding: 8px; border: 1px solid #ddd;">Documentation and examples only</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">255.255.255.255</td><td style="padding: 8px; border: 1px solid #ddd;">Limited Broadcast</td><td style="padding: 8px; border: 1px solid #ddd;">Broadcast to all devices on local segment</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">0.0.0.0</td><td style="padding: 8px; border: 1px solid #ddd;">Default Route / Unspecified</td><td style="padding: 8px; border: 1px solid #ddd;">Represents "any network" in routing tables</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Binary Conversion Practice Table</h3>
+                <p>Practice these conversions until they become automatic. You should be able to convert any octet in under 10 seconds.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Practice: 10 Decimal-to-Binary Conversions</span>
+<pre><code>Decimal  →  Binary         Work Shown
+────────────────────────────────────────────────────────
+  10     →  00001010       8+2 = 10
+  25     →  00011001       16+8+1 = 25
+  48     →  00110000       32+16 = 48
+  72     →  01001000       64+8 = 72
+ 100     →  01100100       64+32+4 = 100
+ 128     →  10000000       128 = 128
+ 160     →  10100000       128+32 = 160
+ 200     →  11001000       128+64+8 = 200
+ 224     →  11100000       128+64+32 = 224
+ 240     →  11110000       128+64+32+16 = 240
+
+Common Subnet Mask Octets (memorize these!):
+────────────────────────────────────────────────────────
+   0     →  00000000       (all host bits)
+ 128     →  10000000       (/25 boundary)
+ 192     →  11000000       (/26 boundary)
+ 224     →  11100000       (/27 boundary)
+ 240     →  11110000       (/28 boundary)
+ 248     →  11111000       (/29 boundary)
+ 252     →  11111100       (/30 boundary)
+ 254     →  11111110       (/31 point-to-point)
+ 255     →  11111111       (all network bits)</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>The AND Operation</h3>
+                <p>The AND operation is how a device determines the <strong>network address</strong> — the identifier for the subnet that a host belongs to. By ANDing an IP address with its subnet mask (bit by bit), the result reveals which network the address is on. This is exactly what a computer does to determine whether a destination is local or remote.</p>
+                <p>AND rules: 1 AND 1 = 1, 1 AND 0 = 0, 0 AND 1 = 0, 0 AND 0 = 0. In simpler terms: the network bits are preserved, the host bits become 0.</p>
+
+                <div class="code-example">
+                    <span class="code-label">AND Operation — Worked Examples</span>
+<pre><code>Example 1: Find the network address of 192.168.1.130/24
+─────────────────────────────────────────────────────────
+IP Address:    11000000.10101000.00000001.10000010  (192.168.1.130)
+Subnet Mask:   11111111.11111111.11111111.00000000  (255.255.255.0)
+               ─────────────────────────────────────────────────
+AND Result:    11000000.10101000.00000001.00000000  (192.168.1.0)
+
+Network Address = 192.168.1.0
+
+Example 2: Find the network address of 172.16.45.200/16
+─────────────────────────────────────────────────────────
+IP Address:    10101100.00010000.00101101.11001000  (172.16.45.200)
+Subnet Mask:   11111111.11111111.00000000.00000000  (255.255.0.0)
+               ─────────────────────────────────────────────────
+AND Result:    10101100.00010000.00000000.00000000  (172.16.0.0)
+
+Network Address = 172.16.0.0
+
+Example 3: Find the network address of 10.50.100.33/26
+─────────────────────────────────────────────────────────
+IP Address:    00001010.00110010.01100100.00100001  (10.50.100.33)
+Subnet Mask:   11111111.11111111.11111111.11000000  (255.255.255.192)
+               ─────────────────────────────────────────────────
+AND Result:    00001010.00110010.01100100.00000000  (10.50.100.0)
+
+Network Address = 10.50.100.0
+
+Example 4: Is 192.168.1.10 on the same network as 192.168.1.200? (mask /24)
+─────────────────────────────────────────────────────────
+192.168.1.10  AND 255.255.255.0 = 192.168.1.0
+192.168.1.200 AND 255.255.255.0 = 192.168.1.0
+Same network? YES (both produce 192.168.1.0)
+
+Example 5: Is 192.168.1.10 on the same network as 192.168.2.10? (mask /24)
+─────────────────────────────────────────────────────────
+192.168.1.10  AND 255.255.255.0 = 192.168.1.0
+192.168.2.10  AND 255.255.255.0 = 192.168.2.0
+Same network? NO (different results → send to default gateway)</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Self-Check Questions</h3>
+                <div class="info-box">
+                    <strong>Test Your Understanding:</strong> Try answering these questions before checking the answers.
+                </div>
+                <ol class="outcomes-list">
+                    <li><strong>Q1:</strong> What is the binary equivalent of the decimal number 213?
+                        <br><em>Answer: 11010101 (128+64+16+4+1 = 213)</em></li>
+                    <li><strong>Q2:</strong> A host has IP 172.16.100.50 with mask 255.255.240.0. What is the network address?
+                        <br><em>Answer: AND operation: 172.16.100.50 AND 255.255.240.0 = 172.16.96.0. The third octet: 100 (01100100) AND 240 (11110000) = 96 (01100000).</em></li>
+                    <li><strong>Q3:</strong> Is the address 172.20.5.1 a public or private address? Why?
+                        <br><em>Answer: Private. It falls within the 172.16.0.0/12 private range (172.16.0.0 – 172.31.255.255). Since 172.20 is between 172.16 and 172.31, it is private.</em></li>
+                    <li><strong>Q4:</strong> What type of communication uses the destination address 224.0.0.5, and what protocol uses it?
+                        <br><em>Answer: Multicast. 224.0.0.5 is used by OSPF to send Hello packets to all OSPF routers on a segment.</em></li>
+                    <li><strong>Q5:</strong> A computer gets assigned 169.254.45.100 automatically. What does this indicate?
+                        <br><em>Answer: The computer failed to receive an IP address from a DHCP server and auto-assigned an APIPA (Automatic Private IP Addressing) address from the 169.254.0.0/16 link-local range. This indicates a DHCP problem.</em></li>
+                </ol>
+            </div>
+
+            <div class="section-card">
                 <h3>Lesson Summary</h3>
-                <p>This lesson established the fundamentals of IPv4 addressing: the 32-bit address structure with network and host portions separated by the subnet mask, the three communication types (unicast, broadcast, multicast), and the binary conversion techniques that are prerequisite skills for subnetting. Mastery of these concepts is essential before proceeding to subnet calculations.</p>
+                <p>This lesson established the fundamentals of IPv4 addressing: the 32-bit address structure with network and host portions separated by the subnet mask, classful addressing categories and private address ranges, the three communication types (unicast, broadcast, multicast), special reserved addresses, and the binary conversion techniques and AND operation that are prerequisite skills for subnetting. Mastery of these concepts is essential before proceeding to subnet calculations in the next lesson.</p>
             </div>
 
             <div class="section-card">

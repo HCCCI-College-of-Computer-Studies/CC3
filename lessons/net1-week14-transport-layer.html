@@ -68,9 +68,10 @@
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson examines the transport layer of the TCP/IP model, focusing on the two primary protocols—TCP and UDP—and how they serve different application needs. You will learn how TCP establishes reliable connections through its three-way handshake and how port numbers map network traffic to the correct applications.</p>
+                <p>The Transport layer (Layer 4) is where the network decides HOW to deliver data — reliably and in order (TCP), or quickly without guarantees (UDP). This layer is the bridge between the application layer above (which generates data) and the network layer below (which routes it). Without the transport layer, applications would have no way to distinguish between multiple simultaneous conversations or ensure data integrity.</p>
+                <p>This lesson provides a comprehensive examination of TCP and UDP, explains the TCP three-way handshake mechanism with sequence numbers, covers the complete port number system, and introduces TCP flow control concepts. You will learn to read connection states and understand how multiple applications share a single IP address through port multiplexing.</p>
                 <div class="info-box">
-                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
+                    <strong>Key Concept:</strong> Think of the Transport layer as the postal system's service level. TCP is like registered mail with tracking and delivery confirmation. UDP is like dropping a postcard in a mailbox — fast and cheap, but no guarantees it arrives.
                 </div>
             </div>
 
@@ -79,61 +80,343 @@
                 <ul class="outcomes-list">
                     <li>Contrast the roles of the TCP and UDP protocols in the transport layer.</li>
                     <li>Explain the TCP three-way handshake mechanism for reliable data delivery.</li>
+                    <li>Describe the TCP four-way connection termination process.</li>
                     <li>Identify well-known port numbers associated with common network applications.</li>
+                    <li>Explain how TCP windowing provides flow control.</li>
                 </ul>
             </div>
 
             <div class="section-card">
                 <h3>Core Topics</h3>
                 <ul class="outcomes-list">
-                    <li>TCP vs UDP characteristics</li>
-                    <li>TCP three-way handshake</li>
-                    <li>Well-known port numbers</li>
+                    <li>TCP vs UDP: comprehensive feature comparison</li>
+                    <li>TCP three-way handshake (SYN, SYN-ACK, ACK)</li>
+                    <li>TCP four-way termination (FIN, ACK)</li>
+                    <li>Well-known, registered, and dynamic port numbers</li>
+                    <li>TCP windowing and flow control</li>
+                    <li>Sockets and connection multiplexing</li>
                 </ul>
             </div>
 
             <div class="section-card">
-                <h3>TCP vs UDP Characteristics</h3>
-                <p>TCP (Transmission Control Protocol) provides reliable, ordered, connection-oriented delivery. It uses sequence numbers to track data segments, acknowledgments to confirm receipt, and flow control to prevent receiver overload. UDP (User Datagram Protocol) is connectionless and provides best-effort delivery with no guarantees of order or reliability - but with minimal overhead, making it ideal for real-time applications like video streaming, VoIP, and DNS queries.</p>
-            </div>
+                <h3>Topic 1: TCP vs UDP</h3>
+                <p><strong>TCP (Transmission Control Protocol)</strong> provides reliable, ordered, connection-oriented delivery. Before any data is sent, TCP establishes a connection using the three-way handshake. It uses sequence numbers to track every byte of data, acknowledgments to confirm receipt, retransmission for lost segments, flow control to prevent overwhelming the receiver, and congestion control to adapt to network conditions.</p>
+                <p><strong>UDP (User Datagram Protocol)</strong> provides connectionless, best-effort delivery with no guarantees of arrival, ordering, or duplicate protection. It has minimal overhead (only 8 bytes of header vs TCP's 20+ bytes), making it faster for applications that can tolerate some data loss or that handle their own reliability at the application layer.</p>
+                <p>The choice between TCP and UDP depends on the application's needs. Applications that require every byte to arrive correctly and in order (web pages, email, file transfers) use TCP. Applications where speed matters more than perfection, or where retransmitting old data would be worse than skipping it (live video, voice calls, online gaming), use UDP.</p>
 
-            <div class="section-card">
-                <h3>TCP Three-Way Handshake</h3>
-                <p>Before TCP data transfer begins, a three-way handshake establishes the connection: (1) the client sends a SYN (synchronize) segment to the server, (2) the server responds with SYN-ACK (synchronize-acknowledge), and (3) the client sends ACK (acknowledge). This exchange synchronizes sequence numbers and confirms both sides are ready. Connection termination uses a four-way process with FIN and ACK segments.</p>
-            </div>
+                <h4>Comprehensive Comparison</h4>
+                <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                    <thead>
+                        <tr style="background: #f0f4f8;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Feature</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">TCP</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">UDP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Connection type</td><td style="padding: 8px; border: 1px solid #ddd;">Connection-oriented (handshake first)</td><td style="padding: 8px; border: 1px solid #ddd;">Connectionless (send immediately)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Reliability</td><td style="padding: 8px; border: 1px solid #ddd;">Guaranteed delivery (ACKs + retransmission)</td><td style="padding: 8px; border: 1px solid #ddd;">Best-effort (no guarantees)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Ordering</td><td style="padding: 8px; border: 1px solid #ddd;">Ordered (sequence numbers)</td><td style="padding: 8px; border: 1px solid #ddd;">No ordering</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Speed</td><td style="padding: 8px; border: 1px solid #ddd;">Slower (overhead from control mechanisms)</td><td style="padding: 8px; border: 1px solid #ddd;">Faster (minimal overhead)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Header size</td><td style="padding: 8px; border: 1px solid #ddd;">20-60 bytes</td><td style="padding: 8px; border: 1px solid #ddd;">8 bytes</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Flow control</td><td style="padding: 8px; border: 1px solid #ddd;">Yes (sliding window)</td><td style="padding: 8px; border: 1px solid #ddd;">No</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Congestion control</td><td style="padding: 8px; border: 1px solid #ddd;">Yes (slow start, congestion avoidance)</td><td style="padding: 8px; border: 1px solid #ddd;">No</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Error recovery</td><td style="padding: 8px; border: 1px solid #ddd;">Yes (retransmits lost segments)</td><td style="padding: 8px; border: 1px solid #ddd;">No (application must handle)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Use cases</td><td style="padding: 8px; border: 1px solid #ddd;">HTTP, HTTPS, FTP, SSH, SMTP, Telnet</td><td style="padding: 8px; border: 1px solid #ddd;">DNS queries, DHCP, VoIP, streaming, TFTP, SNMP</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Analogy</td><td style="padding: 8px; border: 1px solid #ddd;">Registered mail with tracking</td><td style="padding: 8px; border: 1px solid #ddd;">Dropping postcards in a mailbox</td></tr>
+                    </tbody>
+                </table>
 
-            <div class="section-card">
-                <h3>Well-Known Port Numbers</h3>
-                <p>Port numbers identify specific applications or services on a host. Well-known ports (0-1023) are assigned to common services: HTTP (80), HTTPS (443), FTP (20/21), SSH (22), Telnet (23), DNS (53), DHCP (67/68), SMTP (25). Registered ports (1024-49151) are used by vendor applications. Dynamic/private ports (49152-65535) are assigned temporarily by the OS for client sessions. The combination of IP address + port number forms a socket that uniquely identifies a communication endpoint.</p>
-            </div>
-
-            <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
-                <div class="code-example">
-                    <span class="code-label">TCP Three-Way Handshake</span>
-<pre><code>Client                          Server
-  |                               |
-  |--- SYN (Seq=100) ----------->|
-  |                               |
-  |<-- SYN-ACK (Seq=300,Ack=101)-|
-  |                               |
-  |--- ACK (Seq=101,Ack=301) --->|
-  |                               |
-  |===== Connection Established ==|
-  |                               |
-  |--- Data Transfer Begins ----->|
-
-Common Ports:
-  22  SSH       80  HTTP      443 HTTPS
-  23  Telnet    53  DNS       25  SMTP
-  20  FTP-Data  21  FTP-Ctrl  67  DHCP</code></pre>
+                <div class="info-box">
+                    <strong>Did You Know?</strong> DNS uses BOTH TCP and UDP. Normal DNS queries use UDP port 53 (fast, single query/response). But zone transfers between DNS servers and responses larger than 512 bytes use TCP port 53 (needs reliability for large data). This is why firewall rules for DNS must allow both protocols on port 53.
                 </div>
             </div>
 
             <div class="section-card">
+                <h3>Topic 2: TCP Three-Way Handshake</h3>
+                <p>Before TCP can send any data, it must first establish a connection using the <strong>three-way handshake</strong>. This process synchronizes sequence numbers between both endpoints, confirms both sides are ready, and allocates resources for the connection. Each step uses specific TCP flags (control bits) in the header.</p>
+
+                <div class="code-example">
+                    <span class="code-label">TCP Three-Way Handshake — Detailed</span>
+<pre><code>TCP Three-Way Handshake (Connection Establishment):
+═══════════════════════════════════════════════════════════════
+
+ Client                                          Server
+(CLOSED)                                       (LISTEN)
+   |                                              |
+   |─── Step 1: SYN ────────────────────────────→|
+   |    Flags: SYN=1, ACK=0                      |
+   |    Seq=100 (ISN - Initial Sequence Number)  |
+   |    "I want to connect. My starting          |
+   |     sequence number is 100."                |
+   |                                              |
+(SYN-SENT)                               (SYN-RECEIVED)
+   |                                              |
+   |←── Step 2: SYN-ACK ────────────────────────│
+   |    Flags: SYN=1, ACK=1                      |
+   |    Seq=300 (Server's ISN)                   |
+   |    Ack=101 (Client's Seq+1)                 |
+   |    "OK! I acknowledge your 100.             |
+   |     My starting number is 300."             |
+   |                                              |
+   |─── Step 3: ACK ────────────────────────────→|
+   |    Flags: SYN=0, ACK=1                      |
+   |    Seq=101                                  |
+   |    Ack=301 (Server's Seq+1)                 |
+   |    "I acknowledge your 300."                |
+   |                                              |
+(ESTABLISHED)                            (ESTABLISHED)
+   |                                              |
+   |═══ Data Transfer Can Now Begin ═════════════|
+   |                                              |
+
+KEY POINTS:
+• ISN (Initial Sequence Number) is randomly chosen for security
+• ACK number = "I've received everything up to this byte,
+  send me the next one"
+• Both sides must ACK each other's ISN before data flows</code></pre>
+                </div>
+
+                <h4>TCP Four-Way Termination</h4>
+                <p>TCP connection closure uses a four-way process because each direction must be closed independently (TCP is full-duplex). Either side can initiate the close.</p>
+
+                <div class="code-example">
+                    <span class="code-label">TCP Four-Way Close (Connection Termination)</span>
+<pre><code>TCP Connection Termination:
+═══════════════════════════════════════════════════════════════
+
+ Client                                          Server
+(ESTABLISHED)                              (ESTABLISHED)
+   |                                              |
+   |─── Step 1: FIN ────────────────────────────→|
+   |    "I'm done sending data."                 |
+   |                                              |
+(FIN-WAIT-1)                              (CLOSE-WAIT)
+   |                                              |
+   |←── Step 2: ACK ────────────────────────────│
+   |    "OK, I got your FIN."                    |
+   |                                              |
+(FIN-WAIT-2)                              (CLOSE-WAIT)
+   |    Server may still send remaining data...   |
+   |                                              |
+   |←── Step 3: FIN ────────────────────────────│
+   |    "I'm also done sending."                 |
+   |                                              |
+(TIME-WAIT)                                (LAST-ACK)
+   |                                              |
+   |─── Step 4: ACK ────────────────────────────→|
+   |    "Got it. Connection closed."             |
+   |                                              |
+(TIME-WAIT → CLOSED)                       (CLOSED)
+
+TCP State Summary:
+  LISTEN      → Server waiting for incoming connections
+  SYN-SENT    → Client sent SYN, waiting for SYN-ACK
+  ESTABLISHED → Connection open, data flowing
+  FIN-WAIT    → Initiated close, waiting for peer's FIN
+  CLOSE-WAIT  → Received FIN, waiting for app to close
+  TIME-WAIT   → Waiting 2×MSL before fully closing
+  CLOSED      → Connection fully terminated</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> The TIME-WAIT state lasts 2×MSL (Maximum Segment Lifetime, typically 60 seconds total). This prevents old duplicate segments from a previous connection from being mistakenly accepted by a new connection using the same port numbers. If you see many TIME-WAIT connections on a busy web server, this is normal — it's TCP being careful!
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 3: Port Numbers</h3>
+                <p>Port numbers are 16-bit numbers (0–65535) that identify specific applications or services on a host. They allow multiple applications to share a single IP address simultaneously. The combination of an IP address and a port number forms a <strong>socket</strong> (e.g., 192.168.1.10:443), which uniquely identifies one end of a communication.</p>
+
+                <h4>Port Number Ranges</h4>
+                <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                    <thead>
+                        <tr style="background: #f0f4f8;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Range</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Name</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Assignment</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">0–1023</td><td style="padding: 8px; border: 1px solid #ddd;">Well-Known</td><td style="padding: 8px; border: 1px solid #ddd;">IANA-assigned to standard services</td><td style="padding: 8px; border: 1px solid #ddd;">HTTP(80), DNS(53), SSH(22)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">1024–49151</td><td style="padding: 8px; border: 1px solid #ddd;">Registered</td><td style="padding: 8px; border: 1px solid #ddd;">Assigned to vendor applications</td><td style="padding: 8px; border: 1px solid #ddd;">MySQL(3306), RDP(3389)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">49152–65535</td><td style="padding: 8px; border: 1px solid #ddd;">Dynamic/Ephemeral</td><td style="padding: 8px; border: 1px solid #ddd;">OS assigns temporarily for client sessions</td><td style="padding: 8px; border: 1px solid #ddd;">Random per connection</td></tr>
+                    </tbody>
+                </table>
+
+                <h4>Well-Known Ports Reference (Must Memorize for CCNA)</h4>
+                <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                    <thead>
+                        <tr style="background: #f0f4f8;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Port</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Protocol</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Service</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">20</td><td style="padding: 8px; border: 1px solid #ddd;">TCP</td><td style="padding: 8px; border: 1px solid #ddd;">FTP Data</td><td style="padding: 8px; border: 1px solid #ddd;">File transfer (data channel)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">21</td><td style="padding: 8px; border: 1px solid #ddd;">TCP</td><td style="padding: 8px; border: 1px solid #ddd;">FTP Control</td><td style="padding: 8px; border: 1px solid #ddd;">File transfer (command channel)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">22</td><td style="padding: 8px; border: 1px solid #ddd;">TCP</td><td style="padding: 8px; border: 1px solid #ddd;">SSH</td><td style="padding: 8px; border: 1px solid #ddd;">Secure shell (encrypted remote access)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">23</td><td style="padding: 8px; border: 1px solid #ddd;">TCP</td><td style="padding: 8px; border: 1px solid #ddd;">Telnet</td><td style="padding: 8px; border: 1px solid #ddd;">Remote access (unencrypted — avoid!)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">25</td><td style="padding: 8px; border: 1px solid #ddd;">TCP</td><td style="padding: 8px; border: 1px solid #ddd;">SMTP</td><td style="padding: 8px; border: 1px solid #ddd;">Email sending</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">53</td><td style="padding: 8px; border: 1px solid #ddd;">TCP/UDP</td><td style="padding: 8px; border: 1px solid #ddd;">DNS</td><td style="padding: 8px; border: 1px solid #ddd;">Domain name resolution</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">67/68</td><td style="padding: 8px; border: 1px solid #ddd;">UDP</td><td style="padding: 8px; border: 1px solid #ddd;">DHCP</td><td style="padding: 8px; border: 1px solid #ddd;">Dynamic IP assignment (server/client)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">69</td><td style="padding: 8px; border: 1px solid #ddd;">UDP</td><td style="padding: 8px; border: 1px solid #ddd;">TFTP</td><td style="padding: 8px; border: 1px solid #ddd;">Trivial file transfer (no auth)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">80</td><td style="padding: 8px; border: 1px solid #ddd;">TCP</td><td style="padding: 8px; border: 1px solid #ddd;">HTTP</td><td style="padding: 8px; border: 1px solid #ddd;">Web traffic (unencrypted)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">110</td><td style="padding: 8px; border: 1px solid #ddd;">TCP</td><td style="padding: 8px; border: 1px solid #ddd;">POP3</td><td style="padding: 8px; border: 1px solid #ddd;">Email retrieval</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">143</td><td style="padding: 8px; border: 1px solid #ddd;">TCP</td><td style="padding: 8px; border: 1px solid #ddd;">IMAP</td><td style="padding: 8px; border: 1px solid #ddd;">Email retrieval (server-synced)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">161/162</td><td style="padding: 8px; border: 1px solid #ddd;">UDP</td><td style="padding: 8px; border: 1px solid #ddd;">SNMP</td><td style="padding: 8px; border: 1px solid #ddd;">Network management</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">443</td><td style="padding: 8px; border: 1px solid #ddd;">TCP</td><td style="padding: 8px; border: 1px solid #ddd;">HTTPS</td><td style="padding: 8px; border: 1px solid #ddd;">Secure web traffic (TLS/SSL)</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="code-example">
+                    <span class="code-label">How Sockets and Port Multiplexing Work</span>
+<pre><code>Socket = IP Address + Port Number
+
+Example: A web server at 203.0.113.50 hosts multiple services:
+  203.0.113.50:80   → HTTP web server
+  203.0.113.50:443  → HTTPS web server
+  203.0.113.50:22   → SSH remote access
+  203.0.113.50:21   → FTP file server
+
+Multiple clients connecting to the same web server:
+  Client A: 192.168.1.10:49152 → 203.0.113.50:443
+  Client B: 192.168.1.11:50234 → 203.0.113.50:443
+  Client C: 192.168.1.10:49153 → 203.0.113.50:443
+
+Each connection is unique because of different source sockets!
+(Even Client A and C from the same IP use different src ports)
+
+─────────────────────────────────────────────────────────────
+Reading netstat output:
+
+C:\&gt; netstat -an
+Proto  Local Address          Foreign Address        State
+TCP    192.168.1.10:49152     203.0.113.50:443      ESTABLISHED
+TCP    192.168.1.10:49153     203.0.113.50:443      ESTABLISHED
+TCP    192.168.1.10:49154     142.250.80.46:443     ESTABLISHED
+TCP    192.168.1.10:49155     20.190.159.0:443      TIME_WAIT
+UDP    192.168.1.10:53842     8.8.8.8:53            *
+
+Interpretation:
+  • Two HTTPS connections to 203.0.113.50 (different src ports)
+  • One HTTPS connection to Google (142.250.x.x)
+  • One recently closed connection (TIME_WAIT)
+  • One DNS query to Google DNS (UDP, stateless)</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>TCP Windowing and Flow Control</h3>
+                <p>TCP's <strong>flow control</strong> mechanism prevents a fast sender from overwhelming a slow receiver. It uses a <strong>sliding window</strong> concept where the receiver advertises its available buffer space (window size), and the sender limits its unacknowledged data to that amount.</p>
+                <p>The window size dynamically adjusts based on the receiver's capacity. If the receiver's buffer fills up, it advertises a smaller window (or even window=0, pausing the sender). As the receiver processes data and frees buffer space, it advertises a larger window, allowing the sender to resume.</p>
+
+                <div class="code-example">
+                    <span class="code-label">TCP Sliding Window — Concept</span>
+<pre><code>TCP Sliding Window Flow Control:
+═══════════════════════════════════════════════════════════════
+
+Sender                                    Receiver
+  |                                          |
+  |  Receiver advertises: Window = 3000 bytes|
+  |                                          |
+  |── Segment 1 (1000 bytes) ──────────────→|  Buffer: ███░░░
+  |── Segment 2 (1000 bytes) ──────────────→|  Buffer: █████░
+  |── Segment 3 (1000 bytes) ──────────────→|  Buffer: ███████
+  |                                          |
+  |  STOP! Window full (3000 bytes sent)     |
+  |  Must wait for ACK...                    |
+  |                                          |
+  |←── ACK (all 3000 received) ────────────│  App reads data
+  |    New Window = 3000                     |  Buffer: ░░░░░░
+  |                                          |
+  |── Segment 4 (1000 bytes) ──────────────→|  Continue...
+  |── Segment 5 (1000 bytes) ──────────────→|
+  |                                          |
+
+Window Size Adjustment (receiver getting slow):
+─────────────────────────────────────────────────────────────
+  Round 1: Window = 4000 (receiver has lots of buffer)
+  Round 2: Window = 2000 (receiver getting full)
+  Round 3: Window = 500  (receiver almost full!)
+  Round 4: Window = 0    (STOP! Buffer full! Sender pauses)
+  ...receiver processes data...
+  Round 5: Window = 3000 (buffer cleared, resume sending)
+
+This prevents data loss from buffer overflow and adapts to
+the receiver's processing speed automatically.</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> Modern TCP uses window scaling (RFC 7323) to support window sizes up to 1 GB (2^30 bytes). The original TCP design limited windows to 65,535 bytes (16-bit field), which was a bottleneck for high-bandwidth, high-latency connections. Window scaling is negotiated during the three-way handshake using TCP options.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Wireshark Packet Capture Reading</h3>
+                <p>Wireshark is the most popular network protocol analyzer. Being able to read TCP handshakes in a packet capture is an essential troubleshooting skill. Here's how a typical TCP handshake appears in Wireshark:</p>
+
+                <div class="code-example">
+                    <span class="code-label">TCP Handshake in Wireshark (Simplified Output)</span>
+<pre><code>Wireshark Capture — HTTP Connection to Web Server:
+═══════════════════════════════════════════════════════════════
+
+No.  Time     Source          Destination     Protocol Info
+───  ──────── ──────────────  ──────────────  ──────── ──────────────────────
+1    0.000000 192.168.1.10    93.184.216.34   TCP      49152→80 [SYN] Seq=0
+2    0.023451 93.184.216.34   192.168.1.10    TCP      80→49152 [SYN,ACK] Seq=0 Ack=1
+3    0.023502 192.168.1.10    93.184.216.34   TCP      49152→80 [ACK] Seq=1 Ack=1
+4    0.023600 192.168.1.10    93.184.216.34   HTTP     GET / HTTP/1.1
+5    0.047102 93.184.216.34   192.168.1.10    TCP      80→49152 [ACK] Seq=1 Ack=78
+6    0.047200 93.184.216.34   192.168.1.10    HTTP     HTTP/1.1 200 OK (text/html)
+7    0.047250 192.168.1.10    93.184.216.34   TCP      49152→80 [ACK] Seq=78 Ack=1441
+
+Reading the capture:
+─────────────────────────────────────────────────────────────
+Packet 1: Client → Server  [SYN]          ← "I want to connect"
+Packet 2: Server → Client  [SYN, ACK]     ← "OK, let's connect"
+Packet 3: Client → Server  [ACK]          ← "Agreed, we're connected"
+           ═══ THREE-WAY HANDSHAKE COMPLETE ═══
+Packet 4: Client → Server  HTTP GET       ← First data: web page request
+Packet 5: Server → Client  [ACK]          ← "Got your request"
+Packet 6: Server → Client  HTTP 200       ← Web page content
+Packet 7: Client → Server  [ACK]          ← "Got the page, thanks"
+
+Troubleshooting Tips:
+• If you see [SYN] but no [SYN,ACK] → server not responding
+  (firewall blocking, service down, wrong port)
+• If you see [RST] (Reset) → connection refused
+  (port not open, application crashed)
+• If you see [SYN] retransmissions → packet loss on network
+• Time between packets 1 and 2 = round-trip time (RTT)</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Self-Check Questions</h3>
+                <div class="info-box">
+                    <strong>Test Your Understanding:</strong> Try answering before checking.
+                </div>
+                <ol class="outcomes-list">
+                    <li><strong>Q1:</strong> A user is streaming a live video call. Should this use TCP or UDP? Why?
+                        <br><em>Answer: UDP. Live video prioritizes speed and low latency over perfect delivery. Retransmitting a dropped video frame would arrive too late to be useful (the conversation has moved on). It's better to skip the lost frame and continue with current data.</em></li>
+                    <li><strong>Q2:</strong> In the TCP three-way handshake, the client sends SYN with Seq=5000. The server responds with SYN-ACK, Seq=8000, Ack=?. What is the Ack value?
+                        <br><em>Answer: Ack=5001. The ACK value is always the sender's sequence number + 1, indicating "I received everything up to byte 5000, send me byte 5001 next."</em></li>
+                    <li><strong>Q3:</strong> What well-known port does HTTPS use, and what transport protocol does it run on?
+                        <br><em>Answer: Port 443, TCP. HTTPS requires reliable, ordered delivery (it's transferring web pages that must arrive complete and intact).</em></li>
+                    <li><strong>Q4:</strong> A server's netstat shows a connection in TIME_WAIT state. Is this a problem?
+                        <br><em>Answer: No, TIME_WAIT is a normal TCP state after a connection closes. It lasts ~60 seconds to ensure any delayed duplicate packets from the old connection don't interfere with new connections on the same port. Many TIME_WAIT entries on a busy server are normal.</em></li>
+                    <li><strong>Q5:</strong> How does TCP flow control prevent a fast sender from overwhelming a slow receiver?
+                        <br><em>Answer: The receiver advertises a "window size" indicating available buffer space. The sender limits unacknowledged data to this window size. If the receiver's buffer fills, it advertises window=0, forcing the sender to pause. As buffer space frees up, the receiver advertises a larger window to resume transmission.</em></li>
+                </ol>
+            </div>
+
+            <div class="section-card">
                 <h3>Lesson Summary</h3>
-                <p>The transport layer provides end-to-end communication services through TCP (reliable, connection-oriented) and UDP (fast, connectionless). TCP's three-way handshake (SYN → SYN-ACK → ACK) ensures both endpoints are synchronized before data transfer. Port numbers allow multiple services to share a single IP address, with well-known ports identifying standard services like HTTP, DNS, and SSH.</p>
+                <p>The transport layer provides end-to-end communication services through two protocols: TCP (reliable, connection-oriented, flow-controlled) and UDP (fast, connectionless, best-effort). TCP's three-way handshake (SYN → SYN-ACK → ACK) establishes synchronized connections, while the four-way close (FIN → ACK → FIN → ACK) terminates them gracefully. Port numbers enable multiple applications to share a single IP address, with well-known ports (0-1023) identifying standard services. TCP's sliding window mechanism provides flow control by dynamically adjusting transmission rate based on receiver capacity.</p>
             </div>
 
             <div class="section-card">

@@ -69,6 +69,8 @@
             <div class="section-card">
                 <h3>Lesson Overview</h3>
                 <p>This lesson introduces the hands-on configuration of Cisco routers. You will learn how to assign IPv4 and IPv6 addresses to router interfaces, set up SSH for secure remote management, and use ping and traceroute to verify end-to-end connectivity across your network.</p>
+                <p>Router configuration is a critical skill for any network administrator. Unlike switches which operate primarily at Layer 2, routers make forwarding decisions at Layer 3 based on IP addresses. Every interface on a router connects to a different network and must be configured with an appropriate IP address for that subnet. Without proper interface configuration, routing cannot occur.</p>
+                <p>This lesson also covers remote management security. In production networks, administrators rarely have physical console access to routers — they manage devices remotely. SSH (Secure Shell) provides encrypted remote access, while Telnet (which sends everything in plaintext) should never be used in production. You will learn the complete SSH configuration process and the systematic approach to verifying network connectivity.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
                 </div>
@@ -80,66 +82,471 @@
                     <li>Configure IPv4 and IPv6 addresses on router interfaces.</li>
                     <li>Implement basic remote access security using SSH.</li>
                     <li>Verify end-to-end network connectivity using ping and traceroute utilities.</li>
+                    <li>Interpret show ip interface brief output to diagnose interface status.</li>
+                    <li>Troubleshoot common interface states (administratively down, down/down, up/down).</li>
+                    <li>Configure IPv6 unicast routing and static routes.</li>
                 </ul>
             </div>
 
             <div class="section-card">
                 <h3>Core Topics</h3>
                 <ul class="outcomes-list">
-                    <li>Router interface configuration</li>
-                    <li>SSH remote access setup</li>
+                    <li>Router interface configuration (IPv4 and IPv6)</li>
+                    <li>SSH remote access setup (replacing Telnet)</li>
                     <li>Connectivity verification with ping and traceroute</li>
+                    <li>Interface status interpretation and troubleshooting</li>
+                    <li>IPv6 router configuration</li>
                 </ul>
             </div>
 
+            <!-- ==================== TOPIC 1: ROUTER INTERFACE CONFIGURATION ==================== -->
             <div class="section-card">
-                <h3>Router Interface Configuration</h3>
-                <p>Router interfaces connect to different networks and must be configured with appropriate IP addresses. Each interface needs an IPv4 address and subnet mask (ip address [address] [mask]) and/or an IPv6 address (ipv6 address [address/prefix]). Interfaces are administratively down by default and must be activated with the no shutdown command. The show ip interface brief and show ipv6 interface brief commands display the status and addressing of all interfaces.</p>
+                <h3>Topic 1: Router Interface Configuration</h3>
+                <p>Router interfaces are the physical or virtual connection points where the router connects to different networks. Unlike PCs that typically have one network interface, a router has multiple interfaces — each connecting to a different network segment. Every interface must be configured with an IP address appropriate for the subnet it connects to.</p>
+                <p>Cisco routers use a consistent <strong>interface naming convention</strong>: the type followed by slot/port numbers. Common interface types include GigabitEthernet (Gi or G), FastEthernet (Fa or F), and Serial (S). For modular routers, the format is <code>type slot/sub-slot/port</code> — for example, GigabitEthernet0/0/0 means the first Gigabit port on the first sub-slot of slot 0. For ISR routers (like the 1941), the simpler format <code>type slot/port</code> is used: GigabitEthernet0/0, GigabitEthernet0/1, Serial0/0/0.</p>
+                <p>All router interfaces are <strong>administratively down by default</strong> (unlike switches, where ports are enabled). This is a security feature — it prevents an interface from becoming active until an administrator explicitly configures and enables it. The <code>no shutdown</code> command activates the interface.</p>
+                <p>For serial interfaces, one end acts as the DCE (Data Communications Equipment) and provides the clock signal. The DCE end must have the <code>clock rate</code> command configured. In Packet Tracer, you can identify the DCE end by the cable connection or use <code>show controllers serial 0/0/0</code>.</p>
             </div>
 
             <div class="section-card">
-                <h3>SSH Remote Access Setup</h3>
-                <p>SSH (Secure Shell) provides encrypted remote access to network devices, replacing the insecure Telnet protocol. Configuration steps: (1) set a hostname and domain name, (2) generate RSA key pair (crypto key generate rsa), (3) create a local user account with a password, (4) configure the VTY lines to use SSH (transport input ssh) and local authentication (login local). SSH version 2 should be specified for stronger security (ip ssh version 2).</p>
-            </div>
-
-            <div class="section-card">
-                <h3>Connectivity Verification with Ping and Traceroute</h3>
-                <p>The ping utility sends ICMP Echo Request messages to test reachability - a successful reply confirms Layer 1, 2, and 3 connectivity between source and destination. The traceroute (tracert on Windows) utility reveals the path packets take by identifying each router hop between source and destination, helping locate where connectivity fails. Extended ping and traceroute options allow specifying source interfaces, repeat counts, and timeouts for more detailed testing.</p>
-            </div>
-
-            <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <h3>Interface Configuration Commands</h3>
                 <div class="code-example">
-                    <span class="code-label">Router Interface and SSH Configuration</span>
-<pre><code>Router> enable
-Router# configure terminal
-Router(config)# hostname R1
-R1(config)# interface GigabitEthernet0/0
-R1(config-if)# ip address 192.168.1.1 255.255.255.0
-R1(config-if)# ipv6 address 2001:DB8:ACAD:1::1/64
-R1(config-if)# no shutdown
-R1(config-if)# exit
+                    <span class="code-label">Configuring a GigabitEthernet Interface (IPv4)</span>
+<pre><code>Router(config)# interface GigabitEthernet0/0
+Router(config-if)# description Link to LAN 192.168.1.0/24
+Router(config-if)# ip address 192.168.1.1 255.255.255.0
+Router(config-if)# no shutdown
+Router(config-if)# exit
 
-R1(config)# ip domain-name net1lab.local
-R1(config)# crypto key generate rsa general-keys modulus 2048
-R1(config)# username admin secret class
-R1(config)# line vty 0 4
-R1(config-line)# transport input ssh
-R1(config-line)# login local
-R1(config-line)# exit
-R1(config)# ip ssh version 2
+! The interface will transition from "administratively down" to "up/up"
+! if a cable is connected to an active device on the other end.</code></pre>
+                </div>
+                <div class="code-example">
+                    <span class="code-label">Configuring a Serial Interface (DCE side)</span>
+<pre><code>Router(config)# interface Serial0/0/0
+Router(config-if)# description WAN Link to Branch Office
+Router(config-if)# ip address 10.0.0.1 255.255.255.252
+Router(config-if)# clock rate 128000
+Router(config-if)# no shutdown
+Router(config-if)# exit
 
-Verification:
-R1# show ip interface brief
-R1# ping 192.168.1.10
-R1# traceroute 10.0.0.1</code></pre>
+! clock rate is only needed on the DCE end
+! Common clock rates: 64000, 128000, 256000, 512000, 1000000, 2000000</code></pre>
                 </div>
             </div>
 
             <div class="section-card">
+                <h3>Interpreting show ip interface brief</h3>
+                <p>The <code>show ip interface brief</code> command is one of the most frequently used verification commands. It provides a concise overview of all interfaces, their IP addresses, and their status.</p>
+                <div class="code-example">
+                    <span class="code-label">show ip interface brief Output</span>
+<pre><code>R1# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     192.168.1.1     YES manual up                    up
+GigabitEthernet0/1     192.168.2.1     YES manual up                    up
+Serial0/0/0            10.0.0.1        YES manual up                    up
+Serial0/0/1            unassigned      YES unset  administratively down down
+Loopback0              1.1.1.1         YES manual up                    up
+
+Column Explanation:
+┌──────────────────────────────────────────────────────────────────┐
+│ Interface  - Physical or logical interface name                   │
+│ IP-Address - Configured IPv4 address (or "unassigned")          │
+│ OK?        - Is the IP address valid? (YES/NO)                  │
+│ Method     - How the IP was assigned (manual, DHCP, unset)      │
+│ Status     - Layer 1 status (physical layer)                    │
+│ Protocol   - Layer 2 status (data link layer)                   │
+└──────────────────────────────────────────────────────────────────┘</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Interface Status Troubleshooting</h3>
+                <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+                    <thead>
+                        <tr style="background: #1a365d; color: white;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Status</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Protocol</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Meaning</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Fix</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">administratively down</td><td style="padding: 8px; border: 1px solid #ddd;">down</td><td style="padding: 8px; border: 1px solid #ddd;">Interface disabled by admin (shutdown)</td><td style="padding: 8px; border: 1px solid #ddd;"><code>no shutdown</code></td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">down</td><td style="padding: 8px; border: 1px solid #ddd;">down</td><td style="padding: 8px; border: 1px solid #ddd;">Layer 1 problem: no cable, bad cable, or other end is off</td><td style="padding: 8px; border: 1px solid #ddd;">Check physical cabling, power on remote device</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">up</td><td style="padding: 8px; border: 1px solid #ddd;">down</td><td style="padding: 8px; border: 1px solid #ddd;">Layer 1 OK but Layer 2 failed: encapsulation mismatch, clock rate missing (serial), keepalives failing</td><td style="padding: 8px; border: 1px solid #ddd;">Check encapsulation, add clock rate on DCE</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">up</td><td style="padding: 8px; border: 1px solid #ddd;">up</td><td style="padding: 8px; border: 1px solid #ddd;">Both layers working — interface is fully operational</td><td style="padding: 8px; border: 1px solid #ddd;">No fix needed (desired state)</td></tr>
+                    </tbody>
+                </table>
+                <div class="info-box">
+                    <strong>Did You Know?</strong> The "up/down" state (Layer 1 up, Layer 2 down) is the trickiest to diagnose. On serial interfaces, it usually means the clock rate is missing on the DCE side or there is an encapsulation mismatch. On Ethernet interfaces, it can indicate a speed/duplex mismatch or STP blocking.
+                </div>
+            </div>
+
+            <!-- ==================== TOPIC 2: SSH CONFIGURATION ==================== -->
+            <div class="section-card">
+                <h3>Topic 2: SSH Configuration</h3>
+                <p><strong>SSH (Secure Shell)</strong> provides encrypted remote access to network devices, replacing the insecure Telnet protocol. With Telnet, all data — including usernames and passwords — is transmitted in plaintext, making it trivial for an attacker with a packet sniffer (like Wireshark) to capture credentials. SSH encrypts the entire session using public-key cryptography.</p>
+                <p>SSH has several <strong>prerequisites</strong> that must be met before it can be enabled: (1) the router must have a unique hostname (not the default "Router"), (2) a domain name must be configured (used to generate the RSA key pair), (3) RSA keys must be generated with a minimum of 1024 bits (2048 recommended for SSH version 2), and (4) at least one local user account must exist for authentication.</p>
+                <p>SSH version 2 should always be specified because SSHv1 has known vulnerabilities. Additional security can be added with timeout and authentication-retry limits to protect against brute-force attacks.</p>
+                <p>After configuration, the VTY (Virtual TeleTYpe) lines must be configured to accept only SSH connections (<code>transport input ssh</code>) and use local authentication (<code>login local</code>). This ensures that Telnet connections are rejected and only authenticated SSH sessions are permitted.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Complete SSH Configuration Step-by-Step</h3>
+                <div class="code-example">
+                    <span class="code-label">SSH Configuration on Cisco Router</span>
+<pre><code>! ═══════════════════════════════════════════════════════
+! STEP 1: Set a unique hostname (REQUIRED - cannot be "Router")
+! ═══════════════════════════════════════════════════════
+Router(config)# hostname R1
+
+! ═══════════════════════════════════════════════════════
+! STEP 2: Configure a domain name (REQUIRED for RSA key generation)
+! ═══════════════════════════════════════════════════════
+R1(config)# ip domain-name net1lab.local
+
+! ═══════════════════════════════════════════════════════
+! STEP 3: Generate RSA key pair (minimum 1024 bits, recommend 2048)
+! ═══════════════════════════════════════════════════════
+R1(config)# crypto key generate rsa general-keys modulus 2048
+% The name for the keys will be: R1.net1lab.local
+% Generating 2048 bit RSA keys, keys will be non-exportable...
+[OK] (elapsed time was 2 seconds)
+
+! ═══════════════════════════════════════════════════════
+! STEP 4: Create a local user account
+! ═══════════════════════════════════════════════════════
+R1(config)# username admin privilege 15 secret Str0ngP@ss!
+
+! ═══════════════════════════════════════════════════════
+! STEP 5: Configure VTY lines for SSH-only access
+! ═══════════════════════════════════════════════════════
+R1(config)# line vty 0 4
+R1(config-line)# transport input ssh
+R1(config-line)# login local
+R1(config-line)# exec-timeout 5 0
+R1(config-line)# exit
+
+! ═══════════════════════════════════════════════════════
+! STEP 6: Set SSH version 2 and security parameters
+! ═══════════════════════════════════════════════════════
+R1(config)# ip ssh version 2
+R1(config)# ip ssh time-out 60
+R1(config)# ip ssh authentication-retries 3
+
+! ═══════════════════════════════════════════════════════
+! VERIFICATION
+! ═══════════════════════════════════════════════════════
+R1# show ip ssh
+SSH Enabled - version 2.0
+Authentication timeout: 60 secs; Authentication retries: 3
+Minimum expected Diffie Hellman key size : 2048 bits
+IOS Keys in SECSH format(ssh-rsa, base64 encoded):
+ssh-rsa AAAAB3Nza...
+
+! Test from a PC:
+PC&gt; ssh -l admin 192.168.1.1
+Password: ********
+R1&gt;</code></pre>
+                </div>
+                <div class="info-box">
+                    <strong>Did You Know?</strong> The "transport input ssh" command on the VTY lines is what blocks Telnet access. If you use "transport input all" (the default), both SSH and Telnet are allowed. In a CCNA exam or practical lab, always explicitly set "transport input ssh" to show you've secured remote access.
+                </div>
+            </div>
+
+            <!-- ==================== TOPIC 3: CONNECTIVITY VERIFICATION ==================== -->
+            <div class="section-card">
+                <h3>Topic 3: Connectivity Verification</h3>
+                <p>After configuring router interfaces and remote access, you must verify that the network is functioning correctly. The two primary tools for this are <strong>ping</strong> and <strong>traceroute</strong>. Together, they confirm reachability and reveal the path packets take through the network.</p>
+                <p><strong>Ping</strong> uses ICMP (Internet Control Message Protocol) Echo Request and Echo Reply messages. When you ping a destination, your device sends an Echo Request; if the destination is reachable and responding, it returns an Echo Reply. A successful ping confirms that Layers 1, 2, and 3 are all working between source and destination. Cisco IOS displays the results using symbols: <code>!</code> = success (reply received), <code>.</code> = timeout (no reply), <code>U</code> = destination unreachable.</p>
+                <p><strong>Traceroute</strong> reveals every router (hop) between source and destination. It works by sending packets with incrementing TTL (Time To Live) values. The first packet has TTL=1, so the first router decrements it to 0 and returns an ICMP Time Exceeded message (revealing its IP). The second packet has TTL=2, reaching the second router, and so on. This continues until the destination is reached or the maximum hops is exceeded.</p>
+                <p>Windows uses <code>tracert</code> (sends ICMP Echo Requests), while Cisco IOS and Linux use <code>traceroute</code> (sends UDP probes by default). The output shows the hop number, round-trip times (three probes per hop), and the IP/hostname of each router.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Ping Output Interpretation</h3>
+                <div class="code-example">
+                    <span class="code-label">Ping Examples and Interpretation</span>
+<pre><code>! Successful ping - all 5 packets received replies
+R1# ping 192.168.2.1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 192.168.2.1, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/4 ms
+
+! Partial failure - first packet timed out (ARP resolution), rest succeeded
+R1# ping 192.168.3.1
+Sending 5, 100-byte ICMP Echos to 192.168.3.1, timeout is 2 seconds:
+.!!!!
+Success rate is 80 percent (4/5), round-trip min/avg/max = 1/1/2 ms
+Note: First "." is normal - ARP had to resolve the MAC address
+
+! Complete failure - destination unreachable
+R1# ping 10.0.0.99
+Sending 5, 100-byte ICMP Echos to 10.0.0.99, timeout is 2 seconds:
+UUUUU
+Success rate is 0 percent (0/5)
+Note: "U" means a router sent back "Destination Unreachable"
+      (it has no route to the destination network)
+
+! Complete timeout - no response at all
+R1# ping 172.16.5.1
+Sending 5, 100-byte ICMP Echos to 172.16.5.1, timeout is 2 seconds:
+.....
+Success rate is 0 percent (0/5)
+Note: "." means no reply - could be ACL blocking, device down, 
+      or no return route</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Traceroute Output Interpretation</h3>
+                <div class="code-example">
+                    <span class="code-label">Traceroute Example</span>
+<pre><code>R1# traceroute 192.168.4.10
+Type escape sequence to abort.
+Tracing the route to 192.168.4.10
+VRF info: (vrf in name/id, vrf out name/id)
+  1 10.0.0.2       4 msec  2 msec  1 msec     ← First hop (R2)
+  2 10.0.1.2       8 msec  6 msec  5 msec     ← Second hop (R3)
+  3 192.168.4.10  12 msec  9 msec  8 msec     ← Destination reached!
+
+Reading the output:
+┌─────────────────────────────────────────────────────────┐
+│ Hop #  │  IP Address   │  RTT1  │  RTT2  │  RTT3      │
+│   1    │  10.0.0.2     │  4ms   │  2ms   │  1ms       │
+│   2    │  10.0.1.2     │  8ms   │  6ms   │  5ms       │
+│   3    │  192.168.4.10 │  12ms  │  9ms   │  8ms       │
+└─────────────────────────────────────────────────────────┘
+
+If traceroute shows * * * at a hop:
+  - That router may be blocking ICMP/UDP responses
+  - It does NOT necessarily mean the router is down
+  - The trace may still succeed at later hops
+
+Windows equivalent:
+C:\&gt; tracert 192.168.4.10
+Tracing route to 192.168.4.10 over a maximum of 30 hops
+  1     1 ms     1 ms     1 ms  10.0.0.2
+  2     5 ms     4 ms     3 ms  10.0.1.2
+  3     8 ms     7 ms     6 ms  192.168.4.10
+Trace complete.</code></pre>
+                </div>
+            </div>
+
+            <!-- ==================== SYSTEMATIC CONNECTIVITY TESTING ==================== -->
+            <div class="section-card">
+                <h3>Systematic Connectivity Testing: "Ping from Near to Far"</h3>
+                <p>When troubleshooting connectivity, always test methodically from the source outward. This isolates where the failure occurs. If ping fails at step 3, the problem is between the source and its default gateway — there is no point testing further until that is resolved.</p>
+                <div class="code-example">
+                    <span class="code-label">Near-to-Far Ping Methodology</span>
+<pre><code>PC1 (192.168.1.10) trying to reach Server (192.168.4.100)
+
+Network Topology:
+[PC1] ---[SW1]--- [R1] ---[R2]--- [R3] ---[SW2]--- [Server]
+.10        .1    .1  .1    .2  .1    .2      .1      .100
+     192.168.1.0    10.0.0.0    10.0.1.0    192.168.4.0
+
+TEST SEQUENCE (from PC1):
+─────────────────────────────────────────────────────────────
+Step 1: Ping loopback (127.0.0.1)
+        → Tests TCP/IP stack on PC1
+        C:\&gt; ping 127.0.0.1
+        If FAILS: Reinstall TCP/IP, check NIC driver
+
+Step 2: Ping own IP (192.168.1.10)
+        → Tests NIC configuration
+        C:\&gt; ping 192.168.1.10
+        If FAILS: Check IP config, NIC enabled?
+
+Step 3: Ping default gateway (192.168.1.1)
+        → Tests local LAN connectivity (L1, L2, L3)
+        C:\&gt; ping 192.168.1.1
+        If FAILS: Check cable, switch port, VLAN, gateway IP
+
+Step 4: Ping next-hop router (10.0.0.2)
+        → Tests routing from R1 to R2
+        C:\&gt; ping 10.0.0.2
+        If FAILS: Check R1 routing table, R1-R2 link
+
+Step 5: Ping far-side router (10.0.1.2)
+        → Tests routing through R2 to R3
+        C:\&gt; ping 10.0.1.2
+        If FAILS: Check R2 routing table, R2-R3 link
+
+Step 6: Ping destination (192.168.4.100)
+        → Tests full end-to-end path
+        C:\&gt; ping 192.168.4.100
+        If FAILS: Check R3 config, server subnet, server gateway
+─────────────────────────────────────────────────────────────
+RULE: Fix the FIRST failure before testing further!</code></pre>
+                </div>
+            </div>
+
+            <!-- ==================== COMPLETE ROUTER CONFIGURATION LAB ==================== -->
+            <div class="section-card">
+                <h3>Complete Router Configuration Lab</h3>
+                <p>This lab demonstrates a full router configuration from factory default to production-ready, including hostname, security, interfaces (IPv4 + IPv6), SSH, and saving the configuration.</p>
+                <div class="code-example">
+                    <span class="code-label">Full Router Configuration from Scratch</span>
+<pre><code>! ═══════════════════════════════════════════════════════
+! INITIAL SETUP
+! ═══════════════════════════════════════════════════════
+Router&gt; enable
+Router# configure terminal
+
+! Set hostname
+Router(config)# hostname R1
+
+! Disable DNS lookup (prevents typo delays)
+R1(config)# no ip domain-lookup
+
+! Set passwords
+R1(config)# enable secret class
+R1(config)# line console 0
+R1(config-line)# password cisco
+R1(config-line)# login
+R1(config-line)# logging synchronous
+R1(config-line)# exec-timeout 5 0
+R1(config-line)# exit
+
+! Set MOTD banner
+R1(config)# banner motd # Authorized Access Only! #
+
+! Encrypt plaintext passwords
+R1(config)# service password-encryption
+
+! ═══════════════════════════════════════════════════════
+! INTERFACE CONFIGURATION (IPv4)
+! ═══════════════════════════════════════════════════════
+R1(config)# interface GigabitEthernet0/0
+R1(config-if)# description LAN - Student Network
+R1(config-if)# ip address 192.168.1.1 255.255.255.0
+R1(config-if)# no shutdown
+R1(config-if)# exit
+
+R1(config)# interface GigabitEthernet0/1
+R1(config-if)# description LAN - Faculty Network
+R1(config-if)# ip address 192.168.2.1 255.255.255.0
+R1(config-if)# no shutdown
+R1(config-if)# exit
+
+R1(config)# interface Serial0/0/0
+R1(config-if)# description WAN Link to ISP
+R1(config-if)# ip address 10.0.0.1 255.255.255.252
+R1(config-if)# clock rate 128000
+R1(config-if)# no shutdown
+R1(config-if)# exit
+
+! ═══════════════════════════════════════════════════════
+! INTERFACE CONFIGURATION (IPv6)
+! ═══════════════════════════════════════════════════════
+R1(config)# ipv6 unicast-routing
+
+R1(config)# interface GigabitEthernet0/0
+R1(config-if)# ipv6 address 2001:DB8:ACAD:1::1/64
+R1(config-if)# ipv6 address FE80::1 link-local
+R1(config-if)# exit
+
+R1(config)# interface GigabitEthernet0/1
+R1(config-if)# ipv6 address 2001:DB8:ACAD:2::1/64
+R1(config-if)# ipv6 address FE80::1 link-local
+R1(config-if)# exit
+
+! ═══════════════════════════════════════════════════════
+! SSH CONFIGURATION
+! ═══════════════════════════════════════════════════════
+R1(config)# ip domain-name net1lab.local
+R1(config)# crypto key generate rsa general-keys modulus 2048
+R1(config)# username admin privilege 15 secret Str0ngP@ss!
+R1(config)# line vty 0 4
+R1(config-line)# transport input ssh
+R1(config-line)# login local
+R1(config-line)# exec-timeout 5 0
+R1(config-line)# exit
+R1(config)# ip ssh version 2
+R1(config)# ip ssh time-out 60
+R1(config)# ip ssh authentication-retries 3
+R1(config)# exit
+
+! ═══════════════════════════════════════════════════════
+! SAVE CONFIGURATION
+! ═══════════════════════════════════════════════════════
+R1# copy running-config startup-config
+Destination filename [startup-config]? [Enter]
+Building configuration...
+[OK]</code></pre>
+                </div>
+            </div>
+
+            <!-- ==================== IPv6 ROUTER CONFIGURATION ==================== -->
+            <div class="section-card">
+                <h3>IPv6 Router Configuration</h3>
+                <p>IPv6 configuration on Cisco routers requires an additional global command: <code>ipv6 unicast-routing</code>. Without this command, the router will not forward IPv6 packets — it will only be an IPv6 host. Each interface can have both a Global Unicast Address (GUA) for reachability across networks and a link-local address (FE80::/10) for communication on the local link.</p>
+                <div class="code-example">
+                    <span class="code-label">IPv6 Configuration and Verification</span>
+<pre><code>! Enable IPv6 routing globally (REQUIRED)
+R1(config)# ipv6 unicast-routing
+
+! Configure interface with GUA and link-local
+R1(config)# interface GigabitEthernet0/0
+R1(config-if)# ipv6 address 2001:DB8:ACAD:1::1/64
+R1(config-if)# ipv6 address FE80::1 link-local
+R1(config-if)# no shutdown
+R1(config-if)# exit
+
+! Configure a static IPv6 route
+R1(config)# ipv6 route 2001:DB8:ACAD:3::/64 Serial0/0/0 FE80::2
+
+! Verify IPv6 interfaces
+R1# show ipv6 interface brief
+GigabitEthernet0/0     [up/up]
+    FE80::1
+    2001:DB8:ACAD:1::1
+GigabitEthernet0/1     [up/up]
+    FE80::1
+    2001:DB8:ACAD:2::1
+Serial0/0/0            [up/up]
+    FE80::1
+    2001:DB8:ACAD:A::1
+
+! Verify IPv6 routing table
+R1# show ipv6 route
+C   2001:DB8:ACAD:1::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+C   2001:DB8:ACAD:2::/64 [0/0]
+     via GigabitEthernet0/1, directly connected
+S   2001:DB8:ACAD:3::/64 [1/0]
+     via FE80::2, Serial0/0/0
+L   FF00::/8 [0/0]
+     via Null0, receive</code></pre>
+                </div>
+                <div class="info-box">
+                    <strong>Did You Know?</strong> Unlike IPv4, where you configure a single address per interface, IPv6 interfaces automatically generate a link-local address (FE80::/10) when <code>ipv6 enable</code> is used. You can also manually set the link-local address to a simple, memorable value like FE80::1 for easier troubleshooting. It's best practice to use the same link-local address on all interfaces of a router.
+                </div>
+            </div>
+
+            <!-- ==================== SELF-CHECK QUESTIONS ==================== -->
+            <div class="section-card">
+                <h3>Self-Check Questions</h3>
+                <div class="info-box">
+                    <strong>Test Your Understanding:</strong> Answer these questions to verify your comprehension of router configuration concepts.
+                </div>
+                <ol class="outcomes-list">
+                    <li><strong>Question 1:</strong> A serial interface shows "up/down" in the <code>show ip interface brief</code> output. What is the most likely cause, and what command would you check first?</li>
+                    <li><strong>Question 2:</strong> List the five prerequisites that must be configured before SSH can work on a Cisco router. What happens if you try to generate RSA keys without first setting a hostname and domain name?</li>
+                    <li><strong>Question 3:</strong> When you ping a remote host and get the output ".!!!!" (one dot followed by four exclamation marks), what does the initial dot indicate? Is this a problem that needs fixing?</li>
+                    <li><strong>Question 4:</strong> Explain why <code>ipv6 unicast-routing</code> must be configured on a router before it can route IPv6 traffic. What is the difference between a router with and without this command regarding IPv6?</li>
+                    <li><strong>Question 5:</strong> In the "ping near to far" methodology, you successfully ping the default gateway (Step 3) but fail to ping the next-hop router (Step 4). Where is the problem located, and what would you check?</li>
+                </ol>
+            </div>
+
+            <div class="section-card">
                 <h3>Lesson Summary</h3>
-                <p>Router configuration involves assigning IPv4 and IPv6 addresses to interfaces and activating them with no shutdown. SSH provides secure encrypted remote access and should always be used instead of Telnet—requiring a hostname, domain name, RSA keys, and local user authentication. Ping and traceroute are essential verification tools that confirm connectivity and reveal the path packets travel through the network.</p>
+                <p>Router configuration involves assigning IPv4 and IPv6 addresses to interfaces and activating them with <code>no shutdown</code>. Interface naming follows the convention type slot/sub-slot/port. The <code>show ip interface brief</code> command reveals interface status — understanding the four possible states (administratively down/down, down/down, up/down, up/up) is essential for troubleshooting.</p>
+                <p>SSH provides secure encrypted remote access and must always replace Telnet. Configuration requires a unique hostname, domain name, RSA keys (2048-bit recommended), local user accounts, and VTY line settings. Always specify SSH version 2 and set timeout/retry limits.</p>
+                <p>Connectivity verification uses ping (ICMP Echo Request/Reply) to confirm reachability and traceroute (incrementing TTL) to reveal the path. The systematic "near to far" approach isolates failures efficiently. IPv6 requires <code>ipv6 unicast-routing</code> globally and supports GUA and link-local addresses on each interface.</p>
             </div>
 
             <div class="section-card">

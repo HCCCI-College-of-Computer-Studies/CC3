@@ -68,9 +68,10 @@
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson introduces IPv6 addressing, covering why it was developed, how its 128-bit hexadecimal addresses are written and compressed, and the key differences between Global Unicast Addresses and Link-Local addresses.</p>
+                <p>IPv6 is the future — and increasingly the present — of Internet Protocol addressing. With IPv4's 4.3 billion addresses exhausted, IPv6 provides a virtually unlimited address space of 340 undecillion addresses. This lesson covers why IPv6 was developed, how its 128-bit hexadecimal addresses are written and compressed, the key address types (Global Unicast, Link-Local, Unique Local, Multicast), and how devices automatically configure their own IPv6 addresses.</p>
+                <p>Beyond just solving the address exhaustion problem, IPv6 brings fundamental improvements: a simplified header for faster router processing, elimination of NAT (restoring true end-to-end connectivity), built-in IPsec for security, and Stateless Address Autoconfiguration (SLAAC) that allows devices to self-configure without a DHCP server.</p>
                 <div class="info-box">
-                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
+                    <strong>Key Concept:</strong> IPv6 is not just "IPv4 with more bits." It's a complete redesign that eliminates many of IPv4's limitations while adding new capabilities. Every network professional must understand both protocols as networks transition through the dual-stack era.
                 </div>
             </div>
 
@@ -79,56 +80,331 @@
                 <ul class="outcomes-list">
                     <li>Explain the necessity for IPv6 and its advantages over IPv4.</li>
                     <li>Convert IPv6 addresses into their most compressed hexadecimal representations.</li>
-                    <li>Differentiate between IPv6 Global Unicast and Link-Local addresses.</li>
+                    <li>Expand compressed IPv6 addresses back to their full form.</li>
+                    <li>Differentiate between IPv6 Global Unicast, Link-Local, Unique Local, and Multicast addresses.</li>
+                    <li>Describe how SLAAC and EUI-64 enable automatic address configuration.</li>
                 </ul>
             </div>
 
             <div class="section-card">
                 <h3>Core Topics</h3>
                 <ul class="outcomes-list">
-                    <li>IPv6 motivation and advantages</li>
-                    <li>IPv6 hexadecimal notation and compression</li>
-                    <li>Global Unicast vs Link-Local addresses</li>
+                    <li>IPv4 exhaustion and the need for IPv6</li>
+                    <li>IPv6 notation: 128-bit hexadecimal format</li>
+                    <li>Compression rules (leading zeros, :: notation)</li>
+                    <li>Address types: GUA, Link-Local, Unique Local, Multicast, Anycast</li>
+                    <li>Address configuration: SLAAC, EUI-64, DHCPv6</li>
                 </ul>
             </div>
 
             <div class="section-card">
-                <h3>IPv6 Motivation and Advantages</h3>
-                <p>IPv4's 32-bit address space provides approximately 4.3 billion addresses, which have been exhausted due to the explosive growth of internet-connected devices. IPv6 uses 128-bit addresses, providing 340 undecillion (3.4 × 10<sup>38</sup>) addresses. Beyond the larger address space, IPv6 offers a simplified header for faster processing, built-in IPsec support, no need for NAT, and Stateless Address Autoconfiguration (SLAAC) for automatic address assignment.</p>
-            </div>
+                <h3>Topic 1: Why IPv6?</h3>
+                <p>IPv4 provides approximately 4.3 billion addresses (2^32). While this seemed enormous when IPv4 was designed in 1981, the explosive growth of Internet-connected devices — computers, smartphones, tablets, IoT sensors, smart appliances — has completely exhausted the available pool. The Internet Assigned Numbers Authority (IANA) distributed its last blocks of IPv4 addresses to regional registries in February 2011.</p>
+                <p><strong>NAT (Network Address Translation)</strong> has served as a temporary solution by allowing thousands of private devices to share a single public IPv4 address. However, NAT introduces significant problems: it breaks end-to-end connectivity (complicating peer-to-peer applications, VoIP, and gaming), adds processing overhead on routers, creates a single point of failure, and makes troubleshooting more complex.</p>
+                <p>IPv6 was developed by the IETF (RFC 2460, updated by RFC 8200) to permanently solve the address shortage while fixing other IPv4 limitations. Its 128-bit address space provides 3.4 × 10<sup>38</sup> addresses — enough to assign a unique address to every atom on Earth's surface and still have addresses left over.</p>
 
-            <div class="section-card">
-                <h3>IPv6 Hexadecimal Notation and Compression</h3>
-                <p>An IPv6 address is 128 bits written as eight groups of four hexadecimal digits separated by colons (e.g., 2001:0DB8:0000:0000:0000:0000:0000:0001). Two compression rules reduce length: (1) leading zeros in any group can be omitted (0DB8 → DB8), and (2) one consecutive sequence of all-zero groups can be replaced with :: (used only once). Example: 2001:0DB8:0000:0000:0000:0000:0000:0001 compresses to 2001:DB8::1.</p>
-            </div>
+                <h4>IPv6 Advantages Over IPv4</h4>
+                <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                    <thead>
+                        <tr style="background: #f0f4f8;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Feature</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">IPv4</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">IPv6</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Address size</td><td style="padding: 8px; border: 1px solid #ddd;">32 bits (4.3 billion)</td><td style="padding: 8px; border: 1px solid #ddd;">128 bits (3.4 × 10<sup>38</sup>)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Header</td><td style="padding: 8px; border: 1px solid #ddd;">Variable (20-60 bytes), 12+ fields</td><td style="padding: 8px; border: 1px solid #ddd;">Fixed 40 bytes, 8 fields</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">NAT required?</td><td style="padding: 8px; border: 1px solid #ddd;">Yes (due to address shortage)</td><td style="padding: 8px; border: 1px solid #ddd;">No (true end-to-end)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">IPsec</td><td style="padding: 8px; border: 1px solid #ddd;">Optional</td><td style="padding: 8px; border: 1px solid #ddd;">Built-in (mandatory support)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Auto-configuration</td><td style="padding: 8px; border: 1px solid #ddd;">DHCP required</td><td style="padding: 8px; border: 1px solid #ddd;">SLAAC (stateless, no server)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Broadcast</td><td style="padding: 8px; border: 1px solid #ddd;">Yes</td><td style="padding: 8px; border: 1px solid #ddd;">No (replaced by multicast)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Fragmentation</td><td style="padding: 8px; border: 1px solid #ddd;">Routers and hosts</td><td style="padding: 8px; border: 1px solid #ddd;">Source only (not routers)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Header checksum</td><td style="padding: 8px; border: 1px solid #ddd;">Yes (recalculated each hop)</td><td style="padding: 8px; border: 1px solid #ddd;">None (faster processing)</td></tr>
+                    </tbody>
+                </table>
 
-            <div class="section-card">
-                <h3>Global Unicast vs Link-Local Addresses</h3>
-                <p>Global Unicast Addresses (GUA) are the IPv6 equivalent of public IPv4 addresses — globally routable and unique on the Internet. They typically start with 2000::/3. Link-Local addresses (FE80::/10) are automatically assigned to every IPv6-enabled interface and are used only for communication within a single network segment (link). They are essential for neighbor discovery, router solicitation, and are never forwarded by routers. Every IPv6 device must have a link-local address.</p>
-            </div>
+                <h4>Migration Strategies</h4>
+                <p>The transition from IPv4 to IPv6 is gradual and uses three main strategies:</p>
+                <ul class="outcomes-list">
+                    <li><strong>Dual-Stack:</strong> Devices run both IPv4 and IPv6 simultaneously, choosing the appropriate protocol per destination. Most common current approach.</li>
+                    <li><strong>Tunneling:</strong> IPv6 packets are encapsulated inside IPv4 packets to traverse IPv4-only networks (e.g., 6to4, ISATAP, GRE tunnels).</li>
+                    <li><strong>Translation (NAT64):</strong> Converts between IPv4 and IPv6 packets at the boundary, allowing IPv6-only devices to communicate with IPv4-only servers.</li>
+                </ul>
 
-            <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
-                <div class="code-example">
-                    <span class="code-label">IPv6 Address Compression</span>
-<pre><code>Full form:    2001:0DB8:0000:00A3:0000:0000:0000:0001
-
-Step 1 - Remove leading zeros:
-              2001:DB8:0:A3:0:0:0:1
-
-Step 2 - Replace longest zero sequence with ::
-              2001:DB8:0:A3::1
-
-Address types:
-  GUA:        2001:DB8:ACAD:1::1/64   (globally routable)
-  Link-Local: FE80::1                  (local segment only)</code></pre>
+                <div class="info-box">
+                    <strong>Did You Know?</strong> As of 2025, Google reports that over 45% of its global traffic arrives via IPv6. Countries like India, France, Germany, and the US lead adoption with over 50% IPv6 usage. The Philippines is growing but still behind at approximately 15-20% IPv6 adoption.
                 </div>
             </div>
 
             <div class="section-card">
+                <h3>Topic 2: IPv6 Notation and Compression</h3>
+                <p>An IPv6 address is 128 bits long, written as <strong>eight groups of four hexadecimal digits</strong> separated by colons. Each group represents 16 bits (called a "hextet" or "quartet"). The full format has 32 hexadecimal characters plus 7 colons.</p>
+                <p>Because full IPv6 addresses are long and cumbersome, two compression rules exist to shorten them. However, you must be able to both compress (shorten) and expand (restore to full form) addresses.</p>
+
+                <div class="code-example">
+                    <span class="code-label">IPv6 Format and Compression Rules</span>
+<pre><code>Full IPv6 Format:
+  2001:0DB8:0000:00A3:0000:0000:0000:0001
+  │    │    │    │    │    │    │    │
+  ├────┼────┼────┼────┼────┼────┼────┤
+  8 groups × 4 hex digits = 32 hex chars = 128 bits
+
+═══════════════════════════════════════════════════════════════
+RULE 1: Omit LEADING zeros in any group
+═══════════════════════════════════════════════════════════════
+  0DB8 → DB8       (leading 0 removed)
+  00A3 → A3        (two leading 0s removed)
+  0000 → 0         (three leading 0s removed, one must remain)
+  0001 → 1         (three leading 0s removed)
+  
+  NOTE: Trailing zeros are NOT removed!
+  A300 stays A300 (not A3!)
+
+═══════════════════════════════════════════════════════════════
+RULE 2: Replace ONE longest sequence of consecutive all-zero
+        groups with :: (double colon)
+═══════════════════════════════════════════════════════════════
+  Can only be used ONCE per address!
+  (Using :: twice would be ambiguous — you couldn't tell
+   how many zero groups each :: represents)
+  
+  Choose the LONGEST sequence of consecutive 0-groups.
+  If tied, use :: for the LEFTMOST sequence.</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <span class="code-label">Compression Examples — Step by Step</span>
+<pre><code>Example 1: 2001:0DB8:0000:00A3:0000:0000:0000:0001
+  Rule 1 (remove leading zeros):
+           2001:DB8:0:A3:0:0:0:1
+  Rule 2 (:: for longest zero sequence: groups 5,6,7):
+           2001:DB8:0:A3::1
+  Final:   2001:DB8:0:A3::1
+
+Example 2: FE80:0000:0000:0000:020C:29FF:FE5A:001B
+  Rule 1:  FE80:0:0:0:20C:29FF:FE5A:1B
+  Rule 2 (:: for groups 2,3,4):
+           FE80::20C:29FF:FE5A:1B
+  Final:   FE80::20C:29FF:FE5A:1B
+
+Example 3: 2001:0DB8:AAAA:0000:0000:0000:0000:0100
+  Rule 1:  2001:DB8:AAAA:0:0:0:0:100
+  Rule 2 (:: for groups 4,5,6,7):
+           2001:DB8:AAAA::100
+  Final:   2001:DB8:AAAA::100
+
+Example 4: FF02:0000:0000:0000:0000:0000:0000:0005
+  Rule 1:  FF02:0:0:0:0:0:0:5
+  Rule 2:  FF02::5
+  Final:   FF02::5
+
+Example 5: 2001:0DB8:0000:0000:1234:0000:0000:5678
+  Rule 1:  2001:DB8:0:0:1234:0:0:5678
+  Rule 2:  Two zero sequences — groups 3,4 and groups 6,7
+           Both are length 2 (tied) → use leftmost
+           2001:DB8::1234:0:0:5678
+  Final:   2001:DB8::1234:0:0:5678
+  (Note: groups 6,7 cannot also use :: so they stay as :0:0:)</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 3: IPv6 Address Types</h3>
+                <p>IPv6 defines several address types, each with a specific purpose and identifiable prefix. Unlike IPv4, there is NO broadcast address in IPv6 — multicast replaces broadcast functionality.</p>
+
+                <h4>Global Unicast Address (GUA)</h4>
+                <p>The IPv6 equivalent of a public IPv4 address. GUAs are globally routable and unique across the entire Internet. They begin with the prefix <strong>2000::/3</strong> (meaning any address starting with binary 001, so first hex digit is 2 or 3). In practice, most current GUAs start with 2001:.</p>
+
+                <div class="code-example">
+                    <span class="code-label">GUA Structure</span>
+<pre><code>Global Unicast Address (GUA) Structure:
+═══════════════════════════════════════════════════════════════
+|     48 bits        | 16 bits |         64 bits             |
+├────────────────────┼─────────┼─────────────────────────────┤
+| Global Routing     | Subnet  |      Interface ID            |
+| Prefix             |   ID    |                              |
+├────────────────────┼─────────┼─────────────────────────────┤
+| Assigned by ISP/   | Admin   | Identifies specific          |
+| registry (IANA→    | assigns | interface (EUI-64 or         |
+| RIR→ISP→customer)  | locally | random/manual)               |
+└────────────────────┴─────────┴─────────────────────────────┘
+
+Example: 2001:0DB8:ACAD:0001:0000:0000:0000:0100/64
+         ├── Routing Prefix ─┤├SID┤├── Interface ID ──────┤
+
+The /64 prefix is standard for LANs:
+  • First 64 bits = network (prefix + subnet ID)
+  • Last 64 bits = interface identifier</code></pre>
+                </div>
+
+                <h4>Link-Local Address</h4>
+                <p>Automatically generated on every IPv6-enabled interface with prefix <strong>FE80::/10</strong>. Link-local addresses are used only for communication within a single network segment (never routed beyond the local link). They are essential for Neighbor Discovery Protocol (NDP), router solicitation/advertisement, and as next-hop addresses in routing tables.</p>
+
+                <h4>Other Address Types</h4>
+                <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                    <thead>
+                        <tr style="background: #f0f4f8;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Type</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Prefix</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Purpose</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">IPv4 Equivalent</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Global Unicast</td><td style="padding: 8px; border: 1px solid #ddd;">2000::/3</td><td style="padding: 8px; border: 1px solid #ddd;">Globally routable, unique Internet address</td><td style="padding: 8px; border: 1px solid #ddd;">Public IPv4</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Link-Local</td><td style="padding: 8px; border: 1px solid #ddd;">FE80::/10</td><td style="padding: 8px; border: 1px solid #ddd;">Local segment only, auto-generated</td><td style="padding: 8px; border: 1px solid #ddd;">169.254.x.x (APIPA)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Unique Local</td><td style="padding: 8px; border: 1px solid #ddd;">FC00::/7 (FD00::/8 in practice)</td><td style="padding: 8px; border: 1px solid #ddd;">Private, not routed on Internet</td><td style="padding: 8px; border: 1px solid #ddd;">10.x.x.x, 172.16-31.x.x, 192.168.x.x</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Multicast</td><td style="padding: 8px; border: 1px solid #ddd;">FF00::/8</td><td style="padding: 8px; border: 1px solid #ddd;">One-to-many (replaces broadcast)</td><td style="padding: 8px; border: 1px solid #ddd;">224.0.0.0/4</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Loopback</td><td style="padding: 8px; border: 1px solid #ddd;">::1</td><td style="padding: 8px; border: 1px solid #ddd;">Loopback testing</td><td style="padding: 8px; border: 1px solid #ddd;">127.0.0.1</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Unspecified</td><td style="padding: 8px; border: 1px solid #ddd;">::</td><td style="padding: 8px; border: 1px solid #ddd;">Absence of an address</td><td style="padding: 8px; border: 1px solid #ddd;">0.0.0.0</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Anycast</td><td style="padding: 8px; border: 1px solid #ddd;">(same as unicast)</td><td style="padding: 8px; border: 1px solid #ddd;">Same address on multiple devices, routed to nearest</td><td style="padding: 8px; border: 1px solid #ddd;">No direct equivalent</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> Common IPv6 multicast addresses include: FF02::1 (all nodes on link — replaces broadcast), FF02::2 (all routers on link), FF02::5 (all OSPF routers), FF02::A (all EIGRP routers). The FF02:: prefix means "link-local scope multicast."
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>IPv6 Address Configuration Methods</h3>
+                <p>IPv6 provides multiple ways for a device to obtain an address, offering flexibility that IPv4 lacks:</p>
+
+                <h4>1. SLAAC (Stateless Address Autoconfiguration)</h4>
+                <p>The device generates its own IPv6 address without any server. It uses the network prefix learned from Router Advertisement (RA) messages combined with a self-generated Interface ID (via EUI-64 or random). No DHCP server needed.</p>
+
+                <h4>2. EUI-64 Process</h4>
+                <p>EUI-64 creates a unique 64-bit Interface ID from the device's 48-bit MAC address:</p>
+
+                <div class="code-example">
+                    <span class="code-label">EUI-64: MAC to Interface ID</span>
+<pre><code>EUI-64 Process — Step by Step:
+═══════════════════════════════════════════════════════════════
+
+Step 1: Take the 48-bit MAC address
+        Example MAC: 00:1A:2B:3C:4D:5E
+
+Step 2: Split in half
+        00:1A:2B | 3C:4D:5E
+
+Step 3: Insert FF:FE in the middle
+        00:1A:2B:FF:FE:3C:4D:5E
+
+Step 4: Flip the 7th bit (U/L bit) of the first byte
+        First byte: 00 = 00000000
+        Flip 7th bit:    00000010 = 02
+        Result: 02:1A:2B:FF:FE:3C:4D:5E
+
+Step 5: Convert to IPv6 format (groups of 4 hex)
+        Interface ID: 021A:2BFF:FE3C:4D5E
+
+Complete address (with prefix 2001:DB8:ACAD:1::/64):
+        2001:DB8:ACAD:1:021A:2BFF:FE3C:4D5E
+
+═══════════════════════════════════════════════════════════════
+Another Example:
+  MAC: AC:DE:48:00:11:22
+  Split: AC:DE:48 | 00:11:22
+  Insert FFFE: AC:DE:48:FF:FE:00:11:22
+  Flip 7th bit: AC = 10101100 → 10101110 = AE
+  Interface ID: AEDE:48FF:FE00:1122
+  With prefix 2001:DB8:1::/64:
+  Full address: 2001:DB8:1::AEDE:48FF:FE00:1122</code></pre>
+                </div>
+
+                <h4>3. Stateful DHCPv6</h4>
+                <p>Works like DHCP for IPv4 — a DHCPv6 server assigns addresses and tracks which addresses are given to which devices. Used when administrators need tight control over address assignment.</p>
+
+                <h4>4. Stateless DHCPv6</h4>
+                <p>The device uses SLAAC for its address but contacts a DHCPv6 server for additional information like DNS server addresses and domain names. The server doesn't track address assignments.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>IPv6 Compression Practice</h3>
+                <div class="info-box">
+                    <strong>Practice:</strong> Try compressing and expanding these addresses before checking the answers.
+                </div>
+
+                <div class="code-example">
+                    <span class="code-label">Compress These Full Addresses</span>
+<pre><code>COMPRESS (full → shortest form):
+═══════════════════════════════════════════════════════════════
+
+1. 2001:0DB8:0000:0000:0000:0000:0000:0001
+   Rule 1: 2001:DB8:0:0:0:0:0:1
+   Rule 2: 2001:DB8::1
+   Answer: 2001:DB8::1
+
+2. FE80:0000:0000:0000:0212:F0FF:FE34:AB01
+   Rule 1: FE80:0:0:0:212:F0FF:FE34:AB01
+   Rule 2: FE80::212:F0FF:FE34:AB01
+   Answer: FE80::212:F0FF:FE34:AB01
+
+3. FF02:0000:0000:0000:0000:0000:0000:0001
+   Rule 1: FF02:0:0:0:0:0:0:1
+   Rule 2: FF02::1
+   Answer: FF02::1
+
+4. 2001:0DB8:ACAD:0001:0000:0000:0000:0FE0
+   Rule 1: 2001:DB8:ACAD:1:0:0:0:FE0
+   Rule 2: 2001:DB8:ACAD:1::FE0
+   Answer: 2001:DB8:ACAD:1::FE0
+
+5. 0000:0000:0000:0000:0000:0000:0000:0001
+   Rule 1: 0:0:0:0:0:0:0:1
+   Rule 2: ::1   (the loopback address!)
+   Answer: ::1</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <span class="code-label">Expand These Compressed Addresses</span>
+<pre><code>EXPAND (compressed → full form):
+═══════════════════════════════════════════════════════════════
+
+1. 2001:DB8::A:1
+   Count groups present: 2001:DB8:?:?:?:?:A:1 = need 4 zeros
+   Full: 2001:0DB8:0000:0000:0000:0000:000A:0001
+
+2. FE80::1
+   Count groups: FE80:?:?:?:?:?:?:1 = need 6 zeros
+   Full: FE80:0000:0000:0000:0000:0000:0000:0001
+
+3. ::FFFF:192.168.1.1   (IPv4-mapped IPv6)
+   Full: 0000:0000:0000:0000:0000:FFFF:C0A8:0101
+
+4. 2001:DB8:CAFE::1234:5678
+   Count: 2001:DB8:CAFE:?:?:?:1234:5678 = need 3 zeros
+   Full: 2001:0DB8:CAFE:0000:0000:0000:1234:5678
+
+5. FF02::1:FF3C:4D5E   (solicited-node multicast)
+   Count: FF02:?:?:?:?:1:FF3C:4D5E = need 4 zeros
+   Full: FF02:0000:0000:0000:0000:0001:FF3C:4D5E</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Self-Check Questions</h3>
+                <div class="info-box">
+                    <strong>Test Your Understanding:</strong> Try answering before checking.
+                </div>
+                <ol class="outcomes-list">
+                    <li><strong>Q1:</strong> How many bits are in an IPv6 address, and how many unique addresses does this provide?
+                        <br><em>Answer: 128 bits, providing 2^128 = 3.4 × 10^38 (340 undecillion) unique addresses.</em></li>
+                    <li><strong>Q2:</strong> Compress this address to its shortest form: 2001:0DB8:0000:0000:0000:AB00:0000:0001
+                        <br><em>Answer: 2001:DB8::AB00:0:1. (Rule 1: remove leading zeros. Rule 2: :: replaces the longest zero sequence at groups 3,4,5. The final :0: cannot use :: again.)</em></li>
+                    <li><strong>Q3:</strong> What prefix identifies a Link-Local address, and can it be routed across the Internet?
+                        <br><em>Answer: FE80::/10. No, link-local addresses are never forwarded by routers beyond the local segment. They are used for local communication only (NDP, router discovery).</em></li>
+                    <li><strong>Q4:</strong> Using EUI-64, what Interface ID is generated from MAC address 00:50:56:C0:00:08?
+                        <br><em>Answer: Split: 00:50:56 | C0:00:08. Insert FFFE: 00:50:56:FF:FE:C0:00:08. Flip 7th bit of 00: 00000000→00000010 = 02. Result: 0250:56FF:FEC0:0008.</em></li>
+                    <li><strong>Q5:</strong> Why does IPv6 have no broadcast address? What replaces it?
+                        <br><em>Answer: IPv6 eliminates broadcast to reduce unnecessary processing on all network devices. Multicast (FF02::1 = all nodes) replaces the broadcast function, but only devices that join the multicast group process the traffic. This is more efficient.</em></li>
+                </ol>
+            </div>
+
+            <div class="section-card">
                 <h3>Lesson Summary</h3>
-                <p>This lesson covered the motivation behind IPv6 adoption, the rules for writing and compressing 128-bit hexadecimal addresses, and the distinction between Global Unicast Addresses (for internet communication) and Link-Local addresses (for local segment operations). Understanding IPv6 is increasingly essential as networks transition from IPv4.</p>
+                <p>This lesson covered the motivation behind IPv6 (IPv4 exhaustion, NAT limitations), the 128-bit hexadecimal notation with its two compression rules, the key address types (Global Unicast for internet routing, Link-Local for local operations, Unique Local for private networks, Multicast replacing broadcast), and the address configuration methods (SLAAC with EUI-64, Stateful/Stateless DHCPv6). Understanding IPv6 is increasingly essential as networks worldwide transition from IPv4.</p>
             </div>
 
             <div class="section-card">

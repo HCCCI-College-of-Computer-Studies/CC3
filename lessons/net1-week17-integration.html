@@ -68,6 +68,8 @@
             <div class="section-card">
                 <h3>Lesson Overview</h3>
                 <p>This capstone lesson brings together all concepts covered in the course. You will integrate switches, routers, and end devices into a complete network, apply systematic troubleshooting techniques across OSI Layers 1-3, and document your design with professional-quality topology diagrams and addressing tables.</p>
+                <p>Building a functional multi-device network requires careful planning, precise configuration, and systematic testing. Unlike individual device labs where you configure one switch or one router in isolation, integration requires every component to work together — a single misconfiguration on any device can break connectivity for the entire network. This is where your accumulated knowledge from the entire semester is tested.</p>
+                <p>This lesson also prepares you for the MA3 (Major Assessment 3) practical exam, where you will be given a topology, addressing table, and set of requirements, and must configure everything from scratch within a time limit. The troubleshooting methodology and documentation skills covered here are directly applicable to that assessment.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
                 </div>
@@ -79,64 +81,515 @@
                     <li>Integrate switches, routers, and end devices into a cohesive network topology.</li>
                     <li>Troubleshoot and resolve common Layer 1, 2, and 3 connectivity issues.</li>
                     <li>Present and defend the logical and physical configuration of the designed network.</li>
+                    <li>Create professional network documentation (topology diagrams, addressing tables).</li>
+                    <li>Apply the appropriate troubleshooting methodology for different scenarios.</li>
                 </ul>
             </div>
 
             <div class="section-card">
                 <h3>Core Topics</h3>
                 <ul class="outcomes-list">
-                    <li>Multi-device topology integration</li>
-                    <li>Layered troubleshooting methodology</li>
-                    <li>Network documentation and defense</li>
+                    <li>Multi-device topology integration and planning</li>
+                    <li>Layered troubleshooting methodology (bottom-up, top-down, divide-and-conquer)</li>
+                    <li>Network documentation and design defense</li>
+                    <li>Complete worked network design example</li>
+                    <li>Troubleshooting scenarios with solutions</li>
                 </ul>
             </div>
 
+            <!-- ==================== TOPIC 1: NETWORK INTEGRATION ==================== -->
             <div class="section-card">
-                <h3>Multi-Device Topology Integration</h3>
-                <p>A complete network topology combines end devices (PCs, servers), switches for LAN connectivity, and routers for inter-network communication. Integration requires correct physical cabling (straight-through for different device types, crossover for similar), proper IP addressing and subnet assignment on all interfaces, default gateway configuration on hosts, and verified switch/router configurations. Each component must work together for end-to-end connectivity.</p>
+                <h3>Topic 1: Network Integration</h3>
+                <p>Network integration is the process of combining individual components — end devices, switches, routers, cabling, addressing, and services — into a unified, functioning network. It involves three distinct phases: <strong>planning</strong>, <strong>implementation</strong>, and <strong>documentation</strong>.</p>
+                <p>During the <strong>planning phase</strong>, you gather requirements (how many users, what services are needed, growth expectations), design the topology (how devices connect physically and logically), and create an addressing scheme (subnet allocation, IP assignments, VLAN plan). Poor planning leads to rework — it is far better to spend extra time planning than to reconfigure a live network.</p>
+                <p>The <strong>implementation phase</strong> involves physical cabling (selecting correct cable types for each connection), device configuration (switches, routers, end devices), and layer-by-layer testing. Always configure and test bottom-up: first verify physical connections (link lights), then Layer 2 (switch ports, VLANs), then Layer 3 (IP addressing, routing), and finally services (DHCP, DNS, SSH).</p>
+                <p>The <strong>documentation phase</strong> creates the records needed to maintain, troubleshoot, and expand the network. This includes topology diagrams (physical and logical), addressing tables, configuration backups, and design justification notes. Documentation should be created during implementation, not as an afterthought.</p>
             </div>
 
             <div class="section-card">
-                <h3>Layered Troubleshooting Methodology</h3>
-                <p>Systematic troubleshooting follows the OSI layers bottom-up. Layer 1 (Physical): check cables, link lights, interface status (show interfaces - look for "up/up"). Layer 2 (Data Link): verify MAC address tables (show mac address-table), check VLAN assignments, ensure correct cabling type. Layer 3 (Network): verify IP addresses and subnet masks (show ip interface brief), check routing tables (show ip route), test with ping and traceroute, confirm default gateways on hosts. Always start at the lowest layer - a Layer 1 problem will cause all higher layers to fail.</p>
-            </div>
-
-            <div class="section-card">
-                <h3>Network Documentation and Defense</h3>
-                <p>Professional network documentation includes a physical topology diagram (showing device locations, cable types, and port connections), a logical topology diagram (showing IP addressing, subnets, and routing), an addressing table (listing every device's IP, mask, gateway, and interface), and a configuration summary for each network device. Defending your design means explaining why you chose specific subnets, how your addressing supports future growth, and how your configuration provides security.</p>
-            </div>
-
-            <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <h3>Integration Planning Checklist</h3>
                 <div class="code-example">
-                    <span class="code-label">Layered Troubleshooting Checklist</span>
-<pre><code>Problem: PC1 cannot reach Server1 across the network
+                    <span class="code-label">Network Design Planning Steps</span>
+<pre><code>╔══════════════════════════════════════════════════════════╗
+║            NETWORK INTEGRATION PLANNING                  ║
+╠══════════════════════════════════════════════════════════╣
+║                                                          ║
+║  1. REQUIREMENTS GATHERING                               ║
+║     □ Number of users/devices per department             ║
+║     □ Services needed (Internet, email, file sharing)    ║
+║     □ Security requirements (VLANs, ACLs, SSH-only)     ║
+║     □ Growth expectations (how many more devices?)       ║
+║     □ Budget constraints (equipment available)           ║
+║                                                          ║
+║  2. TOPOLOGY DESIGN                                      ║
+║     □ Number of switches needed (users ÷ ports)         ║
+║     □ Number of routers (one per WAN link + inter-VLAN) ║
+║     □ Cable types for each connection                    ║
+║     □ Physical placement of equipment                    ║
+║     □ Redundancy requirements                            ║
+║                                                          ║
+║  3. ADDRESSING SCHEME                                    ║
+║     □ Network address and overall prefix                 ║
+║     □ Subnet allocation (VLSM if needed)                ║
+║     □ VLAN assignments (which ports → which VLAN)       ║
+║     □ Static IPs for infrastructure devices              ║
+║     □ DHCP ranges for end devices                        ║
+║     □ Default gateways for each subnet                   ║
+║                                                          ║
+║  4. DEVICE CONFIGURATION PLAN                            ║
+║     □ Hostnames and management IPs                       ║
+║     □ Security settings (passwords, SSH, banners)        ║
+║     □ Interface assignments and descriptions             ║
+║     □ Routing (static routes or default route)           ║
+║     □ Services (DHCP pools, DNS forwarding)              ║
+║                                                          ║
+╚══════════════════════════════════════════════════════════╝</code></pre>
+                </div>
+            </div>
 
-Layer 1 Checks:
-  □ Cable connected? Link lights on?
-  □ show interfaces → is the interface "up/up"?
-  □ Try a different cable or port
+            <!-- ==================== TOPIC 2: TROUBLESHOOTING METHODOLOGY ==================== -->
+            <div class="section-card">
+                <h3>Topic 2: Troubleshooting Methodology</h3>
+                <p>Systematic troubleshooting uses structured approaches rather than random guessing. There are three main methodologies, each suited to different scenarios:</p>
+                <p><strong>Bottom-Up (L1 → L7):</strong> Start at the Physical layer and work up. This is the most common approach because lower-layer problems cause all higher layers to fail. Check cables, link lights, and interface status first (L1), then MAC tables and VLANs (L2), then IP addressing and routing (L3). This approach is best when you have no clues about where the problem is.</p>
+                <p><strong>Top-Down (L7 → L1):</strong> Start at the Application layer and work down. Try the application (can the user browse?), then check DNS resolution, then check IP connectivity, then check data link, then physical. This is useful when the problem is clearly application-related (e.g., "I can ping Google but can't browse websites" → DNS issue at L7).</p>
+                <p><strong>Divide-and-Conquer:</strong> Start at Layer 3 (Network) and go up or down depending on results. Ping the destination: if successful, the problem is above L3 (application, DNS, firewall rules). If ping fails, the problem is at L3 or below (IP addressing, routing, cabling). This is the fastest approach when you have experience and can make an educated guess about the problem layer.</p>
+            </div>
 
-Layer 2 Checks:
-  □ show mac address-table → is PC1's MAC learned?
-  □ Correct VLAN assignment?
-  □ Switch port not in err-disabled state?
+            <div class="section-card">
+                <h3>Troubleshooting Commands by Layer</h3>
+                <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+                    <thead>
+                        <tr style="background: #1a365d; color: white;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Layer</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">What to Check</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Commands</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Common Problems</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;"><strong>Layer 1<br>(Physical)</strong></td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">Cables, link lights, interface status</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;"><code>show interfaces</code><br><code>show ip interface brief</code></td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">Loose cable, wrong cable type, interface shutdown, bad port</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;"><strong>Layer 2<br>(Data Link)</strong></td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">MAC learning, VLAN assignment, STP</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;"><code>show mac address-table</code><br><code>show vlan brief</code><br><code>show interfaces trunk</code></td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">Wrong VLAN, trunk not configured, err-disabled port, duplex mismatch</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;"><strong>Layer 3<br>(Network)</strong></td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">IP addresses, subnet masks, routing, gateways</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;"><code>show ip route</code><br><code>ping</code> / <code>traceroute</code><br><code>show ip interface brief</code><br><code>ipconfig</code> (on PC)</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">Wrong IP/mask, missing route, wrong default gateway, no <code>no shutdown</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
-Layer 3 Checks:
-  □ PC1: ipconfig → correct IP, mask, gateway?
-  □ ping default gateway → success?
-  □ Router: show ip route → route to Server1 subnet?
-  □ traceroute Server1 → where does it stop?
-  □ Server1: correct IP, mask, gateway?
+            <!-- ==================== TOPIC 3: DOCUMENTATION ==================== -->
+            <div class="section-card">
+                <h3>Topic 3: Network Documentation</h3>
+                <p>Professional network documentation consists of several components. The <strong>physical topology diagram</strong> shows device physical locations, cable types and lengths, port connections, and rack positions. The <strong>logical topology diagram</strong> shows IP addressing, subnets, VLANs, routing protocols, and logical connections (which may differ from physical when using trunks or sub-interfaces).</p>
+                <p>The <strong>addressing table</strong> is the most critical document for configuration and troubleshooting. It lists every device, every interface, its IP address, subnet mask, default gateway, and VLAN assignment. This table is your single source of truth — if the addressing table is wrong, the network will be wrong.</p>
+                <p>Configuration backups should be taken after every change using <code>copy running-config tftp:</code> or <code>show running-config</code> (copy the output). <strong>Change management documentation</strong> records what was changed, when, why, and by whom — essential for troubleshooting when something breaks after a change.</p>
+                <p>When <strong>defending your design</strong> (presenting to an instructor or manager), be prepared to explain: why you chose specific subnet sizes (future growth), why certain devices are on specific VLANs (security/traffic isolation), how your design handles failure scenarios, and what security measures you implemented (SSH, passwords, port security).</p>
+            </div>
 
-Resolution: Fix the lowest-layer issue found first.</code></pre>
+            <!-- ==================== SAMPLE NETWORK DESIGN ==================== -->
+            <div class="section-card">
+                <h3>Sample Network Design: Small Office Network</h3>
+                <p>The following is a complete worked example of a small office network with 2 switches, 1 router, and multiple VLANs.</p>
+                <div class="code-example">
+                    <span class="code-label">Network Topology (ASCII Diagram)</span>
+<pre><code>                    ┌─────────────────┐
+                    │    R1 (Router)   │
+                    │  Gi0/0    Gi0/1  │
+                    └──┬──────────┬────┘
+                       │          │
+            Gi0/0.10   │          │  Gi0/1
+            Gi0/0.20   │          │
+            Gi0/0.99   │          │
+                       │          │
+                  ┌────┴────┐  ┌──┴──────┐
+                  │   SW1   │  │   SW2   │
+                  │(2960-24)│  │(2960-24)│
+                  └─┬─┬─┬───┘  └─┬─┬─┬──┘
+                    │ │ │        │ │ │
+                    │ │ │        │ │ │
+                [PC1][PC2][PC3] [PC4][PC5][Server1]
+
+VLANs:
+  VLAN 10 - Students (PCs 1-3)     192.168.10.0/24
+  VLAN 20 - Faculty  (PCs 4-5)     192.168.20.0/24
+  VLAN 99 - Management (switches)  192.168.99.0/24
+
+Inter-VLAN Routing: Router-on-a-Stick (sub-interfaces on R1 Gi0/0)
+Server1: Connected to SW2, VLAN 20  192.168.20.100</code></pre>
                 </div>
             </div>
 
             <div class="section-card">
+                <h3>Complete Addressing Table</h3>
+                <table style="width:100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9em;">
+                    <thead>
+                        <tr style="background: #1a365d; color: white;">
+                            <th style="padding: 8px; border: 1px solid #ddd;">Device</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Interface</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">IP Address</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Subnet Mask</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">Gateway</th>
+                            <th style="padding: 8px; border: 1px solid #ddd;">VLAN</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;">R1</td><td style="padding: 6px; border: 1px solid #ddd;">Gi0/0.10</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.10.1</td><td style="padding: 6px; border: 1px solid #ddd;">255.255.255.0</td><td style="padding: 6px; border: 1px solid #ddd;">—</td><td style="padding: 6px; border: 1px solid #ddd;">10</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;">R1</td><td style="padding: 6px; border: 1px solid #ddd;">Gi0/0.20</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.20.1</td><td style="padding: 6px; border: 1px solid #ddd;">255.255.255.0</td><td style="padding: 6px; border: 1px solid #ddd;">—</td><td style="padding: 6px; border: 1px solid #ddd;">20</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;">R1</td><td style="padding: 6px; border: 1px solid #ddd;">Gi0/0.99</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.99.1</td><td style="padding: 6px; border: 1px solid #ddd;">255.255.255.0</td><td style="padding: 6px; border: 1px solid #ddd;">—</td><td style="padding: 6px; border: 1px solid #ddd;">99</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;">SW1</td><td style="padding: 6px; border: 1px solid #ddd;">VLAN 99</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.99.11</td><td style="padding: 6px; border: 1px solid #ddd;">255.255.255.0</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.99.1</td><td style="padding: 6px; border: 1px solid #ddd;">99</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;">SW2</td><td style="padding: 6px; border: 1px solid #ddd;">VLAN 99</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.99.12</td><td style="padding: 6px; border: 1px solid #ddd;">255.255.255.0</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.99.1</td><td style="padding: 6px; border: 1px solid #ddd;">99</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;">PC1</td><td style="padding: 6px; border: 1px solid #ddd;">NIC</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.10.11</td><td style="padding: 6px; border: 1px solid #ddd;">255.255.255.0</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.10.1</td><td style="padding: 6px; border: 1px solid #ddd;">10</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;">PC2</td><td style="padding: 6px; border: 1px solid #ddd;">NIC</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.10.12</td><td style="padding: 6px; border: 1px solid #ddd;">255.255.255.0</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.10.1</td><td style="padding: 6px; border: 1px solid #ddd;">10</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;">PC3</td><td style="padding: 6px; border: 1px solid #ddd;">NIC</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.10.13</td><td style="padding: 6px; border: 1px solid #ddd;">255.255.255.0</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.10.1</td><td style="padding: 6px; border: 1px solid #ddd;">10</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;">PC4</td><td style="padding: 6px; border: 1px solid #ddd;">NIC</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.20.11</td><td style="padding: 6px; border: 1px solid #ddd;">255.255.255.0</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.20.1</td><td style="padding: 6px; border: 1px solid #ddd;">20</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;">PC5</td><td style="padding: 6px; border: 1px solid #ddd;">NIC</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.20.12</td><td style="padding: 6px; border: 1px solid #ddd;">255.255.255.0</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.20.1</td><td style="padding: 6px; border: 1px solid #ddd;">20</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;">Server1</td><td style="padding: 6px; border: 1px solid #ddd;">NIC</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.20.100</td><td style="padding: 6px; border: 1px solid #ddd;">255.255.255.0</td><td style="padding: 6px; border: 1px solid #ddd;">192.168.20.1</td><td style="padding: 6px; border: 1px solid #ddd;">20</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Sample Configuration: Switch SW1</h3>
+                <div class="code-example">
+                    <span class="code-label">SW1 Configuration</span>
+<pre><code>Switch&gt; enable
+Switch# configure terminal
+
+! Basic security
+Switch(config)# hostname SW1
+SW1(config)# enable secret class
+SW1(config)# no ip domain-lookup
+SW1(config)# banner motd # Authorized Access Only #
+SW1(config)# service password-encryption
+
+! Create VLANs
+SW1(config)# vlan 10
+SW1(config-vlan)# name Students
+SW1(config-vlan)# vlan 20
+SW1(config-vlan)# name Faculty
+SW1(config-vlan)# vlan 99
+SW1(config-vlan)# name Management
+SW1(config-vlan)# exit
+
+! Assign access ports to VLANs
+SW1(config)# interface range FastEthernet0/1 - 10
+SW1(config-if-range)# switchport mode access
+SW1(config-if-range)# switchport access vlan 10
+SW1(config-if-range)# exit
+
+SW1(config)# interface range FastEthernet0/11 - 20
+SW1(config-if-range)# switchport mode access
+SW1(config-if-range)# switchport access vlan 20
+SW1(config-if-range)# exit
+
+! Configure trunk to router
+SW1(config)# interface GigabitEthernet0/1
+SW1(config-if)# switchport mode trunk
+SW1(config-if)# switchport trunk native vlan 99
+SW1(config-if)# switchport trunk allowed vlan 10,20,99
+SW1(config-if)# exit
+
+! Management VLAN IP
+SW1(config)# interface vlan 99
+SW1(config-if)# ip address 192.168.99.11 255.255.255.0
+SW1(config-if)# no shutdown
+SW1(config-if)# exit
+SW1(config)# ip default-gateway 192.168.99.1
+
+! Shutdown unused ports
+SW1(config)# interface range FastEthernet0/21 - 24
+SW1(config-if-range)# shutdown
+SW1(config-if-range)# exit
+
+SW1# copy running-config startup-config</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Sample Configuration: Router R1 (Router-on-a-Stick)</h3>
+                <div class="code-example">
+                    <span class="code-label">R1 Configuration</span>
+<pre><code>Router&gt; enable
+Router# configure terminal
+Router(config)# hostname R1
+
+! Basic security
+R1(config)# enable secret class
+R1(config)# no ip domain-lookup
+R1(config)# banner motd # Authorized Access Only #
+R1(config)# service password-encryption
+
+! Sub-interfaces for inter-VLAN routing
+R1(config)# interface GigabitEthernet0/0
+R1(config-if)# no shutdown
+R1(config-if)# exit
+
+R1(config)# interface GigabitEthernet0/0.10
+R1(config-subif)# description Student VLAN
+R1(config-subif)# encapsulation dot1Q 10
+R1(config-subif)# ip address 192.168.10.1 255.255.255.0
+R1(config-subif)# exit
+
+R1(config)# interface GigabitEthernet0/0.20
+R1(config-subif)# description Faculty VLAN
+R1(config-subif)# encapsulation dot1Q 20
+R1(config-subif)# ip address 192.168.20.1 255.255.255.0
+R1(config-subif)# exit
+
+R1(config)# interface GigabitEthernet0/0.99
+R1(config-subif)# description Management VLAN
+R1(config-subif)# encapsulation dot1Q 99 native
+R1(config-subif)# ip address 192.168.99.1 255.255.255.0
+R1(config-subif)# exit
+
+! SSH Configuration
+R1(config)# ip domain-name office.local
+R1(config)# crypto key generate rsa general-keys modulus 2048
+R1(config)# username admin privilege 15 secret Str0ngP@ss!
+R1(config)# line vty 0 4
+R1(config-line)# transport input ssh
+R1(config-line)# login local
+R1(config-line)# exit
+R1(config)# ip ssh version 2
+
+R1# copy running-config startup-config</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Verification Commands and Expected Output</h3>
+                <div class="code-example">
+                    <span class="code-label">Verifying the Complete Network</span>
+<pre><code>! ─── On Router R1 ───
+R1# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     unassigned      YES unset  up                    up
+GigabitEthernet0/0.10  192.168.10.1    YES manual up                    up
+GigabitEthernet0/0.20  192.168.20.1    YES manual up                    up
+GigabitEthernet0/0.99  192.168.99.1    YES manual up                    up
+
+R1# show ip route
+C    192.168.10.0/24 is directly connected, GigabitEthernet0/0.10
+C    192.168.20.0/24 is directly connected, GigabitEthernet0/0.20
+C    192.168.99.0/24 is directly connected, GigabitEthernet0/0.99
+
+! ─── On Switch SW1 ───
+SW1# show vlan brief
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- --------------------
+1    default                          active    
+10   Students                         active    Fa0/1-10
+20   Faculty                          active    Fa0/11-20
+99   Management                       active    
+
+SW1# show interfaces trunk
+Port      Mode     Encapsulation  Status    Native vlan
+Gi0/1     on       802.1q         trunking  99
+
+! ─── From PC1 (VLAN 10) ───
+C:\&gt; ping 192.168.10.1     ← Gateway (should succeed)
+C:\&gt; ping 192.168.20.100   ← Server1 in VLAN 20 (should succeed via router)
+C:\&gt; ping 192.168.99.11    ← SW1 management (should succeed via router)</code></pre>
+                </div>
+            </div>
+
+            <!-- ==================== TROUBLESHOOTING SCENARIOS ==================== -->
+            <div class="section-card">
+                <h3>Troubleshooting Scenarios</h3>
+                <div class="info-box">
+                    <strong>Practice Tip:</strong> For each scenario below, try to identify the problem and solution BEFORE reading the answer. This mirrors the MA3 practical exam experience.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Scenario 1: PC Cannot Reach Its Default Gateway</h3>
+                <div class="code-example">
+                    <span class="code-label">Symptoms and Diagnostics</span>
+<pre><code>SYMPTOM: PC1 (192.168.10.11, VLAN 10) cannot ping its gateway 192.168.10.1
+
+DIAGNOSTIC OUTPUT:
+C:\&gt; ping 192.168.10.1
+Request timed out. (×5)
+
+C:\&gt; ipconfig
+IPv4 Address: 192.168.10.11
+Subnet Mask:  255.255.255.0
+Gateway:      192.168.10.1     ← Correct
+
+SW1# show interfaces FastEthernet0/1
+FastEthernet0/1 is up, line protocol is up
+
+SW1# show vlan brief
+VLAN 10 - Students: Fa0/2-10     ← Fa0/1 is NOT listed under VLAN 10!
+VLAN 1  - default:  Fa0/1       ← PC1's port is still on VLAN 1!
+
+═══════════════════════════════════════════
+PROBLEM: PC1's switch port (Fa0/1) was not assigned to VLAN 10.
+         It remains in the default VLAN 1, which has no gateway.
+
+FIX:
+SW1(config)# interface FastEthernet0/1
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport access vlan 10
+═══════════════════════════════════════════</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Scenario 2: Inter-VLAN Routing Not Working</h3>
+                <div class="code-example">
+                    <span class="code-label">Symptoms and Diagnostics</span>
+<pre><code>SYMPTOM: PC1 (VLAN 10) can ping gateway 192.168.10.1 but CANNOT 
+         ping PC4 (192.168.20.11, VLAN 20)
+
+DIAGNOSTIC OUTPUT:
+C:\&gt; ping 192.168.10.1    → Success (!!!!!!)
+C:\&gt; ping 192.168.20.11   → Request timed out
+
+R1# show ip interface brief
+GigabitEthernet0/0.10  192.168.10.1    YES manual up    up
+GigabitEthernet0/0.20  unassigned      YES unset  up    up   ← No IP!
+
+R1# show running-config | section GigabitEthernet0/0.20
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ! ip address is MISSING
+
+═══════════════════════════════════════════
+PROBLEM: Sub-interface Gi0/0.20 has encapsulation configured but 
+         no IP address was assigned. The router cannot route to 
+         VLAN 20 without a gateway address.
+
+FIX:
+R1(config)# interface GigabitEthernet0/0.20
+R1(config-subif)# ip address 192.168.20.1 255.255.255.0
+═══════════════════════════════════════════</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Scenario 3: Trunk Link Misconfiguration</h3>
+                <div class="code-example">
+                    <span class="code-label">Symptoms and Diagnostics</span>
+<pre><code>SYMPTOM: All PCs on SW2 cannot reach their gateways. PCs on SW1 work fine.
+
+DIAGNOSTIC OUTPUT:
+SW2# show interfaces trunk
+                          ← (empty - no trunks!)
+
+SW2# show interfaces GigabitEthernet0/1
+GigabitEthernet0/1 is up, line protocol is up
+  Switchport mode: access     ← Should be TRUNK!
+  Access Mode VLAN: 1
+
+SW1# show interfaces trunk
+Port      Mode     Encapsulation  Status    Native vlan
+Gi0/2     on       802.1q         trunking  99
+
+═══════════════════════════════════════════
+PROBLEM: The link between SW1 and SW2 is configured as trunk on 
+         SW1's side (Gi0/2) but remains as access mode on SW2's 
+         side (Gi0/1). Both ends must be trunk.
+
+FIX:
+SW2(config)# interface GigabitEthernet0/1
+SW2(config-if)# switchport mode trunk
+SW2(config-if)# switchport trunk native vlan 99
+SW2(config-if)# switchport trunk allowed vlan 10,20,99
+═══════════════════════════════════════════</code></pre>
+                </div>
+            </div>
+
+            <!-- ==================== FINAL CONFIGURATION CHECKLIST ==================== -->
+            <div class="section-card">
+                <h3>Final Configuration Checklist (MA3 Preparation)</h3>
+                <div class="code-example">
+                    <span class="code-label">MA3 Practical Exam Checklist</span>
+<pre><code>╔══════════════════════════════════════════════════════════════╗
+║              MA3 CONFIGURATION CHECKLIST                      ║
+╠══════════════════════════════════════════════════════════════╣
+║                                                              ║
+║  ALL DEVICES:                                                ║
+║  □ Hostname set                                              ║
+║  □ Enable secret configured                                  ║
+║  □ Console line: password, login, logging synchronous        ║
+║  □ Banner MOTD                                               ║
+║  □ service password-encryption                               ║
+║  □ no ip domain-lookup (routers)                             ║
+║                                                              ║
+║  SWITCHES:                                                   ║
+║  □ VLANs created with names                                  ║
+║  □ Access ports assigned to correct VLANs                    ║
+║  □ Trunk ports configured (mode trunk, native VLAN, allowed) ║
+║  □ Management VLAN SVI: IP address + no shutdown             ║
+║  □ Default gateway (ip default-gateway)                      ║
+║  □ Unused ports: shutdown                                    ║
+║                                                              ║
+║  ROUTERS:                                                    ║
+║  □ Physical interfaces: IP + no shutdown                     ║
+║  □ Sub-interfaces: encapsulation dot1Q + IP (if ROAS)        ║
+║  □ Serial interfaces: clock rate on DCE end                  ║
+║  □ SSH: domain-name, RSA keys, username, VTY config          ║
+║  □ IPv6: ipv6 unicast-routing + addresses (if required)      ║
+║  □ Static routes or default route (if required)              ║
+║  □ DHCP pool (if required)                                   ║
+║                                                              ║
+║  END DEVICES:                                                ║
+║  □ IP address, subnet mask, default gateway                  ║
+║  □ DNS server (if required)                                  ║
+║                                                              ║
+║  VERIFICATION (do these LAST):                               ║
+║  □ show ip interface brief - all interfaces up/up            ║
+║  □ show vlan brief - ports in correct VLANs                  ║
+║  □ show interfaces trunk - trunks active                     ║
+║  □ ping gateway from every PC                                ║
+║  □ ping across VLANs (inter-VLAN routing working)            ║
+║  □ ping end-to-end (PC to PC across router)                  ║
+║  □ SSH from PC to router (test remote access)                ║
+║                                                              ║
+║  SAVE:                                                       ║
+║  □ copy running-config startup-config (EVERY device!)        ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝</code></pre>
+                </div>
+                <div class="info-box">
+                    <strong>Did You Know?</strong> The most common mistake in practical exams is forgetting to save the configuration. If you don't <code>copy running-config startup-config</code>, a power cycle erases all your work. In Packet Tracer, use <code>wr</code> (shortcut for <code>write memory</code>) on each device before submitting.
+                </div>
+            </div>
+
+            <!-- ==================== SELF-CHECK QUESTIONS ==================== -->
+            <div class="section-card">
+                <h3>Self-Check Questions</h3>
+                <div class="info-box">
+                    <strong>Test Your Understanding:</strong> Answer these questions to verify your comprehension of network integration and troubleshooting.
+                </div>
+                <ol class="outcomes-list">
+                    <li><strong>Question 1:</strong> A PC on VLAN 10 can ping other PCs on VLAN 10 but cannot ping PCs on VLAN 20, even though the router sub-interfaces are configured correctly. What Layer 2 issue on the switch could cause this, and what command would you use to verify?</li>
+                    <li><strong>Question 2:</strong> Explain why the bottom-up troubleshooting approach recommends fixing Layer 1 issues before investigating Layer 3. Give a specific example of how a Layer 1 problem manifests as an apparent Layer 3 problem.</li>
+                    <li><strong>Question 3:</strong> You are configuring Router-on-a-Stick and the sub-interface command is <code>encapsulation dot1Q 20</code>. What does the number "20" represent, and what happens if this number does not match the VLAN ID on the switch trunk?</li>
+                    <li><strong>Question 4:</strong> Why must switches have a <code>ip default-gateway</code> command configured, but routers do not? What happens if you forget this on a switch?</li>
+                    <li><strong>Question 5:</strong> An addressing table shows PC1 with IP 192.168.10.11/24 and gateway 192.168.10.1, but PC1 was accidentally configured with gateway 192.168.20.1. Describe what symptoms the user would experience and how you would diagnose this remotely.</li>
+                </ol>
+            </div>
+
+            <div class="section-card">
                 <h3>Lesson Summary</h3>
-                <p>Network integration requires all components—end devices, switches, routers, cabling, and addressing—to work together cohesively. Troubleshooting should follow a systematic bottom-up approach through the OSI layers, always fixing the lowest-layer issue first. Professional documentation including physical and logical topology diagrams, addressing tables, and configuration summaries is essential for maintaining, defending, and scaling any network design.</p>
+                <p>Network integration requires all components—end devices, switches, routers, cabling, and addressing—to work together cohesively. The three phases are planning (requirements, topology, addressing), implementation (cabling, configuration, testing), and documentation (diagrams, tables, backups).</p>
+                <p>Troubleshooting should follow a systematic approach: bottom-up (when the problem is unknown), top-down (when it's clearly application-related), or divide-and-conquer (when you can make an educated guess). Always fix the lowest-layer issue first, as it affects all layers above.</p>
+                <p>Professional documentation — physical/logical topology diagrams, addressing tables, and configuration backups — is essential for maintaining, defending, and scaling any network design. The MA3 practical exam tests all of these skills together in a timed environment.</p>
             </div>
 
             <div class="section-card">

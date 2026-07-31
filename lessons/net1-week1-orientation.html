@@ -68,6 +68,8 @@
             <div class="section-card">
                 <h3>Lesson Overview</h3>
                 <p>This lesson orients students to the HCCCI institutional framework and shows how the Networking 1 course aligns with the college's mission of producing globally competitive IT professionals. You will also review the full course structure, grading system, and expectations for the semester ahead.</p>
+                <p>Understanding the institutional context is important because it connects your technical education to broader goals. NET 1 doesn't just teach you how to configure routers — it develops the competencies that HCCCI's graduate attributes describe: technical competence, strategic problem-solving, collaborative innovation, and ethical practice. Every lab exercise, exam, and project in this course is designed to build these attributes.</p>
+                <p>This orientation also sets clear expectations for the semester. You will understand exactly how your grade is computed, what the major assessments require, what tools you need, and what policies govern attendance and academic integrity. Starting the course with this clarity prevents confusion later.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
                 </div>
@@ -78,50 +80,222 @@
                 <ul class="outcomes-list">
                     <li>Discuss how the HCCCI Vision, Mission and Core Values are attained through this course.</li>
                     <li>Describe the course content, assessments, and expectations.</li>
+                    <li>Identify the tools and resources needed for the semester.</li>
+                    <li>Explain how NET 1 supports SDG 4 (Quality Education) and SDG 9 (Industry, Innovation, Infrastructure).</li>
                 </ul>
             </div>
 
             <div class="section-card">
                 <h3>Core Topics</h3>
                 <ul class="outcomes-list">
-                    <li>HCCCI Vision, Mission and Core Values</li>
-                    <li>Course structure and assessment overview</li>
+                    <li>HCCCI Vision, Mission and Core Values (S.T.A.I.R.S.)</li>
+                    <li>Course structure, timeline, and assessment overview</li>
+                    <li>Tools and resources required</li>
+                    <li>Classroom policies and expectations</li>
                 </ul>
             </div>
 
+            <!-- ==================== TOPIC 1: HCCCI FRAMEWORK ==================== -->
             <div class="section-card">
                 <h3>Topic 1: HCCCI Vision, Mission and Core Values</h3>
-                <p>The HCCCI institutional framework centers on producing globally competitive professionals through spiritual growth, teamwork, accountability, integrity, reliability, and social responsibility (S.T.A.I.R.S.). NET 1 contributes to this mission by equipping students with technical expertise in network infrastructure — a foundational skill for any IT professional operating in a connected world.</p>
+                <p>The HCCCI institutional framework centers on producing globally competitive professionals through holistic education. The <strong>Vision</strong> is to be a premier institution that forms competent, compassionate, and Christ-centered professionals. The <strong>Mission</strong> is to provide quality education that develops students spiritually, intellectually, and socially, preparing them for productive careers and responsible citizenship.</p>
+                <p>The Core Values are encapsulated in the acronym <strong>S.T.A.I.R.S.</strong>:</p>
+                <ul class="outcomes-list">
+                    <li><strong>S</strong>pirituality — Grounding professional practice in ethical values and integrity</li>
+                    <li><strong>T</strong>eamwork — Collaborating effectively in group labs and projects (essential for networking teams)</li>
+                    <li><strong>A</strong>ccountability — Taking responsibility for your configurations, documentation, and deadlines</li>
+                    <li><strong>I</strong>ntegrity — Maintaining academic honesty; producing your own work; citing sources</li>
+                    <li><strong>R</strong>eliability — Consistently attending class, meeting deadlines, and performing under pressure</li>
+                    <li><strong>S</strong>ocial Responsibility — Using technology ethically and contributing to community development</li>
+                </ul>
+                <p>NET 1 connects to these values directly. Teamwork is practiced in every lab session where you collaborate to build networks. Accountability means your configurations must work — the router either passes traffic or it doesn't. Integrity means no copying of Packet Tracer files from classmates. Reliability means showing up to lab (you cannot learn cabling from a textbook alone).</p>
+            </div>
+
+            <div class="section-card">
+                <h3>SDG Alignment and Graduate Attributes</h3>
+                <p>NET 1 supports the United Nations Sustainable Development Goals, particularly:</p>
+                <ul class="outcomes-list">
+                    <li><strong>SDG 4 (Quality Education)</strong> — The course follows international CCNA curriculum standards, ensuring graduates meet globally recognized competency benchmarks.</li>
+                    <li><strong>SDG 9 (Industry, Innovation, and Infrastructure)</strong> — Network infrastructure is the foundation of modern industry. Students learn to build, configure, and maintain the physical and logical infrastructure that enables digital transformation.</li>
+                </ul>
+                <p>HCCCI Graduate Attributes map to networking skills as follows:</p>
+                <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+                    <thead>
+                        <tr style="background: #1a365d; color: white;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Graduate Attribute</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">How NET 1 Develops It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Competence</td><td style="padding: 8px; border: 1px solid #ddd;">CCNA-level skills in IP addressing, subnetting, device configuration, and troubleshooting</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Strategic Problem Solving</td><td style="padding: 8px; border: 1px solid #ddd;">Systematic troubleshooting using OSI model layers; VLSM subnet design for efficient address allocation</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Collaborative Innovation</td><td style="padding: 8px; border: 1px solid #ddd;">Team-based lab exercises building multi-device networks; peer review of designs</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Ethical Practice</td><td style="padding: 8px; border: 1px solid #ddd;">Network security best practices; responsible use of access to network devices</td></tr>
+                    </tbody>
+                </table>
                 <div class="info-box">
-                    <strong>Key Point:</strong> The S.T.A.I.R.S. values guide not only academic excellence but also professional conduct in the IT industry.
+                    <strong>Did You Know?</strong> The CCNA (Cisco Certified Network Associate) certification is recognized in over 150 countries. While NET 1 alone doesn't prepare you for the full CCNA exam, it covers approximately 40% of the CCNA blueprint — giving you a strong foundation if you pursue certification later.
                 </div>
             </div>
 
+            <!-- ==================== TOPIC 2: COURSE STRUCTURE ==================== -->
             <div class="section-card">
                 <h3>Topic 2: Course Structure and Assessment Overview</h3>
-                <p>NET 1 spans 18 weeks covering network fundamentals, the OSI and TCP/IP models, physical and data link layers, IP addressing (IPv4 and IPv6), subnetting with VLSM, and device configuration using Cisco IOS. Assessment includes major practical exercises (cabling, VLSM design, final configuration), written evidences, and midterm/final examinations.</p>
-                <div class="info-box">
-                    <strong>Key Point:</strong> Hands-on practical exercises form a significant portion of your grade — consistent lab attendance and practice are essential.
+                <p>NET 1 spans <strong>18 weeks</strong> divided into Midterm (Weeks 1-9) and Final (Weeks 10-18) periods. The course progresses from foundational concepts (models, cabling) through addressing (IPv4, IPv6, subnetting) to hands-on device configuration (switches, routers, SSH, troubleshooting).</p>
+                <p>The semester timeline follows this general structure:</p>
+                <div class="code-example">
+                    <span class="code-label">Semester Timeline</span>
+<pre><code>MIDTERM PERIOD (Weeks 1-9)
+═════════════════════════════════════════════════
+Week 1:    Course Orientation
+Week 2:    Network Fundamentals &amp; Components
+Week 3:    OSI and TCP/IP Models
+Week 4-5:  Physical Layer &amp; Cabling (MA1 Prep)
+Week 6:    Data Link Layer &amp; Switching
+Week 7:    ★ MA1: Topology &amp; Cabling Practical (45%)
+Week 8:    IPv4 Addressing Fundamentals
+Week 9:    ★ Midterm Examination (30%)
+─────────────────────────────────────────────────
+
+FINAL PERIOD (Weeks 10-18)
+═════════════════════════════════════════════════
+Week 10:   IPv4 Subnetting Basics
+Week 11-12: VLSM Design (MA2 Prep)
+Week 13:   IPv6 Addressing
+Week 14:   Transport Layer (TCP/UDP)
+Week 15:   Application Layer (DNS, DHCP, HTTP)
+Week 16:   Router Configuration &amp; SSH
+Week 17:   ★ MA3: Final Configuration Practical (20%)
+Week 18:   ★ Final Examination (30%)
+═════════════════════════════════════════════════</code></pre>
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <h3>Assessment Breakdown</h3>
                 <div class="code-example">
-                    <span class="code-label">Course Assessment Breakdown</span>
-<pre><code>Midterm Period                    Final Period
-─────────────────────────────     ─────────────────────────────
-MA1: Topology & Cabling   45%    MA2: VLSM Design Proposal  25%
-WOE: Written Evidences    25%    MA3: Final Config Practical 20%
-Midterm Examination        30%    WOE: Written Evidences      25%
-                                  Final Examination           30%</code></pre>
+                    <span class="code-label">Grading Components</span>
+<pre><code>╔══════════════════════════════════════════════════════════╗
+║  MIDTERM PERIOD (50% of Final Grade)                     ║
+╠══════════════════════════════════════════════════════════╣
+║  MA1: Topology &amp; Cabling Practical        45%           ║
+║    → Build a network topology with correct cabling       ║
+║    → Crimp RJ-45 connectors (T-568A/B)                  ║
+║    → Verify connectivity with cable tester               ║
+║                                                          ║
+║  WOE: Written and Other Evidences          25%           ║
+║    → Quizzes, reflection papers, lab reports             ║
+║    → Class participation and activities                  ║
+║                                                          ║
+║  Midterm Examination                       30%           ║
+║    → 60-point written exam (multiple choice, matching,   ║
+║      identification, problem solving)                    ║
+╠══════════════════════════════════════════════════════════╣
+║  FINAL PERIOD (50% of Final Grade)                       ║
+╠══════════════════════════════════════════════════════════╣
+║  MA2: VLSM Design Proposal                25%           ║
+║    → Design a VLSM addressing scheme for a scenario     ║
+║    → Justify subnet sizes and allocation                 ║
+║    → Present and defend your design                      ║
+║                                                          ║
+║  MA3: Final Configuration Practical        20%           ║
+║    → Configure switches, routers from scratch            ║
+║    → VLANs, trunking, inter-VLAN routing, SSH           ║
+║    → Achieve end-to-end connectivity                     ║
+║                                                          ║
+║  WOE: Written and Other Evidences          25%           ║
+║    → Quizzes, lab reports, documentation                 ║
+║                                                          ║
+║  Final Examination                         30%           ║
+║    → 60-point written exam                               ║
+╚══════════════════════════════════════════════════════════╝
+
+GRADING SYSTEM (40-based):
+  1.00 = 99-100    1.75 = 90-92     2.50 = 81-83
+  1.25 = 96-98     2.00 = 87-89     2.75 = 78-80
+  1.50 = 93-95     2.25 = 84-86     3.00 = 75-77 (Passing)
+                                     5.00 = Below 75 (Failing)</code></pre>
                 </div>
+            </div>
+
+            <!-- ==================== COURSE OUTCOMES OVERVIEW ==================== -->
+            <div class="section-card">
+                <h3>Course Outcomes Overview</h3>
+                <p>By the end of this course, you will be able to demonstrate the following competencies:</p>
+                <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+                    <thead>
+                        <tr style="background: #1a365d; color: white;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">CO#</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Course Outcome</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Assessed By</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">CO1</td><td style="padding: 8px; border: 1px solid #ddd;">Build and verify physical network topologies using proper cabling standards (T-568A/B, straight-through, crossover)</td><td style="padding: 8px; border: 1px solid #ddd;">MA1</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">CO2</td><td style="padding: 8px; border: 1px solid #ddd;">Design efficient IPv4 addressing schemes using VLSM to minimize address waste</td><td style="padding: 8px; border: 1px solid #ddd;">MA2</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">CO3</td><td style="padding: 8px; border: 1px solid #ddd;">Configure Cisco switches and routers with VLANs, inter-VLAN routing, and secure remote access</td><td style="padding: 8px; border: 1px solid #ddd;">MA3</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">CO4</td><td style="padding: 8px; border: 1px solid #ddd;">Troubleshoot network connectivity issues systematically using the OSI model as a framework</td><td style="padding: 8px; border: 1px solid #ddd;">MA3, Exams</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ==================== TOOLS AND RESOURCES ==================== -->
+            <div class="section-card">
+                <h3>Tools and Resources</h3>
+                <p>The following tools are required for this course:</p>
+                <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+                    <thead>
+                        <tr style="background: #2d3748; color: white;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Tool</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Purpose</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">How to Get It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Cisco Packet Tracer 8.x</td><td style="padding: 8px; border: 1px solid #ddd;">Network simulation (device config, topology building, troubleshooting)</td><td style="padding: 8px; border: 1px solid #ddd;">Free download from Cisco Networking Academy (netacad.com) — requires free account registration</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">RJ-45 Crimping Tool</td><td style="padding: 8px; border: 1px solid #ddd;">Creating Ethernet patch cables for MA1</td><td style="padding: 8px; border: 1px solid #ddd;">Available in the lab; bring your own for practice (₱250-500)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Cable Tester</td><td style="padding: 8px; border: 1px solid #ddd;">Verifying cable continuity and wiring order</td><td style="padding: 8px; border: 1px solid #ddd;">Available in the lab</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Cat5e/Cat6 Cable + RJ-45 Connectors</td><td style="padding: 8px; border: 1px solid #ddd;">Raw materials for cabling lab</td><td style="padding: 8px; border: 1px solid #ddd;">Purchase 3-5 meters + 10 connectors for practice</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Notebook/Portfolio</td><td style="padding: 8px; border: 1px solid #ddd;">Lab documentation, addressing tables, topology diagrams</td><td style="padding: 8px; border: 1px solid #ddd;">Any notebook; graph paper recommended for diagrams</td></tr>
+                    </tbody>
+                </table>
+                <div class="info-box">
+                    <strong>Packet Tracer Installation:</strong> Go to netacad.com → Sign Up (free) → Resources → Download Packet Tracer. Install on your personal laptop. It runs on Windows, macOS, and Linux. Mobile versions are also available but have limited functionality.
+                </div>
+            </div>
+
+            <!-- ==================== CLASSROOM POLICIES ==================== -->
+            <div class="section-card">
+                <h3>Classroom Policies</h3>
+                <p>The following policies govern this course. Familiarize yourself with them now to avoid issues during the semester:</p>
+                <ul class="outcomes-list">
+                    <li><strong>Attendance:</strong> Students who accumulate absences exceeding 20% of total class hours will be automatically DROPPED from the course. For a 3-unit lecture+lab course meeting 5 hours/week for 18 weeks (90 total hours), the limit is 18 hours (approximately 3-4 full absences). Tardiness of 15+ minutes counts as half an absence.</li>
+                    <li><strong>Academic Integrity:</strong> AI-generated content must not exceed 15% of any submitted work. Plagiarism, copying of Packet Tracer files, or having another student complete your practical exam results in a grade of 0.00 for that assessment and possible disciplinary action. You may use AI tools for learning and understanding concepts, but your submitted work must demonstrate YOUR understanding.</li>
+                    <li><strong>Device Usage:</strong> Laptops are required during lab sessions for Packet Tracer. During lectures, devices should be used only for note-taking or following along with demonstrations. Social media, games, and unrelated browsing during class time will result in a deduction from class participation scores.</li>
+                    <li><strong>No Permit, No Exam:</strong> You must present a valid exam permit to take the Midterm and Final examinations. Secure your permit from the registrar before exam week.</li>
+                    <li><strong>Late Submissions:</strong> Assignments submitted after the deadline receive a 10% deduction per day late, up to a maximum of 3 days. After 3 days, the assignment receives a score of 0. Exceptions require documented valid reasons (medical certificate, official school activity).</li>
+                    <li><strong>Lab Safety:</strong> Handle networking equipment with care. Do not force connectors, bend cables at sharp angles, or leave cable scraps on the floor. Report damaged equipment immediately.</li>
+                </ul>
+            </div>
+
+            <!-- ==================== SELF-CHECK QUESTIONS ==================== -->
+            <div class="section-card">
+                <h3>Self-Check Questions (WOE Reflection Prompts)</h3>
+                <div class="info-box">
+                    <strong>Note:</strong> These are open-ended reflection questions for your Week 1 WOE submission. Write 3-5 sentences for each question.
+                </div>
+                <ol class="outcomes-list">
+                    <li><strong>Reflection 1:</strong> Choose one S.T.A.I.R.S. value and explain how you plan to demonstrate it specifically in this networking course. Give a concrete example of a situation where this value would guide your behavior (e.g., during a group lab, when facing a difficult troubleshooting problem, or when managing your time for assessments).</li>
+                    <li><strong>Reflection 2:</strong> Review the four Course Outcomes (CO1-CO4). Which one do you think will be the most challenging for you personally, and why? What specific steps will you take to prepare for that challenge?</li>
+                    <li><strong>Reflection 3:</strong> How does building skills in network infrastructure (NET 1) connect to your career goals as a BSIT graduate? Even if you don't plan to become a network engineer, explain how networking knowledge supports other IT roles (software development, cybersecurity, cloud computing, IT support, etc.).</li>
+                </ol>
             </div>
 
             <div class="section-card">
                 <h3>Lesson Summary</h3>
-                <p>This orientation established the connection between HCCCI's institutional values and the Networking 1 course objectives. You reviewed the semester-long course structure covering network fundamentals through device configuration, and understood how assessments — including practical exercises, written evidences, and examinations — contribute to your final grade.</p>
+                <p>This orientation established the connection between HCCCI's institutional values (S.T.A.I.R.S.) and the Networking 1 course objectives. The course supports SDG 4 and SDG 9 by developing globally competitive technical professionals who can build and maintain network infrastructure.</p>
+                <p>You reviewed the semester-long course structure covering network fundamentals through device configuration, and understood how assessments — including three major practicals (MA1: Cabling, MA2: VLSM Design, MA3: Configuration), written evidences, and examinations — contribute to your final grade on the 40-based grading system (75% = 3.00 passing).</p>
+                <p>You identified the required tools (Packet Tracer, crimping tools, cable materials) and understood classroom policies regarding attendance, academic integrity, and late submissions. Use this orientation as your reference throughout the semester.</p>
             </div>
 
             <div class="section-card">

@@ -68,9 +68,10 @@
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson explores the Network layer of the OSI model, focusing on how IP addresses enable end-to-end routing, the differences between IPv4 and IPv6 packet headers, and how routers use routing tables to forward packets toward their destinations.</p>
+                <p>This lesson explores the Network layer (Layer 3) of the OSI model, focusing on how IP addresses enable end-to-end routing across multiple interconnected networks. You will learn the critical differences between logical addressing (IP) and physical addressing (MAC), examine the complete field-by-field structure of both IPv4 and IPv6 packet headers, and understand how routers use routing tables with longest prefix matching to make intelligent forwarding decisions.</p>
+                <p>The Network layer is where the magic of internetworking happens — it allows a packet to traverse dozens of intermediate networks to reach its final destination, even when the source and destination are on opposite sides of the globe. Without this layer, communication would be limited to devices on the same local network segment.</p>
                 <div class="info-box">
-                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
+                    <strong>Key Concept:</strong> The Network layer provides <em>end-to-end delivery</em> using logical IP addresses, while the Data Link layer provides <em>hop-to-hop delivery</em> using physical MAC addresses. Both work together to move data across an internetwork.
                 </div>
             </div>
 
@@ -80,53 +81,442 @@
                     <li>Explain how the Network layer uses IP addresses for end-to-end routing.</li>
                     <li>Compare structure and fields of IPv4 and IPv6 packet headers.</li>
                     <li>Describe how a router uses routing tables to make forwarding decisions.</li>
+                    <li>Trace the step-by-step process of how a router forwards a packet.</li>
+                    <li>Explain the role of ARP in resolving IP addresses to MAC addresses.</li>
                 </ul>
             </div>
 
             <div class="section-card">
                 <h3>Core Topics</h3>
                 <ul class="outcomes-list">
-                    <li>Network layer role and IP addressing</li>
-                    <li>IPv4 vs IPv6 packet header comparison</li>
-                    <li>Routing tables and forwarding decisions</li>
+                    <li>Network layer role: end-to-end vs hop-to-hop delivery</li>
+                    <li>Logical addressing (IP) vs physical addressing (MAC)</li>
+                    <li>IPv4 and IPv6 packet header field-by-field analysis</li>
+                    <li>Routing tables, longest prefix match, and forwarding decisions</li>
+                    <li>ARP (Address Resolution Protocol)</li>
                 </ul>
             </div>
 
             <div class="section-card">
-                <h3>Network Layer Role and IP Addressing</h3>
-                <p>While the Data Link layer handles hop-to-hop delivery using MAC addresses, the Network layer provides end-to-end delivery using logical IP addresses. Every device on a network needs a unique IP address and a default gateway (the router interface that provides the path to remote networks). The Network layer encapsulates transport segments into packets and relies on routing protocols or static routes to find the best path to the destination.</p>
-            </div>
+                <h3>Topic 1: Network Layer Role</h3>
+                <p>The Network layer is responsible for <strong>path determination</strong> and <strong>packet switching</strong>. Path determination is the process of selecting the best route through the network for a packet to travel from source to destination. Packet switching is the process of actually moving the packet from an incoming interface to the appropriate outgoing interface on a router.</p>
+                <p>While the Data Link layer handles communication between devices on the <em>same</em> network segment (using MAC addresses for hop-to-hop delivery), the Network layer handles communication between devices on <em>different</em> networks (using IP addresses for end-to-end delivery). Think of it this way: MAC addresses get a frame from one device to the next device along the path, while IP addresses identify the ultimate source and final destination.</p>
+                <p>Every device that needs to communicate beyond its local network requires two critical pieces of information: (1) a unique IP address that identifies it on the internetwork, and (2) a <strong>default gateway</strong> — the IP address of the local router interface that provides the path to all remote networks. When a device determines that a destination is not on its local network (by comparing network portions using the subnet mask), it forwards the packet to its default gateway.</p>
+                <p>The Network layer performs encapsulation by taking transport layer segments and wrapping them in a Layer 3 header containing source and destination IP addresses, creating what we call a <strong>packet</strong>. This packet is then passed down to the Data Link layer for framing and physical transmission.</p>
 
-            <div class="section-card">
-                <h3>IPv4 vs IPv6 Packet Header Comparison</h3>
-                <p>The IPv4 header is 20 bytes minimum and includes fields like Version, Header Length, TTL (Time to Live), Protocol, Source IP, and Destination IP. The IPv6 header is a simplified 40-byte fixed header that removes fields like Header Checksum and fragmentation (handled elsewhere), adds Flow Label for QoS, and replaces TTL with Hop Limit. IPv6's simplified header enables faster router processing.</p>
-            </div>
+                <div class="info-box">
+                    <strong>Did You Know?</strong> A single packet traveling from the Philippines to a server in the United States may pass through 15-20 routers, with the Layer 2 MAC addresses changing at every hop — but the Layer 3 IP addresses remain the same from source to destination throughout the entire journey!
+                </div>
 
-            <div class="section-card">
-                <h3>Routing Tables and Forwarding Decisions</h3>
-                <p>A routing table contains entries that map destination network addresses to next-hop addresses or exit interfaces. When a router receives a packet, it examines the destination IP and performs a longest prefix match against its routing table. Routes can be directly connected (for attached networks), statically configured by an administrator, or dynamically learned through routing protocols like OSPF or EIGRP. If no match is found, the packet is forwarded to a default route or dropped.</p>
-            </div>
-
-            <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
                 <div class="code-example">
-                    <span class="code-label">Router Routing Table</span>
-<pre><code>Router# show ip route
-C    192.168.1.0/24  is directly connected, GigabitEthernet0/0
-S    10.0.0.0/8      [1/0] via 192.168.1.1
-D    172.16.0.0/16   [90/2170112] via 192.168.1.2
+                    <span class="code-label">End-to-End vs Hop-to-Hop Delivery</span>
+<pre><code>PC-A (192.168.1.10) → Router1 → Router2 → Server (10.0.0.5)
 
-C = Connected    S = Static    D = EIGRP (Dynamic)
+Hop 1: PC-A → Router1
+  L2 Header: Src MAC=PC-A, Dst MAC=Router1-Gig0/0
+  L3 Header: Src IP=192.168.1.10, Dst IP=10.0.0.5  ← unchanged!
 
-Packet destination: 172.16.5.10
-→ Matches 172.16.0.0/16 → Forward via 192.168.1.2</code></pre>
+Hop 2: Router1 → Router2
+  L2 Header: Src MAC=Router1-Gig0/1, Dst MAC=Router2-Gig0/0  ← changed!
+  L3 Header: Src IP=192.168.1.10, Dst IP=10.0.0.5  ← unchanged!
+
+Hop 3: Router2 → Server
+  L2 Header: Src MAC=Router2-Gig0/1, Dst MAC=Server
+  L3 Header: Src IP=192.168.1.10, Dst IP=10.0.0.5  ← unchanged!
+
+Key Insight: IP addresses stay constant; MAC addresses change at each hop.</code></pre>
                 </div>
             </div>
 
             <div class="section-card">
+                <h3>Key Terminology</h3>
+                <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                    <thead>
+                        <tr style="background: #f0f4f8;">
+                            <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Term</th>
+                            <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Definition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Packet</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Layer 3 PDU containing IP header + data payload</td></tr>
+                        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Default Gateway</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Router interface IP used to reach remote networks</td></tr>
+                        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>TTL / Hop Limit</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Counter decremented at each router; prevents infinite loops</td></tr>
+                        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Routing Table</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Database mapping destination networks to next-hops/exit interfaces</td></tr>
+                        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Longest Prefix Match</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Algorithm selecting the most specific (longest mask) matching route</td></tr>
+                        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>ARP</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Protocol resolving IP addresses to MAC addresses on a local segment</td></tr>
+                        <tr><td style="padding: 10px; border: 1px solid #ddd;"><strong>Administrative Distance</strong></td><td style="padding: 10px; border: 1px solid #ddd;">Trustworthiness rating of a route source (lower = more trusted)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 2: IPv4 vs IPv6 Headers</h3>
+                <p>Every IP packet begins with a header that contains control information needed for routing and delivery. The IPv4 header is variable-length (20–60 bytes) with many fields, while the IPv6 header is a streamlined, fixed 40-byte structure designed for faster processing by modern routers.</p>
+                <p>Understanding header fields is essential because routers must read and process these fields for every single packet they forward — potentially millions per second. IPv6 was designed with router efficiency in mind, removing fields that caused processing overhead in IPv4.</p>
+
+                <div class="code-example">
+                    <span class="code-label">IPv4 Header Structure (20 bytes minimum)</span>
+<pre><code> 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|Version|  IHL  |    DSCP   |ECN|         Total Length          |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|         Identification        |Flags|    Fragment Offset      |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|  Time to Live |    Protocol   |       Header Checksum         |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                       Source IP Address                        |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                    Destination IP Address                      |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                    Options (if IHL &gt; 5)                       |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+Field Descriptions:
+─────────────────────────────────────────────────────────────────
+Version (4 bits)       : Always 4 for IPv4
+IHL (4 bits)           : Header length in 32-bit words (min 5 = 20 bytes)
+DSCP (6 bits)          : Differentiated Services - QoS marking
+ECN (2 bits)           : Explicit Congestion Notification
+Total Length (16 bits) : Entire packet size in bytes (max 65,535)
+Identification (16)   : Unique ID for reassembling fragments
+Flags (3 bits)         : Control fragmentation (DF=Don't Fragment)
+Fragment Offset (13)   : Position of fragment in original packet
+TTL (8 bits)           : Hop counter, decremented by each router
+Protocol (8 bits)      : Upper layer protocol (6=TCP, 17=UDP, 1=ICMP)
+Header Checksum (16)   : Error detection for header only
+Source IP (32 bits)    : Sender's IP address
+Destination IP (32)    : Receiver's IP address</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <span class="code-label">IPv6 Header Structure (fixed 40 bytes)</span>
+<pre><code> 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|Version| Traffic Class |            Flow Label                 |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|         Payload Length        |  Next Header  |   Hop Limit   |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                                                               |
++                                                               +
+|                     Source Address (128 bits)                  |
++                                                               +
+|                                                               |
++                                                               +
+|                                                               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                                                               |
++                                                               +
+|                  Destination Address (128 bits)                |
++                                                               +
+|                                                               |
++                                                               +
+|                                                               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+Field Descriptions:
+─────────────────────────────────────────────────────────────────
+Version (4 bits)         : Always 6 for IPv6
+Traffic Class (8 bits)   : Similar to DSCP in IPv4 (QoS)
+Flow Label (20 bits)     : Identifies packets in the same flow
+Payload Length (16 bits) : Size of data after the header
+Next Header (8 bits)     : Identifies next header type (TCP=6, UDP=17)
+Hop Limit (8 bits)       : Same function as TTL in IPv4
+Source Address (128 bits): Sender's IPv6 address
+Dest Address (128 bits)  : Receiver's IPv6 address</code></pre>
+                </div>
+
+                <h4>IPv4 vs IPv6 Header Comparison</h4>
+                <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                    <thead>
+                        <tr style="background: #f0f4f8;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">IPv4 Field</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">IPv6 Equivalent</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Version</td><td style="padding: 8px; border: 1px solid #ddd;">Version</td><td style="padding: 8px; border: 1px solid #ddd;">Kept (value changes 4→6)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">IHL</td><td style="padding: 8px; border: 1px solid #ddd;">—</td><td style="padding: 8px; border: 1px solid #ddd;">Removed (fixed header size)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">DSCP/ECN</td><td style="padding: 8px; border: 1px solid #ddd;">Traffic Class</td><td style="padding: 8px; border: 1px solid #ddd;">Renamed</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Total Length</td><td style="padding: 8px; border: 1px solid #ddd;">Payload Length</td><td style="padding: 8px; border: 1px solid #ddd;">Modified (excludes header)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Identification</td><td style="padding: 8px; border: 1px solid #ddd;">—</td><td style="padding: 8px; border: 1px solid #ddd;">Moved to extension header</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Flags</td><td style="padding: 8px; border: 1px solid #ddd;">—</td><td style="padding: 8px; border: 1px solid #ddd;">Moved to extension header</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Fragment Offset</td><td style="padding: 8px; border: 1px solid #ddd;">—</td><td style="padding: 8px; border: 1px solid #ddd;">Moved to extension header</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">TTL</td><td style="padding: 8px; border: 1px solid #ddd;">Hop Limit</td><td style="padding: 8px; border: 1px solid #ddd;">Renamed</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Protocol</td><td style="padding: 8px; border: 1px solid #ddd;">Next Header</td><td style="padding: 8px; border: 1px solid #ddd;">Renamed</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Header Checksum</td><td style="padding: 8px; border: 1px solid #ddd;">—</td><td style="padding: 8px; border: 1px solid #ddd;">Removed (L2 &amp; L4 handle it)</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">—</td><td style="padding: 8px; border: 1px solid #ddd;">Flow Label</td><td style="padding: 8px; border: 1px solid #ddd;">New in IPv6</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> The removal of the Header Checksum field in IPv6 was a deliberate design choice. Since both Ethernet (Layer 2) and TCP/UDP (Layer 4) already perform their own error checking, the IPv4 header checksum was redundant — and it had to be recalculated at every router (because TTL changes), wasting processing power on high-speed routers handling millions of packets per second.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 3: Routing</h3>
+                <p>Routing is the process by which a router selects the best path to forward a packet toward its destination. When a router receives a packet, it reads the destination IP address from the Layer 3 header and searches its routing table for the best matching entry. The <strong>longest prefix match</strong> algorithm ensures the most specific route is chosen.</p>
+                <p>Routes in a routing table come from three sources: <strong>directly connected networks</strong> (automatically added when an interface is configured with an IP and brought up), <strong>static routes</strong> (manually configured by an administrator), and <strong>dynamic routes</strong> (learned automatically through routing protocols like OSPF, EIGRP, or RIP).</p>
+                <p>Each route source has an <strong>Administrative Distance (AD)</strong> that indicates its trustworthiness. If multiple routing sources provide routes to the same destination, the route with the lowest AD wins. If a router has no match for a packet's destination, it either forwards to a <strong>default route</strong> (gateway of last resort, 0.0.0.0/0) or drops the packet.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Administrative Distance Values</span>
+<pre><code>Route Source                    Administrative Distance
+──────────────────────────────────────────────────────
+Directly Connected              0   (most trusted)
+Static Route                    1
+EIGRP Summary                   5
+External BGP (eBGP)             20
+EIGRP (internal)                90
+OSPF                            110
+IS-IS                           115
+RIP                             120
+External EIGRP                  170
+Internal BGP (iBGP)             200
+Unknown/Unbelievable            255 (never used)</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <span class="code-label">Reading a Routing Table — show ip route</span>
+<pre><code>Router# show ip route
+Codes: C - connected, S - static, R - RIP, O - OSPF, D - EIGRP
+
+Gateway of last resort is 203.0.113.1 to network 0.0.0.0
+
+C    192.168.1.0/24  is directly connected, GigabitEthernet0/0
+C    192.168.2.0/24  is directly connected, GigabitEthernet0/1
+S    10.0.0.0/8      [1/0] via 192.168.1.1
+O    172.16.0.0/16   [110/20] via 192.168.2.2, 00:05:32, Gig0/1
+O    172.16.5.0/24   [110/30] via 192.168.2.2, 00:03:10, Gig0/1
+D    10.10.10.0/24   [90/2170112] via 192.168.1.5
+S*   0.0.0.0/0       [1/0] via 203.0.113.1
+
+─────────────────────────────────────────────────────────────────
+Longest Prefix Match Example:
+
+Packet destination: 172.16.5.100
+
+Matching routes:
+  172.16.0.0/16    → matches (16-bit prefix)
+  172.16.5.0/24    → matches (24-bit prefix) ← WINS (longest match!)
+
+Result: Forward via 192.168.2.2 out Gig0/1
+
+─────────────────────────────────────────────────────────────────
+Another example — Packet destination: 8.8.8.8
+
+Matching routes:
+  No specific match found
+  0.0.0.0/0 (default route) → matches as last resort
+
+Result: Forward via 203.0.113.1 (gateway of last resort)</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>How a Router Processes a Packet</h3>
+                <p>Understanding the step-by-step process of how a router handles each incoming packet is fundamental to networking. This process happens for every single packet a router receives — potentially millions of times per second on a busy router.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Router Packet Processing — Step by Step</span>
+<pre><code>Step-by-Step: How a Router Forwards a Packet
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Receive frame on incoming interface
+         ┌─────────────────────────────────────────┐
+         │ L2 Header │    IP Packet    │ L2 Trailer│
+         │ Dst MAC   │ Src IP  Dst IP  │    FCS    │
+         └─────────────────────────────────────────┘
+
+STEP 2: Check destination MAC — is it for this router?
+         • If Dst MAC matches router's interface MAC → accept
+         • If not → discard the frame
+
+STEP 3: Strip Layer 2 header and trailer (de-encapsulation)
+         ┌─────────────────────────┐
+         │    IP Packet            │
+         │ Src IP=A    Dst IP=B    │
+         └─────────────────────────┘
+
+STEP 4: Read destination IP address from the packet header
+
+STEP 5: Look up destination IP in the routing table
+         • Find best match using longest prefix match
+         • Determine exit interface and next-hop IP
+
+STEP 6: Decrement TTL (Time to Live) by 1
+         • If TTL = 0 → drop packet, send ICMP Time Exceeded
+
+STEP 7: Create NEW Layer 2 header for the exit interface
+         • Source MAC = router's exit interface MAC
+         • Destination MAC = next-hop device MAC (from ARP table)
+
+STEP 8: Encapsulate packet in new frame and forward
+         ┌─────────────────────────────────────────┐
+         │ NEW L2 Hdr │    IP Packet    │ NEW FCS  │
+         │ Router MAC  │ Src IP  Dst IP  │          │
+         └─────────────────────────────────────────┘
+         → Transmit out exit interface
+
+═══════════════════════════════════════════════════════════════
+VISUAL: Packet traversing two routers
+
+PC-A ──────── [R1] ──────── [R2] ──────── Server
+192.168.1.10       Link              10.0.0.5
+
+Frame on LAN-A:
+┌──────────────────────────────────────────────┐
+│ Dst:R1-MAC │ Src:PC-A-MAC │ IP: A→B │ FCS  │
+└──────────────────────────────────────────────┘
+
+Frame on R1→R2 link:
+┌──────────────────────────────────────────────┐
+│ Dst:R2-MAC │ Src:R1-MAC   │ IP: A→B │ FCS  │
+└──────────────────────────────────────────────┘
+
+Frame on LAN-B:
+┌──────────────────────────────────────────────┐
+│ Dst:Srv-MAC│ Src:R2-MAC   │ IP: A→B │ FCS  │
+└──────────────────────────────────────────────┘
+
+Notice: IP header unchanged, L2 header rebuilt at each hop!</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>ARP (Address Resolution Protocol)</h3>
+                <p>ARP solves a critical problem: when a device knows the destination IP address but needs to discover the corresponding MAC address for local delivery. Since Ethernet frames require a destination MAC address, ARP bridges the gap between Layer 3 (IP) and Layer 2 (MAC) addressing.</p>
+                <p>When a device needs to send a packet to another device on the same local network (or to its default gateway for remote destinations), it first checks its <strong>ARP cache</strong> (a table of recently resolved IP-to-MAC mappings). If no entry exists, it sends an <strong>ARP Request</strong> as a broadcast to all devices on the segment. The device with the matching IP responds with an <strong>ARP Reply</strong> (unicast) containing its MAC address.</p>
+                <p>ARP entries are cached temporarily (typically 120-300 seconds) to avoid repeated broadcasts. You can view the ARP cache on most systems using the <code>arp -a</code> command.</p>
+
+                <div class="code-example">
+                    <span class="code-label">ARP Process — Step by Step</span>
+<pre><code>Scenario: PC-A (192.168.1.10) wants to send data to PC-B (192.168.1.20)
+           PC-A knows PC-B's IP but NOT its MAC address.
+
+Step 1: PC-A checks its ARP cache
+        → No entry for 192.168.1.20 (cache miss)
+
+Step 2: PC-A sends ARP Request (BROADCAST)
+        ┌────────────────────────────────────────────────┐
+        │ Dst MAC: FF:FF:FF:FF:FF:FF  (broadcast)       │
+        │ Src MAC: AA:AA:AA:AA:AA:AA  (PC-A's MAC)      │
+        │ "Who has 192.168.1.20? Tell 192.168.1.10"     │
+        └────────────────────────────────────────────────┘
+        → Sent to ALL devices on the local network
+
+Step 3: All devices receive the broadcast
+        • PC-C (192.168.1.30): "Not me" → discard
+        • PC-B (192.168.1.20): "That's me!" → respond
+
+Step 4: PC-B sends ARP Reply (UNICAST)
+        ┌────────────────────────────────────────────────┐
+        │ Dst MAC: AA:AA:AA:AA:AA:AA  (PC-A's MAC)      │
+        │ Src MAC: BB:BB:BB:BB:BB:BB  (PC-B's MAC)      │
+        │ "192.168.1.20 is at BB:BB:BB:BB:BB:BB"        │
+        └────────────────────────────────────────────────┘
+        → Sent directly to PC-A only
+
+Step 5: PC-A updates its ARP cache and sends the data frame</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <span class="code-label">Viewing the ARP Cache</span>
+<pre><code># Windows
+C:\&gt; arp -a
+
+Interface: 192.168.1.10 --- 0x3
+  Internet Address      Physical Address      Type
+  192.168.1.1           00-1a-2b-3c-4d-5e     dynamic
+  192.168.1.20          bb-bb-bb-bb-bb-bb     dynamic
+  192.168.1.255         ff-ff-ff-ff-ff-ff     static
+
+# Cisco Router
+Router# show ip arp
+Protocol  Address         Age (min)  Hardware Addr   Type   Interface
+Internet  192.168.1.10    5          aaaa.aaaa.aaaa  ARPA   Gig0/0
+Internet  192.168.1.20    3          bbbb.bbbb.bbbb  ARPA   Gig0/0
+Internet  192.168.1.1     -          001a.2b3c.4d5e  ARPA   Gig0/0</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> ARP has a security vulnerability called "ARP Spoofing" or "ARP Poisoning." Since ARP has no authentication, a malicious device can send fake ARP replies claiming to be the default gateway, redirecting all traffic through itself (man-in-the-middle attack). This is why enterprise networks use Dynamic ARP Inspection (DAI) as a countermeasure.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example: Tracing a Packet Across a Network</h3>
+                <div class="code-example">
+                    <span class="code-label">Complete Packet Trace Through Multiple Routers</span>
+<pre><code>Network Topology:
+═══════════════════════════════════════════════════════════════
+
+ [PC-A]─────[R1]═══════════[R2]═══════════[R3]─────[Server]
+ 192.168.1.10  │  10.0.0.0/30  │  10.0.0.4/30  │   172.16.1.100
+ GW: .1       .1              .2 .5            .6    GW: .1
+               └─192.168.1.0/24  └─10.0.0.0/30    └─172.16.1.0/24
+
+R1 Routing Table:
+  C  192.168.1.0/24  directly connected, Gig0/0
+  C  10.0.0.0/30     directly connected, Gig0/1
+  O  10.0.0.4/30     [110/20] via 10.0.0.2
+  O  172.16.1.0/24   [110/30] via 10.0.0.2
+
+═══════════════════════════════════════════════════════════════
+PC-A sends HTTP request to Server (172.16.1.100):
+
+1. PC-A: "Is 172.16.1.100 on my network (192.168.1.0/24)?"
+   → ANDs destination with mask: 172.16.1.100 AND 255.255.255.0
+   → Result: 172.16.1.0 ≠ 192.168.1.0 → REMOTE! Send to gateway.
+
+2. PC-A: ARPs for default gateway 192.168.1.1 (R1's MAC)
+   → Builds frame: Dst MAC=R1, Src MAC=PC-A, IP: .10 → 172.16.1.100
+
+3. R1: Receives frame → strips L2 → reads Dst IP: 172.16.1.100
+   → Routing table lookup: matches 172.16.1.0/24 via 10.0.0.2
+   → Decrements TTL (64→63)
+   → New frame: Dst MAC=R2, Src MAC=R1-Gig0/1
+
+4. R2: Receives → strips L2 → reads Dst IP: 172.16.1.100
+   → Routing table: 172.16.1.0/24 via 10.0.0.6
+   → Decrements TTL (63→62)
+   → New frame: Dst MAC=R3, Src MAC=R2-Gig0/1
+
+5. R3: Receives → strips L2 → reads Dst IP: 172.16.1.100
+   → Routing table: 172.16.1.0/24 directly connected on Gig0/0
+   → ARPs for 172.16.1.100 on local segment
+   → Decrements TTL (62→61)
+   → New frame: Dst MAC=Server, Src MAC=R3-Gig0/0
+
+6. Server: Receives frame → Dst MAC matches → accepts → processes</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Self-Check Questions</h3>
+                <div class="info-box">
+                    <strong>Test Your Understanding:</strong> Try answering these questions before checking the answers below.
+                </div>
+                <ol class="outcomes-list">
+                    <li><strong>Q1:</strong> What is the fundamental difference between end-to-end delivery and hop-to-hop delivery? Which OSI layer handles each?
+                        <br><em>Answer: End-to-end delivery (Layer 3/Network) uses IP addresses that remain constant from source to final destination. Hop-to-hop delivery (Layer 2/Data Link) uses MAC addresses that change at every router along the path.</em></li>
+                    <li><strong>Q2:</strong> A router receives a packet with TTL=1. What happens?
+                        <br><em>Answer: The router decrements TTL to 0, drops the packet, and sends an ICMP "Time Exceeded" message back to the source. This prevents packets from looping indefinitely.</em></li>
+                    <li><strong>Q3:</strong> Why was the Header Checksum field removed in IPv6?
+                        <br><em>Answer: It was redundant because Layer 2 (Ethernet FCS) and Layer 4 (TCP/UDP checksums) already perform error checking. Also, recalculating it at every hop (due to TTL/Hop Limit changes) wasted router processing power.</em></li>
+                    <li><strong>Q4:</strong> A router has these routes: 10.0.0.0/8, 10.10.0.0/16, and 10.10.10.0/24. A packet arrives for 10.10.10.50. Which route is selected and why?
+                        <br><em>Answer: 10.10.10.0/24 is selected because it has the longest prefix match (24 bits match vs 16 or 8). Longest prefix match always wins.</em></li>
+                    <li><strong>Q5:</strong> PC-A wants to reach a server on a different network. It sends an ARP request — what IP address does it ARP for?
+                        <br><em>Answer: PC-A ARPs for its default gateway's IP address (not the server's IP). The gateway router's MAC address is needed as the destination MAC for the frame, since the server is on a remote network.</em></li>
+                </ol>
+            </div>
+
+            <div class="section-card">
                 <h3>Lesson Summary</h3>
-                <p>This lesson examined the Network layer's role in providing end-to-end delivery through IP addressing, compared the structure of IPv4 and IPv6 packet headers, and explained how routers use routing tables with longest prefix matching to make forwarding decisions. These concepts form the foundation for understanding IP addressing and subnetting in subsequent lessons.</p>
+                <p>This lesson examined the Network layer's critical role in internetwork communication. We explored how IP addresses provide end-to-end delivery while MAC addresses handle hop-to-hop delivery, analyzed the complete field structure of both IPv4 and IPv6 headers, understood how routers use longest prefix matching to select the best route from their routing tables, traced a packet step-by-step through multiple routers, and learned how ARP resolves the gap between Layer 3 and Layer 2 addressing.</p>
             </div>
 
             <div class="section-card">

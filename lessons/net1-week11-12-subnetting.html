@@ -68,9 +68,10 @@
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson covers subnet calculations using both classful and classless approaches, introduces VLSM for optimized address allocation, and walks through the process of assigning and documenting IP addresses in a network topology.</p>
+                <p>Subnetting is arguably the most important skill in networking. It is the process of dividing a single large network into smaller, more manageable sub-networks (subnets). This lesson covers the complete theory and practice of subnetting — from understanding why we subnet, to performing calculations using both classful and classless (CIDR) approaches, to designing optimized addressing schemes with Variable Length Subnet Masking (VLSM).</p>
+                <p>By the end of this lesson, you will be able to take any network address and subnet requirement, calculate the appropriate subnet mask, determine all subnet addresses, identify usable host ranges, and document a complete addressing scheme. These skills are tested heavily on the CCNA exam and used daily by network engineers.</p>
                 <div class="info-box">
-                    <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
+                    <strong>Key Concept:</strong> Subnetting is just binary math applied systematically. If you mastered binary conversion in the previous lesson, subnetting is simply applying those skills with two formulas: Subnets = 2<sup>n</sup> and Hosts = 2<sup>h</sup> - 2.
                 </div>
             </div>
 
@@ -80,59 +81,379 @@
                     <li>Calculate classful and classless subnets to meet specific host requirements.</li>
                     <li>Design an optimized IPv4 addressing scheme using VLSM.</li>
                     <li>Assign and document IP addresses to devices within a simulated topology.</li>
+                    <li>Determine network address, broadcast address, and usable host range for any subnet.</li>
+                    <li>Apply the "magic number" method for rapid subnet calculation.</li>
                 </ul>
             </div>
 
             <div class="section-card">
                 <h3>Core Topics</h3>
                 <ul class="outcomes-list">
-                    <li>Classful vs classless subnetting</li>
-                    <li>VLSM design methodology</li>
+                    <li>Why subnet: broadcast domain reduction, security, efficient address use</li>
+                    <li>Key formulas: subnets = 2^n, hosts = 2^h - 2</li>
+                    <li>The magic number (block size) method</li>
+                    <li>VLSM step-by-step methodology</li>
                     <li>IP address assignment and documentation</li>
                 </ul>
             </div>
 
             <div class="section-card">
-                <h3>Classful vs Classless Subnetting</h3>
-                <p>Classful subnetting uses fixed boundaries (Class A /8, Class B /16, Class C /24), which wastes addresses when subnet sizes don't match network class sizes. Classless subnetting (CIDR — Classless Inter-Domain Routing) allows any prefix length, enabling more flexible allocation. The key formulas: number of subnets = 2^(borrowed bits), number of usable hosts per subnet = 2^(host bits) - 2 (subtracting network and broadcast addresses).</p>
-            </div>
+                <h3>Topic 1: Subnetting Fundamentals</h3>
+                <p><strong>Why subnet?</strong> There are three primary reasons for subnetting a network:</p>
+                <ul class="outcomes-list">
+                    <li><strong>Broadcast domain reduction:</strong> Every device on a subnet receives all broadcasts. A flat /24 network with 254 hosts means every ARP request, DHCP discover, and broadcast reaches all 254 devices. Splitting into four /26 subnets limits broadcast impact to 62 devices each.</li>
+                    <li><strong>Security isolation:</strong> Subnets create boundaries where ACLs and firewall rules can be applied. Sensitive servers can be placed on a separate subnet with restricted access.</li>
+                    <li><strong>Efficient address utilization:</strong> Without subnetting, a company with a Class B address (/16) would have one network with 65,534 host addresses — most would be wasted. Subnetting divides this into appropriately-sized segments.</li>
+                </ul>
 
-            <div class="section-card">
-                <h3>VLSM Design Methodology</h3>
-                <p>VLSM (Variable Length Subnet Masking) allows different subnets within the same network to use different prefix lengths. The design process: (1) sort subnets from largest to smallest host requirement, (2) allocate the largest subnet first from the available address space, (3) calculate the appropriate prefix length for each subnet, (4) assign the next available network address to each subsequent subnet. This minimizes wasted addresses compared to fixed-length subnetting.</p>
-            </div>
+                <p>Subnetting works by <strong>borrowing bits</strong> from the host portion of an address to create additional network (subnet) bits. Each borrowed bit doubles the number of available subnets but halves the number of hosts per subnet.</p>
 
-            <div class="section-card">
-                <h3>IP Address Assignment and Documentation</h3>
-                <p>Proper documentation of an IP addressing scheme includes: network address, subnet mask/prefix, usable host range, broadcast address, and default gateway assignment for each subnet. Each device should have its assigned IP, subnet mask, default gateway, and DNS server recorded. This documentation is critical for deployment, troubleshooting, and future network expansion.</p>
-            </div>
-
-            <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
                 <div class="code-example">
-                    <span class="code-label">VLSM Subnetting Example</span>
-<pre><code>Given: 192.168.10.0/24
-Requirements: LAN1=60 hosts, LAN2=30 hosts,
-              LAN3=10 hosts, WAN=2 hosts
+                    <span class="code-label">The Two Essential Formulas</span>
+<pre><code>Formula 1: Number of Subnets = 2^n
+  Where n = number of bits BORROWED from the host portion
 
-Sort by size (largest first):
+Formula 2: Usable Hosts per Subnet = 2^h - 2
+  Where h = number of REMAINING host bits
+  (subtract 2 for: network address + broadcast address)
 
-Subnet   Hosts  Prefix  Network Address     Broadcast
-─────────────────────────────────────────────────────
-LAN1     60     /26     192.168.10.0/26     192.168.10.63
-LAN2     30     /27     192.168.10.64/27    192.168.10.95
-LAN3     10     /28     192.168.10.96/28    192.168.10.111
-WAN      2      /30     192.168.10.112/30   192.168.10.115
+Example: Starting with 192.168.1.0/24, borrow 2 bits → /26
+  Borrowed bits (n) = 2     → Subnets = 2^2 = 4
+  Remaining host bits (h) = 6  → Hosts = 2^6 - 2 = 62
 
-Usable range for LAN1: 192.168.10.1 – 192.168.10.62
-Default gateway: 192.168.10.1</code></pre>
+Visualization:
+  Original /24:  NNNNNNNN.NNNNNNNN.NNNNNNNN.HHHHHHHH
+                 ├────── Network (24) ─────┤├Host(8)┤
+  
+  New /26:       NNNNNNNN.NNNNNNNN.NNNNNNNN.SSHHHHHHH
+                 ├────── Network (24) ─────┤├S┤├Host─┤
+                                            ↑borrowed
+                 
+  N = Original network bits
+  S = Subnet (borrowed) bits  
+  H = Remaining host bits</code></pre>
+                </div>
+
+                <h4>The Magic Number (Block Size) Method</h4>
+                <p>The <strong>magic number</strong> (also called block size or increment) is the fastest way to determine subnet boundaries without doing full binary math. It tells you the spacing between consecutive subnet addresses.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Magic Number Calculation</span>
+<pre><code>Magic Number = 256 - (value of the interesting octet in the subnet mask)
+
+"Interesting octet" = the octet where the mask is NOT 255 or 0
+
+Examples:
+  Mask 255.255.255.192 → Interesting octet = 192
+  Magic Number = 256 - 192 = 64
+  Subnets start at: 0, 64, 128, 192
+
+  Mask 255.255.255.224 → Interesting octet = 224
+  Magic Number = 256 - 224 = 32
+  Subnets start at: 0, 32, 64, 96, 128, 160, 192, 224
+
+  Mask 255.255.240.0 → Interesting octet = 240
+  Magic Number = 256 - 240 = 16 (in the 3rd octet)
+  Subnets: x.x.0.0, x.x.16.0, x.x.32.0, x.x.48.0, ...
+
+Once you know the magic number:
+  • Network addresses: multiples of the magic number (0, 64, 128, 192...)
+  • Broadcast address: next subnet - 1 (63, 127, 191, 255)
+  • First usable host: network address + 1 (1, 65, 129, 193)
+  • Last usable host: broadcast - 1 (62, 126, 190, 254)</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> The magic number is always a power of 2 (1, 2, 4, 8, 16, 32, 64, 128, 256). If you get a magic number that's not a power of 2, you've made an error! This makes for a quick sanity check.
                 </div>
             </div>
 
             <div class="section-card">
+                <h3>Subnet Reference Chart</h3>
+                <p>Memorize this chart — it covers the most commonly used subnets when starting from a /24 network. On the CCNA exam, you'll use this information repeatedly.</p>
+
+                <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                    <thead>
+                        <tr style="background: #f0f4f8;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Prefix</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Mask (last octet)</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Block Size</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Subnets (from /24)</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Usable Hosts</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">/25</td><td style="padding: 8px; border: 1px solid #ddd;">255.255.255.128</td><td style="padding: 8px; border: 1px solid #ddd;">128</td><td style="padding: 8px; border: 1px solid #ddd;">2</td><td style="padding: 8px; border: 1px solid #ddd;">126</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">/26</td><td style="padding: 8px; border: 1px solid #ddd;">255.255.255.192</td><td style="padding: 8px; border: 1px solid #ddd;">64</td><td style="padding: 8px; border: 1px solid #ddd;">4</td><td style="padding: 8px; border: 1px solid #ddd;">62</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">/27</td><td style="padding: 8px; border: 1px solid #ddd;">255.255.255.224</td><td style="padding: 8px; border: 1px solid #ddd;">32</td><td style="padding: 8px; border: 1px solid #ddd;">8</td><td style="padding: 8px; border: 1px solid #ddd;">30</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">/28</td><td style="padding: 8px; border: 1px solid #ddd;">255.255.255.240</td><td style="padding: 8px; border: 1px solid #ddd;">16</td><td style="padding: 8px; border: 1px solid #ddd;">16</td><td style="padding: 8px; border: 1px solid #ddd;">14</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">/29</td><td style="padding: 8px; border: 1px solid #ddd;">255.255.255.248</td><td style="padding: 8px; border: 1px solid #ddd;">8</td><td style="padding: 8px; border: 1px solid #ddd;">32</td><td style="padding: 8px; border: 1px solid #ddd;">6</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">/30</td><td style="padding: 8px; border: 1px solid #ddd;">255.255.255.252</td><td style="padding: 8px; border: 1px solid #ddd;">4</td><td style="padding: 8px; border: 1px solid #ddd;">64</td><td style="padding: 8px; border: 1px solid #ddd;">2</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <strong>Pro Tip:</strong> /30 subnets provide exactly 2 usable host addresses — perfect for point-to-point WAN links between two routers. /31 is sometimes used in modern networks (RFC 3021) for point-to-point links with no broadcast address needed.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Step-by-Step Subnetting Method</h3>
+                <p>Use this systematic "5 Questions" approach to solve any subnetting problem. Follow the steps in order and you'll get the correct answer every time.</p>
+
+                <div class="code-example">
+                    <span class="code-label">The "5 Questions" Subnetting Method</span>
+<pre><code>Question 1: How many subnets do I need?
+Question 2: How many hosts per subnet do I need?
+Question 3: What is the new subnet mask?
+Question 4: What are the subnet (network) addresses?
+Question 5: What are the broadcast addresses and usable ranges?
+
+═══════════════════════════════════════════════════════════════
+WORKED EXAMPLE: Subnet 192.168.1.0/24 into subnets with at
+                least 25 hosts each.
+
+Q1: How many hosts needed? 25
+    → Find h where 2^h - 2 ≥ 25
+    → 2^5 - 2 = 30 ≥ 25 ✓ (h = 5 host bits needed)
+
+Q2: How many subnet bits borrowed?
+    → Original host bits = 8 (from /24)
+    → Bits to keep for hosts = 5
+    → Bits to borrow = 8 - 5 = 3
+    → Number of subnets created = 2^3 = 8
+
+Q3: What is the new subnet mask?
+    → Original prefix: /24
+    → New prefix: /24 + 3 = /27
+    → Mask: 255.255.255.224
+    → Magic number: 256 - 224 = 32
+
+Q4: What are the subnet addresses? (multiples of 32)
+    Subnet 0:  192.168.1.0/27
+    Subnet 1:  192.168.1.32/27
+    Subnet 2:  192.168.1.64/27
+    Subnet 3:  192.168.1.96/27
+    Subnet 4:  192.168.1.128/27
+    Subnet 5:  192.168.1.160/27
+    Subnet 6:  192.168.1.192/27
+    Subnet 7:  192.168.1.224/27
+
+Q5: Complete subnet table:
+Subnet  Network Addr     First Usable   Last Usable    Broadcast
+──────────────────────────────────────────────────────────────────
+  0     192.168.1.0      192.168.1.1    192.168.1.30   192.168.1.31
+  1     192.168.1.32     192.168.1.33   192.168.1.62   192.168.1.63
+  2     192.168.1.64     192.168.1.65   192.168.1.94   192.168.1.95
+  3     192.168.1.96     192.168.1.97   192.168.1.126  192.168.1.127
+  4     192.168.1.128    192.168.1.129  192.168.1.158  192.168.1.159
+  5     192.168.1.160    192.168.1.161  192.168.1.190  192.168.1.191
+  6     192.168.1.192    192.168.1.193  192.168.1.222  192.168.1.223
+  7     192.168.1.224    192.168.1.225  192.168.1.254  192.168.1.255
+
+Each subnet has 30 usable hosts (2^5 - 2 = 30) ≥ 25 ✓</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 2: VLSM (Variable Length Subnet Masking)</h3>
+                <p>In real networks, different segments need different numbers of hosts. A LAN with 200 users needs a much larger subnet than a point-to-point WAN link between two routers (which needs only 2 addresses). <strong>VLSM</strong> allows you to use different prefix lengths within the same major network, eliminating waste.</p>
+                <p>Without VLSM (fixed-length subnetting), if your largest subnet needs 60 hosts, ALL subnets would use /26 (62 usable hosts) — even a WAN link that only needs 2 addresses would waste 60 addresses. VLSM solves this by matching subnet sizes to actual requirements.</p>
+                <p>The VLSM process follows a strict methodology to avoid overlapping address spaces:</p>
+
+                <div class="code-example">
+                    <span class="code-label">VLSM Design Process</span>
+<pre><code>VLSM Step-by-Step Method:
+═══════════════════════════════════════════════════════════════
+
+Step 1: List ALL subnets needed with their host requirements
+Step 2: Sort subnets from LARGEST to SMALLEST host count
+Step 3: For each subnet, calculate the prefix needed:
+        → Find smallest h where 2^h - 2 ≥ required hosts
+        → New prefix = 32 - h
+Step 4: Assign address space starting with the largest subnet
+        → Start from the beginning of the available address block
+        → Each next subnet begins immediately after the previous
+           subnet's broadcast address
+Step 5: Document the complete addressing scheme
+
+CRITICAL RULE: Always allocate largest subnets first!
+(Larger subnets must start on appropriate boundaries)</code></pre>
+                </div>
+
+                <h4>VLSM Worked Problem 1</h4>
+                <div class="code-example">
+                    <span class="code-label">VLSM Example: Small Business Network</span>
+<pre><code>Given: 192.168.10.0/24
+Requirements:
+  • Sales LAN: 60 hosts
+  • Engineering LAN: 30 hosts
+  • Management LAN: 10 hosts
+  • Server VLAN: 5 hosts
+  • WAN Link 1: 2 hosts
+  • WAN Link 2: 2 hosts
+
+Step 1 &amp; 2: Sort largest to smallest:
+  Sales: 60, Engineering: 30, Management: 10,
+  Server: 5, WAN1: 2, WAN2: 2
+
+Step 3: Calculate prefix for each:
+  Sales (60 hosts):      2^6-2=62 ≥ 60  → /26 (6 host bits)
+  Engineering (30 hosts): 2^5-2=30 ≥ 30  → /27 (5 host bits)
+  Management (10 hosts):  2^4-2=14 ≥ 10  → /28 (4 host bits)
+  Server (5 hosts):       2^3-2=6 ≥ 5    → /29 (3 host bits)
+  WAN1 (2 hosts):         2^2-2=2 ≥ 2    → /30 (2 host bits)
+  WAN2 (2 hosts):         2^2-2=2 ≥ 2    → /30 (2 host bits)
+
+Step 4: Assign address space sequentially:
+
+Subnet        Hosts  Prefix  Network Address      Range                    Broadcast
+─────────────────────────────────────────────────────────────────────────────────────
+Sales          60    /26     192.168.10.0/26      .1 – .62                 .63
+Engineering    30    /27     192.168.10.64/27     .65 – .94                .95
+Management     10    /28     192.168.10.96/28     .97 – .110               .111
+Server          5    /29     192.168.10.112/29    .113 – .118              .119
+WAN Link 1      2    /30     192.168.10.120/30    .121 – .122              .123
+WAN Link 2      2    /30     192.168.10.124/30    .125 – .126              .127
+
+Verification:
+  • No overlaps (each starts after previous broadcast) ✓
+  • All host requirements met ✓
+  • Total used: 128 addresses out of 256 available
+  • Remaining: 192.168.10.128/25 available for future growth!</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>VLSM Worked Problem 2: Campus Network</h3>
+                <div class="code-example">
+                    <span class="code-label">VLSM Example: Multi-Building Campus</span>
+<pre><code>Given: 172.16.0.0/16 (allocating from 172.16.100.0/24 block)
+Requirements:
+  • Building A (Student Lab): 100 hosts
+  • Building B (Faculty): 50 hosts
+  • Building C (Admin): 25 hosts
+  • Building D (Library): 12 hosts
+  • Data Center: 6 hosts
+  • WAN to ISP: 2 hosts
+  • WAN to Branch: 2 hosts
+
+Step 1 &amp; 2: Sort by size:
+  Lab: 100, Faculty: 50, Admin: 25, Library: 12,
+  Data Center: 6, WAN-ISP: 2, WAN-Branch: 2
+
+Step 3: Calculate prefixes:
+  Lab (100):        2^7-2=126 ≥ 100  → /25 (needs 128 addresses)
+  Faculty (50):     2^6-2=62 ≥ 50    → /26 (needs 64 addresses)
+  Admin (25):       2^5-2=30 ≥ 25    → /27 (needs 32 addresses)
+  Library (12):     2^4-2=14 ≥ 12    → /28 (needs 16 addresses)
+  Data Center (6):  2^3-2=6 ≥ 6      → /29 (needs 8 addresses)
+  WAN-ISP (2):      2^2-2=2 ≥ 2      → /30 (needs 4 addresses)
+  WAN-Branch (2):   2^2-2=2 ≥ 2      → /30 (needs 4 addresses)
+
+Step 4: Assign from 172.16.100.0/24:
+
+Subnet         Hosts  Prefix  Network               Usable Range           Broadcast
+──────────────────────────────────────────────────────────────────────────────────────
+Student Lab     100   /25     172.16.100.0/25       .1 – .126              .127
+Faculty          50   /26     172.16.100.128/26     .129 – .190            .191
+Admin            25   /27     172.16.100.192/27     .193 – .222            .223
+Library          12   /28     172.16.100.224/28     .225 – .238            .239
+Data Center       6   /29     172.16.100.240/29     .241 – .246            .247
+WAN-ISP           2   /30     172.16.100.248/30     .249 – .250            .251
+WAN-Branch        2   /30     172.16.100.252/30     .253 – .254            .255
+
+Total addresses used: 256/256 (entire /24 utilized efficiently!)
+This is a perfectly packed VLSM design — zero waste.</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> In the early days of the Internet (before CIDR and VLSM were introduced in 1993), companies were assigned entire classful networks. A company needing 300 addresses would receive a Class B with 65,534 addresses — wasting over 65,000! This classful waste was a major contributor to IPv4 address exhaustion.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 3: Documentation — Addressing Table</h3>
+                <p>Proper documentation is critical for network deployment, troubleshooting, and future expansion. Every professional network design includes a complete addressing table that records all assignments.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Professional Addressing Table Format</span>
+<pre><code>Company: TechCorp Inc.
+Network: 192.168.10.0/24 (VLSM)
+Date: 2026-08-01
+
+SUBNET SUMMARY:
+═══════════════════════════════════════════════════════════════════════
+Subnet Name    Network Address    Prefix  First Usable  Last Usable   Broadcast    Gateway
+───────────────────────────────────────────────────────────────────────────────────────────
+Sales LAN      192.168.10.0       /26     192.168.10.1  192.168.10.62  192.168.10.63  .1
+Engineering    192.168.10.64      /27     192.168.10.65 192.168.10.94  192.168.10.95  .65
+Management     192.168.10.96      /28     192.168.10.97 192.168.10.110 192.168.10.111 .97
+Server VLAN    192.168.10.112     /29     192.168.10.113 192.168.10.118 192.168.10.119 .113
+WAN Link       192.168.10.120     /30     192.168.10.121 192.168.10.122 192.168.10.123  —
+
+DEVICE ASSIGNMENTS:
+═══════════════════════════════════════════════════════════════════════
+Device          Interface    IP Address        Mask             Gateway
+─────────────────────────────────────────────────────────────────────
+Router1         Gig0/0       192.168.10.1      255.255.255.192  —
+Router1         Gig0/1       192.168.10.65     255.255.255.224  —
+Router1         Gig0/0.10    192.168.10.97     255.255.255.240  —
+Router1         Gig0/0.20    192.168.10.113    255.255.255.248  —
+Router1         S0/0/0       192.168.10.121    255.255.255.252  —
+Router2         S0/0/0       192.168.10.122    255.255.255.252  —
+Sales-PC1       NIC          192.168.10.10     255.255.255.192  192.168.10.1
+Sales-PC2       NIC          192.168.10.11     255.255.255.192  192.168.10.1
+Eng-PC1         NIC          192.168.10.70     255.255.255.224  192.168.10.65
+WebServer       NIC          192.168.10.114    255.255.255.248  192.168.10.113</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Common Subnetting Mistakes</h3>
+                <p>Avoid these frequently-made errors that cost students points on exams and cause real-world configuration problems:</p>
+
+                <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                    <thead>
+                        <tr style="background: #f0f4f8;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Mistake</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Why It's Wrong</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Correct Approach</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Using 2^h for usable hosts</td><td style="padding: 8px; border: 1px solid #ddd;">Forgets to subtract network &amp; broadcast addresses</td><td style="padding: 8px; border: 1px solid #ddd;">Always use 2^h <strong>- 2</strong></td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Not sorting for VLSM</td><td style="padding: 8px; border: 1px solid #ddd;">Smaller subnets first causes alignment problems</td><td style="padding: 8px; border: 1px solid #ddd;">Always sort largest → smallest</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Overlapping subnets</td><td style="padding: 8px; border: 1px solid #ddd;">Next subnet starts inside previous subnet's range</td><td style="padding: 8px; border: 1px solid #ddd;">Next network = previous broadcast + 1</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Assigning network address to host</td><td style="padding: 8px; border: 1px solid #ddd;">Network address (all host bits = 0) is not usable</td><td style="padding: 8px; border: 1px solid #ddd;">First usable = network + 1</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Assigning broadcast to host</td><td style="padding: 8px; border: 1px solid #ddd;">Broadcast address (all host bits = 1) is not usable</td><td style="padding: 8px; border: 1px solid #ddd;">Last usable = broadcast - 1</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;">Wrong gateway subnet</td><td style="padding: 8px; border: 1px solid #ddd;">Gateway IP must be in the SAME subnet as hosts</td><td style="padding: 8px; border: 1px solid #ddd;">Use first or last usable IP as gateway</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Self-Check Questions — Subnetting Problems</h3>
+                <div class="info-box">
+                    <strong>Practice:</strong> Work these out on paper before checking the answers. Time yourself — aim for under 2 minutes per problem.
+                </div>
+                <ol class="outcomes-list">
+                    <li><strong>Q1:</strong> Given 10.0.0.0/8, what subnet mask provides at least 500 hosts per subnet? How many subnets does this create?
+                        <br><em>Answer: Need h where 2^h - 2 ≥ 500. 2^9 - 2 = 510 ≥ 500, so h=9. Prefix = 32-9 = /23 (mask 255.255.254.0). Borrowed bits from /8 = 23-8 = 15. Subnets = 2^15 = 32,768.</em></li>
+                    <li><strong>Q2:</strong> Host IP is 192.168.5.137/27. What is the network address, broadcast address, and valid host range?
+                        <br><em>Answer: /27 → block size = 32. 137 ÷ 32 = 4.28 → subnet starts at 4×32 = 128. Network: 192.168.5.128. Broadcast: 128+32-1 = 159 → 192.168.5.159. Valid range: 192.168.5.129 – 192.168.5.158.</em></li>
+                    <li><strong>Q3:</strong> You need 6 subnets from 172.16.0.0/16. What is the minimum prefix length?
+                        <br><em>Answer: Need n where 2^n ≥ 6. 2^3 = 8 ≥ 6, so borrow 3 bits. New prefix = 16+3 = /19 (mask 255.255.224.0). This gives 8 subnets with 8190 hosts each.</em></li>
+                    <li><strong>Q4:</strong> VLSM: Given 192.168.50.0/24, assign subnets for: Dept-A (50 hosts), Dept-B (20 hosts), WAN (2 hosts). What are the three network addresses?
+                        <br><em>Answer: Sort: Dept-A(50)→/26, Dept-B(20)→/27, WAN(2)→/30. Dept-A: 192.168.50.0/26 (range .0-.63). Dept-B: 192.168.50.64/27 (range .64-.95). WAN: 192.168.50.96/30 (range .96-.99).</em></li>
+                    <li><strong>Q5:</strong> A host has address 10.172.200.77/20. What network does it belong to?
+                        <br><em>Answer: /20 means mask 255.255.240.0. Interesting octet (3rd): 200 AND 240. Block size = 16. 200 ÷ 16 = 12.5 → subnet at 12×16 = 192. Network: 10.172.192.0/20.</em></li>
+                </ol>
+            </div>
+
+            <div class="section-card">
                 <h3>Lesson Summary</h3>
-                <p>This lesson covered the progression from classful to classless subnetting, the VLSM methodology for efficient address allocation, and the importance of thorough IP address documentation. These skills are fundamental to designing scalable, well-organized networks and are directly applied in real-world network engineering.</p>
+                <p>This lesson covered the complete subnetting workflow: why we subnet (broadcast reduction, security, efficiency), the essential formulas (2^n subnets, 2^h-2 hosts), the magic number method for rapid calculation, the systematic VLSM design process for real-world networks, proper documentation practices, and common mistakes to avoid. These skills are fundamental to network engineering and heavily tested on the CCNA certification exam.</p>
             </div>
 
             <div class="section-card">

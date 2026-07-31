@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -55,20 +55,22 @@
         </div>
     </section>
 
-    <main class="lesson-content">
+        <main class="lesson-content">
         <div class="container">
             <div class="lesson-top-nav">
                 <div class="nav-group">
-                    <a href="net1-week6-data-link-layer.html" class="btn btn-outline">← Previous: The Data Link Layer and Ethernet</a>
+                    <a href="net1-week6-data-link-layer.html" class="btn btn-outline">&larr; Previous: The Data Link Layer and Ethernet</a>
                 </div>
                 <div class="nav-group">
-                    <a href="net1-week8-network-layer.html" class="btn btn-outline">Next: The Network Layer →</a>
+                    <a href="net1-week8-network-layer.html" class="btn btn-outline">Next: The Network Layer &rarr;</a>
                 </div>
             </div>
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
                 <p>This lesson introduces the Cisco IOS Command Line Interface and walks through the essential commands for performing an initial switch configuration, including setting hostnames, securing access with passwords, and saving configurations.</p>
+                <p>Configuring network devices via the CLI is the fundamental skill that separates a network engineer from a casual user. While GUIs exist for some management tasks, the CLI provides complete control, is scriptable for automation, works over low-bandwidth connections, and is consistent across all Cisco platforms. Every Cisco certification exam expects CLI proficiency.</p>
+                <p>In this lesson, you will learn to navigate the IOS mode hierarchy, secure a switch with passwords and banners, configure basic settings, and &mdash; critically &mdash; save your configuration so it survives a reboot. You will also understand the boot process and where configurations are stored in device memory.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
                 </div>
@@ -80,6 +82,8 @@
                     <li>Navigate the Cisco IOS Command Line Interface (CLI) modes.</li>
                     <li>Configure basic device settings including hostnames and administrative passwords.</li>
                     <li>Save and verify the running and startup configuration files.</li>
+                    <li>Explain the Cisco device boot sequence and memory types.</li>
+                    <li>Use IOS help features and keyboard shortcuts effectively.</li>
                 </ul>
             </div>
 
@@ -89,47 +93,550 @@
                     <li>Cisco IOS CLI modes and navigation</li>
                     <li>Hostname and password configuration</li>
                     <li>Saving and verifying configurations</li>
+                    <li>Complete switch initial configuration</li>
+                    <li>Common IOS command reference</li>
                 </ul>
             </div>
 
             <div class="section-card">
-                <h3>Cisco IOS CLI Modes and Navigation</h3>
-                <p>Cisco IOS organizes its CLI into hierarchical modes. User EXEC mode (Router&gt;) provides limited monitoring commands. Privileged EXEC mode (Router#) grants access to all monitoring commands and is the gateway to configuration modes. Global Configuration mode (Router(config)#) allows device-wide changes, while sub-configuration modes (e.g., interface, line) configure specific components. Moving between modes uses commands like <code>enable</code>, <code>configure terminal</code>, and <code>exit</code>.</p>
-            </div>
+                <h3>Topic 1: Cisco IOS CLI Modes and Navigation</h3>
+                <p>Cisco IOS organizes its CLI into a strict hierarchy of modes, each providing access to a specific set of commands. This layered approach prevents accidental misconfiguration &mdash; you cannot change device settings from monitoring modes, and you must explicitly enter configuration mode to make changes. Understanding this hierarchy is essential for efficient device management.</p>
 
-            <div class="section-card">
-                <h3>Hostname and Password Configuration</h3>
-                <p>Setting a hostname (<code>hostname [name]</code>) identifies the device on the network. Password security includes the console password (<code>line con 0</code>), enable password, and the encrypted enable secret. The <code>banner motd</code> command displays a legal warning to unauthorized users. The <code>service password-encryption</code> command encrypts all plaintext passwords stored in the configuration file to prevent casual reading.</p>
-            </div>
+                <p>The mode hierarchy flows from least-privileged to most-privileged: User EXEC &rarr; Privileged EXEC &rarr; Global Configuration &rarr; Sub-configuration modes. Each transition requires a specific command, and each mode is identified by a unique prompt that tells you exactly where you are in the hierarchy.</p>
 
-            <div class="section-card">
-                <h3>Saving and Verifying Configurations</h3>
-                <p>The running configuration (running-config) is stored in RAM and is active but volatile — it is lost on reboot. The startup configuration (startup-config) is stored in NVRAM and loads when the device boots. The <code>copy running-config startup-config</code> command (or its shorthand <code>wr</code>) saves the current configuration permanently. The <code>show running-config</code> and <code>show startup-config</code> commands let you verify and compare both configurations.</p>
-            </div>
+                <p>IOS provides powerful help features: the <strong>?</strong> key shows available commands or completes partial commands, <strong>Tab</strong> auto-completes commands, command abbreviation allows typing only enough characters to be unique (e.g., <code>en</code> for <code>enable</code>, <code>conf t</code> for <code>configure terminal</code>), and the <strong>do</strong> keyword lets you run privileged EXEC commands from within configuration mode without exiting.</p>
 
-            <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <h4>IOS Mode Hierarchy</h4>
                 <div class="code-example">
-                    <span class="code-label">Initial Switch Configuration Commands</span>
-<pre><code>Switch&gt; enable
+                    <span class="code-label">CLI Mode Structure and Navigation</span>
+<pre><code>+----------------------------------------------------------+
+|  USER EXEC MODE                                          |
+|  Prompt: Switch&gt;                                         |
+|  Access: Default mode on console connection              |
+|  Can do: Basic monitoring (show version, ping, etc.)     |
+|  Cannot: View running-config, make ANY changes           |
+|                                                          |
+|  Command to advance: enable                              |
++---------------------------+------------------------------+
+                            |
+                            v
++----------------------------------------------------------+
+|  PRIVILEGED EXEC MODE (Enable Mode)                      |
+|  Prompt: Switch#                                         |
+|  Access: After entering "enable" (may need password)     |
+|  Can do: ALL show commands, debug, copy, erase,          |
+|          reload, configure terminal                      |
+|  Cannot: Change configuration directly                   |
+|                                                          |
+|  Command to advance: configure terminal                  |
+|  Command to go back: disable (or exit)                   |
++---------------------------+------------------------------+
+                            |
+                            v
++----------------------------------------------------------+
+|  GLOBAL CONFIGURATION MODE                               |
+|  Prompt: Switch(config)#                                 |
+|  Access: After "configure terminal" from priv exec       |
+|  Can do: Device-wide settings (hostname, banner,         |
+|          enable secret, service commands)                 |
+|                                                          |
+|  Commands to enter sub-modes:                            |
+|    interface fa0/1   --&gt;  Switch(config-if)#             |
+|    line console 0    --&gt;  Switch(config-line)#           |
+|    line vty 0 15     --&gt;  Switch(config-line)#           |
+|    router ospf 1     --&gt;  Switch(config-router)#         |
+|  Command to go back: exit (to priv exec)                 |
++---------------------------+------------------------------+
+                            |
+                            v
++----------------------------------------------------------+
+|  SUB-CONFIGURATION MODES                                 |
+|  Interface: Switch(config-if)#                           |
+|    Configure specific port (IP, speed, duplex, shutdown) |
+|  Line: Switch(config-line)#                              |
+|    Configure console/VTY access (password, login)        |
+|  Router: Switch(config-router)#                          |
+|    Configure routing protocol parameters                 |
+|                                                          |
+|  Command to go back: exit (to global config)             |
+|  Command to go to priv exec: end (or Ctrl+Z)            |
++----------------------------------------------------------+
+
+Quick Navigation:
+  end (or Ctrl+Z) = Jump from ANY config mode to Priv EXEC
+  exit = Go back one level
+  do [command] = Run priv exec command from config mode
+    Example: Switch(config)# do show running-config</code></pre>
+                </div>
+
+                <h4>IOS Help and Shortcuts</h4>
+                <div class="code-example">
+                    <span class="code-label">Productivity Features</span>
+<pre><code>CONTEXT-SENSITIVE HELP (?):
+  Switch# ?                    (list ALL commands in this mode)
+  Switch# show ?               (list all "show" sub-commands)
+  Switch# show ip ?            (list commands starting with "show ip")
+  Switch# show ip int?         (list commands starting with "int")
+  Switch# show ip interface ?  (show parameters for this command)
+
+TAB COMPLETION:
+  Switch# show run[Tab]   --&gt;  Switch# show running-config
+  Switch# conf[Tab] t[Tab] --&gt; Switch# configure terminal
+
+COMMAND ABBREVIATION:
+  en = enable
+  conf t = configure terminal
+  int fa0/1 = interface fastethernet0/1
+  sh run = show running-config
+  no shut = no shutdown
+  wr = write memory (same as copy run start)
+
+KEYBOARD SHORTCUTS:
+  Ctrl+A     = Move cursor to beginning of line
+  Ctrl+E     = Move cursor to end of line
+  Ctrl+Z     = Exit all config modes to Priv EXEC
+  Ctrl+C     = Cancel current command
+  Ctrl+Shift+6 = Interrupt (abort ping, traceroute, DNS lookup)
+  Up Arrow   = Recall previous command (history)
+  Down Arrow = Recall next command in history
+
+ERROR MESSAGES:
+  % Ambiguous command       = Need more characters
+  % Incomplete command      = Missing required parameters
+  % Invalid input detected  = Typo or wrong mode</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> Cisco IOS stores a command history buffer of the last 20 commands by default (configurable up to 256). You can recall them with the Up Arrow key or view them all with <code>show history</code>. This is invaluable when repeating complex commands!
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 2: Basic Configuration &mdash; Security First</h3>
+                <p>Initial device configuration focuses on two goals: <strong>identification</strong> (so you know which device you&rsquo;re connected to) and <strong>security</strong> (so unauthorized users cannot access or modify the device). Every switch or router should be secured before being connected to a production network.</p>
+
+                <p>The following commands form the &ldquo;Day 1&rdquo; configuration checklist that every Cisco device should receive before deployment. Each command serves a specific security or operational purpose &mdash; they are not optional in professional environments.</p>
+
+                <h4>Configuration Commands and Their Purpose</h4>
+                <div class="code-example">
+                    <span class="code-label">Why Each Command Matters</span>
+<pre><code>Command                              Purpose / Why It Matters
+---------------------------------------------------------------------------
+hostname S1                          Identifies the device on the network.
+                                     Without it, all devices show "Switch"
+                                     and you can't tell which is which!
+
+banner motd #Unauthorized access     LEGAL requirement. Warns intruders that
+is prohibited. Violators will be     access is unauthorized. Without a banner,
+prosecuted.#                         prosecution may be difficult in court.
+
+enable secret MyStr0ngP@ss           Protects Privileged EXEC mode with a
+                                     hashed (type 5/8/9) password. Without it,
+                                     ANYONE on console gets full admin access!
+                                     Note: "enable secret" NOT "enable password"
+                                     (secret uses strong hashing; password is
+                                     cleartext or weak type 7)
+
+line console 0                       Enters console line configuration.
+ password C0nsoleP@ss                Sets the console access password.
+ login                               ACTIVATES password checking! Without
+                                     "login", the password is ignored.
+ exec-timeout 5 0                    Auto-logout after 5 min idle (security)
+ logging synchronous                 Prevents log messages from breaking
+                                     your command typing mid-line.
+
+line vty 0 15                        Configures ALL 16 VTY (Telnet/SSH) lines.
+ password VtyP@ss123                 Sets remote access password.
+ login                               Activates password checking for VTY.
+ transport input ssh                 Allow ONLY SSH (deny insecure Telnet).
+ exec-timeout 5 0                    Auto-logout after 5 min idle.
+
+service password-encryption          Encrypts ALL plaintext passwords in the
+                                     config file with weak Type 7 encryption.
+                                     Not strong, but prevents casual reading
+                                     over someone's shoulder.
+
+no ip domain-lookup                  Prevents the switch from trying DNS
+                                     lookups when you mistype a command.
+                                     Without this, typos cause 30-second
+                                     delays while it searches for a DNS server.</code></pre>
+                </div>
+
+                <h4>Example Running Configuration After Setup</h4>
+                <div class="code-example">
+                    <span class="code-label">show running-config Output (Abbreviated)</span>
+<pre><code>S1# show running-config
+Building configuration...
+
+Current configuration : 1024 bytes
+!
+version 15.0
+no service timestamps log datetime msec
+service password-encryption
+!
+hostname S1
+!
+enable secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+!
+no ip domain-lookup
+!
+banner motd ^C
+*** WARNING: Unauthorized access is prohibited! ***
+*** All activities are monitored and logged.     ***
+^C
+!
+line con 0
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ logging synchronous
+ login
+!
+line vty 0 15
+ exec-timeout 5 0
+ password 7 0822455D0A16
+ login
+ transport input ssh
+!
+end
+
+Note: "enable secret 5" = MD5 hash (secure)
+      "password 7" = Type 7 reversible encryption (weak but
+      better than plaintext, applied by service password-encryption)</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Key Point:</strong> ALWAYS use <code>enable secret</code> (never <code>enable password</code>) because it stores the password as an irreversible hash. The <code>login</code> command MUST follow the password command on each line, or the password will be configured but never actually checked!
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic 3: Saving Configuration &mdash; Memory Types and Boot Process</h3>
+                <p>Understanding Cisco device memory architecture is critical because configuration exists in different locations with different persistence characteristics. Many beginners lose hours of work because they forget to save &mdash; a reboot without saving means starting over from scratch.</p>
+
+                <h4>Cisco Device Memory Types</h4>
+                <div class="code-example">
+                    <span class="code-label">Memory Architecture</span>
+<pre><code>Memory Type   Contents                  Volatile?   Analogy
+---------------------------------------------------------------------------
+RAM           Running-config             YES         Your desk (working area)
+              (active configuration)     (lost on    - current work in progress
+              Routing tables             reboot!)    - unsaved document
+              ARP cache, MAC table
+              Packet buffers
+
+NVRAM         Startup-config             NO          Your filing cabinet
+              (saved configuration)      (survives   - saved documents
+                                         reboot)     - permanent storage
+
+Flash         IOS operating system       NO          Your hard drive
+              (the OS software itself)   (survives   - the Windows/Linux OS
+              May also store configs     reboot)     - programs
+
+ROM           POST (Power-On Self-Test)  NO          Your BIOS/UEFI
+              Bootstrap program          (permanent  - basic startup firmware
+              Mini-IOS (ROMMON)          - factory)  - recovery environment</code></pre>
+                </div>
+
+                <h4>Cisco Boot Sequence</h4>
+                <div class="code-example">
+                    <span class="code-label">What Happens When You Power On a Cisco Device</span>
+<pre><code>Power On
+    |
+    v
+Step 1: POST (Power-On Self-Test) [ROM]
+    - Tests CPU, memory, interfaces
+    - If POST fails: device won't boot (hardware issue)
+    |
+    v
+Step 2: Bootstrap Program [ROM]
+    - Locates and loads the IOS image
+    - Checks boot system commands in startup-config
+    - Default: loads first valid IOS from Flash
+    |
+    v
+Step 3: Load IOS [from Flash to RAM]
+    - Decompresses IOS image into RAM
+    - You see: "Loading ios-image.bin..."
+    - IOS initializes interfaces and services
+    |
+    v
+Step 4: Load startup-config [from NVRAM to RAM]
+    - Copies startup-config --&gt; running-config
+    - Applies all saved configuration
+    - If no startup-config exists: enters Setup Mode
+    |
+    v
+Step 5: Device Ready!
+    - CLI available
+    - All configured services running
+    - running-config = startup-config (at this moment)</code></pre>
+                </div>
+
+                <h4>Saving and Managing Configurations</h4>
+                <div class="code-example">
+                    <span class="code-label">Configuration File Commands</span>
+<pre><code>SAVING (RAM --&gt; NVRAM):
+  Switch# copy running-config startup-config
+  Destination filename [startup-config]? [Enter]
+  Building configuration...
+  [OK]
+
+  Shorthand: Switch# write memory (or just: wr)
+
+VIEWING:
+  Switch# show running-config    (current active config in RAM)
+  Switch# show startup-config    (saved config in NVRAM)
+
+COMPARING:
+  If running-config differs from startup-config,
+  you have UNSAVED changes! The prompt won't tell you.
+  
+  Tip: After show running-config, look for differences
+  vs show startup-config to identify unsaved work.
+
+ERASING (Reset to Factory Defaults):
+  Switch# erase startup-config
+  [confirm] [Enter]
+  Switch# reload
+  (Device reboots with no configuration = factory fresh)
+
+  Alternative: Switch# write erase (same effect)
+
+BACKING UP (to TFTP server):
+  Switch# copy running-config tftp
+  Address of remote host? 192.168.1.100
+  Destination filename? S1-backup-config
+  
+RESTORING (from TFTP server):
+  Switch# copy tftp running-config
+  (merges TFTP config with current running-config)</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Key Point:</strong> The running-config is in RAM (volatile &mdash; lost on reboot). The startup-config is in NVRAM (persistent &mdash; survives reboot). You MUST <code>copy running-config startup-config</code> (or <code>wr</code>) to save your work. If you reload without saving, ALL changes since last save are gone!
+                </div>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> Cisco devices have a password recovery procedure that involves interrupting the boot sequence, bypassing startup-config, and resetting passwords. This is why physical security of networking equipment is essential &mdash; anyone with console access and knowledge of the recovery procedure can gain full control of the device!
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Complete Switch Initial Configuration Lab</h3>
+                <p>The following is a complete, step-by-step initial configuration for a new switch from power-on to a saved, secure configuration. Follow along in Cisco Packet Tracer or on physical equipment.</p>
+
+                <div class="code-example">
+                    <span class="code-label">Full Initial Configuration &mdash; Step by Step</span>
+<pre><code>--- CONNECT TO SWITCH ---
+Physical: Use rollover (console) cable from PC COM port
+          to Switch Console port. Open terminal emulator
+          (PuTTY, Tera Term) at 9600 baud, 8N1.
+
+--- DEVICE POWERS ON (or type "no" at Setup Mode prompt) ---
+Would you like to enter the initial configuration dialog? [yes/no]: no
+
+Press RETURN to get started!
+
+Switch&gt;
+
+--- ENTER PRIVILEGED EXEC MODE ---
+Switch&gt; enable
+Switch#
+
+--- ENTER GLOBAL CONFIGURATION MODE ---
 Switch# configure terminal
+Enter configuration commands, one per line. End with CNTL/Z.
+Switch(config)#
+
+--- SET HOSTNAME ---
 Switch(config)# hostname S1
-S1(config)# banner motd #Unauthorized access prohibited#
-S1(config)# enable secret class
+S1(config)#
+
+--- DISABLE DNS LOOKUP (prevents mistype delays) ---
+S1(config)# no ip domain-lookup
+
+--- SET LEGAL BANNER ---
+S1(config)# banner motd #
+Enter TEXT message. End with the character '#'.
+*********************************************
+* WARNING: Unauthorized access prohibited! *
+* All sessions are monitored and logged.   *
+*********************************************
+#
+
+--- SECURE PRIVILEGED EXEC ACCESS ---
+S1(config)# enable secret Cisco.Secret.2024
+
+--- SECURE CONSOLE ACCESS ---
 S1(config)# line console 0
-S1(config-line)# password cisco
+S1(config-line)# password Console.Pass.2024
 S1(config-line)# login
+S1(config-line)# exec-timeout 5 0
+S1(config-line)# logging synchronous
 S1(config-line)# exit
+
+--- SECURE VTY (REMOTE) ACCESS ---
+S1(config)# line vty 0 15
+S1(config-line)# password Vty.Pass.2024
+S1(config-line)# login
+S1(config-line)# exec-timeout 5 0
+S1(config-line)# transport input ssh
+S1(config-line)# exit
+
+--- ENCRYPT ALL PLAINTEXT PASSWORDS ---
 S1(config)# service password-encryption
-S1(config)# exit
-S1# copy running-config startup-config</code></pre>
+
+--- EXIT CONFIGURATION MODE ---
+S1(config)# end
+S1#
+%SYS-5-CONFIG_I: Configured from console by console
+
+--- VERIFY CONFIGURATION ---
+S1# show running-config
+(Review all settings are correct)
+
+--- SAVE CONFIGURATION (CRITICAL!) ---
+S1# copy running-config startup-config
+Destination filename [startup-config]? [Enter]
+Building configuration...
+[OK]
+
+--- VERIFY SAVED ---
+S1# show startup-config
+(Should match running-config)
+
+=== CONFIGURATION COMPLETE! ===
+Switch is now identified, secured, and saved.</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Common IOS Command Reference Table</h3>
+                <div class="code-example">
+                    <span class="code-label">Essential Commands by Mode</span>
+<pre><code>Command                           Mode              Purpose
+---------------------------------------------------------------------------
+MONITORING COMMANDS (Privileged EXEC - Switch#):
+show running-config               Priv EXEC         View active config
+show startup-config               Priv EXEC         View saved config
+show version                      Priv EXEC         IOS version, uptime, memory
+show interfaces                   Priv EXEC         All interface status/stats
+show interfaces fa0/1             Priv EXEC         Specific interface details
+show ip interface brief           Priv EXEC         Quick status of all interfaces
+show mac address-table            Priv EXEC         View learned MAC addresses
+show vlan brief                   Priv EXEC         View VLAN assignments
+show history                      Priv EXEC         View command history
+ping [ip-address]                 Priv EXEC         Test L3 connectivity
+
+FILE MANAGEMENT (Privileged EXEC - Switch#):
+copy running-config startup-config  Priv EXEC       Save config (RAM to NVRAM)
+copy startup-config running-config  Priv EXEC       Restore saved config
+erase startup-config                Priv EXEC       Delete saved config
+reload                              Priv EXEC       Reboot the device
+write memory (wr)                   Priv EXEC       Shortcut: save config
+
+GLOBAL CONFIGURATION (Switch(config)#):
+hostname [name]                   Global Config     Set device name
+banner motd [d] [text] [d]       Global Config     Set login banner
+enable secret [password]          Global Config     Set encrypted enable password
+service password-encryption       Global Config     Encrypt plaintext passwords
+no ip domain-lookup               Global Config     Disable DNS lookup
+
+LINE CONFIGURATION (Switch(config-line)#):
+line console 0                    Global Config     Enter console line config
+line vty 0 15                     Global Config     Enter VTY line config
+password [password]               Line Config       Set line password
+login                             Line Config       Enable password checking
+exec-timeout [min] [sec]          Line Config       Set idle timeout
+logging synchronous               Line Config       Sync log messages
+transport input ssh               Line Config       Allow only SSH
+
+INTERFACE CONFIGURATION (Switch(config-if)#):
+interface fa0/1                   Global Config     Enter interface config
+description [text]                Interface Config  Label the interface
+speed [10|100|1000|auto]          Interface Config  Set port speed
+duplex [half|full|auto]           Interface Config  Set duplex mode
+shutdown                          Interface Config  Disable interface
+no shutdown                       Interface Config  Enable interface</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Key Terminology</h3>
+                <div class="code-example">
+                    <span class="code-label">Switch Configuration Vocabulary</span>
+<pre><code>Term                    Definition
+--------------------------------------------------------------
+IOS                     Internetwork Operating System (Cisco OS)
+CLI                     Command Line Interface
+User EXEC               Limited monitoring mode (Switch&gt;)
+Privileged EXEC         Full monitoring mode (Switch#)
+Global Config           Device-wide configuration mode
+Running-config          Active config in RAM (volatile)
+Startup-config          Saved config in NVRAM (persistent)
+Flash                   Non-volatile storage for IOS image
+NVRAM                   Non-Volatile RAM for startup-config
+ROM                     Read-Only Memory for POST/bootstrap
+POST                    Power-On Self-Test
+Bootstrap               Program that loads IOS from Flash
+ROMMON                  ROM Monitor (recovery mode)
+Banner MOTD             Message of the Day (legal warning)
+Enable Secret           Hashed privileged mode password
+Type 5                  MD5 password hash
+Type 7                  Weak reversible password encoding
+VTY                     Virtual Terminal Lines (remote access)
+Console Port            Physical management port (RJ-45/USB)
+Auto-MDIX              Automatic cable type detection</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Self-Check Questions</h3>
+                <p>Test your understanding of switch configuration:</p>
+                <div class="code-example">
+                    <span class="code-label">Practice Questions</span>
+<pre><code>1. What command moves you from User EXEC mode to
+   Privileged EXEC mode?
+   a) configure terminal
+   b) login
+   c) enable  &lt;-- Correct
+   d) privilege
+
+2. Which memory type stores the running-config?
+   a) NVRAM
+   b) Flash
+   c) RAM  &lt;-- Correct
+   d) ROM
+
+3. What happens if you configure a password on a VTY
+   line but forget the "login" command?
+   a) The password works normally
+   b) The password is never checked (no auth required)  &lt;-- Correct
+   c) The device crashes
+   d) Remote access is completely blocked
+
+4. Which command saves the running configuration to
+   survive a reboot?
+   a) save config
+   b) write running-config
+   c) copy running-config startup-config  &lt;-- Correct
+   d) export config nvram
+
+5. From Global Configuration mode, how do you quickly
+   return to Privileged EXEC mode?
+   a) exit (goes back one level, but if nested may
+      need multiple exits)
+   b) end  &lt;-- Correct (or Ctrl+Z, goes directly to #)
+   c) disable
+   d) logout</code></pre>
                 </div>
             </div>
 
             <div class="section-card">
                 <h3>Lesson Summary</h3>
-                <p>This lesson covered the hierarchical structure of Cisco IOS CLI modes, how to configure essential device settings such as hostnames and passwords, and the critical process of saving configurations from volatile RAM to persistent NVRAM. Mastering these foundational commands is essential before moving on to more advanced network configuration tasks.</p>
+                <p>Cisco IOS uses a hierarchical mode structure &mdash; User EXEC for basic monitoring, Privileged EXEC for full monitoring and file management, Global Configuration for device-wide settings, and sub-configuration modes for specific components. Navigation between modes uses commands like <code>enable</code>, <code>configure terminal</code>, <code>exit</code>, and <code>end</code>.</p>
+                <p>Initial security configuration includes setting a hostname for identification, a banner motd for legal protection, <code>enable secret</code> for privileged access, console and VTY passwords with the <code>login</code> command to activate them, and <code>service password-encryption</code> to obscure plaintext passwords in the configuration file.</p>
+                <p>The running-config (RAM) is the active configuration but is lost on reboot. The startup-config (NVRAM) persists through power cycles. You MUST save with <code>copy running-config startup-config</code> after making changes. The boot sequence loads IOS from Flash, then applies startup-config from NVRAM into RAM as the running-config.</p>
             </div>
 
             <div class="section-card">

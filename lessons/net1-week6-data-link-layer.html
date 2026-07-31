@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -55,20 +55,22 @@
         </div>
     </section>
 
-    <main class="lesson-content">
+        <main class="lesson-content">
         <div class="container">
             <div class="lesson-top-nav">
                 <div class="nav-group">
-                    <a href="net1-week5-physical-layer.html" class="btn btn-prev">← Previous: The Physical Layer</a>
+                    <a href="net1-week5-physical-layer.html" class="btn btn-prev">&larr; Previous: The Physical Layer</a>
                 </div>
                 <div class="nav-group">
-                    <a href="net1-week7-switch-config.html" class="btn btn-next">Next: Basic Switch Configuration →</a>
+                    <a href="net1-week7-switch-config.html" class="btn btn-next">Next: Basic Switch Configuration &rarr;</a>
                 </div>
             </div>
 
             <div class="section-card">
                 <h3>Lesson Overview</h3>
-                <p>This lesson covers the Data Link layer — the bridge between raw physical signals and logical network communication. You will learn how MAC addresses uniquely identify devices on a local network, examine the structure of Ethernet frames, and understand how Layer 2 switches dynamically build MAC address tables to make intelligent forwarding decisions.</p>
+                <p>This lesson covers the Data Link layer &mdash; the bridge between raw physical signals and logical network communication. You will learn how MAC addresses uniquely identify devices on a local network, examine the structure of Ethernet frames, and understand how Layer 2 switches dynamically build MAC address tables to make intelligent forwarding decisions.</p>
+                <p>The Data Link layer solves a critical problem: how do you reliably deliver data between two devices that share the same physical medium? It provides hardware addressing (MAC addresses) for local identification, frames data into manageable units with error detection, and controls which device gets to transmit on shared media to prevent collisions.</p>
+                <p>Ethernet is the dominant Data Link layer technology for wired LANs, while WiFi (802.11) serves the same role for wireless networks. Understanding how Ethernet frames are structured and how switches use MAC addresses to make forwarding decisions is essential for LAN design, troubleshooting, and security.</p>
                 <div class="info-box">
                     <strong>Implementation Note:</strong> Aim for working outputs that demonstrate correctness and clear documentation of your decisions.
                 </div>
@@ -80,6 +82,8 @@
                     <li>Explain the role of the Data Link layer in preparing packets for transmission.</li>
                     <li>Describe the structure and function of MAC addresses.</li>
                     <li>Analyze how a Layer 2 switch builds its MAC address table and forwards frames.</li>
+                    <li>Identify the fields within an Ethernet frame.</li>
+                    <li>Differentiate between unicast, multicast, and broadcast MAC addresses.</li>
                 </ul>
             </div>
 
@@ -89,62 +93,403 @@
                     <li>Data Link layer functions and sublayers</li>
                     <li>MAC address structure and frame format</li>
                     <li>Switch operation and MAC address table</li>
+                    <li>Ethernet frame structure</li>
                 </ul>
             </div>
 
             <div class="section-card">
                 <h3>Topic 1: Data Link Layer Functions and Sublayers</h3>
-                <p>The Data Link layer has two sublayers: the Logical Link Control (LLC) sublayer interfaces with the Network layer above, while the Media Access Control (MAC) sublayer interfaces with the Physical layer below. Together they encapsulate Network layer packets into frames, control access to the physical medium, and provide error detection through Frame Check Sequence (FCS) calculations.</p>
+                <p>The Data Link layer (Layer 2) has two distinct sublayers defined by the IEEE: the <strong>Logical Link Control (LLC)</strong> sublayer (IEEE 802.2) and the <strong>Media Access Control (MAC)</strong> sublayer (IEEE 802.3 for Ethernet). Together they perform the essential functions of framing, addressing, error detection, and media access control.</p>
+
+                <p>The <strong>LLC sublayer</strong> interfaces with the Network layer above. Its primary function is protocol identification &mdash; it tells the receiving device which Layer 3 protocol (IPv4, IPv6, ARP) the frame&rsquo;s payload belongs to. This is done through the EtherType field in modern Ethernet II frames (0x0800 = IPv4, 0x86DD = IPv6, 0x0806 = ARP). The LLC also handles flow control in some implementations.</p>
+
+                <p>The <strong>MAC sublayer</strong> interfaces with the Physical layer below. It handles three critical functions: (1) <strong>Framing</strong> &mdash; encapsulating the network layer packet with a header and trailer to create a frame; (2) <strong>Addressing</strong> &mdash; using 48-bit MAC addresses to identify the local source and destination; (3) <strong>Media Access Control</strong> &mdash; determining when a device is allowed to transmit on shared media.</p>
+
+                <p>Media access methods include:</p>
+                <ul class="outcomes-list">
+                    <li><strong>CSMA/CD</strong> (Carrier Sense Multiple Access with Collision Detection) &mdash; Used on half-duplex Ethernet. Devices listen before transmitting; if a collision occurs, both devices stop, wait a random time, and retry. Largely obsolete with modern full-duplex switched networks.</li>
+                    <li><strong>CSMA/CA</strong> (Carrier Sense Multiple Access with Collision Avoidance) &mdash; Used on wireless (802.11). Since wireless devices cannot detect collisions while transmitting, they use RTS/CTS (Request to Send/Clear to Send) to reserve the medium before transmitting.</li>
+                </ul>
+
+                <p><strong>Error Detection:</strong> The Frame Check Sequence (FCS) field in the frame trailer contains a CRC-32 (Cyclic Redundancy Check) value calculated over the entire frame. The receiver recalculates the CRC and compares it to the FCS &mdash; if they don&rsquo;t match, the frame is silently discarded (no notification to the sender; upper layers handle retransmission if needed).</p>
+
                 <div class="info-box">
-                    <strong>Key Point:</strong> The LLC sublayer handles protocol identification and flow control, while the MAC sublayer handles addressing and media access — together they form a complete Data Link layer.
+                    <strong>Key Point:</strong> The LLC sublayer handles protocol identification and flow control, while the MAC sublayer handles addressing and media access &mdash; together they form a complete Data Link layer. Error detection (not correction) is provided by the FCS/CRC in the frame trailer.
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Topic 2: MAC Address Structure and Frame Format</h3>
-                <p>A MAC (Media Access Control) address is a 48-bit hardware address burned into every network interface card, written as six pairs of hexadecimal digits (e.g., AA:BB:CC:DD:EE:FF). The Ethernet frame includes a destination MAC, source MAC, type/length field, the data payload, and an FCS for error checking. MAC addresses operate at Layer 2 and are used for local delivery within a single network segment.</p>
+                <h3>Topic 2: MAC Addresses</h3>
+                <p>A MAC (Media Access Control) address is a 48-bit (6-byte) hardware address permanently assigned to every network interface card (NIC) during manufacturing. It is also called a physical address, hardware address, or burned-in address (BIA). MAC addresses operate exclusively at Layer 2 and are used for LOCAL delivery within a single network segment &mdash; they are not routable across networks.</p>
+
+                <p>The 48-bit address is split into two halves: the first 24 bits form the <strong>OUI (Organizationally Unique Identifier)</strong>, assigned by IEEE to each manufacturer (e.g., 00:1A:2B = Cisco, 00:50:56 = VMware, AC:DE:48 = Apple). The last 24 bits are the <strong>Device Identifier</strong>, assigned sequentially by the manufacturer to ensure uniqueness.</p>
+
+                <p>MAC addresses are written in hexadecimal notation in three common formats:</p>
+                <ul class="outcomes-list">
+                    <li><strong>Colon notation:</strong> AA:BB:CC:DD:EE:FF (Linux/macOS standard)</li>
+                    <li><strong>Dash notation:</strong> AA-BB-CC-DD-EE-FF (Windows standard)</li>
+                    <li><strong>Dot notation:</strong> AABB.CCDD.EEFF (Cisco IOS standard)</li>
+                </ul>
+
+                <h4>MAC Address Structure</h4>
+                <div class="code-example">
+                    <span class="code-label">48-bit MAC Address Breakdown</span>
+<pre><code>Example MAC: 00:1A:2B:3C:4D:5E
+
+|---- OUI (24 bits) ----|--- Device ID (24 bits) ---|
+|  Manufacturer ID      |  Unique device number     |
+|  Assigned by IEEE     |  Assigned by manufacturer |
+     00:1A:2B                   3C:4D:5E
+     (= Cisco)                  (unique per NIC)
+
+Total possible addresses: 2^48 = 281 trillion
+(enough for every device ever manufactured)
+
+Bit 0 of first octet (I/G bit):
+  0 = Unicast address (single destination)
+  1 = Multicast address (group destination)
+
+Bit 1 of first octet (U/L bit):
+  0 = Universally administered (factory assigned)
+  1 = Locally administered (manually changed)</code></pre>
+                </div>
+
+                <h4>Finding Your MAC Address</h4>
+                <div class="code-example">
+                    <span class="code-label">Commands to Display MAC Address by OS</span>
+<pre><code>Windows:
+  C:\&gt; ipconfig /all
+  Physical Address. . . : 00-1A-2B-3C-4D-5E
+
+  C:\&gt; getmac
+  Physical Address    Transport Name
+  00-1A-2B-3C-4D-5E  \Device\Tcpip_{...}
+
+Linux:
+  $ ip link show
+  link/ether 00:1a:2b:3c:4d:5e brd ff:ff:ff:ff:ff:ff
+
+  $ ifconfig eth0
+  ether 00:1a:2b:3c:4d:5e
+
+macOS:
+  $ ifconfig en0
+  ether 00:1a:2b:3c:4d:5e
+
+Cisco IOS:
+  Switch# show interfaces fa0/1
+  Hardware is Fast Ethernet, address is 001a.2b3c.4d5e</code></pre>
+                </div>
+
+                <h4>Types of MAC Addresses</h4>
+                <div class="code-example">
+                    <span class="code-label">Unicast, Multicast, and Broadcast</span>
+<pre><code>Type         Address Pattern        Purpose
+--------------------------------------------------------------
+Unicast      00:1A:2B:3C:4D:5E     One specific destination device.
+             (first octet bit 0=0)  Switch forwards to ONE port only.
+
+Multicast    01:00:5E:xx:xx:xx     Group of devices (subscribers).
+             (first octet bit 0=1)  Switch forwards to subscribed ports.
+             Examples:
+               01:00:5E:00:00:01 = All OSPF routers
+               01:00:5E:00:00:02 = All OSPF designated routers
+               01:80:C2:00:00:00 = Spanning Tree Protocol
+
+Broadcast    FF:FF:FF:FF:FF:FF     ALL devices on the LAN segment.
+             (all bits = 1)         Switch floods out ALL ports
+                                    (except the source port).
+                                    Used by ARP, DHCP Discover.
+
+Important: Routers do NOT forward broadcasts!
+  A broadcast stays within its local network (broadcast domain).
+  This is why routers create broadcast domain boundaries.</code></pre>
+                </div>
+
                 <div class="info-box">
-                    <strong>Key Point:</strong> The first three octets of a MAC address identify the manufacturer (OUI — Organizationally Unique Identifier), while the last three are device-specific.
+                    <strong>Did You Know?</strong> While MAC addresses are supposed to be permanently burned in at the factory, most operating systems allow you to change (spoof) your MAC address in software. This is used legitimately for privacy and testing, but also maliciously for attacks like MAC spoofing to bypass port security.
                 </div>
             </div>
 
             <div class="section-card">
                 <h3>Topic 3: Switch Operation and MAC Address Table</h3>
-                <p>A Layer 2 switch maintains a MAC address table (also called a CAM table) that maps MAC addresses to specific switch ports. When a frame arrives, the switch records the source MAC and incoming port. For forwarding, it looks up the destination MAC: if found, it forwards only to that port (unicast); if not found, it floods the frame out all ports except the source (unknown unicast flood). This process is dynamic and allows switches to make increasingly efficient forwarding decisions over time.</p>
+                <p>A Layer 2 switch is far more intelligent than the hubs it replaced. While a hub simply floods every frame out every port (acting as a multiport repeater), a switch makes intelligent forwarding decisions based on MAC addresses. It maintains a <strong>MAC address table</strong> (also called a CAM &mdash; Content Addressable Memory &mdash; table) that maps MAC addresses to specific switch ports.</p>
+
+                <p>The switch performs four operations with frames: <strong>Learn</strong>, <strong>Forward</strong>, <strong>Filter</strong>, and <strong>Flood</strong>. This process happens at wire speed (nanoseconds) using specialized hardware (ASICs), making switches extremely fast compared to software-based routing.</p>
+
+                <p>MAC address table entries are dynamic &mdash; they are learned automatically and age out after a period of inactivity. The default aging timer on Cisco switches is <strong>300 seconds (5 minutes)</strong>. If a device stops communicating, its entry is removed, and the switch must re-learn it when traffic resumes. Static MAC entries can also be configured manually for security purposes.</p>
+
+                <h4>Switch Operations Explained</h4>
+                <div class="code-example">
+                    <span class="code-label">Learn, Forward, Filter, Flood Process</span>
+<pre><code>LEARN: When a frame arrives, the switch reads the SOURCE
+       MAC address and records it with the incoming port
+       number in the MAC address table.
+
+       Frame arrives on Port 1 with Source MAC = AA:AA
+       Table entry: AA:AA --&gt; Port 1 (timer: 300s)
+
+FORWARD: When the DESTINATION MAC is found in the table,
+         the switch sends the frame ONLY to that specific
+         port. This is efficient unicast forwarding.
+
+         Frame destined to BB:BB, table shows Port 3
+         --&gt; Send frame out Port 3 only
+
+FILTER: The switch NEVER sends a frame back out the
+        port it arrived on. If source and destination
+        are on the same port (e.g., connected via hub),
+        the frame is filtered (dropped).
+
+FLOOD: When the DESTINATION MAC is NOT in the table
+       (unknown unicast), or for broadcast/multicast,
+       the switch sends the frame out ALL ports EXCEPT
+       the source port. This ensures delivery even when
+       the destination location is unknown.
+
+       Frame destined to CC:CC (not in table)
+       --&gt; Flood out Ports 2, 3, 4 (not Port 1)</code></pre>
+                </div>
+
+                <h4>Complete Switch Learning Example</h4>
+                <div class="code-example">
+                    <span class="code-label">Step-by-Step MAC Table Building</span>
+<pre><code>Network:
+  Port 1: PC-A (MAC: AA:AA:AA:AA:AA:AA)
+  Port 2: PC-B (MAC: BB:BB:BB:BB:BB:BB)
+  Port 3: PC-C (MAC: CC:CC:CC:CC:CC:CC)
+  Port 4: Server (MAC: DD:DD:DD:DD:DD:DD)
+
+Initial MAC Table: EMPTY
+
+--- Step 1: PC-A sends frame to PC-B ---
+  Source: AA:AA  Dest: BB:BB  Arrives on Port 1
+  LEARN: Add AA:AA = Port 1
+  FORWARD: BB:BB not in table --&gt; FLOOD to ports 2,3,4
+  
+  MAC Table:
+    AA:AA = Port 1 (age: 300s)
+
+--- Step 2: PC-B replies to PC-A ---
+  Source: BB:BB  Dest: AA:AA  Arrives on Port 2
+  LEARN: Add BB:BB = Port 2
+  FORWARD: AA:AA found in table --&gt; Port 1 only!
+
+  MAC Table:
+    AA:AA = Port 1 (age: 300s)
+    BB:BB = Port 2 (age: 300s)
+
+--- Step 3: PC-C sends to Server ---
+  Source: CC:CC  Dest: DD:DD  Arrives on Port 3
+  LEARN: Add CC:CC = Port 3
+  FORWARD: DD:DD not in table --&gt; FLOOD to ports 1,2,4
+
+  MAC Table:
+    AA:AA = Port 1 (age: 285s)
+    BB:BB = Port 2 (age: 285s)
+    CC:CC = Port 3 (age: 300s)
+
+--- Step 4: Server replies to PC-C ---
+  Source: DD:DD  Dest: CC:CC  Arrives on Port 4
+  LEARN: Add DD:DD = Port 4
+  FORWARD: CC:CC found in table --&gt; Port 3 only!
+
+  MAC Table (complete):
+    AA:AA = Port 1
+    BB:BB = Port 2
+    CC:CC = Port 3
+    DD:DD = Port 4
+
+Now all unicast traffic between these devices
+is forwarded efficiently - no more flooding needed!</code></pre>
+                </div>
+
+                <h4>Hub vs Switch Comparison</h4>
+                <div class="code-example">
+                    <span class="code-label">Why Switches Replaced Hubs</span>
+<pre><code>Feature              Hub                    Switch
+--------------------------------------------------------------
+Intelligence         None (repeater)        MAC table forwarding
+Forwarding           Floods EVERYTHING      Unicast to one port
+Collision Domain     One shared domain      Each port = separate
+                     (all ports)            collision domain
+Duplex               Half-duplex only       Full-duplex capable
+Bandwidth            Shared among all       Dedicated per port
+Speed                All ports same speed   Mixed speeds possible
+OSI Layer            Layer 1 (Physical)     Layer 2 (Data Link)
+Security             Zero - all see all     Only dest sees frame
+Cost                 Very cheap             More expensive
+
+Example impact:
+  Hub with 24 devices sharing 100 Mbps = ~4 Mbps each
+  Switch with 24 devices at 100 Mbps = 100 Mbps EACH!
+
+Full-Duplex vs Half-Duplex:
+  Half-duplex: Send OR receive (not both) - needs CSMA/CD
+  Full-duplex: Send AND receive simultaneously - no collisions!
+  Modern switches: ALL ports run full-duplex by default.</code></pre>
+                </div>
+
                 <div class="info-box">
-                    <strong>Key Point:</strong> MAC address table entries are temporary — they age out after a period of inactivity (typically 300 seconds) and must be re-learned.
+                    <strong>Key Point:</strong> Switches learn source MAC addresses dynamically, forward known unicasts to specific ports, and flood unknown destinations. This process creates increasingly efficient forwarding as the table populates. The MAC table ages out unused entries after 300 seconds by default.
+                </div>
+
+                <h4>Viewing the MAC Address Table on Cisco Switch</h4>
+                <div class="code-example">
+                    <span class="code-label">Cisco IOS Commands</span>
+<pre><code>Switch# show mac address-table
+          Mac Address Table
+-------------------------------------------
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+   1    0001.aaaa.aaaa    DYNAMIC     Fa0/1
+   1    0002.bbbb.bbbb    DYNAMIC     Fa0/2
+   1    0003.cccc.cccc    DYNAMIC     Fa0/3
+   1    0004.dddd.dddd    DYNAMIC     Fa0/4
+Total Mac Addresses for this criterion: 4
+
+Switch# show mac address-table dynamic
+  (shows only dynamically learned entries)
+
+Switch# clear mac address-table dynamic
+  (clears all dynamic entries - forces re-learning)
+
+Switch# show mac address-table aging-time
+  Global Aging Time:  300
+  (default 300 seconds = 5 minutes)</code></pre>
                 </div>
             </div>
 
             <div class="section-card">
-                <h3>Worked Example</h3>
-                <p>The following sample illustrates the kind of structure and technical thinking expected in this lesson.</p>
+                <h3>Ethernet Frame Structure</h3>
+                <p>The Ethernet II frame (also called DIX frame, the standard used today) consists of specific fields with defined sizes. Understanding this structure is essential for packet analysis and troubleshooting.</p>
+
                 <div class="code-example">
-                    <span class="code-label">Switch MAC Address Table Learning</span>
-<pre><code>Step 1: PC-A (MAC: AA:AA) sends frame to PC-B (MAC: BB:BB)
-        Switch receives on Port 1
-        → Learns: AA:AA is on Port 1
+                    <span class="code-label">Ethernet II Frame Format (IEEE 802.3)</span>
+<pre><code>+----------+-----+----------+----------+------+-------------+-----+
+| Preamble | SFD | Dest MAC | Src MAC  | Type |    Data     | FCS |
+| 7 bytes  | 1B  | 6 bytes  | 6 bytes  | 2B   | 46-1500 B   | 4B  |
++----------+-----+----------+----------+------+-------------+-----+
 
-Step 2: Destination BB:BB not in table
-        → Floods frame out Ports 2, 3, 4
+Field Details:
+--------------------------------------------------------------
+Preamble (7 bytes):
+  Alternating 1s and 0s (10101010...) for clock synchronization.
+  Allows receiver to sync with incoming bit stream.
 
-Step 3: PC-B (Port 3) replies to PC-A
-        → Learns: BB:BB is on Port 3
+SFD - Start Frame Delimiter (1 byte):
+  10101011 - marks the end of preamble and start of frame.
+  The "11" ending signals "frame data begins NOW."
 
-Step 4: Destination AA:AA found in table
-        → Forwards only to Port 1
+Destination MAC (6 bytes):
+  The intended recipient's hardware address.
+  Can be unicast, multicast, or broadcast (FF:FF:FF:FF:FF:FF).
 
-MAC Address Table:
-MAC Address    Port
-───────────    ────
-AA:AA          1
-BB:BB          3</code></pre>
+Source MAC (6 bytes):
+  The sender's hardware address.
+  Always a unicast address (broadcasts cannot be sources).
+
+Type/Length (2 bytes):
+  If value &gt; 1536 (0x0600): EtherType (protocol identifier)
+    0x0800 = IPv4
+    0x0806 = ARP
+    0x86DD = IPv6
+  If value &lt;= 1500: Length of data payload (802.3 format)
+
+Data and Padding (46-1500 bytes):
+  The payload from Layer 3 (IP packet).
+  Minimum 46 bytes (padded with zeros if smaller).
+  Maximum 1500 bytes (Maximum Transmission Unit - MTU).
+  Jumbo frames can be up to 9000 bytes (non-standard).
+
+FCS - Frame Check Sequence (4 bytes):
+  32-bit CRC calculated over Dest MAC + Src MAC + Type + Data.
+  Receiver recalculates and compares. Mismatch = frame discarded.
+  
+Total frame size: 64 bytes minimum, 1518 bytes maximum
+  (excluding preamble and SFD which are not counted)
+
+Minimum frame = 6+6+2+46+4 = 64 bytes
+Maximum frame = 6+6+2+1500+4 = 1518 bytes</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>Did You Know?</strong> The minimum Ethernet frame size of 64 bytes exists because of CSMA/CD collision detection. A frame must be large enough that it is still being transmitted when a collision signal could travel to the farthest point on the network and back (the &ldquo;slot time&rdquo;). Frames smaller than 64 bytes are called &ldquo;runts&rdquo; and indicate a collision or NIC malfunction.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Key Terminology</h3>
+                <div class="code-example">
+                    <span class="code-label">Data Link Layer Vocabulary</span>
+<pre><code>Term                 Definition
+--------------------------------------------------------------
+MAC Address          48-bit hardware address on every NIC
+OUI                  First 24 bits - identifies manufacturer
+Frame                Layer 2 PDU (data + L2 header + trailer)
+LLC                  Logical Link Control sublayer (802.2)
+MAC Sublayer         Media Access Control sublayer (802.3)
+CSMA/CD              Collision Detection (wired half-duplex)
+CSMA/CA              Collision Avoidance (wireless)
+FCS                  Frame Check Sequence (CRC-32 trailer)
+CRC                  Cyclic Redundancy Check algorithm
+CAM Table            Content Addressable Memory (MAC table)
+Unicast              Frame to one specific destination
+Broadcast            Frame to ALL devices (FF:FF:FF:FF:FF:FF)
+Multicast            Frame to a group of devices
+Flooding             Sending frame out all ports except source
+MTU                  Maximum Transmission Unit (1500 bytes)
+Runt                 Frame smaller than 64 bytes (error)
+Giant                Frame larger than 1518 bytes (error)
+Half-duplex          Can send OR receive (not both)
+Full-duplex          Can send AND receive simultaneously
+Port Security        Limiting MACs allowed on a switch port</code></pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Self-Check Questions</h3>
+                <p>Test your understanding of the Data Link layer:</p>
+                <div class="code-example">
+                    <span class="code-label">Practice Questions</span>
+<pre><code>1. How many bits are in a MAC address?
+   a) 32 bits
+   b) 48 bits  &lt;-- Correct
+   c) 64 bits
+   d) 128 bits
+
+2. When a switch receives a frame with a destination MAC
+   that is NOT in its MAC address table, it will:
+   a) Drop the frame
+   b) Send it back to the source
+   c) Flood it out all ports except the source  &lt;-- Correct
+   d) Send an error message
+
+3. What does the FCS field in an Ethernet frame provide?
+   a) Flow control
+   b) Error correction
+   c) Error detection  &lt;-- Correct
+   d) Encryption
+
+4. The first 3 bytes (24 bits) of a MAC address represent the:
+   a) Device serial number
+   b) VLAN assignment
+   c) OUI (manufacturer identifier)  &lt;-- Correct
+   d) Network prefix
+
+5. What is the broadcast MAC address?
+   a) 00:00:00:00:00:00
+   b) FF:FF:FF:FF:FF:FF  &lt;-- Correct
+   c) 01:00:5E:00:00:00
+   d) 255.255.255.255</code></pre>
                 </div>
             </div>
 
             <div class="section-card">
                 <h3>Lesson Summary</h3>
-                <p>The Data Link layer uses LLC and MAC sublayers to encapsulate packets into frames for local delivery. MAC addresses provide unique hardware identification for every network device, and Ethernet frames carry data with source/destination addressing and error checking. Layer 2 switches dynamically learn MAC-to-port mappings and use this table to make efficient unicast forwarding decisions, flooding only when a destination is unknown.</p>
+                <p>The Data Link layer uses LLC and MAC sublayers to encapsulate packets into frames for local delivery. The LLC identifies the Layer 3 protocol, while the MAC sublayer handles physical addressing, media access (CSMA/CD for wired, CSMA/CA for wireless), and error detection through the FCS/CRC mechanism.</p>
+                <p>MAC addresses are 48-bit hardware identifiers split into an OUI (manufacturer) and device ID. They come in three types: unicast (single device), multicast (group), and broadcast (all devices). MAC addresses work only within a local segment and change at every router hop.</p>
+                <p>Layer 2 switches dynamically learn MAC-to-port mappings through the Learn/Forward/Filter/Flood process, building an efficient forwarding table. Unlike hubs that flood everything, switches provide dedicated bandwidth per port, full-duplex operation, and separate collision domains &mdash; making them the foundation of modern LANs.</p>
             </div>
 
             <div class="section-card">
