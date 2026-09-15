@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="main-header">
         <div class="header-container">
             <div class="logo-section">
@@ -32,6 +33,8 @@
             </nav>
         </div>
     </header>
+
+    <main id="main-content" tabindex="-1">
 
     <section class="container">
         <h2>Week 9-10: Exception Handling</h2>
@@ -667,7 +670,7 @@ public class ThrowThrowsDemo {
         if (!password.matches(".*\\d.*")) {
             throw new IllegalArgumentException("Password must contain a digit");
         }
-        if (!password.matches(".*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>/?].*")) {
+        if (!password.matches(".*[!@#$%^&amp;*()_+\\-=\\[\\]{};':\"\\\\|,.<>/?].*")) {
             throw new IllegalArgumentException("Password must contain special character");
         }
     }
@@ -884,7 +887,7 @@ public class BankAccount {
     private double balance;
     private boolean isLocked;
     private int failedLoginAttempts;
-    private java.util.List<String> transactionHistory;
+    private java.util.List&lt;String&gt; transactionHistory;
     
     private static final int MAX_FAILED_ATTEMPTS = 3;
     private static final double DAILY_WITHDRAWAL_LIMIT = 10000.0;
@@ -1210,10 +1213,12 @@ public class CustomExceptionDemo {
             </table>
         </div>
         
-        <a href="index.html#syllabus" class="btn">Back to Syllabus</a>
+        <a href="oop-syllabus.html" class="btn">Back to Syllabus</a>
         <a href="week7-8.html" class="btn">← Previous: Week 7-8</a>
         <a href="week11-12.html" class="btn">Next: Week 11-12 →</a>
     </section>
+    </main>
+
 
     <footer class="main-footer">
         <div class="footer-container">
@@ -1236,9 +1241,9 @@ public class CustomExceptionDemo {
                     <div class="footer-column">
                         <h4>Resources</h4>
                         <ul>
-                            <li><a href="#">Lecture Notes</a></li>
-                            <li><a href="#">Coding Standards</a></li>
-                            <li><a href="#">Reference Books</a></li>
+                            <li><a href="oop-syllabus.html">Lecture Notes</a></li>
+                            <li><span class="resource-unavailable">Coding Standards <small>(not yet available)</small></span></li>
+                            <li><span class="resource-unavailable">Reference Books <small>(not yet available)</small></span></li>
                         </ul>
                     </div>
                     <div class="footer-column">
@@ -1267,6 +1272,8 @@ public class CustomExceptionDemo {
         </div>
     </footer>
 
+    <script src="js/courses.js"></script>
+    <script src="js/progress.js"></script>
     <script src="main.js"></script>
 </body>
 </html>

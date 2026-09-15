@@ -6,6 +6,7 @@
 const FillBlanksQuiz = {
     // Store all exercises
     exercises: [],
+    boundElements: new WeakSet(),
     
     // Initialize the system
     init() {
@@ -16,9 +17,11 @@ const FillBlanksQuiz = {
     
     // Load exercises from data attributes or predefined set
     loadExercises() {
+        this.exercises = [];
         const containers = document.querySelectorAll('.fill-blanks-exercise');
         containers.forEach((container, index) => {
             const exerciseId = container.dataset.exerciseId || `exercise-${index}`;
+            container.dataset.exerciseId = exerciseId;
             const exercise = {
                 id: exerciseId,
                 element: container,
@@ -50,21 +53,37 @@ const FillBlanksQuiz = {
         
         if (!codeContent) return;
         
-        // Replace blank placeholders with input fields
-        let html = codeContent.innerHTML;
+        // Replace text markers without re-parsing syntax highlighting or labels.
+        const walker = document.createTreeWalker(codeContent, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
         let blankIndex = 0;
-        
-        // Replace ___BLANK___ markers with input fields
-        html = html.replace(/___BLANK___/g, () => {
-            const blank = exercise.blanks[blankIndex];
-            const width = blank ? Math.max(blank.answer.length * 12, 80) : 80;
-            const placeholder = blank?.placeholder || 'fill in';
-            const input = `<input type="text" class="blank-input" data-exercise="${exercise.id}" data-index="${blankIndex}" placeholder="${placeholder}" style="width: ${width}px" autocomplete="off" spellcheck="false">`;
-            blankIndex++;
-            return input;
+        const title = container.querySelector('.code-fill-label')?.textContent || 'Code exercise';
+        textNodes.forEach(node => {
+            if (!node.textContent.includes('___BLANK___')) return;
+            const fragment = document.createDocumentFragment();
+            const parts = node.textContent.split('___BLANK___');
+            parts.forEach((part, index) => {
+                fragment.appendChild(document.createTextNode(part));
+                if (index === parts.length - 1) return;
+                const blank = exercise.blanks[blankIndex];
+                const answers = Array.isArray(blank?.answer) ? blank.answer : [blank?.answer || ''];
+                const width = Math.max(...answers.map(answer => answer.length * 12), 80);
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'blank-input';
+                input.dataset.exercise = exercise.id;
+                input.dataset.index = String(blankIndex);
+                input.placeholder = blank?.placeholder || 'fill in';
+                input.style.width = `${width}px`;
+                input.autocomplete = 'off';
+                input.spellcheck = false;
+                input.setAttribute('aria-label', `${title}: blank ${blankIndex + 1} of ${exercise.blanks.length}, ${input.placeholder}`);
+                fragment.appendChild(input);
+                blankIndex++;
+            });
+            node.replaceWith(fragment);
         });
-        
-        codeContent.innerHTML = html;
         
         // Add progress indicator
         this.addProgressIndicator(exercise);
@@ -82,7 +101,7 @@ const FillBlanksQuiz = {
         const progressHtml = `
             <div class="blanks-progress">
                 <span>Progress:</span>
-                <div class="progress-dots">
+                <div class="progress-dots" aria-hidden="true">
                     ${exercise.blanks.map((_, i) => `<div class="progress-dot" data-index="${i}"></div>`).join('')}
                 </div>
                 <span class="progress-text">0/${numBlanks} correct</span>
@@ -95,12 +114,21 @@ const FillBlanksQuiz = {
         } else {
             container.insertAdjacentHTML('beforeend', progressHtml);
         }
+        if (!container.querySelector('.fill-status')) {
+            const status = document.createElement('p');
+            status.className = 'fill-status';
+            status.setAttribute('role', 'status');
+            status.setAttribute('aria-atomic', 'true');
+            container.appendChild(status);
+        }
     },
     
     // Attach event listeners
     attachEventListeners() {
         // Check buttons
         document.querySelectorAll('.btn-check-code').forEach(btn => {
+            if (this.boundElements.has(btn)) return;
+            this.boundElements.add(btn);
             btn.addEventListener('click', (e) => {
                 const exerciseId = e.target.closest('.fill-blanks-exercise').dataset.exerciseId;
                 this.checkAnswers(exerciseId);
@@ -109,6 +137,8 @@ const FillBlanksQuiz = {
         
         // Reset buttons
         document.querySelectorAll('.btn-reset-blanks').forEach(btn => {
+            if (this.boundElements.has(btn)) return;
+            this.boundElements.add(btn);
             btn.addEventListener('click', (e) => {
                 const exerciseId = e.target.closest('.fill-blanks-exercise').dataset.exerciseId;
                 this.resetExercise(exerciseId);
@@ -117,6 +147,8 @@ const FillBlanksQuiz = {
         
         // Show answer buttons
         document.querySelectorAll('.btn-show-answer').forEach(btn => {
+            if (this.boundElements.has(btn)) return;
+            this.boundElements.add(btn);
             btn.addEventListener('click', (e) => {
                 const exerciseId = e.target.closest('.fill-blanks-exercise').dataset.exerciseId;
                 this.showAnswers(exerciseId);
@@ -125,9 +157,12 @@ const FillBlanksQuiz = {
         
         // Input field events
         document.querySelectorAll('.blank-input').forEach(input => {
+            if (this.boundElements.has(input)) return;
+            this.boundElements.add(input);
             // Check on Enter key
-            input.addEventListener('keypress', (e) => {
+            input.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
+                    e.preventDefault();
                     const exerciseId = input.dataset.exercise;
                     this.checkAnswers(exerciseId);
                 }
@@ -143,6 +178,18 @@ const FillBlanksQuiz = {
             // Clear status when typing
             input.addEventListener('input', () => {
                 input.classList.remove('correct', 'incorrect');
+                input.removeAttribute('aria-invalid');
+                const exercise = this.exercises.find(item => item.id === input.dataset.exercise);
+                if (!exercise) return;
+                exercise.completed = false;
+                this.updateProgressDot(exercise.id, Number(input.dataset.index), 'reset');
+                const correctCount = exercise.element.querySelectorAll('.blank-input.correct').length;
+                const progress = exercise.element.querySelector('.progress-text');
+                if (progress) progress.textContent = `${correctCount}/${exercise.blanks.length} correct`;
+                exercise.element.querySelector('.fill-feedback')?.classList.remove('show');
+                exercise.element.querySelector('.answer-reveal')?.classList.remove('show');
+                const status = exercise.element.querySelector('.fill-status');
+                if (status) status.textContent = '';
             });
         });
     },
@@ -173,6 +220,7 @@ const FillBlanksQuiz = {
         
         inputs.forEach((input, index) => {
             const blank = exercise.blanks[index];
+            if (!blank) return;
             const userAnswer = input.value.trim();
             
             // Check if answer is correct (support multiple correct answers)
@@ -180,6 +228,7 @@ const FillBlanksQuiz = {
             const isCorrect = correctAnswers.some(ans => 
                 blank.caseSensitive !== false ? userAnswer === ans : userAnswer.toLowerCase() === ans.toLowerCase()
             );
+            input.setAttribute('aria-invalid', String(!isCorrect));
             
             if (isCorrect) {
                 input.classList.remove('incorrect');
@@ -190,6 +239,9 @@ const FillBlanksQuiz = {
                 input.classList.remove('correct');
                 input.classList.add('incorrect');
                 this.updateProgressDot(exerciseId, index, 'incorrect');
+            } else {
+                input.classList.remove('correct', 'incorrect');
+                this.updateProgressDot(exerciseId, index, 'reset');
             }
         });
         
@@ -221,6 +273,7 @@ const FillBlanksQuiz = {
     
     // Show feedback message
     showFeedback(exercise, correct, total) {
+        exercise.completed = correct === total;
         let feedbackBox = exercise.element.querySelector('.fill-feedback');
         
         if (!feedbackBox) {
@@ -248,17 +301,21 @@ const FillBlanksQuiz = {
         
         feedbackBox.className = `fill-feedback show ${type}`;
         feedbackBox.innerHTML = `<h5>${title}</h5><p>${message}</p>`;
+        const status = exercise.element.querySelector('.fill-status');
+        if (status) status.textContent = `${title} ${message}`;
     },
     
     // Reset exercise
     resetExercise(exerciseId) {
         const exercise = this.exercises.find(ex => ex.id === exerciseId);
         if (!exercise) return;
+        exercise.completed = false;
         
         const inputs = document.querySelectorAll(`.blank-input[data-exercise="${exerciseId}"]`);
         inputs.forEach((input, index) => {
             input.value = '';
             input.classList.remove('correct', 'incorrect');
+            input.removeAttribute('aria-invalid');
             this.updateProgressDot(exerciseId, index, 'reset');
         });
         
@@ -282,6 +339,8 @@ const FillBlanksQuiz = {
         if (answerReveal) {
             answerReveal.classList.remove('show');
         }
+        const status = exercise.element.querySelector('.fill-status');
+        if (status) status.textContent = 'Exercise reset. Fill in each blank to try again.';
         
         // Focus first input
         if (inputs.length > 0) {
@@ -308,10 +367,11 @@ const FillBlanksQuiz = {
             return `Blank ${index + 1}: ${answer}`;
         }).join('\n');
         
-        answerReveal.innerHTML = `
-            <h5>Correct Answers:</h5>
-            <code>${answerList}</code>
-        `;
+        const heading = document.createElement('h5');
+        heading.textContent = 'Correct Answers:';
+        const code = document.createElement('code');
+        code.textContent = answerList;
+        answerReveal.replaceChildren(heading, code);
         answerReveal.classList.add('show');
         
         // Also fill in the inputs
@@ -322,8 +382,15 @@ const FillBlanksQuiz = {
             input.value = answer;
             input.classList.remove('incorrect');
             input.classList.add('correct');
+            input.removeAttribute('aria-invalid');
             this.updateProgressDot(exerciseId, index, 'correct');
         });
+        exercise.completed = false;
+        const progress = exercise.element.querySelector('.progress-text');
+        if (progress) progress.textContent = `${exercise.blanks.length}/${exercise.blanks.length} shown`;
+        exercise.element.querySelector('.fill-feedback')?.classList.remove('show');
+        const status = exercise.element.querySelector('.fill-status');
+        if (status) status.textContent = 'Answers revealed and filled in. Reset the exercise to practice again.';
     }
 };
 

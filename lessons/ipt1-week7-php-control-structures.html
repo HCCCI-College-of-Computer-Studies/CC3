@@ -8,11 +8,9 @@
     <link rel="stylesheet" href="../lessons.css">
     <link rel="stylesheet" href="../css/code-runner.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="progress-bar"><div class="progress"></div></div>
 
     <header class="main-header">
@@ -48,14 +46,14 @@
                     <h2>PHP Control Structures and Functions</h2>
                     <p>Control structures and functions are how you turn raw input into validated, decision-driven backend logic. This lesson builds the habit of writing small, named, reusable functions instead of long inline scripts, which pays off heavily once your application grows past a single page.</p>
                 </div>
-                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
                     Download PDF
                 </button>
             </div>
         </div>
     </section>
 
-    <main class="lesson-content">
+    <main class="lesson-content" id="main-content" tabindex="-1">
         <div class="container">
             <div class="lesson-top-nav">
                 <div class="nav-group">
@@ -350,9 +348,9 @@ function isValidAge($value): bool {
                     <div class="footer-column">
                         <h4>Resources</h4>
                         <ul>
-                            <li><a href="#">Lecture Notes</a></li>
-                            <li><a href="#">Coding Standards</a></li>
-                            <li><a href="#">Reference Books</a></li>
+                            <li><a href="../ipt1-syllabus.html">Lecture Notes</a></li>
+                            <li><span class="resource-unavailable">Coding Standards <small>(not yet available)</small></span></li>
+                            <li><a href="../ipt1-syllabus.html#references">Reference Books</a></li>
                         </ul>
                     </div>
                     <div class="footer-column">
@@ -377,6 +375,8 @@ function isValidAge($value): bool {
     </footer>
 
     <script src="../lessons.js"></script>
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
     <script src="../main.js"></script>
     <script src="../js/pdf-download.js"></script>
 </body>

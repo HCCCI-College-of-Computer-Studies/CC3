@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="main-header">
         <div class="header-container">
             <div class="logo-section">
@@ -33,6 +34,8 @@
             </nav>
         </div>
     </header>
+
+    <main id="main-content" tabindex="-1">
 
     <section id="lab-hero">
         <div class="container">
@@ -120,6 +123,8 @@
             </div>
         </div>
     </section>
+    </main>
+
 
     <footer class="main-footer">
         <div class="footer-container">
@@ -142,9 +147,9 @@
                     <div class="footer-column">
                         <h4>Resources</h4>
                         <ul>
-                            <li><a href="#">Lecture Notes</a></li>
-                            <li><a href="#">Coding Standards</a></li>
-                            <li><a href="#">Reference Books</a></li>
+                            <li><a href="programming2-syllabus.html">Lecture Notes</a></li>
+                            <li><span class="resource-unavailable">Coding Standards <small>(not yet available)</small></span></li>
+                            <li><span class="resource-unavailable">Reference Books <small>(not yet available)</small></span></li>
                         </ul>
                     </div>
                     <div class="footer-column">
@@ -173,6 +178,8 @@
         </div>
     </footer>
 
+    <script src="js/courses.js"></script>
+    <script src="js/progress.js"></script>
     <script src="main.js"></script>
     <script src="lab-exercises.js"></script>
 </body>

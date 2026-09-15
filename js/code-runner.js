@@ -1,738 +1,411 @@
-/**
- * Interactive Code Runner for College of Computer Studies Learning Platform
- * Allows students to edit and run code snippets directly in the browser
- * Uses multiple code execution APIs with automatic fallback
- *
- * To self-host Piston: https://github.com/engineer-man/piston
- *   docker pull ghcr.io/engineer-man/piston
- *   Then add your instance URL to apiEndpoints below.
- */
+/* Interactive editors. See RUNNER.md for isolation and the optional remote endpoint contract. */
+'use strict';
+
+const RUNNER_LIMITS = Object.freeze({ localMs: 2000, requestMs: 15000, outputChars: 16384, outputLines: 200, codeChars: 100000, responseBytes: 1048576 });
+const runnerScriptURL = typeof document !== 'undefined' && document.currentScript ? document.currentScript.src : '';
+
+function executionResult(status, stdout = '', diagnostics = '', infrastructureError = null) {
+    const truncated = stdout.length + diagnostics.length > RUNNER_LIMITS.outputChars;
+    stdout = stdout.slice(0, RUNNER_LIMITS.outputChars);
+    diagnostics = diagnostics.slice(0, Math.max(0, RUNNER_LIMITS.outputChars - stdout.length));
+    if (truncated) {
+        status = 'output_limit';
+        diagnostics += '\nOutput limit reached; remaining output was omitted.';
+    }
+    return { status, success: status === 'success', stdout, diagnostics, infrastructureError, output: stdout, error: diagnostics };
+}
+
+function invalidResponse() {
+    return executionResult('invalid_response', '', 'The execution service returned an invalid response. Try again or contact your instructor.', { code: 'invalid_response' });
+}
+
+function normalizePiston(data) {
+    const validStage = stage => stage && typeof stage.stdout === 'string' && typeof stage.stderr === 'string' &&
+        (Number.isInteger(stage.code) || (stage.code === null && (typeof stage.signal === 'string' || typeof stage.status === 'string')));
+    if (!data || typeof data !== 'object' || (data.compile !== undefined && !validStage(data.compile))) return invalidResponse();
+    const compile = data.compile;
+    if (compile && (compile.code !== 0 || compile.signal || compile.status)) {
+        const status = compile.status === 'TO' ? 'timeout' : ['OL', 'EL'].includes(compile.status) ? 'output_limit' : compile.status === 'XX' ? 'service_error' : 'compile_error';
+        return executionResult(status, '', [compile.stdout, compile.stderr, compile.message || ''].filter(Boolean).join('\n') || 'Compilation failed.', status === 'service_error' ? { code: 'provider_error' } : null);
+    }
+    if (!validStage(data.run)) return invalidResponse();
+    const run = data.run;
+    const diagnostics = [compile && compile.stderr, run.stderr, typeof run.message === 'string' ? run.message : ''].filter(Boolean).join('\n');
+    let status = run.code === 0 && !run.signal && !run.status ? 'success' : 'runtime_error';
+    if (run.status === 'TO') status = 'timeout';
+    if (['OL', 'EL'].includes(run.status)) status = 'output_limit';
+    if (run.status === 'XX') status = 'service_error';
+    return executionResult(status, run.stdout, diagnostics || (status !== 'success' ? `Program stopped (${run.signal || run.status || run.code}).` : ''), status === 'service_error' ? { code: 'provider_error' } : null);
+}
+
+function normalizeWandbox(data) {
+    if (!data || typeof data !== 'object' || !/^-?\d+$/.test(String(data.status)) ||
+        !['compiler_output', 'compiler_error', 'compiler_message', 'program_output', 'program_error', 'program_message'].some(key => typeof data[key] === 'string') ||
+        ['compiler_output', 'compiler_error', 'compiler_message', 'program_output', 'program_error', 'program_message'].some(key => data[key] !== undefined && typeof data[key] !== 'string')) return invalidResponse();
+    const compiler = data.compiler_message || [data.compiler_output, data.compiler_error].filter(Boolean).join('\n');
+    const diagnostics = [compiler, data.program_error, data.signal].filter(Boolean).join('\n');
+    const failed = Number(data.status) !== 0 || Boolean(data.signal);
+    // Wandbox has one final exit code. Presence of program fields identifies the execution stage.
+    const ran = ['program_output', 'program_error', 'program_message'].some(key => Object.prototype.hasOwnProperty.call(data, key));
+    return executionResult(failed ? (ran ? 'runtime_error' : 'compile_error') : 'success', data.program_output || '', diagnostics || (failed ? `Program exited with code ${data.status}.` : ''));
+}
+
+// Runs ONLY inside the opaque-origin frame. Learner code never executes in this window.
+function sandboxHost(workerBootstrap, runId) {
+    let worker, workerURL, workerChannel, parentPort;
+    let stopped = false;
+    function cleanup() {
+        if (stopped) return;
+        stopped = true;
+        if (worker) worker.terminate();
+        if (workerURL) URL.revokeObjectURL(workerURL);
+        if (workerChannel) { workerChannel.port1.close(); workerChannel.port2.close(); }
+        if (parentPort) parentPort.close();
+        removeEventListener('message', start);
+    }
+    function start(event) {
+        if (event.source !== parent || event.data?.runId !== runId || event.data?.type !== 'start' || event.ports.length !== 1) return;
+        removeEventListener('message', start);
+        parentPort = event.ports[0];
+        parentPort.onmessage = message => { if (message.data?.type === 'stop') cleanup(); };
+        try {
+            workerURL = URL.createObjectURL(new Blob(['(' + workerBootstrap + ')()'], { type: 'text/javascript' }));
+            worker = new Worker(workerURL);
+            workerChannel = new MessageChannel();
+            workerChannel.port1.onmessage = message => {
+                if (stopped) return;
+                parentPort.postMessage({ runId, ...message.data });
+                if (message.data?.type === 'complete') cleanup();
+            };
+            worker.onerror = () => {
+                parentPort.postMessage({ runId, type: 'complete', status: 'runtime_error', diagnostics: 'The JavaScript worker stopped unexpectedly.' });
+                cleanup();
+            };
+            worker.postMessage({ code: event.data.code, limits: event.data.limits }, [workerChannel.port2]);
+        } catch (error) {
+            parentPort.postMessage({ runId, type: 'complete', status: 'service_error', diagnostics: 'Isolated JavaScript execution is unavailable in this browser: ' + error.message });
+            cleanup();
+        }
+    }
+    addEventListener('message', start);
+    addEventListener('pagehide', cleanup, { once: true });
+}
+
+// The private MessagePort is held in this closure. AsyncFunction code has no access to it.
+function sandboxWorker() {
+    addEventListener('message', function start(event) {
+        removeEventListener('message', start);
+        const port = event.ports[0];
+        const send = port.postMessage.bind(port);
+        const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+        const stringify = JSON.stringify.bind(JSON);
+        const toString = String;
+        let completed = false, characters = 0, lines = 0;
+        function complete(status, diagnostics = '') {
+            if (completed) return;
+            completed = true;
+            send({ type: 'complete', status, diagnostics });
+        }
+        function print(method, args) {
+            if (completed) return;
+            const text = args.map(value => {
+                if (typeof value === 'string') return value;
+                try { return stringify(value) ?? toString(value); } catch (_) { return toString(value); }
+            }).join(' ');
+            const prefix = method === 'warn' || method === 'error' ? '[' + method + '] ' : '';
+            const remaining = event.data.limits.outputChars - characters;
+            const line = prefix + text + '\n';
+            const remainingLines = event.data.limits.outputLines - lines;
+            const allowed = line.split('\n').slice(0, remainingLines).join('\n').slice(0, remaining);
+            if (allowed) send({ type: 'output', text: allowed });
+            characters += allowed.length;
+            lines += line.split('\n').length - 1;
+            if (allowed.length < line.length || lines >= event.data.limits.outputLines || characters >= event.data.limits.outputChars) {
+                complete('output_limit', 'Output limit reached; execution was stopped.');
+            }
+        }
+        const capturedConsole = Object.freeze(Object.fromEntries(['log', 'info', 'warn', 'error', 'debug'].map(method => [method, (...args) => print(method, args)])));
+        Object.defineProperty(globalThis, 'console', { value: capturedConsole, writable: false, configurable: false });
+        // CSP is the network boundary; these removals also make unsupported capabilities explicit.
+        for (const name of ['postMessage', 'Worker', 'SharedWorker', 'importScripts', 'fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource', 'indexedDB', 'caches', 'BroadcastChannel']) {
+            Object.defineProperty(globalThis, name, { value: undefined, writable: false, configurable: false });
+        }
+        addEventListener('error', error => { error.preventDefault(); complete('runtime_error', toString(error.error || error.message)); });
+        addEventListener('unhandledrejection', error => { error.preventDefault(); complete('runtime_error', toString(error.reason)); });
+        let program;
+        try { program = new AsyncFunction('"use strict";\n' + event.data.code); }
+        catch (error) { complete('syntax_error', toString(error)); return; }
+        (async () => {
+            try { await program(); complete('success'); }
+            catch (error) { complete('runtime_error', toString(error)); }
+        })();
+    });
+}
 
 class CodeRunner {
-    constructor() {
-        // Piston-compatible API endpoints — tried in order.
-        // Add your own self-hosted Piston URL at the TOP of this list.
-        this.apiEndpoints = [
-            // 'https://your-self-hosted-piston:2000/api/v2/execute',
-            'https://emkc.org/api/v2/piston/execute'
-        ];
-        this.languageVersions = {
-            'java': { language: 'java', version: '15.0.2' },
-            'python': { language: 'python', version: '3.10.0' },
-            'javascript': { language: 'javascript', version: '18.15.0' },
-            'c': { language: 'c', version: '10.2.0' },
-            'cpp': { language: 'cpp', version: '10.2.0' }
-        };
-        // Online compiler fallback links shown when all APIs fail
-        this.onlineCompilers = {
-            'java':       'https://www.onlinegdb.com/online_java_compiler',
-            'python':     'https://www.onlinegdb.com/online_python_compiler',
-            'javascript': 'https://www.programiz.com/javascript/online-compiler/',
-            'c':          'https://www.onlinegdb.com/online_c_compiler',
-            'cpp':        'https://www.onlinegdb.com/online_c++_compiler'
-        };
-        // Wandbox compiler IDs — used as secondary backend when Piston fails
-        this.wandboxCompilers = {
-            'java':       'openjdk-jdk-21+35',
-            'python':     'cpython-3.12.7',
-            'c':          'gcc-12.3.0-c',
-            'cpp':        'gcc-12.3.0',
-            'javascript': 'nodejs-18.20.4'
-        };
-        // Wandbox endpoints: direct first, then CORS-proxied fallback
-        this.wandboxURLs = [
-            'https://wandbox.org/api/compile.json',
-            'https://corsproxy.io/?url=https%3A%2F%2Fwandbox.org%2Fapi%2Fcompile.json'
-        ];
-        this.init();
+    constructor(options = {}) {
+        this.options = options;
+        this.jobs = new WeakMap();
+        this.counter = 0;
+        this.configURL = runnerScriptURL ? new URL('runner-config.json', runnerScriptURL).href : '';
+        if (typeof document !== 'undefined' && options.initialize !== false) this.init();
     }
 
     init() {
-        // Find all interactive code blocks and convert them
-        document.querySelectorAll('pre code.interactive, .code-runner-target').forEach((block, index) => {
-            this.createInteractiveEditor(block, index);
-        });
-
-        // Also initialize any manually created runners
-        document.querySelectorAll('.code-runner').forEach((runner) => {
-            if (!runner.classList.contains('initialized')) {
-                this.initializeRunner(runner);
-            }
-        });
+        document.querySelectorAll('pre code.interactive, .code-runner-target').forEach(block => this.createInteractiveEditor(block));
+        document.querySelectorAll('.code-runner:not(.initialized)').forEach(runner => this.initializeRunner(runner));
     }
 
-    createInteractiveEditor(codeBlock, index) {
-        const language = this.detectLanguage(codeBlock);
-        const originalCode = codeBlock.textContent;
-        
-        // Create wrapper
-        const wrapper = document.createElement('div');
-        wrapper.className = 'code-runner initialized';
-        wrapper.dataset.language = language;
+    createInteractiveEditor(block) {
+        const runner = this.createElement(block.textContent, this.detectLanguage(block));
+        (block.closest('pre') || block).replaceWith(runner);
+        this.initializeRunner(runner);
+        return runner;
+    }
 
-        wrapper.innerHTML = `
+    createElement(code, language) {
+        const runner = document.createElement('div');
+        runner.className = 'code-runner';
+        runner.dataset.language = language;
+        runner.dataset.originalCode = code;
+        const id = 'runner-' + (++this.counter);
+        runner.innerHTML = `
             <div class="code-runner-header">
-                <div class="code-runner-title">
-                    <span class="code-runner-icon">▶</span>
-                    <span class="code-runner-lang">${language.toUpperCase()}</span>
-                    <span class="code-runner-label">Interactive Code Editor</span>
-                </div>
+                <div class="code-runner-title"><span class="code-runner-lang"></span><label class="code-runner-label" for="${id}-editor">Interactive Code Editor</label></div>
                 <div class="code-runner-actions">
-                    <button class="btn-reset" title="Reset to original code">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-                            <path d="M3 3v5h5"/>
-                        </svg>
-                        Reset
-                    </button>
-                    <button class="btn-copy" title="Copy code">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                        </svg>
-                        Copy
-                    </button>
-                    <button class="btn-run" title="Run code (Ctrl+Enter)">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <polygon points="5 3 19 12 5 21 5 3"/>
-                        </svg>
-                        Run
-                    </button>
+                    <button type="button" class="btn-reset" title="Reset to original code">Reset</button>
+                    <button type="button" class="btn-copy" title="Copy code">Copy</button>
+                    <button type="button" class="btn-cancel" hidden>Cancel</button>
+                    <button type="button" class="btn-run" title="Run code (Ctrl+Enter)">Run</button>
                 </div>
             </div>
             <div class="code-runner-editor-wrapper">
-                <div class="code-runner-line-numbers"></div>
-                <textarea class="code-runner-editor" spellcheck="false">${this.escapeHtml(originalCode)}</textarea>
+                <div class="code-runner-line-numbers" aria-hidden="true"></div>
+                <textarea id="${id}-editor" class="code-runner-editor" spellcheck="false" autocapitalize="off"></textarea>
             </div>
             <div class="code-runner-input-wrapper">
-                <label class="code-runner-input-label">Program Input:</label>
-                <textarea class="code-runner-input" placeholder="Enter input for the program (one item per line for Scanner)..." spellcheck="false"></textarea>
+                <label for="${id}-input" class="code-runner-input-label">Program input (stdin):</label>
+                <textarea id="${id}-input" class="code-runner-input" placeholder="Enter input, one item per line" spellcheck="false"></textarea>
             </div>
-            <div class="code-runner-output-wrapper" style="display: none;">
-                <div class="code-runner-output-header">
-                    <div class="terminal-controls">
-                        <span class="terminal-btn close" title="Close output"></span>
-                        <span class="terminal-btn minimize" title="Minimize"></span>
-                        <span class="terminal-btn maximize" title="Maximize"></span>
-                    </div>
-                    <div class="terminal-title">
-                        <i>⌘</i>
-                        <span>Terminal — Output</span>
-                    </div>
-                    <button class="btn-clear-output" title="Clear output">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14"/>
-                        </svg>
-                        Clear
-                    </button>
-                </div>
-                <pre class="code-runner-output"><span class="terminal-prompt">$</span> Waiting for execution...</pre>
-            </div>
-            <div class="code-runner-status">
-                <span class="status-text">Ready to run</span>
-                <span class="status-hint">Press Ctrl+Enter to run</span>
-            </div>
-        `;
-
-        // Store original code for reset
-        wrapper.dataset.originalCode = originalCode;
-
-        // Replace the original code block
-        const preElement = codeBlock.closest('pre');
-        if (preElement) {
-            preElement.parentNode.replaceChild(wrapper, preElement);
-        } else {
-            codeBlock.parentNode.replaceChild(wrapper, codeBlock);
-        }
-
-        this.initializeRunner(wrapper);
+            <dialog class="code-runner-output-wrapper" aria-labelledby="${id}-title">
+                <div class="code-runner-output-header"><span id="${id}-title" class="terminal-title">Terminal — Output</span><button type="button" class="btn-clear-output" aria-label="Close output">Close</button></div>
+                <pre class="code-runner-output" tabindex="0"></pre>
+            </dialog>
+            <div class="code-runner-status"><span class="status-text" role="status" aria-live="polite">Ready to run</span><span class="status-hint">Ctrl+Enter to run</span></div>`;
+        runner.querySelector('.code-runner-lang').textContent = language.toUpperCase();
+        runner.querySelector('.code-runner-editor').value = code;
+        if (language === 'javascript') runner.querySelector('.code-runner-input-wrapper').hidden = true;
+        return runner;
     }
 
     initializeRunner(runner) {
+        if (runner.classList.contains('initialized')) return;
+        runner.classList.add('initialized');
         const editor = runner.querySelector('.code-runner-editor');
-        const runBtn = runner.querySelector('.btn-run');
-        const resetBtn = runner.querySelector('.btn-reset');
-        const copyBtn = runner.querySelector('.btn-copy');
-        const clearBtn = runner.querySelector('.btn-clear-output');
-        const outputWrapper = runner.querySelector('.code-runner-output-wrapper');
-        const output = runner.querySelector('.code-runner-output');
+        const run = runner.querySelector('.btn-run');
+        const cancel = runner.querySelector('.btn-cancel');
         const status = runner.querySelector('.status-text');
+        const output = runner.querySelector('.code-runner-output');
         const lineNumbers = runner.querySelector('.code-runner-line-numbers');
-
-        // Update line numbers
-        const updateLineNumbers = () => {
-            const lines = editor.value.split('\n').length;
-            lineNumbers.innerHTML = Array.from({ length: lines }, (_, i) => 
-                `<span>${i + 1}</span>`
-            ).join('');
-        };
-
-        // Initial line numbers
-        updateLineNumbers();
-
-        // Editor events
-        editor.addEventListener('input', updateLineNumbers);
-        editor.addEventListener('scroll', () => {
-            lineNumbers.scrollTop = editor.scrollTop;
+        const updateLines = () => { lineNumbers.textContent = editor.value.split('\n').map((_, index) => index + 1).join('\n'); };
+        updateLines();
+        editor.addEventListener('input', updateLines);
+        editor.addEventListener('scroll', () => { lineNumbers.scrollTop = editor.scrollTop; });
+        editor.addEventListener('keydown', event => {
+            if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); run.click(); }
         });
-
-        // Tab key support
-        editor.addEventListener('keydown', (e) => {
-            if (e.key === 'Tab') {
-                e.preventDefault();
-                const start = editor.selectionStart;
-                const end = editor.selectionEnd;
-                editor.value = editor.value.substring(0, start) + '    ' + editor.value.substring(end);
-                editor.selectionStart = editor.selectionEnd = start + 4;
-                updateLineNumbers();
-            }
-            // Ctrl+Enter to run
-            if (e.key === 'Enter' && e.ctrlKey) {
-                e.preventDefault();
-                runBtn.click();
-            }
-        });
-
-        // Run button
-        runBtn.addEventListener('click', async () => {
-            const code = editor.value;
-            const language = runner.dataset.language || 'java';
-            const inputField = runner.querySelector('.code-runner-input');
-            const inputWrapper = runner.querySelector('.code-runner-input-wrapper');
-            const stdin = inputField ? inputField.value : '';
-
-            runBtn.disabled = true;
-            runBtn.innerHTML = `
-                <svg class="spinner" width="16" height="16" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4" transform="rotate(-90 12 12)"/>
-                </svg>
-                Running...
-            `;
-            status.textContent = 'Executing...';
+        cancel.addEventListener('click', () => this.jobs.get(runner)?.abort());
+        run.addEventListener('click', async () => {
+            this.jobs.get(runner)?.abort();
+            const controller = new AbortController();
+            this.jobs.set(runner, controller);
+            run.disabled = true;
+            cancel.hidden = false;
+            status.textContent = 'Executing…';
             status.className = 'status-text running';
-
+            const started = performance.now();
             try {
-                const result = await this.executeCode(code, language, stdin);
-                this.showOutputModal(runner);
-                
-                if (result.success) {
-                    output.textContent = result.output || '(No output)';
-                    output.className = 'code-runner-output success';
-                    status.textContent = `Executed in ${result.time || 'N/A'}`;
-                    status.className = 'status-text success';
-                } else {
-                    output.textContent = result.error || 'An error occurred';
-                    output.className = 'code-runner-output error';
-                    status.textContent = 'Execution failed';
+                const result = await this.executeCode(editor.value, runner.dataset.language || 'java', runner.querySelector('.code-runner-input')?.value || '', { signal: controller.signal });
+                if (this.jobs.get(runner) !== controller) return;
+                output.textContent = [result.stdout, result.diagnostics].filter(Boolean).join('\n') || '(No output)';
+                output.className = 'code-runner-output ' + (result.success ? 'success' : 'error');
+                output.dataset.status = result.status;
+                const labels = { success: `Completed in ${(performance.now() - started).toFixed(0)}ms`, compile_error: 'Compilation error', syntax_error: 'Syntax error', runtime_error: 'Runtime error', timeout: 'Execution timed out', cancelled: 'Execution cancelled', output_limit: 'Output limit reached', unavailable: 'Execution service not configured', invalid_response: 'Invalid service response', service_error: 'Execution service unavailable' };
+                status.textContent = labels[result.status] || 'Execution failed';
+                status.className = 'status-text ' + (result.success ? 'success' : 'error');
+                if (result.status !== 'cancelled') this.showOutputModal(runner);
+            } catch (_) {
+                if (this.jobs.get(runner) === controller) {
+                    status.textContent = 'Execution could not start. Please retry.';
                     status.className = 'status-text error';
                 }
-            } catch (err) {
-                this.showOutputModal(runner);
-                const lang = (runner.dataset.language || 'java').toLowerCase();
-                const compilerUrl = this.onlineCompilers[lang] || this.onlineCompilers['java'];
-                output.textContent = `⚠️ Could not connect to execution server.\n\n` +
-                    `Run your code online at: ${compilerUrl}\n` +
-                    `Or self-host Piston: https://github.com/engineer-man/piston`;
-                output.className = 'code-runner-output error';
-                status.textContent = 'Service unavailable';
-                status.className = 'status-text error';
+            } finally {
+                if (this.jobs.get(runner) === controller) {
+                    this.jobs.delete(runner);
+                    run.disabled = false;
+                    cancel.hidden = true;
+                }
             }
-
-            runBtn.disabled = false;
-            runBtn.innerHTML = `
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <polygon points="5 3 19 12 5 21 5 3"/>
-                </svg>
-                Run
-            `;
         });
-
-        // Reset button
-        resetBtn.addEventListener('click', () => {
+        runner.querySelector('.btn-reset').addEventListener('click', () => {
+            this.jobs.get(runner)?.abort();
+            this.jobs.delete(runner);
             editor.value = runner.dataset.originalCode || '';
-            updateLineNumbers();
-            outputWrapper.style.display = 'none';
+            updateLines();
+            this.closeOutputModal(runner);
+            run.disabled = false;
+            cancel.hidden = true;
             status.textContent = 'Code reset to original';
             status.className = 'status-text';
-            setTimeout(() => {
-                status.textContent = 'Ready to run';
-            }, 2000);
         });
-
-        // Copy button
-        copyBtn.addEventListener('click', async () => {
-            try {
-                await navigator.clipboard.writeText(editor.value);
-                const originalText = copyBtn.innerHTML;
-                copyBtn.innerHTML = `
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                    Copied!
-                `;
-                setTimeout(() => {
-                    copyBtn.innerHTML = originalText;
-                }, 2000);
-            } catch (err) {
-                console.error('Failed to copy:', err);
-            }
+        runner.querySelector('.btn-copy').addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(editor.value); status.textContent = 'Code copied'; }
+            catch (_) { status.textContent = 'Copy unavailable. Select the code and copy it with your keyboard.'; }
         });
-
-        // Clear output button
-        clearBtn.addEventListener('click', () => {
-            this.closeOutputModal(runner);
-        });
-
-        // Terminal close button (red button)
-        const closeBtn = runner.querySelector('.terminal-btn.close');
-        if (closeBtn) {
-            closeBtn.addEventListener('click', () => {
-                this.closeOutputModal(runner);
-            });
-        }
-
-        // Make output modal draggable
-        this.makeModalDraggable(outputWrapper);
-
-        runner.classList.add('initialized');
+        runner.querySelector('.btn-clear-output').addEventListener('click', () => this.closeOutputModal(runner));
     }
 
-    // Close output modal and remove backdrop
-    closeOutputModal(runner) {
-        const outputWrapper = runner.querySelector('.code-runner-output-wrapper');
-        const backdrop = runner.querySelector('.code-runner-modal-backdrop');
-        const status = runner.querySelector('.status-text');
-        const output = runner.querySelector('.code-runner-output');
-        
-        if (outputWrapper) {
-            outputWrapper.style.display = 'none';
-            outputWrapper.classList.remove('dragged');
-            outputWrapper.style.top = '50%';
-            outputWrapper.style.left = '50%';
-        }
-        if (backdrop) backdrop.remove();
-        if (output) output.textContent = '';
-        if (status) {
-            status.textContent = 'Ready to run';
-            status.className = 'status-text';
-        }
+    showOutputModal(runner) { const dialog = runner.querySelector('dialog'); if (!dialog.open) dialog.showModal(); }
+    closeOutputModal(runner) { runner.querySelector('dialog').close(); }
+
+    async executeCode(code, language, stdin = '', options = {}) {
+        if (code.length > RUNNER_LIMITS.codeChars) return executionResult('runtime_error', '', 'This example is too large. Use at most 100,000 characters.');
+        if (language.toLowerCase() === 'javascript') return this.executeJavaScriptLocally(code, options);
+        return this.executeRemote(code, language.toLowerCase(), stdin, options);
     }
 
-    // Show output modal with backdrop
-    showOutputModal(runner) {
-        const outputWrapper = runner.querySelector('.code-runner-output-wrapper');
-        
-        // Create backdrop if it doesn't exist
-        let backdrop = runner.querySelector('.code-runner-modal-backdrop');
-        if (!backdrop) {
-            backdrop = document.createElement('div');
-            backdrop.className = 'code-runner-modal-backdrop';
-            backdrop.addEventListener('click', () => this.closeOutputModal(runner));
-            runner.appendChild(backdrop);
-        }
-        
-        // Reset position for centering
-        outputWrapper.classList.remove('dragged');
-        outputWrapper.style.top = '50%';
-        outputWrapper.style.left = '50%';
-        outputWrapper.style.display = 'block';
-    }
-
-    // Make modal draggable
-    makeModalDraggable(modal) {
-        const header = modal.querySelector('.code-runner-output-header');
-        if (!header) return;
-
-        let isDragging = false;
-        let startX, startY, initialX, initialY;
-
-        header.addEventListener('mousedown', (e) => {
-            if (e.target.closest('.terminal-btn') || e.target.closest('.btn-clear-output')) return;
-            
-            isDragging = true;
-            modal.classList.add('dragging');
-            
-            // If first drag, convert from centered position to absolute
-            if (!modal.classList.contains('dragged')) {
-                const rect = modal.getBoundingClientRect();
-                modal.style.top = rect.top + 'px';
-                modal.style.left = rect.left + 'px';
-                modal.classList.add('dragged');
-            }
-            
-            startX = e.clientX;
-            startY = e.clientY;
-            initialX = modal.offsetLeft;
-            initialY = modal.offsetTop;
-            
-            e.preventDefault();
-        });
-
-        document.addEventListener('mousemove', (e) => {
-            if (!isDragging) return;
-            
-            const dx = e.clientX - startX;
-            const dy = e.clientY - startY;
-            
-            let newX = initialX + dx;
-            let newY = initialY + dy;
-            
-            // Keep modal within viewport bounds
-            const rect = modal.getBoundingClientRect();
-            const maxX = window.innerWidth - rect.width;
-            const maxY = window.innerHeight - rect.height;
-            
-            newX = Math.max(0, Math.min(newX, maxX));
-            newY = Math.max(0, Math.min(newY, maxY));
-            
-            modal.style.left = newX + 'px';
-            modal.style.top = newY + 'px';
-        });
-
-        document.addEventListener('mouseup', () => {
-            if (isDragging) {
-                isDragging = false;
-                modal.classList.remove('dragging');
-            }
+    executeJavaScriptLocally(code, { signal, timeoutMs = RUNNER_LIMITS.localMs } = {}) {
+        return new Promise(resolve => {
+            if (signal?.aborted) { resolve(executionResult('cancelled', '', 'Execution cancelled.')); return; }
+            const iframe = document.createElement('iframe');
+            iframe.hidden = true;
+            iframe.dataset.runnerSandbox = 'true';
+            iframe.setAttribute('sandbox', 'allow-scripts');
+            iframe.setAttribute('aria-hidden', 'true');
+            iframe.title = 'Isolated JavaScript runtime';
+            const runId = crypto.randomUUID();
+            const channel = new MessageChannel();
+            let settled = false, stdout = '', timer;
+            const finish = (status, diagnostics = '') => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                signal?.removeEventListener('abort', onAbort);
+                channel.port1.postMessage({ type: 'stop' });
+                channel.port1.onmessage = null;
+                channel.port1.close();
+                channel.port2.close();
+                iframe.onload = null;
+                // Removing the owner frame terminates the worker even if its event loop is blocked.
+                iframe.remove();
+                resolve(executionResult(status, stdout, diagnostics));
+            };
+            const onAbort = () => finish('cancelled', 'Execution cancelled.');
+            signal?.addEventListener('abort', onAbort, { once: true });
+            timer = setTimeout(() => finish('timeout', 'Execution stopped after the 2-second time limit. Use a shorter example or remove the infinite loop.'), timeoutMs);
+            channel.port1.onmessage = event => {
+                const data = event.data;
+                if (settled || data?.runId !== runId) return;
+                if (data.type === 'output' && typeof data.text === 'string') {
+                    const available = RUNNER_LIMITS.outputChars - stdout.length;
+                    stdout += data.text.slice(0, available);
+                    if (data.text.length > available) finish('output_limit', 'Output limit reached; execution was stopped.');
+                } else if (data.type === 'complete' && ['success', 'syntax_error', 'runtime_error', 'output_limit', 'service_error'].includes(data.status)) {
+                    finish(data.status, typeof data.diagnostics === 'string' ? data.diagnostics : '');
+                }
+            };
+            iframe.onload = () => {
+                if (!settled) iframe.contentWindow.postMessage({ type: 'start', runId, code, limits: RUNNER_LIMITS }, '*', [channel.port2]);
+            };
+            const bootstrap = '(' + sandboxHost.toString() + ')(' + JSON.stringify(sandboxWorker.toString()) + ',' + JSON.stringify(runId) + ');';
+            iframe.srcdoc = '<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\' \'unsafe-eval\' blob:; worker-src blob:; connect-src \'none\'; base-uri \'none\'; form-action \'none\'"><script>' + bootstrap.replace(/<\/script/gi, '<\\/script') + '</script>';
+            document.body.appendChild(iframe);
         });
     }
 
-    async executeCode(code, language, stdin = '') {
-        const lang = language.toLowerCase();
-
-        // — Client-side execution for JavaScript (no API needed) —
-        if (lang === 'javascript') {
-            return this.executeJavaScriptLocally(code);
-        }
-
-        // — Remote execution via Piston-compatible API (try each endpoint) —
-        const langConfig = this.languageVersions[lang] || this.languageVersions['java'];
-
-        // For Java, handle the class name
-        let processedCode = code;
-        if (lang === 'java') {
-            const classMatch = code.match(/public\s+class\s+(\w+)/);
-            if (!classMatch && !code.includes('class ')) {
-                processedCode = `public class Main {\n    public static void main(String[] args) {\n${code}\n    }\n}`;
-            }
-        }
-
-        const requestBody = {
-            language: langConfig.language,
-            version: langConfig.version,
-            files: [{ content: processedCode }]
-        };
-        if (stdin.trim()) {
-            requestBody.stdin = stdin;
-        }
-
-        let lastError = null;
-
-        for (const endpoint of this.apiEndpoints) {
-            try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 15000);
-
-                const response = await fetch(endpoint, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(requestBody),
-                    signal: controller.signal
-                });
-                clearTimeout(timeoutId);
-
+    async executeRemote(code, language, stdin, { signal, timeoutMs = RUNNER_LIMITS.requestMs } = {}) {
+        const controller = new AbortController();
+        let timedOut = false, timer;
+        const cancelled = () => controller.abort();
+        const aborted = new Promise((_, reject) => controller.signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true }));
+        const operation = async () => {
+            const fetcher = this.options.fetch || fetch;
+            const readJSON = async response => {
                 if (!response.ok) {
-                    lastError = `Server responded with ${response.status}`;
-                    continue;           // try next endpoint
+                    const error = new Error('HTTP ' + response.status);
+                    error.httpStatus = response.status;
+                    throw error;
                 }
-
-                const data = await response.json();
-
-                if (data.run) {
-                    const output = data.run.stdout || '';
-                    const stderr = data.run.stderr || '';
-                    const exitCode = data.run.code;
-
-                    if (exitCode !== 0 || stderr) {
-                        return {
-                            success: false,
-                            error: stderr || `Process exited with code ${exitCode}`,
-                            output: output
-                        };
+                // Bound download and JSON parsing cost as well as the request itself.
+                const reader = response.body?.getReader();
+                if (!reader) throw new SyntaxError('Missing response body');
+                let bytes = 0, text = '';
+                const decoder = new TextDecoder();
+                try {
+                    for (;;) {
+                        const { done, value } = await reader.read();
+                        if (done) break;
+                        bytes += value.byteLength;
+                        if (bytes > RUNNER_LIMITS.responseBytes) throw new SyntaxError('Response exceeds size limit');
+                        text += decoder.decode(value, { stream: true });
                     }
-                    return {
-                        success: true,
-                        output: output,
-                        time: data.run.time ? `${data.run.time}ms` : null
-                    };
-                }
-
-                lastError = data.message || 'Unexpected API response';
-            } catch (err) {
-                lastError = err.name === 'AbortError' ? 'Request timed out' : err.message;
-                // continue to next endpoint
+                    return JSON.parse(text + decoder.decode());
+                } finally { await reader.cancel().catch(() => {}); }
+            };
+            const config = this.options.config || await readJSON(await fetcher(this.configURL, { signal: controller.signal, credentials: 'omit', cache: 'no-store' }));
+            if (!config?.endpoint) return executionResult('unavailable', '', 'Java, Python, C and C++ execution is not configured yet. You can still edit and copy examples. Use the JavaScript tab to run code in this browser, or ask your instructor to enable the execution service.');
+            const runtime = config.runtimes?.[language];
+            if (!runtime || !['piston', 'wandbox'].includes(config.provider)) return executionResult('unavailable', '', 'This language is not configured on the execution service. Ask your instructor to enable it.');
+            const endpoint = new URL(config.endpoint, this.configURL || (typeof location !== 'undefined' ? location.href : 'http://localhost/'));
+            if (endpoint.username || endpoint.password || endpoint.search || !['http:', 'https:'].includes(endpoint.protocol) || (endpoint.protocol === 'http:' && !['localhost', '127.0.0.1', '[::1]'].includes(endpoint.hostname))) return executionResult('unavailable', '', 'Execution service configuration is invalid. Use an HTTPS endpoint without credentials or query parameters.');
+            const wrapped = language === 'java' && !/\bclass\s+/.test(code) ? `public class Main {\n    public static void main(String[] args) {\n${code}\n    }\n}` : code;
+            let body;
+            if (config.provider === 'piston') {
+                if (typeof runtime.version !== 'string' || typeof runtime.language !== 'string') return invalidResponse();
+                const className = wrapped.match(/public\s+class\s+([A-Za-z_$][\w$]*)/)?.[1];
+                body = { language: runtime.language, version: runtime.version, files: [{ ...(language === 'java' && className ? { name: className + '.java' } : {}), content: wrapped }], stdin, compile_timeout: 10000, run_timeout: 3000 };
+            } else {
+                if (typeof runtime.compiler !== 'string') return invalidResponse();
+                body = { compiler: runtime.compiler, code: language === 'java' ? wrapped.replace(/public\s+class\s+/g, 'class ') : wrapped, stdin, save: false };
             }
-        }
-
-        // — Piston endpoints exhausted — try Wandbox as fallback —
-        try {
-            const wandboxResult = await this.executeViaWandbox(processedCode, lang, stdin);
-            if (wandboxResult) return wandboxResult;
-        } catch (err) {
-            lastError = lastError || err.message;
-        }
-
-        // — All backends failed —
-        const compilerUrl = this.onlineCompilers[lang] || this.onlineCompilers['java'];
-        return {
-            success: false,
-            error: `⚠️ Code execution service is currently unavailable.\n\n` +
-                   `Reason: ${lastError || 'All API endpoints failed'}\n\n` +
-                   `▸ You can run this code at: ${compilerUrl}\n` +
-                   `▸ Or self-host Piston: https://github.com/engineer-man/piston\n\n` +
-                   `Copy your code and paste it into the online compiler above.`
+            const response = await fetcher(endpoint.href, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit', signal: controller.signal, body: JSON.stringify(body) });
+            const data = await readJSON(response);
+            return config.provider === 'piston' ? normalizePiston(data) : normalizeWandbox(data);
         };
-    }
-
-    /**
-     * Execute JavaScript code locally in the browser (sandboxed via iframe).
-     */
-    executeJavaScriptLocally(code) {
-        return new Promise((resolve) => {
-            const outputs = [];
-            const errors = [];
-            const startTime = performance.now();
-
-            try {
-                // Create a sandboxed iframe for execution
-                const iframe = document.createElement('iframe');
-                iframe.style.display = 'none';
-                iframe.sandbox = 'allow-scripts';
-                document.body.appendChild(iframe);
-
-                const iframeWindow = iframe.contentWindow;
-
-                // Capture console methods
-                const fakeConsole = {
-                    log:   (...args) => outputs.push(args.map(String).join(' ')),
-                    error: (...args) => errors.push(args.map(String).join(' ')),
-                    warn:  (...args) => outputs.push('[warn] ' + args.map(String).join(' ')),
-                    info:  (...args) => outputs.push(args.map(String).join(' '))
-                };
-                iframeWindow.console = fakeConsole;
-
-                // Execute
-                iframeWindow.eval(code);
-
-                // Cleanup
-                document.body.removeChild(iframe);
-
-                const elapsed = (performance.now() - startTime).toFixed(1);
-
-                if (errors.length > 0) {
-                    resolve({
-                        success: false,
-                        error: errors.join('\n'),
-                        output: outputs.join('\n')
-                    });
-                } else {
-                    resolve({
-                        success: true,
-                        output: outputs.join('\n') || '(No output)',
-                        time: `${elapsed}ms (local)`
-                    });
-                }
-            } catch (err) {
-                const elapsed = (performance.now() - startTime).toFixed(1);
-                resolve({
-                    success: false,
-                    error: err.toString(),
-                    output: outputs.join('\n')
-                });
-            }
-        });
-    }
-
-    /**
-     * Execute code via the Wandbox API (free, no auth required).
-     * Tries direct URL first, then CORS-proxied URL as fallback.
-     * https://github.com/melpon/wandbox
-     */
-    async executeViaWandbox(code, language, stdin = '') {
-        const compiler = this.wandboxCompilers[language];
-        if (!compiler) return null;
-
-        // Wandbox names the Java source file "prog.java", so the public class
-        // must be called "prog" — or we simply drop the `public` keyword.
-        let processedCode = code;
-        if (language === 'java') {
-            processedCode = code.replace(/public\s+class\s+/g, 'class ');
+        try {
+            signal?.addEventListener('abort', cancelled, { once: true });
+            if (signal?.aborted) controller.abort();
+            timer = setTimeout(() => { timedOut = true; controller.abort(); }, timeoutMs);
+            if (controller.signal.aborted) return executionResult('cancelled', '', 'Execution cancelled.');
+            return await Promise.race([operation(), aborted]);
+        } catch (error) {
+            if (controller.signal.aborted) return executionResult(timedOut ? 'timeout' : 'cancelled', '', timedOut ? 'The execution service timed out. Please retry.' : 'Execution cancelled.');
+            if (error instanceof SyntaxError) return invalidResponse();
+            const code = error.httpStatus ? 'http_' + error.httpStatus : 'network_error';
+            const message = error.httpStatus === 401 || error.httpStatus === 403 ? 'The execution service needs server-side authorization. Contact your instructor.' : error.httpStatus === 429 ? 'The execution service is busy. Wait a moment and retry.' : 'The execution service is unavailable. Please retry later.';
+            return executionResult('service_error', '', message, { code });
+        } finally {
+            clearTimeout(timer);
+            signal?.removeEventListener('abort', cancelled);
         }
-
-        const body = JSON.stringify({
-            code: processedCode,
-            compiler: compiler,
-            stdin: stdin || '',
-            'save': false
-        });
-
-        for (const url of this.wandboxURLs) {
-            try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 20000);
-
-                const response = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: body,
-                    signal: controller.signal
-                });
-                clearTimeout(timeoutId);
-
-                if (!response.ok) continue;
-
-                const data = await response.json();
-
-                const stdout = data.program_output || '';
-                const compilerMsg = data.compiler_message || data.compiler_error || '';
-                const stderr = data.program_error || '';
-                const status = String(data.status || '0');
-
-                if (status !== '0' || stderr) {
-                    return {
-                        success: false,
-                        error: stderr || compilerMsg || `Process exited with code ${status}`,
-                        output: stdout
-                    };
-                }
-
-                // Compilation errors
-                if (compilerMsg && compilerMsg.toLowerCase().includes('error')) {
-                    return {
-                        success: false,
-                        error: compilerMsg,
-                        output: stdout
-                    };
-                }
-
-                return {
-                    success: true,
-                    output: stdout || '(No output)',
-                    time: null
-                };
-            } catch (_) {
-                // try next URL
-                continue;
-            }
-        }
-        return null;
     }
 
     detectLanguage(element) {
-        // Check class names for language hints
-        const classes = element.className.split(' ');
-        for (const cls of classes) {
-            if (cls.startsWith('language-')) {
-                return cls.replace('language-', '');
-            }
-            if (['java', 'python', 'javascript', 'c', 'cpp'].includes(cls)) {
-                return cls;
-            }
+        for (const name of element.classList) {
+            const language = name.replace(/^language-/, '');
+            if (['java', 'python', 'javascript', 'c', 'cpp'].includes(language)) return language;
         }
-        // Default to Java for this course
         return 'java';
-    }
-
-    escapeHtml(text) {
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
     }
 }
 
-// Helper function to create interactive code blocks programmatically
 function createCodeRunner(containerId, code, language = 'java') {
     const container = document.getElementById(containerId);
     if (!container) return;
-
-    container.innerHTML = `
-        <div class="code-runner" data-language="${language}" data-original-code="${code.replace(/"/g, '&quot;')}">
-            <div class="code-runner-header">
-                <div class="code-runner-title">
-                    <span class="code-runner-icon">▶</span>
-                    <span class="code-runner-lang">${language.toUpperCase()}</span>
-                    <span class="code-runner-label">Interactive Code Editor</span>
-                </div>
-                <div class="code-runner-actions">
-                    <button class="btn-reset" title="Reset to original code">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-                            <path d="M3 3v5h5"/>
-                        </svg>
-                        Reset
-                    </button>
-                    <button class="btn-copy" title="Copy code">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                        </svg>
-                        Copy
-                    </button>
-                    <button class="btn-run" title="Run code (Ctrl+Enter)">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <polygon points="5 3 19 12 5 21 5 3"/>
-                        </svg>
-                        Run
-                    </button>
-                </div>
-            </div>
-            <div class="code-runner-editor-wrapper">
-                <div class="code-runner-line-numbers"></div>
-                <textarea class="code-runner-editor" spellcheck="false">${code}</textarea>
-            </div>
-            <div class="code-runner-input-wrapper">
-                <label class="code-runner-input-label">Program Input:</label>
-                <textarea class="code-runner-input" placeholder="Enter input for the program (one item per line for Scanner)..." spellcheck="false"></textarea>
-            </div>
-            <div class="code-runner-output-wrapper" style="display: none;">
-                <div class="code-runner-output-header">
-                    <div class="terminal-controls">
-                        <span class="terminal-btn close" title="Close output"></span>
-                        <span class="terminal-btn minimize" title="Minimize"></span>
-                        <span class="terminal-btn maximize" title="Maximize"></span>
-                    </div>
-                    <div class="terminal-title">
-                        <i>⌘</i>
-                        <span>Terminal — Output</span>
-                    </div>
-                    <button class="btn-clear-output" title="Clear output">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14"/>
-                        </svg>
-                        Clear
-                    </button>
-                </div>
-                <pre class="code-runner-output"><span class="terminal-prompt">$</span> Waiting for execution...</pre>
-            </div>
-            <div class="code-runner-status">
-                <span class="status-text">Ready to run</span>
-                <span class="status-hint">Press Ctrl+Enter to run</span>
-            </div>
-        </div>
-    `;
-
-    // Initialize the runner
-    if (window.codeRunner) {
-        window.codeRunner.initializeRunner(container.querySelector('.code-runner'));
-    }
+    const runner = window.codeRunner.createElement(code, language);
+    container.replaceChildren(runner);
+    window.codeRunner.initializeRunner(runner);
 }
 
-// Initialize when DOM is ready
-document.addEventListener('DOMContentLoaded', () => {
-    window.codeRunner = new CodeRunner();
-});
-
-// Export for module usage
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { CodeRunner, createCodeRunner };
-}
+if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', () => { window.codeRunner = new CodeRunner(); });
+if (typeof module !== 'undefined' && module.exports) module.exports = { CodeRunner, normalizePiston, normalizeWandbox, RUNNER_LIMITS };

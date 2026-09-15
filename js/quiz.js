@@ -28,11 +28,11 @@ const quizData = {
             explanation: "The 'char' data type is used to store a single character in Java, enclosed in single quotes like 'A'."
         },
         {
-            question: "What is the default value of an int variable in Java?",
+            question: "What is the default value of an int instance field in Java?",
             options: ["null", "0", "undefined", "-1"],
             correct: 1,
             difficulty: "easy",
-            explanation: "The default value of an int (and all numeric primitives) in Java is 0."
+            explanation: "An int instance field defaults to 0. Local variables must be initialized before use."
         },
         {
             question: "Which operator is used to compare two values for equality?",
@@ -102,7 +102,7 @@ const quizData = {
         {
             type: "fillblank",
             question: "Complete the code to print 'Hello World':",
-            code: "System.out._____('Hello World');",
+            code: "System.out._____(\"Hello World\");",
             correct: ["println", "print"],
             difficulty: "easy",
             explanation: "Use System.out.println() or System.out.print() to output text in Java."
@@ -668,403 +668,278 @@ const quizData = {
     mixed: []
 };
 
-// Generate mixed quiz from all topics
-function generateMixedQuiz() {
-    const allTopics = ['basics', 'selection', 'loops', 'arrays', 'methods'];
-    let mixedQuestions = [];
-    
-    allTopics.forEach(topic => {
-        // Get 3 random questions from each topic
-        const shuffled = [...quizData[topic]].sort(() => Math.random() - 0.5);
-        mixedQuestions = mixedQuestions.concat(shuffled.slice(0, 3));
-    });
-    
-    // Shuffle the final array
-    return mixedQuestions.sort(() => Math.random() - 0.5);
+// Shuffle a copy so retries do not change the question bank.
+function shuffleQuestions(questions) {
+    const shuffled = [...questions];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
 }
 
-// Quiz State
+function generateMixedQuiz() {
+    return shuffleQuestions(['basics', 'selection', 'loops', 'arrays', 'methods']
+        .flatMap(topic => shuffleQuestions(quizData[topic]).slice(0, 3)));
+}
+
 let currentQuiz = [];
 let currentQuestionIndex = 0;
 let score = 0;
 let userAnswers = [];
 let currentTopic = '';
-let selectedAnswer = null;  // Track selected answer before submission
-let isAnswerSubmitted = false;  // Track if answer has been submitted
+let selectedAnswer = null;
+let isAnswerSubmitted = false;
 
-// Start Quiz
+function quizElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+}
+
+// Java tokens and predicted output are case-sensitive. Only trim surrounding
+// whitespace; alternative valid answers are explicitly listed in the question.
+function isQuizAnswerCorrect(question, answer) {
+    if (answer === null || answer === undefined) return false;
+    if (question.type === 'truefalse') return (answer === 0) === question.correct;
+    if (question.type === 'fillblank' || question.type === 'output') {
+        const accepted = Array.isArray(question.correct) ? question.correct : [question.correct];
+        return accepted.includes(String(answer).trim());
+    }
+    return answer === question.correct;
+}
+
 function startQuiz(topic) {
+    if (!Object.prototype.hasOwnProperty.call(quizData, topic)) return;
     currentTopic = topic;
     currentQuestionIndex = 0;
     score = 0;
     userAnswers = [];
-    
-    if (topic === 'mixed') {
-        currentQuiz = generateMixedQuiz();
-    } else {
-        // Shuffle questions
-        currentQuiz = [...quizData[topic]].sort(() => Math.random() - 0.5);
-    }
-    
-    // Hide topic selection, show quiz
+    currentQuiz = topic === 'mixed' ? generateMixedQuiz() : shuffleQuestions(quizData[topic]);
     document.getElementById('quiz-topics').style.display = 'none';
     document.getElementById('quiz-container').style.display = 'block';
     document.getElementById('quiz-results').style.display = 'none';
-    
-    // Load first question
     loadQuestion();
 }
 
-// Load Question
 function loadQuestion() {
     const question = currentQuiz[currentQuestionIndex];
-    const totalQuestions = currentQuiz.length;
-    const questionType = question.type || 'multiple'; // default to multiple choice
-    
-    // Update progress
-    document.getElementById('question-number').textContent = 
-        `Question ${currentQuestionIndex + 1} of ${totalQuestions}`;
+    if (!question) return;
+    const questionType = question.type || 'multiple';
+    selectedAnswer = null;
+    isAnswerSubmitted = false;
+    document.getElementById('question-number').textContent =
+        `Question ${currentQuestionIndex + 1} of ${currentQuiz.length}`;
     document.getElementById('score-display').textContent = `Score: ${score}`;
-    document.getElementById('progress-fill').style.width = 
-        `${((currentQuestionIndex) / totalQuestions) * 100}%`;
-    
-    // Set difficulty badge
-    const difficultyBadge = document.getElementById('difficulty-badge');
-    difficultyBadge.textContent = question.difficulty.charAt(0).toUpperCase() + question.difficulty.slice(1);
-    difficultyBadge.className = `difficulty-badge ${question.difficulty}`;
-    
-    // Set question text
-    document.getElementById('question-text').textContent = question.question;
-    
-    // Handle code block
-    const codeBlock = document.getElementById('question-code');
-    if (question.code) {
-        codeBlock.style.display = 'block';
-        document.getElementById('code-content').textContent = question.code;
-    } else {
-        codeBlock.style.display = 'none';
-    }
-    
-    // Generate answer area based on question type
+    document.getElementById('progress-fill').style.width =
+        `${(currentQuestionIndex / currentQuiz.length) * 100}%`;
+    const difficulty = document.getElementById('difficulty-badge');
+    difficulty.textContent = question.difficulty.charAt(0).toUpperCase() + question.difficulty.slice(1);
+    difficulty.className = `difficulty-badge ${question.difficulty}`;
+    const questionHeading = document.getElementById('question-text');
+    questionHeading.textContent = question.question;
+    document.getElementById('question-code').style.display = question.code ? 'block' : 'none';
+    document.getElementById('code-content').textContent = question.code || '';
     const optionsContainer = document.getElementById('answer-options');
-    optionsContainer.innerHTML = '';
-    
-    if (questionType === 'truefalse') {
-        // True/False options
-        const tfOptions = [
-            { label: 'True', value: true },
-            { label: 'False', value: false }
-        ];
-        tfOptions.forEach((opt, index) => {
-            const optionDiv = document.createElement('div');
-            optionDiv.className = 'answer-option tf-option';
-            optionDiv.onclick = () => selectAnswer(index);
-            optionDiv.innerHTML = `
-                <span class="option-letter">${opt.label.charAt(0)}</span>
-                <span class="option-text">${opt.label}</span>
-                <span class="option-icon"></span>
-            `;
-            optionsContainer.appendChild(optionDiv);
-        });
-    } else if (questionType === 'fillblank' || questionType === 'output') {
-        // Text input for fill-in-blank and output questions
-        const inputWrapper = document.createElement('div');
-        inputWrapper.className = 'text-input-wrapper';
-        inputWrapper.innerHTML = `
-            <input type="text" 
-                   id="text-answer-input" 
-                   class="text-answer-input" 
-                   placeholder="${questionType === 'output' ? 'Type the output here...' : 'Type your answer here...'}"
-                   autocomplete="off"
-                   spellcheck="false">
-            <span class="input-hint">${questionType === 'output' ? 'Enter exactly what the code outputs' : 'Fill in the missing code'}</span>
-        `;
-        optionsContainer.appendChild(inputWrapper);
-        
-        // Add event listener for text input
-        const textInput = document.getElementById('text-answer-input');
-        textInput.addEventListener('input', () => {
-            selectedAnswer = textInput.value.trim();
+    optionsContainer.replaceChildren();
+
+    if (questionType === 'fillblank' || questionType === 'output') {
+        const wrapper = quizElement('div', 'text-input-wrapper');
+        const label = quizElement('label', 'answer-input-label',
+            questionType === 'output' ? 'Program output' : 'Missing Java code');
+        label.htmlFor = 'text-answer-input';
+        const input = quizElement('input', 'text-answer-input');
+        input.type = 'text';
+        input.id = 'text-answer-input';
+        input.autocomplete = 'off';
+        input.spellcheck = false;
+        input.setAttribute('aria-describedby', 'question-text answer-input-hint');
+        const hint = quizElement('span', 'input-hint', questionType === 'output'
+            ? 'Enter exactly what the code outputs. Capitalization matters.'
+            : 'Fill in the missing code. Java is case-sensitive.');
+        hint.id = 'answer-input-hint';
+        input.addEventListener('input', () => {
+            if (isAnswerSubmitted) return;
+            selectedAnswer = input.value.trim();
             document.getElementById('btn-submit').disabled = selectedAnswer === '';
         });
-        textInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter' && selectedAnswer) {
+        input.addEventListener('keydown', event => {
+            if (event.key === 'Enter' && selectedAnswer && !isAnswerSubmitted) {
+                event.preventDefault();
                 submitAnswer();
             }
         });
+        wrapper.append(label, input, hint);
+        optionsContainer.appendChild(wrapper);
     } else {
-        // Multiple choice options (default)
-        const letters = ['A', 'B', 'C', 'D'];
-        question.options.forEach((option, index) => {
-            const optionDiv = document.createElement('div');
-            optionDiv.className = 'answer-option';
-            optionDiv.onclick = () => selectAnswer(index);
-            optionDiv.innerHTML = `
-                <span class="option-letter">${letters[index]}</span>
-                <span class="option-text">${option}</span>
-                <span class="option-icon"></span>
-            `;
-            optionsContainer.appendChild(optionDiv);
+        const group = quizElement('fieldset', 'quiz-answer-group');
+        group.setAttribute('aria-describedby', 'question-text');
+        group.appendChild(quizElement('legend', 'answer-group-label', 'Choose one answer'));
+        const choices = questionType === 'truefalse' ? ['True', 'False'] : question.options;
+        choices.forEach((choice, index) => {
+            const label = quizElement('label', `answer-option${questionType === 'truefalse' ? ' tf-option' : ''}`);
+            const radio = quizElement('input', 'answer-radio');
+            radio.type = 'radio';
+            radio.name = 'quiz-answer';
+            radio.value = String(index);
+            radio.id = `quiz-answer-${index}`;
+            radio.addEventListener('change', () => selectAnswer(index));
+            const letter = quizElement('span', 'option-letter', String.fromCharCode(65 + index));
+            letter.setAttribute('aria-hidden', 'true');
+            const icon = quizElement('span', 'option-icon');
+            icon.setAttribute('aria-hidden', 'true');
+            label.append(radio, letter, quizElement('span', 'option-text', choice), icon);
+            group.appendChild(label);
         });
+        optionsContainer.appendChild(group);
     }
-    
-    // Reset state for new question
-    selectedAnswer = null;
-    isAnswerSubmitted = false;
-    
-    // Hide feedback and disable buttons
     document.getElementById('feedback-box').style.display = 'none';
-    document.getElementById('btn-submit').disabled = true;
-    document.getElementById('btn-submit').style.display = 'inline-block';
-    document.getElementById('btn-next').style.display = 'none';
-    
-    // Update button text for last question
-    document.getElementById('btn-next').textContent = 
-        currentQuestionIndex === totalQuestions - 1 ? 'See Results' : 'Next Question';
+    document.getElementById('quiz-status').textContent = '';
+    const submit = document.getElementById('btn-submit');
+    submit.disabled = true;
+    submit.style.display = 'inline-block';
+    const next = document.getElementById('btn-next');
+    next.style.display = 'none';
+    next.textContent = currentQuestionIndex === currentQuiz.length - 1 ? 'See Results' : 'Next Question';
+    questionHeading.focus();
 }
 
-// Select Answer (just highlight, don't evaluate yet)
-function selectAnswer(selectedIndex) {
-    // Don't allow changing answer after submission
+function selectAnswer(index) {
     if (isAnswerSubmitted) return;
-    
-    const options = document.querySelectorAll('.answer-option');
-    
-    // Remove previous selection
-    options.forEach(opt => opt.classList.remove('selected'));
-    
-    // Mark new selection
-    options[selectedIndex].classList.add('selected');
-    selectedAnswer = selectedIndex;
-    
-    // Enable submit button
+    const options = document.querySelectorAll('#answer-options .answer-option');
+    if (!Number.isInteger(index) || !options[index]) return;
+    options.forEach((option, optionIndex) => {
+        option.classList.toggle('selected', optionIndex === index);
+        option.querySelector('input').checked = optionIndex === index;
+    });
+    selectedAnswer = index;
     document.getElementById('btn-submit').disabled = false;
 }
 
-// Submit Answer (evaluate and show feedback)
 function submitAnswer() {
-    if (selectedAnswer === null || isAnswerSubmitted) return;
-    
-    isAnswerSubmitted = true;
-    
+    if (selectedAnswer === null || selectedAnswer === '' || isAnswerSubmitted) return;
     const question = currentQuiz[currentQuestionIndex];
+    if (!question) return;
+    isAnswerSubmitted = true;
     const questionType = question.type || 'multiple';
-    let isCorrect = false;
-    let userAnswerText = '';
-    let correctAnswerText = '';
-    
-    if (questionType === 'truefalse') {
-        // True/False evaluation
-        const options = document.querySelectorAll('.answer-option');
-        const userBool = selectedAnswer === 0; // 0 = True, 1 = False
-        isCorrect = userBool === question.correct;
-        userAnswerText = userBool ? 'True' : 'False';
-        correctAnswerText = question.correct ? 'True' : 'False';
-        
-        // Disable all options
-        options.forEach(opt => opt.classList.add('disabled'));
-        
-        if (isCorrect) {
-            options[selectedAnswer].classList.add('correct');
-            options[selectedAnswer].querySelector('.option-icon').textContent = '✓';
-            score++;
-        } else {
-            options[selectedAnswer].classList.add('incorrect');
-            options[selectedAnswer].querySelector('.option-icon').textContent = '✗';
-            // Show correct answer
-            const correctIndex = question.correct ? 0 : 1;
-            options[correctIndex].classList.add('show-correct');
-            options[correctIndex].querySelector('.option-icon').textContent = '✓';
-        }
-    } else if (questionType === 'fillblank' || questionType === 'output') {
-        // Text input evaluation
-        const textInput = document.getElementById('text-answer-input');
-        const userAnswer = selectedAnswer.trim();
-        userAnswerText = userAnswer;
+    const isCorrect = isQuizAnswerCorrect(question, selectedAnswer);
+    let userAnswerText;
+    let correctAnswerText;
+    if (questionType === 'fillblank' || questionType === 'output') {
+        userAnswerText = selectedAnswer.trim();
         correctAnswerText = Array.isArray(question.correct) ? question.correct[0] : question.correct;
-        
-        // Check if answer matches any correct answer (case-insensitive for most)
-        const correctAnswers = Array.isArray(question.correct) ? question.correct : [question.correct];
-        isCorrect = correctAnswers.some(ans => {
-            if (questionType === 'output') {
-                // Output questions are case-sensitive and exact
-                return userAnswer === ans;
-            } else {
-                // Fill-in-blank can be case-insensitive
-                return userAnswer.toLowerCase() === ans.toLowerCase();
+        const input = document.getElementById('text-answer-input');
+        input.disabled = true;
+        input.classList.add(isCorrect ? 'correct' : 'incorrect');
+        input.setAttribute('aria-invalid', String(!isCorrect));
+        const display = quizElement('div', `correct-answer-display ${isCorrect ? 'is-correct' : 'is-incorrect'}`);
+        display.appendChild(document.createTextNode(isCorrect ? 'Correct!' : 'Correct answer: '));
+        if (!isCorrect) display.appendChild(quizElement('code', '', correctAnswerText));
+        document.querySelector('.text-input-wrapper').appendChild(display);
+    } else {
+        const choices = questionType === 'truefalse' ? ['True', 'False'] : question.options;
+        const correctIndex = questionType === 'truefalse' ? (question.correct ? 0 : 1) : question.correct;
+        userAnswerText = choices[selectedAnswer];
+        correctAnswerText = choices[correctIndex];
+        document.querySelectorAll('#answer-options .answer-option').forEach((option, index) => {
+            option.classList.add('disabled');
+            option.querySelector('input').disabled = true;
+            if (index === selectedAnswer) {
+                option.classList.add(isCorrect ? 'correct' : 'incorrect');
+                option.querySelector('.option-icon').textContent = isCorrect ? '?' : '?';
+            }
+            if (!isCorrect && index === correctIndex) {
+                option.classList.add('show-correct');
+                option.querySelector('.option-icon').textContent = '?';
             }
         });
-        
-        // Style the input
-        textInput.disabled = true;
-        if (isCorrect) {
-            textInput.classList.add('correct');
-            score++;
-        } else {
-            textInput.classList.add('incorrect');
-        }
-        
-        // Show correct answer below input
-        const wrapper = document.querySelector('.text-input-wrapper');
-        const correctDisplay = document.createElement('div');
-        correctDisplay.className = `correct-answer-display ${isCorrect ? 'is-correct' : 'is-incorrect'}`;
-        correctDisplay.innerHTML = isCorrect 
-            ? '<span class="check-icon">✓</span> Correct!' 
-            : `<span class="x-icon">✗</span> Correct answer: <code>${correctAnswerText}</code>`;
-        wrapper.appendChild(correctDisplay);
-        
-    } else {
-        // Multiple choice evaluation (default)
-        const options = document.querySelectorAll('.answer-option');
-        isCorrect = selectedAnswer === question.correct;
-        userAnswerText = question.options[selectedAnswer];
-        correctAnswerText = question.options[question.correct];
-        
-        // Disable all options
-        options.forEach(opt => opt.classList.add('disabled'));
-        
-        if (isCorrect) {
-            options[selectedAnswer].classList.add('correct');
-            options[selectedAnswer].querySelector('.option-icon').textContent = '✓';
-            score++;
-        } else {
-            options[selectedAnswer].classList.add('incorrect');
-            options[selectedAnswer].querySelector('.option-icon').textContent = '✗';
-            // Show correct answer
-            options[question.correct].classList.add('show-correct');
-            options[question.correct].querySelector('.option-icon').textContent = '✓';
-        }
     }
-    
-    // Store user answer
-    userAnswers.push({
-        question: question.question,
-        userAnswer: userAnswerText,
-        correctAnswer: correctAnswerText,
-        isCorrect: isCorrect
-    });
-    
-    // Show feedback
-    showFeedback(isCorrect, question.explanation);
-    
-    // Hide submit, show next button
+    if (isCorrect) score++;
+    userAnswers.push({ question: question.question, userAnswer: userAnswerText, correctAnswer: correctAnswerText, isCorrect });
+    showFeedback(isCorrect, question.explanation, correctAnswerText);
     document.getElementById('btn-submit').style.display = 'none';
-    document.getElementById('btn-next').style.display = 'inline-block';
+    const next = document.getElementById('btn-next');
+    next.style.display = 'inline-block';
     document.getElementById('score-display').textContent = `Score: ${score}`;
+    next.focus();
 }
 
-// Show Feedback
-function showFeedback(isCorrect, explanation) {
-    const feedbackBox = document.getElementById('feedback-box');
-    const feedbackIcon = document.getElementById('feedback-icon');
-    const feedbackText = document.getElementById('feedback-text');
-    
-    feedbackBox.style.display = 'flex';
-    feedbackBox.className = `feedback-box ${isCorrect ? 'correct' : 'incorrect'}`;
-    
-    if (isCorrect) {
-        feedbackIcon.textContent = '✓';
-        feedbackText.innerHTML = `<h4>Correct!</h4><p>${explanation}</p>`;
-    } else {
-        feedbackIcon.textContent = '✗';
-        feedbackText.innerHTML = `<h4>Incorrect</h4><p>${explanation}</p>`;
-    }
+function showFeedback(isCorrect, explanation, correctAnswer) {
+    const box = document.getElementById('feedback-box');
+    box.style.display = 'flex';
+    box.className = `feedback-box ${isCorrect ? 'correct' : 'incorrect'}`;
+    document.getElementById('feedback-icon').textContent = isCorrect ? '?' : '?';
+    const title = isCorrect ? 'Correct!' : 'Incorrect';
+    const message = isCorrect ? explanation : `Correct answer: ${correctAnswer}. ${explanation}`;
+    document.getElementById('feedback-text').replaceChildren(
+        quizElement('h3', '', title), quizElement('p', '', message));
+    document.getElementById('quiz-status').textContent = `${title} ${message}`;
 }
 
-// Next Question
 function nextQuestion() {
+    if (!isAnswerSubmitted || currentQuestionIndex >= currentQuiz.length) return;
     currentQuestionIndex++;
-    
-    if (currentQuestionIndex >= currentQuiz.length) {
-        showResults();
-    } else {
-        loadQuestion();
-    }
+    if (currentQuestionIndex >= currentQuiz.length) showResults();
+    else loadQuestion();
 }
 
-// Show Results
 function showResults() {
     document.getElementById('quiz-container').style.display = 'none';
     document.getElementById('quiz-results').style.display = 'block';
-    
-    const totalQuestions = currentQuiz.length;
-    const percentage = Math.round((score / totalQuestions) * 100);
-    
-    // Set results icon and title based on score
-    const resultsIcon = document.getElementById('results-icon');
-    const resultsTitle = document.getElementById('results-title');
-    const scoreMessage = document.getElementById('score-message');
-    
-    if (percentage >= 90) {
-        resultsIcon.textContent = 'A+';
-        resultsTitle.textContent = 'Excellent!';
-        scoreMessage.textContent = "Outstanding performance! You've mastered this topic!";
-        scoreMessage.className = 'score-message excellent';
-    } else if (percentage >= 70) {
-        resultsIcon.textContent = 'B+';
-        resultsTitle.textContent = 'Great Job!';
-        scoreMessage.textContent = "Good work! You have a solid understanding.";
-        scoreMessage.className = 'score-message good';
-    } else if (percentage >= 50) {
-        resultsIcon.textContent = 'C';
-        resultsTitle.textContent = 'Keep Learning!';
-        scoreMessage.textContent = "You're getting there! Review the topics you missed.";
-        scoreMessage.className = 'score-message average';
-    } else {
-        resultsIcon.textContent = 'F';
-        resultsTitle.textContent = 'Keep Practicing!';
-        scoreMessage.textContent = "Don't give up! Review the lessons and try again.";
-        scoreMessage.className = 'score-message needs-work';
-    }
-    
-    // Set score display
+    document.getElementById('quiz-status').textContent = '';
+    const percentage = Math.round((score / currentQuiz.length) * 100);
+    const outcomes = percentage >= 90
+        ? ['A+', 'Excellent!', "Outstanding performance! You've mastered this topic!", 'excellent']
+        : percentage >= 70
+        ? ['B+', 'Great Job!', 'Good work! You have a solid understanding.', 'good']
+        : percentage >= 50
+        ? ['C', 'Keep Learning!', "You're getting there! Review the topics you missed.", 'average']
+        : ['F', 'Keep Practicing!', "Don't give up! Review the lessons and try again.", 'needs-work'];
+    document.getElementById('results-icon').textContent = outcomes[0];
+    const title = document.getElementById('results-title');
+    title.textContent = outcomes[1];
+    const message = document.getElementById('score-message');
+    message.textContent = outcomes[2];
+    message.className = `score-message ${outcomes[3]}`;
     document.getElementById('score-percentage').textContent = `${percentage}%`;
-    document.getElementById('score-details').textContent = 
-        `You got ${score} out of ${totalQuestions} questions correct`;
-    
-    // Generate review list
+    document.getElementById('score-details').textContent =
+        `You got ${score} out of ${currentQuiz.length} questions correct`;
     const reviewList = document.getElementById('review-list');
-    reviewList.innerHTML = '';
-    
+    reviewList.replaceChildren();
     userAnswers.forEach((answer, index) => {
-        const reviewItem = document.createElement('div');
-        reviewItem.className = `review-item ${answer.isCorrect ? 'correct' : 'incorrect'}`;
-        
-        let reviewContent = `
-            <span class="review-icon">${answer.isCorrect ? '✓' : '✗'}</span>
-            <div class="review-content">
-                <div class="review-question">${index + 1}. ${answer.question}</div>
-                <div class="review-answer">
-        `;
-        
-        if (answer.isCorrect) {
-            reviewContent += `Your answer: <span class="correct-answer">${answer.userAnswer}</span>`;
-        } else {
-            reviewContent += `Your answer: <span class="user-answer">${answer.userAnswer}</span><br>`;
-            reviewContent += `Correct answer: <span class="correct-answer">${answer.correctAnswer}</span>`;
+        const item = quizElement('div', `review-item ${answer.isCorrect ? 'correct' : 'incorrect'}`);
+        const icon = quizElement('span', 'review-icon', answer.isCorrect ? '?' : '?');
+        icon.setAttribute('aria-hidden', 'true');
+        const content = quizElement('div', 'review-content');
+        content.appendChild(quizElement('div', 'review-question', `${index + 1}. ${answer.question}`));
+        content.appendChild(quizElement('div', 'review-outcome', answer.isCorrect ? 'Correct' : 'Incorrect'));
+        const response = quizElement('div', 'review-answer');
+        response.append(document.createTextNode('Your answer: '),
+            quizElement('span', answer.isCorrect ? 'correct-answer' : 'user-answer', answer.userAnswer));
+        if (!answer.isCorrect) {
+            response.append(document.createElement('br'), document.createTextNode('Correct answer: '),
+                quizElement('span', 'correct-answer', answer.correctAnswer));
         }
-        
-        reviewContent += '</div></div>';
-        reviewItem.innerHTML = reviewContent;
-        reviewList.appendChild(reviewItem);
+        content.appendChild(response);
+        item.append(icon, content);
+        reviewList.appendChild(item);
     });
+    title.focus();
 }
 
-// Retry Quiz
 function retryQuiz() {
     startQuiz(currentTopic);
 }
 
-// Show Topics
 function showTopics() {
     document.getElementById('quiz-container').style.display = 'none';
     document.getElementById('quiz-results').style.display = 'none';
     document.getElementById('quiz-topics').style.display = 'block';
+    document.getElementById('quiz-status').textContent = '';
+    document.querySelector(`.topic-card[data-topic="${currentTopic}"]`)?.focus();
 }
 
-// Quit Quiz
 function quitQuiz() {
-    if (confirm('Are you sure you want to quit? Your progress will be lost.')) {
-        showTopics();
-    }
+    if (confirm('Are you sure you want to quit? Your progress will be lost.')) showTopics();
 }

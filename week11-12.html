@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="main-header">
         <div class="header-container">
             <div class="logo-section">
@@ -32,6 +33,8 @@
             </nav>
         </div>
     </header>
+
+    <main id="main-content" tabindex="-1">
 
     <section class="container">
         <h2>Week 11-12: File Input and Output</h2>
@@ -337,7 +340,7 @@ public class FilePathOperations {
             
             // List directory contents
             System.out.println("\n--- Directory Contents ---");
-            try (DirectoryStream<Path> stream = Files.newDirectoryStream(dir)) {
+            try (DirectoryStream&lt;Path&gt; stream = Files.newDirectoryStream(dir)) {
                 for (Path entry : stream) {
                     System.out.println("  " + entry.getFileName());
                 }
@@ -345,7 +348,7 @@ public class FilePathOperations {
             
             // List with glob pattern
             System.out.println("\n--- .txt Files Only ---");
-            try (DirectoryStream<Path> stream = 
+            try (DirectoryStream&lt;Path&gt; stream =
                     Files.newDirectoryStream(dir, "*.txt")) {
                 for (Path entry : stream) {
                     System.out.println("  " + entry.getFileName());
@@ -539,7 +542,7 @@ public class FileWritingComplete {
             Files.writeString(path, "Second line\n", StandardOpenOption.APPEND);
             
             // Write all lines
-            List<String> lines = Arrays.asList(
+            List&lt;String&gt; lines = Arrays.asList(
                 "Line 1 from list",
                 "Line 2 from list",
                 "Line 3 from list"
@@ -733,7 +736,7 @@ public class FileReadingComplete {
         try (BufferedReader reader = new BufferedReader(
                 new FileReader("sample.txt"))) {
             
-            // Use lines() to get a Stream<String>
+            // Use lines() to get a Stream&lt;String&gt;
             reader.lines()
                   .filter(line -> line.contains("Line"))
                   .map(String::toUpperCase)
@@ -754,7 +757,7 @@ public class FileReadingComplete {
             // Read entire file
             System.out.println("Word by word:");
             int wordCount = 0;
-            while (scanner.hasNext() && wordCount < 10) {
+            while (scanner.hasNext() &amp;&amp; wordCount < 10) {
                 System.out.print(scanner.next() + " ");
                 wordCount++;
             }
@@ -792,7 +795,7 @@ public class FileReadingComplete {
             
             // Read all lines into List
             System.out.println("Read all lines into List:");
-            List<String> lines = Files.readAllLines(path);
+            List&lt;String&gt; lines = Files.readAllLines(path);
             for (int i = 0; i < lines.size(); i++) {
                 System.out.printf("  [%d] %s%n", i, lines.get(i));
             }
@@ -803,7 +806,7 @@ public class FileReadingComplete {
             
             // Using streams (lazy loading - good for large files)
             System.out.println("\nUsing Files.lines() stream:");
-            try (Stream<String> stream = Files.lines(path)) {
+            try (Stream&lt;String&gt; stream = Files.lines(path)) {
                 stream.filter(line -> line.length() > 20)
                       .forEach(line -> System.out.println("  " + line));
             }
@@ -1016,7 +1019,7 @@ class Student implements Serializable {
 public class StudentRecordManager {
     private static final String DATA_FILE = "students.csv";
     private static final String BACKUP_FILE = "students_backup.csv";
-    private List<Student> students;
+    private List&lt;Student&gt; students;
     
     public StudentRecordManager() {
         students = new ArrayList<>();
@@ -1049,8 +1052,8 @@ public class StudentRecordManager {
         return null;
     }
     
-    public List<Student> findByMajor(String major) {
-        List<Student> result = new ArrayList<>();
+    public List&lt;Student&gt; findByMajor(String major) {
+        List&lt;Student&gt; result = new ArrayList<>();
         for (Student s : students) {
             if (s.getMajor().equalsIgnoreCase(major)) {
                 result.add(s);
@@ -1059,10 +1062,10 @@ public class StudentRecordManager {
         return result;
     }
     
-    public List<Student> findByGpaRange(double minGpa, double maxGpa) {
-        List<Student> result = new ArrayList<>();
+    public List&lt;Student&gt; findByGpaRange(double minGpa, double maxGpa) {
+        List&lt;Student&gt; result = new ArrayList<>();
         for (Student s : students) {
-            if (s.getGpa() >= minGpa && s.getGpa() <= maxGpa) {
+            if (s.getGpa() >= minGpa &amp;&amp; s.getGpa() <= maxGpa) {
                 result.add(s);
             }
         }
@@ -1218,7 +1221,7 @@ public class StudentRecordManager {
         double totalGpa = 0;
         double maxGpa = 0;
         double minGpa = 4.0;
-        Map<String, Integer> majorCount = new HashMap<>();
+        Map&lt;String, Integer&gt; majorCount = new HashMap<>();
         
         for (Student s : students) {
             totalGpa += s.getGpa();
@@ -1236,7 +1239,7 @@ public class StudentRecordManager {
         System.out.printf("Lowest GPA:        %.2f%n", minGpa);
         
         System.out.println("\nStudents by Major:");
-        for (Map.Entry<String, Integer> entry : majorCount.entrySet()) {
+        for (Map.Entry&lt;String, Integer&gt; entry : majorCount.entrySet()) {
             System.out.printf("  %-20s: %d%n", entry.getKey(), entry.getValue());
         }
     }
@@ -1395,10 +1398,12 @@ public class StudentRecordManager {
 }</code></pre>
         </div>
         
-        <a href="index.html#syllabus" class="btn">Back to Syllabus</a>
+        <a href="oop-syllabus.html" class="btn">Back to Syllabus</a>
         <a href="week9-10.html" class="btn">← Previous: Week 9-10</a>
         <a href="week13-14.html" class="btn">Next: Week 13-14 →</a>
     </section>
+    </main>
+
 
     <footer class="main-footer">
         <div class="footer-container">
@@ -1421,9 +1426,9 @@ public class StudentRecordManager {
                     <div class="footer-column">
                         <h4>Resources</h4>
                         <ul>
-                            <li><a href="#">Lecture Notes</a></li>
-                            <li><a href="#">Coding Standards</a></li>
-                            <li><a href="#">Reference Books</a></li>
+                            <li><a href="oop-syllabus.html">Lecture Notes</a></li>
+                            <li><span class="resource-unavailable">Coding Standards <small>(not yet available)</small></span></li>
+                            <li><span class="resource-unavailable">Reference Books <small>(not yet available)</small></span></li>
                         </ul>
                     </div>
                     <div class="footer-column">
@@ -1452,6 +1457,8 @@ public class StudentRecordManager {
         </div>
     </footer>
 
+    <script src="js/courses.js"></script>
+    <script src="js/progress.js"></script>
     <script src="main.js"></script>
 </body>
 </html>

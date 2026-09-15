@@ -36,6 +36,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
     padding: 10px 15px;
     background: #181825;
     border-bottom: 1px solid #313244;
@@ -63,11 +65,12 @@
 
 .code-fill-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
 }
 
 .btn-check-code {
-    background: #38a169;
+    background: #276749;
     color: white;
     border: none;
     padding: 6px 14px;
@@ -80,6 +83,20 @@
 
 .btn-check-code:hover {
     background: #2f855a;
+}
+
+.code-fill-actions button {
+    min-height: 44px;
+}
+
+.code-fill-actions button:focus-visible {
+    outline: 3px solid #f9fafb;
+    outline-offset: 3px;
+}
+
+.blank-input:focus-visible {
+    outline: 3px solid #f9fafb;
+    outline-offset: 3px;
 }
 
 .btn-reset-blanks {
@@ -185,7 +202,7 @@
 }
 
 .blank-input::placeholder {
-    color: #6c7086;
+    color: #bac2de;
     font-style: italic;
 }
 
@@ -269,10 +286,31 @@
 .blanks-progress {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
     margin-top: 10px;
     font-size: 0.85rem;
     color: #4a5568;
+}
+
+.blanks-progress .progress-text {
+    position: static;
+    transform: none;
+    inset: auto;
+    color: #4a5568;
+    font-size: inherit;
+}
+
+.fill-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
 }
 
 .progress-dots {
@@ -356,5 +394,14 @@
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fill-feedback.show,
+    .blank-input,
+    .progress-dot {
+        animation: none;
+        transition: none;
     }
 }

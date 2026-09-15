@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="main-header">
         <div class="header-container">
             <div class="logo-section">
@@ -32,6 +33,8 @@
             </nav>
         </div>
     </header>
+
+    <main id="main-content" tabindex="-1">
 
     <section class="container">
         <h2>Week 7-8: OOP Concepts</h2>
@@ -117,7 +120,7 @@ public class Person {
     
     public int getAge() { return age; }
     public void setAge(int age) {
-        if (age >= 0 && age <= 150) {
+        if (age >= 0 &amp;&amp; age <= 150) {
             this.age = age;
         }
     }
@@ -216,14 +219,14 @@ public class Student extends Person {
     
     public int getYearLevel() { return yearLevel; }
     public void setYearLevel(int yearLevel) {
-        if (yearLevel >= 1 && yearLevel <= 4) {
+        if (yearLevel >= 1 &amp;&amp; yearLevel <= 4) {
             this.yearLevel = yearLevel;
         }
     }
     
     public double getGpa() { return gpa; }
     public void setGpa(double gpa) {
-        if (gpa >= 0.0 && gpa <= 4.0) {
+        if (gpa >= 0.0 &amp;&amp; gpa <= 4.0) {
             this.gpa = gpa;
         }
     }
@@ -578,7 +581,7 @@ class CreditCard extends PaymentMethod {
     }
     
     public void makePaymentToBill(double amount) {
-        if (amount > 0 && amount <= balance) {
+        if (amount > 0 &amp;&amp; amount <= balance) {
             balance -= amount;
             System.out.printf("Payment of $%.2f applied to credit card bill%n", amount);
         }
@@ -845,7 +848,7 @@ public interface Saveable {
     
     // Static method (Java 8+)
     static boolean isValidFilename(String filename) {
-        return filename != null && !filename.isEmpty() && 
+        return filename != null &amp;&amp; !filename.isEmpty() &amp;&amp;
                filename.matches("[a-zA-Z0-9_.-]+");
     }
 }
@@ -886,7 +889,7 @@ public interface Exportable {
 public interface Searchable {
     boolean contains(String keyword);
     int count(String keyword);
-    java.util.List<Integer> findPositions(String keyword);
+    java.util.List&lt;Integer&gt; findPositions(String keyword);
 }
 
 // =============================================
@@ -1034,8 +1037,8 @@ public class Document implements Saveable, Printable, Exportable, Searchable {
     }
     
     @Override
-    public java.util.List<Integer> findPositions(String keyword) {
-        java.util.List<Integer> positions = new java.util.ArrayList<>();
+    public java.util.List&lt;Integer&gt; findPositions(String keyword) {
+        java.util.List&lt;Integer&gt; positions = new java.util.ArrayList<>();
         if (content.isEmpty() || keyword.isEmpty()) return positions;
         
         String lowerContent = content.toLowerCase();
@@ -1477,7 +1480,7 @@ public class Triangle extends Shape {
     
     // Check if sides can form a valid triangle
     private boolean isValidTriangle(double a, double b, double c) {
-        return (a + b > c) && (b + c > a) && (a + c > b);
+        return (a + b > c) &amp;&amp; (b + c > a) &amp;&amp; (a + c > b);
     }
     
     @Override
@@ -1505,7 +1508,7 @@ public class Triangle extends Shape {
     
     // Triangle-specific methods
     public String getTriangleType() {
-        if (sideA == sideB && sideB == sideC) return "Equilateral";
+        if (sideA == sideB &amp;&amp; sideB == sideC) return "Equilateral";
         if (sideA == sideB || sideB == sideC || sideA == sideC) return "Isosceles";
         return "Scalene";
     }
@@ -1564,10 +1567,12 @@ public class AbstractClassDemo {
 }</code></pre>
         </div>
         
-        <a href="index.html#syllabus" class="btn">Back to Syllabus</a>
+        <a href="oop-syllabus.html" class="btn">Back to Syllabus</a>
         <a href="week5-6.html" class="btn">← Previous: Week 5-6</a>
         <a href="week9-10.html" class="btn">Next: Week 9-10 →</a>
     </section>
+    </main>
+
 
     <footer class="main-footer">
         <div class="footer-container">
@@ -1590,9 +1595,9 @@ public class AbstractClassDemo {
                     <div class="footer-column">
                         <h4>Resources</h4>
                         <ul>
-                            <li><a href="#">Lecture Notes</a></li>
-                            <li><a href="#">Coding Standards</a></li>
-                            <li><a href="#">Reference Books</a></li>
+                            <li><a href="oop-syllabus.html">Lecture Notes</a></li>
+                            <li><span class="resource-unavailable">Coding Standards <small>(not yet available)</small></span></li>
+                            <li><span class="resource-unavailable">Reference Books <small>(not yet available)</small></span></li>
                         </ul>
                     </div>
                     <div class="footer-column">
@@ -1621,6 +1626,8 @@ public class AbstractClassDemo {
         </div>
     </footer>
 
+    <script src="js/courses.js"></script>
+    <script src="js/progress.js"></script>
     <script src="main.js"></script>
 </body>
 </html>

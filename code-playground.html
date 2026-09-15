@@ -132,6 +132,7 @@
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="main-header">
         <div class="header-container">
             <div class="logo-section">
@@ -157,10 +158,10 @@
         </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <section class="playground-hero">
             <h1>Interactive Code Playground</h1>
-            <p>Write, edit, and run code directly in your browser. Practice Java programming with instant feedback!</p>
+            <p>Edit examples in Java, Python and JavaScript. Run JavaScript in your browser; other languages need your instructor's execution service.</p>
         </section>
 
         <section class="playground-content">
@@ -171,7 +172,7 @@
                 </div>
                 <div class="feature-card">
                     <h3>▶️ Run Instantly</h3>
-                    <p>Execute your code with one click and see results immediately in the output panel.</p>
+                    <p>Run JavaScript locally and see its output. Java and Python run when an execution service is configured.</p>
                 </div>
                 <div class="feature-card">
                     <h3>🔄 Reset Anytime</h3>
@@ -234,15 +235,16 @@
                 <h2>Example 7: Try Different Languages</h2>
                 <p>The code runner also supports Python, JavaScript, C, and C++!</p>
                 
-                <div class="language-tabs">
-                    <button class="language-tab active" data-lang="java">Java</button>
-                    <button class="language-tab" data-lang="python">Python</button>
-                    <button class="language-tab" data-lang="javascript">JavaScript</button>
+                <div class="language-tabs" role="tablist" aria-label="Example language">
+                    <button class="language-tab active" id="java-tab" role="tab" aria-selected="true" aria-controls="java-example" data-lang="java">Java</button>
+                    <button class="language-tab" id="python-tab" role="tab" aria-selected="false" aria-controls="python-example" tabindex="-1" data-lang="python">Python</button>
+                    <button class="language-tab" id="javascript-tab" role="tab" aria-selected="false" aria-controls="javascript-example" tabindex="-1" data-lang="javascript">JavaScript</button>
                 </div>
 
-                <div id="java-example" class="code-example active"></div>
-                <div id="python-example" class="code-example"></div>
-                <div id="js-example" class="code-example"></div>
+                <div id="java-example" role="tabpanel" aria-labelledby="java-tab" class="code-example active"></div>
+                <div id="python-example" role="tabpanel" aria-labelledby="python-tab" class="code-example" hidden></div>
+                <div id="javascript-example" role="tabpanel" aria-labelledby="javascript-tab" class="code-example" hidden></div>
+                <p class="runner-help">JavaScript supports console.log, info, warn, error and debug. Use <code>await</code> or return a promise for asynchronous work. Runs stop after 2 seconds or 200 output lines. Browser page access, storage, network requests and program input are unavailable in this runtime.</p>
             </div>
         </section>
     </main>
@@ -295,6 +297,8 @@
         </div>
     </footer>
 
+    <script src="js/courses.js"></script>
+    <script src="js/progress.js"></script>
     <script src="main.js"></script>
     <script src="js/code-runner.js"></script>
     <script>
@@ -474,7 +478,7 @@ for i in range(1, 21):
     else:
         print(i)`, 'python');
 
-            createCodeRunner('js-example', `// FizzBuzz in JavaScript
+            createCodeRunner('javascript-example', `// FizzBuzz in JavaScript
 for (let i = 1; i <= 20; i++) {
     if (i % 3 === 0 && i % 5 === 0) {
         console.log("FizzBuzz");
@@ -488,14 +492,26 @@ for (let i = 1; i <= 20; i++) {
 }`, 'javascript');
 
             // Language tab switching
-            document.querySelectorAll('.language-tab').forEach(tab => {
-                tab.addEventListener('click', () => {
-                    document.querySelectorAll('.language-tab').forEach(t => t.classList.remove('active'));
-                    document.querySelectorAll('.code-example').forEach(e => e.classList.remove('active'));
-                    
-                    tab.classList.add('active');
-                    const lang = tab.dataset.lang;
-                    document.getElementById(`${lang}-example`).classList.add('active');
+            const tabs = Array.from(document.querySelectorAll('.language-tab'));
+            const activateTab = tab => {
+                tabs.forEach(candidate => {
+                    const selected = candidate === tab;
+                    candidate.classList.toggle('active', selected);
+                    candidate.setAttribute('aria-selected', String(selected));
+                    candidate.tabIndex = selected ? 0 : -1;
+                    const panel = document.getElementById(candidate.getAttribute('aria-controls'));
+                    panel.classList.toggle('active', selected);
+                    panel.hidden = !selected;
+                });
+            };
+            tabs.forEach((tab, index) => {
+                tab.addEventListener('click', () => activateTab(tab));
+                tab.addEventListener('keydown', event => {
+                    const target = event.key === 'ArrowRight' ? (index + 1) % tabs.length : event.key === 'ArrowLeft' ? (index + tabs.length - 1) % tabs.length : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : -1;
+                    if (target < 0) return;
+                    event.preventDefault();
+                    activateTab(tabs[target]);
+                    tabs[target].focus();
                 });
             });
         });

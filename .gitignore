@@ -1,0 +1,16 @@
+# Local audit evidence and reports
+/audit-artifacts/
+/AUDIT.md
+/BROWSER-AUDIT.md
+/AI-FIX-GUIDE.md
+/FIX-STATUS.md
+
+# Local development environments and temporary inspection files
+/.agents/
+/.venv/
+/tmp/
+
+# Course registry build inputs and generator tooling
+# js/courses.js is the generated file used by the deployed site.
+/courses.json
+/scripts/

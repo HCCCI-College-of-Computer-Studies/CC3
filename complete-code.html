@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/fill-blanks.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- Header -->
     <header>
         <div class="header-container">
@@ -18,11 +19,6 @@
                     <p>Programming 2 - Intermediate Programming</p>
                 </div>
             </div>
-            <button class="mobile-menu-toggle" aria-label="Toggle navigation menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
             <nav class="main-nav">
                 <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
                     <span class="menu-bar"></span>
@@ -40,7 +36,7 @@
     </header>
 
     <!-- Main Content -->
-    <main class="complete-code-page">
+    <main class="complete-code-page" id="main-content" tabindex="-1">
         <div class="container">
             <!-- Page Header -->
             <section class="page-header">
@@ -99,7 +95,7 @@
                     <h4>Courses</h4>
                     <ul>
                         <li><a href="index.html">CCS - Programming 2</a></li>
-                        <li><a href="index.html#topics">Course Topics</a></li>
+                        <li><a href="index.html#courses">Course Topics</a></li>
                         <li><a href="lab-exercises.html">Lab Exercises</a></li>
                     </ul>
                 </div>
@@ -131,6 +127,9 @@
         </div>
     </footer>
 
+    <script src="js/courses.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="main.js"></script>
     <script src="js/fill-blanks.js"></script>
     <script>
         // Extended exercise data

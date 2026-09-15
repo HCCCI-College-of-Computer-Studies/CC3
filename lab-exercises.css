@@ -7,7 +7,10 @@
 
 #lab-hero h2 {
     margin-bottom: 10px;
+    color: #ffffff;
 }
+
+#lab-hero p { color: #e2e8f0; }
 
 .lab-container {
     padding: 40px 20px;

@@ -3,17 +3,54 @@
 // Uses jsPDF direct text rendering for sharp, small PDFs
 // ============================================================
 
-async function registerUnicodePdfFonts(pdf) {
-    const script = Array.from(document.scripts).find(s => /(?:^|\/)js\/pdf-download\.js(?:\?|$)/.test(s.src));
-    const fontBaseUrl = new URL('../assets/fonts/', script ? script.src : window.location.href).href;
-    const fonts = [
+const pdfDownloadScript = document.currentScript || Array.from(document.scripts).find(s => /(?:^|\/)js\/pdf-download\.js(?:\?|$)/.test(s.src));
+const pdfAssetBase = new URL('../assets/', pdfDownloadScript ? pdfDownloadScript.src : new URL('js/pdf-download.js', document.baseURI).href).href;
+const pdfFonts = [
         ['SegoeUI.ttf', 'SegoeUI', 'normal'],
         ['SegoeUI-Bold.ttf', 'SegoeUI', 'bold'],
         ['SegoeUI-Italic.ttf', 'SegoeUI', 'italic'],
         ['SegoeUI-BoldItalic.ttf', 'SegoeUI', 'bolditalic'],
         ['Consolas.ttf', 'Consolas', 'normal'],
         ['Consolas-Bold.ttf', 'Consolas', 'bold']
-    ];
+];
+let pdfLibraryPromise;
+let pdfFontPromise;
+let pdfFontData;
+let lessonPdfDownloadPromise;
+
+function loadPdfLibrary() {
+    if (window.jspdf?.jsPDF) return Promise.resolve(window.jspdf);
+    if (!pdfLibraryPromise) {
+        pdfLibraryPromise = new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            const timer = setTimeout(() => finish(new Error('PDF library loading timed out. Please try again.')), 30000);
+            function finish(error) {
+                clearTimeout(timer);
+                script.onload = null;
+                script.onerror = null;
+                if (error) {
+                    script.remove();
+                    reject(error);
+                } else {
+                    resolve(window.jspdf);
+                }
+            }
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+            script.async = true;
+            script.onload = () => finish(window.jspdf?.jsPDF ? null : new Error('PDF library was not available. Please try again.'));
+            script.onerror = () => finish(new Error('Unable to load the PDF library. Check your connection and try again.'));
+            document.head.appendChild(script);
+        }).catch(error => {
+            pdfLibraryPromise = undefined;
+            throw error;
+        });
+    }
+    return pdfLibraryPromise;
+}
+
+function loadPdfFontData() {
+    if (pdfFontData) return Promise.resolve(pdfFontData);
+    if (pdfFontPromise) return pdfFontPromise;
 
     function arrayBufferToBase64(buffer) {
         const bytes = new Uint8Array(buffer);
@@ -27,35 +64,62 @@ async function registerUnicodePdfFonts(pdf) {
         return btoa(binary);
     }
 
-    if (!registerUnicodePdfFonts.fontData) {
-        if (window.PDF_UNICODE_FONTS) {
-            registerUnicodePdfFonts.fontData = window.PDF_UNICODE_FONTS;
-        } else {
-            registerUnicodePdfFonts.fontData = {};
-
-            for (const [fileName] of fonts) {
-                const response = await fetch(fontBaseUrl + fileName);
-                if (!response.ok) {
-                    throw new Error(`Unable to load PDF font: ${fileName}`);
-                }
-
-                registerUnicodePdfFonts.fontData[fileName] = arrayBufferToBase64(await response.arrayBuffer());
-            }
-        }
+    if (pdfFonts.every(([name]) => typeof window.PDF_UNICODE_FONTS?.[name] === 'string' && window.PDF_UNICODE_FONTS[name].length > 0)) {
+        pdfFontData = window.PDF_UNICODE_FONTS;
+        return Promise.resolve(pdfFontData);
     }
+    pdfFontPromise = Promise.all(pdfFonts.map(async ([name]) => {
+        const response = await fetch(new URL('fonts/' + name, pdfAssetBase).href);
+        if (!response.ok) throw new Error(`Unable to load PDF font: ${name}. Please try again.`);
+        const data = await response.arrayBuffer();
+        if (!data.byteLength) throw new Error(`PDF font is empty: ${name}. Please try again.`);
+        return [name, arrayBufferToBase64(data)];
+    })).then(entries => {
+        // Publish only a complete font set; failed loads remain retryable.
+        pdfFontData = Object.fromEntries(entries);
+        return pdfFontData;
+    }).catch(error => {
+        pdfFontPromise = undefined;
+        throw error;
+    });
+    return pdfFontPromise;
+}
 
-    for (const [fileName, family, style] of fonts) {
-        pdf.addFileToVFS(fileName, registerUnicodePdfFonts.fontData[fileName]);
+async function registerUnicodePdfFonts(pdf) {
+    const data = await loadPdfFontData();
+    for (const [fileName, family, style] of pdfFonts) {
+        pdf.addFileToVFS(fileName, data[fileName]);
         pdf.addFont(fileName, family, style);
     }
 }
 
-async function downloadLessonAsPDF() {
-    const button = event.currentTarget || event.target;
-    const originalText = button.innerHTML;
-    button.innerHTML = '⏳ Generating PDF...';
-    button.disabled = true;
+function downloadLessonAsPDF(buttonOrEvent) {
+    if (lessonPdfDownloadPromise) return lessonPdfDownloadPromise;
+    const candidate = buttonOrEvent?.currentTarget || buttonOrEvent?.target || buttonOrEvent;
+    const button = candidate?.closest?.('button') || document.querySelector('button[onclick*="downloadLessonAsPDF"]');
+    const originalText = button?.innerHTML;
+    const originalDisabled = button?.disabled;
+    if (button) {
+        button.textContent = 'Generating PDF...';
+        button.disabled = true;
+        button.setAttribute('aria-busy', 'true');
+    }
+    lessonPdfDownloadPromise = generateLessonPDF().catch(error => {
+        console.error('PDF Error:', error);
+        alert('Unable to download PDF: ' + error.message);
+        return false;
+    }).finally(() => {
+        if (button) {
+            button.innerHTML = originalText;
+            button.disabled = originalDisabled;
+            button.removeAttribute('aria-busy');
+        }
+        lessonPdfDownloadPromise = undefined;
+    });
+    return lessonPdfDownloadPromise;
+}
 
+async function generateLessonPDF() {
     // Extract lesson metadata from the page
     const lessonBadge = document.querySelector('.lesson-badge');
     const lessonTitle = document.querySelector('.lesson-hero h2');
@@ -67,6 +131,20 @@ async function downloadLessonAsPDF() {
         const isPF1 = /pf1-/i.test(path) || /\bPF\s*1\b/i.test(pageTitle) || /Object-Oriented Programming/i.test(pageTitle);
         const isIPT1 = /ipt1-/i.test(path) || /\bIPT\s*1\b/i.test(pageTitle) || /Integrative Programming and Technologies 1/i.test(pageTitle);
         const isCC2 = /cc2-/i.test(path) || /CC2 Computer Programming 1/i.test(pageTitle);
+        const isNET1 = /net1-/i.test(path) || /\bNET\s*1\b/i.test(pageTitle);
+
+        if (isNET1) {
+            return {
+                coverLabel: 'NET 1 - Networking 1',
+                footerLabel: 'NET 1: Networking 1',
+                references: [
+                    'Cisco Networking Academy. Introduction to Networks (ITN) Companion Guide. Cisco Press.',
+                    'Kurose, J. F., & Ross, K. W. (2020). Computer Networking: A Top-Down Approach (8th ed.). Pearson.',
+                    'Lammle, T. (2020). CCNA Certification Study Guide: Volume 2. Sybex.',
+                    'RFC Editor. Internet Engineering Task Force (IETF) Standards. https://www.rfc-editor.org/'
+                ]
+            };
+        }
 
         if (isPF1) {
             return {
@@ -168,8 +246,9 @@ async function downloadLessonAsPDF() {
         filename: 'Lesson ' + lessonNumber.filename + ' - ' + titleText + '.pdf'
     };
 
-    try {
-        const { jsPDF } = window.jspdf;
+    {
+        const [library] = await Promise.all([loadPdfLibrary(), loadPdfFontData()]);
+        const { jsPDF } = library;
         const pdf = new jsPDF({
             orientation: 'portrait',
             unit: 'mm',
@@ -215,64 +294,74 @@ async function downloadLessonAsPDF() {
 
         // Helper: Add code block
         function addCodeBlock(code, label = '') {
-            const codeLines = code.split('\n').filter(l => l.trim());
+            const codeLines = code.replace(/\r\n?/g, '\n').split('\n');
+            while (codeLines.length && !codeLines[0].trim()) codeLines.shift();
+            while (codeLines.length && !codeLines[codeLines.length - 1].trim()) codeLines.pop();
+            if (!codeLines.length) return;
             const lineH = 3.5;
-            const blockHeight = (codeLines.length * lineH) + 12;
-            checkPageBreak(Math.min(blockHeight, 60));
-
-            // Label bar
-            if (label) {
-                pdf.setFillColor(35, 39, 55);
-                pdf.roundedRect(margin, currentY - 2, contentWidth, 7, 1.5, 1.5, 'F');
-                // Cover bottom corners so code bg meets cleanly
-                pdf.setFillColor(35, 39, 55);
-                pdf.rect(margin, currentY + 2, contentWidth, 3, 'F');
-                pdf.setFont(textFont, 'bold');
-                pdf.setFontSize(7.5);
-                pdf.setTextColor(180, 185, 200);
-                pdf.text(label, margin + 4, currentY + 2.5);
-                currentY += 7;
-            }
-
-            // Code background
-            const codeStartY = currentY - 2;
-            const bgHeight = Math.min(codeLines.length * lineH + 6, pageHeight - bottomMargin - currentY - 5);
-            pdf.setFillColor(30, 30, 46);
-            if (!label) {
-                pdf.roundedRect(margin, codeStartY, contentWidth, bgHeight, 1.5, 1.5, 'F');
-            } else {
-                pdf.rect(margin, codeStartY, contentWidth, bgHeight, 'F');
-                // Round only bottom corners
-                pdf.roundedRect(margin, codeStartY + bgHeight - 3, contentWidth, 3, 1.5, 1.5, 'F');
-            }
-
-            // Line numbers + code
+            const padding = 3;
             pdf.setFont(codeFont, 'normal');
             pdf.setFontSize(7.5);
-            currentY += 2;
-            const gutterWidth = 8;
-
+            const gutterWidth = Math.max(8, pdf.getTextWidth(String(codeLines.length)) + 4);
+            const maxWidth = contentWidth - gutterWidth - padding * 2;
+            const visualLines = [];
             codeLines.forEach((line, i) => {
-                if (currentY > pageHeight - bottomMargin - 5) {
-                    pdf.addPage();
-                    currentY = topMargin + 5;
-                    // Draw continued code background for the new page
-                    const remainingLines = codeLines.length - i;
-                    const contBgH = Math.min(remainingLines * lineH + 6, pageHeight - topMargin - bottomMargin - 10);
-                    pdf.setFillColor(30, 30, 46);
-                    pdf.roundedRect(margin, currentY - 3, contentWidth, contBgH, 1.5, 1.5, 'F');
-                    pdf.setFont(codeFont, 'normal');
-                    pdf.setFontSize(7.5);
-                    currentY += 1;
-                }
-                // Line number
-                pdf.setTextColor(100, 110, 130);
-                pdf.text(String(i + 1), margin + gutterWidth - 1, currentY, { align: 'right' });
-                // Code text
-                pdf.setTextColor(205, 214, 244);
-                pdf.text(line.substring(0, 85), margin + gutterWidth + 2, currentY);
-                currentY += lineH;
+                // Wrap by measured glyph width without dropping spaces or Unicode characters.
+                const characters = Array.from(line.replace(/\t/g, '    '));
+                let offset = 0;
+                do {
+                    let low = 1;
+                    let high = characters.length - offset;
+                    let count = 0;
+                    while (low <= high) {
+                        const middle = Math.floor((low + high) / 2);
+                        if (pdf.getTextWidth(characters.slice(offset, offset + middle).join('')) <= maxWidth) {
+                            count = middle;
+                            low = middle + 1;
+                        } else {
+                            high = middle - 1;
+                        }
+                    }
+                    count = Math.max(1, count);
+                    visualLines.push({ text: characters.slice(offset, offset + count).join(''), number: offset ? '>' : String(i + 1) });
+                    offset += count;
+                } while (offset < characters.length);
             });
+
+            let offset = 0;
+            while (offset < visualLines.length) {
+                pdf.setFont(textFont, 'bold');
+                pdf.setFontSize(7.5);
+                const labelLines = label ? pdf.splitTextToSize(label + (offset ? ' (continued)' : ''), contentWidth - 8) : [];
+                const labelH = labelLines.length ? labelLines.length * lineH + 3 : 0;
+                checkPageBreak(labelH + padding * 2 + lineH * Math.min(3, visualLines.length - offset));
+                const count = Math.min(visualLines.length - offset, Math.floor((pageHeight - bottomMargin - currentY - labelH - padding * 2) / lineH));
+                const bodyTop = currentY + labelH;
+                const bodyH = count * lineH + padding * 2;
+                if (labelLines.length) {
+                    pdf.setFillColor(35, 39, 55);
+                    pdf.rect(margin, currentY, contentWidth, labelH, 'F');
+                    pdf.setTextColor(180, 185, 200);
+                    labelLines.forEach((line, i) => pdf.text(line, margin + 4, currentY + 3.5 + i * lineH));
+                }
+                pdf.setFillColor(30, 30, 46);
+                pdf.rect(margin, bodyTop, contentWidth, bodyH, 'F');
+                pdf.setFont(codeFont, 'normal');
+                pdf.setFontSize(7.5);
+                visualLines.slice(offset, offset + count).forEach((line, i) => {
+                    const y = bodyTop + padding + lineH * 0.75 + i * lineH;
+                    pdf.setTextColor(140, 150, 170);
+                    pdf.text(line.number, margin + gutterWidth - 1, y, { align: 'right' });
+                    pdf.setTextColor(205, 214, 244);
+                    pdf.text(line.text, margin + gutterWidth + padding, y);
+                });
+                currentY = bodyTop + bodyH;
+                offset += count;
+                if (offset < visualLines.length) {
+                    pdf.addPage();
+                    currentY = topMargin;
+                }
+            }
             currentY += 5;
         }
 
@@ -311,13 +400,149 @@ async function downloadLessonAsPDF() {
             const lines = pdf.splitTextToSize(text, contentWidth - indent - 5);
             const lineHeight = 4.5;
             
-            checkPageBreak(lines.length * lineHeight + 2);
-            pdf.text('•', bulletX, currentY);
             lines.forEach((line, i) => {
+                checkPageBreak(lineHeight + 2);
+                if (i === 0) pdf.text('•', bulletX, currentY);
                 pdf.text(line, textX, currentY);
                 currentY += lineHeight;
             });
             currentY += 1;
+        }
+
+        function addList(list, depth = 0) {
+            const items = Array.from(list.children).filter(child => child.tagName === 'LI');
+            items.forEach((item, index) => {
+                const copy = item.cloneNode(true);
+                copy.querySelectorAll('ul, ol').forEach(nested => nested.remove());
+                const text = copy.textContent.trim();
+                if (list.tagName === 'OL') {
+                    const start = Number(list.getAttribute('start')) || 1;
+                    addText(`${start + index}. ${text}`, 10, 'normal', [0, 0, 0], depth * 5 + 3);
+                } else {
+                    addBullet(text, depth * 5);
+                }
+                Array.from(item.querySelectorAll('ul, ol')).filter(nested => nested.parentElement.closest('ul, ol') === list).forEach(nested => addList(nested, depth + 1));
+            });
+            currentY += 2;
+        }
+
+        function addTable(table) {
+            const rows = Array.from(table.querySelectorAll('tr')).filter(row => row.closest('table') === table);
+            if (!rows.length) return;
+            const rowCells = row => Array.from(row.children).filter(cell => cell.tagName === 'TD' || cell.tagName === 'TH');
+            const columns = Math.max(...rows.map(row => rowCells(row).reduce((sum, cell) => sum + (cell.colSpan || 1), 0)));
+            if (!columns) return;
+            const lineH = 3.5;
+            const padding = 2;
+            const bottom = pageHeight - bottomMargin;
+            const minRowH = lineH + padding * 2;
+            const colWidth = contentWidth / columns;
+            let seenData = false;
+            const wrapped = rows.map(row => {
+                const sourceCells = rowCells(row);
+                const header = !seenData && sourceCells.every(cell => cell.tagName === 'TH');
+                if (!header) seenData = true;
+                pdf.setFont(textFont, header ? 'bold' : 'normal');
+                pdf.setFontSize(9);
+                let column = 0;
+                const cells = sourceCells.map(cell => {
+                    const span = cell.colSpan || 1;
+                    const wrappedCell = {
+                        x: margin + column * colWidth,
+                        width: span * colWidth,
+                        lines: pdf.splitTextToSize(cell.textContent.trim(), span * colWidth - padding * 2)
+                    };
+                    column += span;
+                    return wrappedCell;
+                });
+                const lines = Math.max(1, ...cells.map(cell => cell.lines.length));
+                return { cells, lines, header, height: lines * lineH + padding * 2 };
+            });
+            const headers = wrapped.filter(row => row.header);
+            const headerH = headers.reduce((sum, row) => sum + row.height, 0);
+            // Unusually tall headers are split once instead of repeated endlessly.
+            const repeatHeaders = headerH + minRowH <= bottom - topMargin;
+
+            function drawSegment(row, offset, count) {
+                const height = count * lineH + padding * 2;
+                pdf.setFont(textFont, row.header ? 'bold' : 'normal');
+                pdf.setFontSize(9);
+                pdf.setTextColor(0, 0, 0);
+                if (row.header) {
+                    pdf.setFillColor(230, 240, 255);
+                    pdf.rect(margin, currentY, contentWidth, height, 'F');
+                }
+                pdf.setDrawColor(190, 195, 205);
+                pdf.setLineWidth(0.2);
+                pdf.rect(margin, currentY, contentWidth, height);
+                row.cells.forEach((cell, index) => {
+                    if (index) pdf.line(cell.x, currentY, cell.x, currentY + height);
+                    cell.lines.slice(offset, offset + count).forEach((line, i) => {
+                        pdf.text(line, cell.x + padding, currentY + padding + lineH * 0.75 + i * lineH);
+                    });
+                });
+                currentY += height;
+            }
+
+            function nextTablePage(withHeaders) {
+                pdf.addPage();
+                currentY = topMargin;
+                if (withHeaders && repeatHeaders) headers.forEach(row => drawSegment(row, 0, row.lines));
+            }
+
+            if (repeatHeaders) checkPageBreak(headerH + minRowH);
+            wrapped.forEach(row => {
+                const pageCapacity = bottom - topMargin - (!row.header && repeatHeaders ? headerH : 0);
+                if (row.height <= pageCapacity && currentY + row.height > bottom) nextTablePage(!row.header);
+                let offset = 0;
+                while (offset < row.lines) {
+                    const availableLines = Math.floor((bottom - currentY - padding * 2) / lineH);
+                    if (availableLines < 1) {
+                        nextTablePage(!row.header);
+                        continue;
+                    }
+                    const count = Math.min(row.lines - offset, availableLines);
+                    drawSegment(row, offset, count);
+                    offset += count;
+                    if (offset < row.lines) nextTablePage(!row.header);
+                }
+            });
+            currentY += 5;
+        }
+
+        function addNote(text, isWarning) {
+            const accent = isWarning ? [200, 50, 50] : [26, 54, 93];
+            const bg = isWarning ? [255, 248, 248] : [243, 246, 252];
+            const lineH = 4.2;
+            const labelH = 6;
+            const padding = 3;
+            pdf.setFont(textFont, 'normal');
+            pdf.setFontSize(9);
+            const lines = text.split('\n').filter(line => line.trim()).flatMap(line => pdf.splitTextToSize(line.trimEnd(), contentWidth - 12));
+            let offset = 0;
+            while (offset < lines.length) {
+                checkPageBreak(labelH + padding * 2 + lineH);
+                const count = Math.min(lines.length - offset, Math.floor((pageHeight - bottomMargin - currentY - labelH - padding * 2) / lineH));
+                const height = labelH + padding * 2 + count * lineH;
+                pdf.setFillColor(...bg);
+                pdf.roundedRect(margin, currentY, contentWidth, height, 1.5, 1.5, 'F');
+                pdf.setFillColor(...accent);
+                pdf.rect(margin, currentY, 1.2, height, 'F');
+                pdf.setFont(textFont, 'bold');
+                pdf.setFontSize(9);
+                pdf.setTextColor(...accent);
+                pdf.text((isWarning ? 'Warning' : 'Note') + (offset ? ' (continued)' : ''), margin + 5, currentY + 5);
+                pdf.setFont(textFont, 'normal');
+                pdf.setTextColor(40, 40, 40);
+                lines.slice(offset, offset + count).forEach((line, i) => pdf.text(line, margin + 5, currentY + labelH + padding + lineH * 0.75 + i * lineH));
+                currentY += height;
+                offset += count;
+                if (offset < lines.length) {
+                    pdf.addPage();
+                    currentY = topMargin;
+                }
+            }
+            currentY += 5;
         }
 
         // ============================================================
@@ -340,7 +565,7 @@ async function downloadLessonAsPDF() {
             await new Promise((resolve, reject) => {
                 logoImg.onload = resolve;
                 logoImg.onerror = reject;
-                logoImg.src = '../assets/logo/HCCCI-Logo.png';
+                logoImg.src = new URL('logo/HCCCI-Logo.png', pdfAssetBase).href;
             });
             const logoSize = 28;
             pdf.addImage(logoImg, 'PNG', (pageWidth - logoSize) / 2, 18, logoSize, logoSize);
@@ -469,7 +694,10 @@ async function downloadLessonAsPDF() {
             
             elements.forEach(el => {
                 // Skip if inside interactive section
-                if (el.closest('.try-it-section') || el.closest('.predict-output')) return;
+                if (el.closest('.try-it-section, .predict-output, .interactive-section')) return;
+                if (el.closest('.section-card') !== section) return;
+                // Containers own their descendants; render each content unit once.
+                if (el.parentElement?.closest('p, ul, ol, .code-example, table, .info-box, .warning-box')) return;
 
                 if (el.tagName === 'H4') {
                     // Keep heading with following content — require room for heading + ~40mm
@@ -485,16 +713,7 @@ async function downloadLessonAsPDF() {
                     if (text) addText(text, 10, 'normal', [0, 0, 0]);
                 }
                 else if (el.tagName === 'UL' || el.tagName === 'OL') {
-                    const items = el.querySelectorAll(':scope > li');
-                    items.forEach((li, i) => {
-                        const text = li.textContent.trim();
-                        if (el.tagName === 'OL') {
-                            addText(`${i + 1}. ${text}`, 10, 'normal', [0, 0, 0], 3);
-                        } else {
-                            addBullet(text);
-                        }
-                    });
-                    currentY += 2;
+                    addList(el);
                 }
                 else if (el.classList.contains('code-example')) {
                     const label = el.querySelector('.code-label');
@@ -502,7 +721,7 @@ async function downloadLessonAsPDF() {
                     if (pre) {
                         // Get code from .line-numbers-content if line numbers were added, else from pre directly
                         const codeEl = pre.querySelector('.line-numbers-content') || pre.querySelector('code') || pre;
-                        const code = codeEl.textContent.trim();
+                        const code = codeEl.textContent;
                         // Get label text without the Copy button text
                         let labelText = '';
                         if (label) {
@@ -515,184 +734,10 @@ async function downloadLessonAsPDF() {
                     }
                 }
                 else if (el.tagName === 'TABLE') {
-                    const rows = el.querySelectorAll('tr');
-                    if (rows.length === 0) return;
-                    
-                    const headers = el.querySelectorAll('th');
-                    const cols = headers.length || el.querySelector('tr')?.querySelectorAll('td').length || 3;
-                    const colWidth = contentWidth / cols;
-                    const cellPadding = 2;
-                    const lineH = 3.5;
-                    
-                    let tableY = currentY;
-                    
-                    // Header row
-                    if (headers.length > 0) {
-                        pdf.setFont(textFont, 'bold');
-                        pdf.setFontSize(9);
-                        
-                        // Calculate wrapped lines for each header cell
-                        const headerWrapped = [];
-                        let maxHeaderLines = 1;
-                        headers.forEach(th => {
-                            const lines = pdf.splitTextToSize(th.textContent.trim(), colWidth - 4);
-                            headerWrapped.push(lines);
-                            if (lines.length > maxHeaderLines) maxHeaderLines = lines.length;
-                        });
-                        
-                        const headerRowH = maxHeaderLines * lineH + cellPadding * 2;
-                        checkPageBreak(headerRowH + 5);
-                        tableY = currentY;
-                        
-                        pdf.setFillColor(230, 240, 255);
-                        pdf.rect(margin, tableY - 3, contentWidth, headerRowH, 'F');
-                        pdf.setTextColor(0, 0, 0);
-                        
-                        headerWrapped.forEach((lines, i) => {
-                            let ly = tableY - 3 + cellPadding + lineH * 0.7;
-                            lines.forEach(line => {
-                                pdf.text(line, margin + (i * colWidth) + 2, ly);
-                                ly += lineH;
-                            });
-                        });
-                        tableY += headerRowH;
-                    }
-                    
-                    // Data rows
-                    pdf.setFont(textFont, 'normal');
-                    pdf.setFontSize(9);
-                    const dataRows = el.querySelectorAll('tbody tr, tr:not(:first-child)');
-                    dataRows.forEach(row => {
-                        if (row.querySelector('th')) return;
-                        const cells = row.querySelectorAll('td');
-                        
-                        // Calculate wrapped lines for each cell
-                        const cellWrapped = [];
-                        let maxLines = 1;
-                        cells.forEach(td => {
-                            const lines = pdf.splitTextToSize(td.textContent.trim(), colWidth - 4);
-                            cellWrapped.push(lines);
-                            if (lines.length > maxLines) maxLines = lines.length;
-                        });
-                        
-                        const rowH = maxLines * lineH + cellPadding * 2;
-                        checkPageBreak(rowH);
-                        
-                        cellWrapped.forEach((lines, i) => {
-                            let ly = tableY + cellPadding + lineH * 0.7;
-                            lines.forEach(line => {
-                                pdf.text(line, margin + (i * colWidth) + 2, ly);
-                                ly += lineH;
-                            });
-                        });
-                        
-                        // Row separator line
-                        pdf.setDrawColor(210, 210, 210);
-                        pdf.line(margin, tableY + rowH, margin + contentWidth, tableY + rowH);
-                        
-                        tableY += rowH;
-                    });
-                    
-                    // Table border
-                    pdf.setDrawColor(180, 180, 180);
-                    pdf.rect(margin, currentY - 3, contentWidth, tableY - currentY + 3);
-                    
-                    currentY = tableY + 5;
+                    addTable(el);
                 }
                 else if (el.classList.contains('info-box') || el.classList.contains('warning-box')) {
-                    // Use innerText to preserve <br> line breaks
-                    const text = el.innerText.trim();
-                    const isWarning = el.classList.contains('warning-box');
-                    const accent = isWarning ? [200, 50, 50] : [26, 54, 93];
-                    const bg = isWarning ? [255, 248, 248] : [243, 246, 252];
-
-                    // Split each source line individually, then wrap
-                    const sourceLines = text.split('\n');
-                    const lines = [];
-                    sourceLines.forEach(sl => {
-                        const trimmed = sl.trimEnd();
-                        if (trimmed === '') return;
-                        const wrapped = pdf.splitTextToSize(trimmed, contentWidth - 12);
-                        wrapped.forEach(w => lines.push(w));
-                    });
-                    const lineH = 4.2;
-                    const totalHeight = lines.length * lineH + 8;
-
-                    // If it fits on one page, draw it simply
-                    if (currentY + totalHeight < pageHeight - bottomMargin) {
-                        pdf.setFillColor(bg[0], bg[1], bg[2]);
-                        pdf.roundedRect(margin, currentY - 2, contentWidth, totalHeight, 1.5, 1.5, 'F');
-                        pdf.setFillColor(accent[0], accent[1], accent[2]);
-                        pdf.rect(margin, currentY - 2, 1.2, totalHeight, 'F');
-
-                        pdf.setFont(textFont, 'bold');
-                        pdf.setFontSize(9);
-                        pdf.setTextColor(accent[0], accent[1], accent[2]);
-                        pdf.text(isWarning ? 'Warning' : 'Note', margin + 5, currentY + 2);
-                        currentY += 6;
-
-                        pdf.setFont(textFont, 'normal');
-                        pdf.setFontSize(9);
-                        pdf.setTextColor(40, 40, 40);
-                        lines.forEach(line => {
-                            pdf.text(line, margin + 5, currentY);
-                            currentY += lineH;
-                        });
-                        currentY += 5;
-                    } else {
-                        // Multi-page: partition lines into page-sized chunks, draw bg then text per chunk
-                        const labelH = lineH + 1;
-                        const availFirst = pageHeight - bottomMargin - currentY - 2;
-                        const availFull = pageHeight - bottomMargin - topMargin - 7;
-
-                        // Partition lines into pages
-                        const pages = [];
-                        let remaining = [...lines];
-                        let isFirst = true;
-                        while (remaining.length > 0) {
-                            const avail = isFirst ? availFirst : availFull;
-                            const overhead = isFirst ? labelH : 0;
-                            const maxLines = Math.max(1, Math.floor((avail - overhead) / lineH));
-                            pages.push({ lines: remaining.splice(0, maxLines), hasLabel: isFirst });
-                            isFirst = false;
-                        }
-
-                        pages.forEach((page, pageIdx) => {
-                            if (pageIdx > 0) {
-                                pdf.addPage();
-                                currentY = topMargin + 5;
-                            }
-
-                            const overhead = page.hasLabel ? labelH : 0;
-                            const segH = page.lines.length * lineH + overhead + 4;
-
-                            // Draw background first
-                            pdf.setFillColor(bg[0], bg[1], bg[2]);
-                            pdf.roundedRect(margin, currentY - 2, contentWidth, segH, 1.5, 1.5, 'F');
-                            pdf.setFillColor(accent[0], accent[1], accent[2]);
-                            pdf.rect(margin, currentY - 2, 1.2, segH, 'F');
-
-                            // Label on first page
-                            if (page.hasLabel) {
-                                pdf.setFont(textFont, 'bold');
-                                pdf.setFontSize(9);
-                                pdf.setTextColor(accent[0], accent[1], accent[2]);
-                                pdf.text(isWarning ? 'Warning' : 'Note', margin + 5, currentY + 2);
-                                currentY += labelH;
-                            }
-
-                            // Text
-                            pdf.setFont(textFont, 'normal');
-                            pdf.setFontSize(9);
-                            pdf.setTextColor(40, 40, 40);
-                            page.lines.forEach(line => {
-                                pdf.text(line, margin + 5, currentY);
-                                currentY += lineH;
-                            });
-                            currentY += 4;
-                        });
-                        currentY += 3;
-                    }
+                    addNote(el.innerText.trim(), el.classList.contains('warning-box'));
                 }
             });
 
@@ -767,11 +812,6 @@ async function downloadLessonAsPDF() {
         pdf.save(lessonData.filename);
         console.log('PDF saved! Pages:', totalPages);
 
-    } catch (error) {
-        console.error('PDF Error:', error);
-        alert('Error: ' + error.message);
-    } finally {
-        button.innerHTML = originalText;
-        button.disabled = false;
+        return { filename: lessonData.filename, pages: totalPages };
     }
 }

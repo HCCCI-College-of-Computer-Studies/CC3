@@ -10,14 +10,12 @@ document.addEventListener('DOMContentLoaded', function() {
     // Smooth Scrolling for Anchor Links
     initSmoothScroll();
     
-    // Progress Animation on Scroll
-    initProgressAnimation();
-    
     // Active Navigation Highlight
     initActiveNavigation();
 
     // Back to Syllabus breadcrumb on lesson pages
     initSyllabusBreadcrumb();
+    initTableScrolling();
 });
 
 /**
@@ -26,89 +24,45 @@ document.addEventListener('DOMContentLoaded', function() {
 function initMobileMenu() {
     const menuToggle = document.querySelector('.mobile-menu-toggle');
     const navLinks = document.querySelector('.nav-links');
-    
-    if (menuToggle && navLinks) {
-        menuToggle.addEventListener('click', function() {
-            const isExpanded = this.getAttribute('aria-expanded') === 'true';
-            this.setAttribute('aria-expanded', !isExpanded);
-            navLinks.classList.toggle('active');
-            
-            // Animate hamburger to X
-            this.classList.toggle('active');
-        });
-        
-        // Close menu when clicking outside
-        document.addEventListener('click', function(e) {
-            if (!menuToggle.contains(e.target) && !navLinks.contains(e.target)) {
-                menuToggle.setAttribute('aria-expanded', 'false');
-                navLinks.classList.remove('active');
-                menuToggle.classList.remove('active');
-            }
-        });
-        
-        // Close menu when clicking a link
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', function() {
-                menuToggle.setAttribute('aria-expanded', 'false');
-                navLinks.classList.remove('active');
-                menuToggle.classList.remove('active');
-            });
-        });
-    }
+    if (!menuToggle || !navLinks || menuToggle.dataset.initialized) return;
+    menuToggle.dataset.initialized = 'true';
+    navLinks.id ||= 'main-menu';
+    menuToggle.setAttribute('aria-controls', navLinks.id);
+    const setOpen = (open) => {
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.classList.toggle('active', open);
+        navLinks.classList.toggle('active', open);
+    };
+    setOpen(false);
+    menuToggle.addEventListener('click', () => setOpen(menuToggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('click', event => {
+        if (!menuToggle.contains(event.target) && !navLinks.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+            menuToggle.focus();
+        }
+    });
+    navLinks.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
+    const mobile = window.matchMedia('(max-width: 768px)');
+    mobile.addEventListener('change', () => setOpen(false));
 }
 
 /**
  * Initialize Smooth Scrolling
  */
 function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                e.preventDefault();
-                const headerOffset = 80;
-                const elementPosition = targetElement.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: 'smooth'
-                });
-            }
+    document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach(anchor => {
+        anchor.addEventListener('click', function(event) {
+            const hash = this.getAttribute('href');
+            const target = document.getElementById(hash.slice(1));
+            if (!target) return;
+            event.preventDefault();
+            history.pushState(null, '', hash);
+            target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         });
     });
-}
-
-/**
- * Initialize Progress Circle Animation
- */
-function initProgressAnimation() {
-    const progressCircle = document.querySelector('.progress-circle .progress-fill');
-    if (!progressCircle) return;
-    
-    // Read from the rendered UI so animation matches current progress state.
-    const percentText = document.querySelector('.progress-text .percent');
-    const progressPercent = parseInt(percentText?.textContent || '0', 10) || 0;
-    const circumference = 2 * Math.PI * 45; // r = 45
-    const offset = circumference - (progressPercent / 100) * circumference;
-    
-    // Animate on scroll into view
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                progressCircle.style.strokeDashoffset = offset;
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.5 });
-    
-    const progressSection = document.querySelector('.progress-section');
-    if (progressSection) {
-        observer.observe(progressSection);
-    }
 }
 
 /**
@@ -157,78 +111,6 @@ function throttle(func, limit) {
     };
 }
 
-/**
- * Update Progress (placeholder for future implementation)
- * @param {number} lessonsCompleted - Number of completed lessons
- * @param {number} totalLessons - Total number of lessons
- */
-function updateProgress(lessonsCompleted, totalLessons) {
-    const progressPercent = Math.round((lessonsCompleted / totalLessons) * 100);
-    
-    // Update progress circle
-    const progressFill = document.querySelector('.progress-circle .progress-fill');
-    const percentText = document.querySelector('.progress-text .percent');
-    
-    if (progressFill && percentText) {
-        const circumference = 2 * Math.PI * 45;
-        const offset = circumference - (progressPercent / 100) * circumference;
-        progressFill.style.strokeDashoffset = offset;
-        percentText.textContent = `${progressPercent}%`;
-    }
-    
-    // Update only the active/featured Programming 2 course card.
-    const featuredCourseCard = document.querySelector('.course-card.featured');
-    const featuredProgressBar = featuredCourseCard?.querySelector('.progress-bar-fill');
-    const featuredProgressText = featuredCourseCard?.querySelector('.progress-percent');
-
-    if (featuredProgressBar) {
-        featuredProgressBar.style.width = `${progressPercent}%`;
-    }
-
-    if (featuredProgressText) {
-        featuredProgressText.textContent = `${progressPercent}%`;
-    }
-}
-
-/**
- * Mark lesson as complete (placeholder for future implementation)
- * @param {string} lessonId - The ID of the completed lesson
- */
-function markLessonComplete(lessonId) {
-    // Store in localStorage for persistence
-    const completedLessons = JSON.parse(localStorage.getItem('completedLessons') || '[]');
-    if (!completedLessons.includes(lessonId)) {
-        completedLessons.push(lessonId);
-        localStorage.setItem('completedLessons', JSON.stringify(completedLessons));
-    }
-    
-    // Update UI
-    const totalLessons = 9;
-    updateProgress(completedLessons.length, totalLessons);
-}
-
-/**
- * Load saved progress from localStorage
- */
-function loadProgress() {
-    const defaultCompletedLessons = ['lesson1', 'lesson2', 'lesson3'];
-    const savedProgress = JSON.parse(localStorage.getItem('completedLessons') || 'null');
-    const completedLessons = Array.isArray(savedProgress) && savedProgress.length > 0
-        ? savedProgress
-        : defaultCompletedLessons;
-    const totalLessons = 9;
-    const isUsingDefaultProgress = !Array.isArray(savedProgress) || savedProgress.length === 0;
-    const effectiveLessonsCompleted = isUsingDefaultProgress ? 3.5 : completedLessons.length;
-    updateProgress(effectiveLessonsCompleted, totalLessons);
-}
-
-// Load progress when page loads
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadProgress);
-} else {
-    loadProgress();
-}
-
 function initSyllabusBreadcrumb() {
     // Skip syllabus and index pages
     var path = location.pathname;
@@ -271,4 +153,18 @@ function initSyllabusBreadcrumb() {
 
     var header = document.querySelector('.main-header');
     if (header) header.after(breadcrumb);
+}
+
+/** Keep wide tables within a named, keyboard-scrollable region. */
+function initTableScrolling() {
+    document.querySelectorAll('main table').forEach((table, index) => {
+        if (table.closest('.table-scroll')) return;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'table-scroll';
+        wrapper.tabIndex = 0;
+        wrapper.setAttribute('role', 'region');
+        wrapper.setAttribute('aria-label', table.caption?.textContent.trim() || `Table ${index + 1} - scroll horizontally for more columns`);
+        table.before(wrapper);
+        wrapper.appendChild(table);
+    });
 }

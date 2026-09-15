@@ -1,3 +1,48 @@
+/* Keyboard access and shared learning controls. */
+.skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 10000;
+    padding: 0.75rem 1rem;
+    background: #ffffff;
+    color: #0f172a;
+    border: 2px solid #1d4ed8;
+    border-radius: 0.25rem;
+    transform: translateY(-200%);
+}
+.skip-link:focus { transform: translateY(0); }
+#main-content, section[id] { scroll-margin-top: 7rem; }
+.table-scroll {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    margin-block: 1rem;
+}
+.table-scroll:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.table-scroll > table { margin-block: 0; }
+.lesson-completion { padding-block: 2rem; border-top: 1px solid #cbd5e1; }
+.lesson-completion h2 { margin-bottom: 1rem; }
+.lesson-completion p { margin-top: 1rem; }
+.lesson-complete-status { color: #166534; font-size: 0.875rem; font-weight: 600; }
+.resource-unavailable { display: inline-block; color: #cbd5e1; }
+.resource-unavailable small { display: block; font-size: 0.75rem; }
+.progress-storage-note { margin-block: 1rem; }
+header:not(.main-header) .system-title h1,
+header:not(.main-header) .system-title p { color: #f8fafc; }
+header:not(.main-header) .main-nav .nav-links a { color: #f8fafc; }
+header:not(.main-header) .main-nav .nav-links a:hover,
+header:not(.main-header) .main-nav .nav-links a:focus-visible { background: #334155; color: #fff; }
+header:not(.main-header) .mobile-menu-toggle span { background: #f8fafc; }
+@media (max-width: 768px) {
+    header:not(.main-header) .main-nav .nav-links a { color: #0f172a; }
+    #main-content, section[id] { scroll-margin-top: 11rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
 /* =====================================================
    College of Computer Studies Learning Platform - Academic Design System
    University-Level Interactive Learning Platform
@@ -838,7 +883,7 @@ article.course-card > p {
     transition: stroke-dashoffset var(--transition-slow);
 }
 
-.progress-text {
+.progress-circle .progress-text {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -846,14 +891,14 @@ article.course-card > p {
     text-align: center;
 }
 
-.progress-text .percent {
+.progress-circle .progress-text .percent {
     display: block;
     font-size: var(--text-2xl);
     font-weight: 700;
     color: var(--text-primary);
 }
 
-.progress-text .label {
+.progress-circle .progress-text .label {
     font-size: var(--text-xs);
     color: var(--text-tertiary);
 }

@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- Header / Navigation -->
     <header class="main-header">
         <div class="header-container">
@@ -27,17 +28,17 @@
                 <ul class="nav-links">
                     <li><a href="index.html" class="active">Home</a></li>
                     <li><a href="#courses">Courses</a></li>
-                    <li><a href="#lessons">Lessons</a></li>
+                    <li><a href="#courses">Lessons</a></li>
                     <li><a href="lab-exercises.html">Activities</a></li>
                     <li><a href="quiz.html">Quiz</a></li>
                     <li><a href="complete-code.html">Complete Code</a></li>
-                    <li><a href="#profile" class="profile-link">Profile</a></li>
+                    <li><a href="#progress" class="profile-link">Progress</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <!-- Hero Section -->
         <section class="hero-section">
             <div class="hero-container">
@@ -94,7 +95,7 @@
                 </div>
                 <div class="courses-grid">
                     <!-- OOP Course Card -->
-                    <article class="course-card">
+                    <article data-course-id="oop" class="course-card">
                         <div class="course-header">
                             <span class="course-code">CCS-OOP</span>
                             <span class="course-status">Available</span>
@@ -135,7 +136,7 @@
                     </article>
 
                     <!-- Programming 2 Course Card -->
-                    <article class="course-card featured">
+                    <article data-course-id="programming2" class="course-card featured">
                         <div class="course-header">
                             <span class="course-code">CCS-P2</span>
                             <span class="course-status active">Active</span>
@@ -166,17 +167,17 @@
                         <div class="course-progress">
                             <div class="progress-info">
                                 <span>Course Progress</span>
-                                <span class="progress-percent">39%</span>
+                                <span class="progress-percent">0%</span>
                             </div>
                             <div class="progress-bar-track">
-                                <div class="progress-bar-fill" style="width: 39%"></div>
+                                <div class="progress-bar-fill" style="width: 0%"></div>
                             </div>
                         </div>
                         <a href="programming2-syllabus.html" class="btn btn-course btn-primary">Access Lessons</a>
                     </article>
 
                     <!-- IPT 1 Course Card -->
-                    <article class="course-card">
+                    <article data-course-id="ipt1" class="course-card">
                         <div class="course-header">
                             <span class="course-code">IPT 1</span>
                             <span class="course-status">Available</span>
@@ -217,7 +218,7 @@
                     </article>
 
                     <!-- Programming 1 Course Card -->
-                    <article class="course-card">
+                    <article data-course-id="programming1" class="course-card">
                         <div class="course-header">
                             <span class="course-code">CC2-P1</span>
                             <span class="course-status">Available</span>
@@ -258,7 +259,7 @@
                     </article>
 
                     <!-- PF 1 Course Card -->
-                    <article class="course-card">
+                    <article data-course-id="pf1" class="course-card">
                         <div class="course-header">
                             <span class="course-code">PF-1</span>
                             <span class="course-status">Available</span>
@@ -299,7 +300,7 @@
                     </article>
 
                     <!-- NET 1 Course Card -->
-                    <article class="course-card">
+                    <article data-course-id="net1" class="course-card">
                         <div class="course-header">
                             <span class="course-code">NET 1</span>
                             <span class="course-status">Available</span>
@@ -432,33 +433,26 @@
                             <div class="progress-circle">
                                 <svg viewBox="0 0 100 100">
                                     <circle class="progress-bg" cx="50" cy="50" r="45"></circle>
-                                    <circle class="progress-fill" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="173"></circle>
+                                    <circle class="progress-fill" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="283"></circle>
                                 </svg>
                                 <div class="progress-text">
-                                    <span class="percent">39%</span>
+                                    <span class="percent">0%</span>
                                     <span class="label">Complete</span>
                                 </div>
                             </div>
                             <div class="progress-details">
                                 <div class="detail-item">
-                                    <span class="detail-value">3 / 9</span>
+                                    <span class="detail-value" data-completion-count>0 / 9</span>
                                     <span class="detail-label">Lessons Completed</span>
-                                </div>
-                                <div class="detail-item">
-                                    <span class="detail-value">0 / 45</span>
-                                    <span class="detail-label">Quizzes Passed</span>
-                                </div>
-                                <div class="detail-item">
-                                    <span class="detail-value">0 / 20</span>
-                                    <span class="detail-label">Lab Exercises</span>
                                 </div>
                             </div>
                         </div>
+                        <p class="progress-storage-note">Mark lessons complete as you finish them. Progress is saved in this browser.</p>
                         <a href="programming2-syllabus.html" class="btn btn-outline">Continue Learning</a>
                     </div>
                     
                     <div class="progress-card upcoming">
-                        <h3>Upcoming Activities</h3>
+                        <h3>Practice Suggestions</h3>
                         <ul class="activity-list">
                             <li class="activity-item">
                                 <span class="activity-type lesson">Lesson</span>
@@ -478,7 +472,7 @@
                                 <span class="activity-type lab">Lab</span>
                                 <div class="activity-info">
                                     <span class="activity-title">Lab Exercise 4: Functions</span>
-                                    <span class="activity-meta">Due: Week 5</span>
+                                    <span class="activity-meta">Recommended after Lesson IV</span>
                                 </div>
                             </li>
                         </ul>
@@ -551,7 +545,7 @@
                         </span>
                         <span class="resource-title">Lab Exercises</span>
                     </a>
-                    <a href="#" class="resource-link">
+                    <a href="programming2-syllabus.html" class="resource-link">
                         <span class="resource-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -562,7 +556,7 @@
                         </span>
                         <span class="resource-title">Lecture Notes</span>
                     </a>
-                    <a href="#" class="resource-link">
+                    <span class="resource-unavailable">
                         <span class="resource-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <polyline points="16 18 22 12 16 6"></polyline>
@@ -570,8 +564,8 @@
                             </svg>
                         </span>
                         <span class="resource-title">Coding Guidelines</span>
-                    </a>
-                    <a href="#" class="resource-link">
+                     <small>(not yet available)</small></span>
+                    <a href="mailto:jgatdula@hccci.edu.ph" class="resource-link">
                         <span class="resource-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <circle cx="12" cy="12" r="10"></circle>
@@ -581,14 +575,14 @@
                         </span>
                         <span class="resource-title">Help Center</span>
                     </a>
-                    <a href="#" class="resource-link">
+                    <span class="resource-unavailable">
                         <span class="resource-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                             </svg>
                         </span>
                         <span class="resource-title">Discussion Forum</span>
-                    </a>
+                     <small>(not yet available)</small></span>
                 </div>
             </div>
         </section>
@@ -618,9 +612,9 @@
                     <div class="footer-column">
                         <h4>Resources</h4>
                         <ul>
-                            <li><a href="#">Lecture Notes</a></li>
-                            <li><a href="#">Coding Standards</a></li>
-                            <li><a href="#">Reference Books</a></li>
+                            <li><a href="programming2-syllabus.html">Lecture Notes</a></li>
+                            <li><span class="resource-unavailable">Coding Standards <small>(not yet available)</small></span></li>
+                            <li><span class="resource-unavailable">Reference Books <small>(not yet available)</small></span></li>
                         </ul>
                     </div>
                     <div class="footer-column">
@@ -649,6 +643,8 @@
         </div>
     </footer>
 
+    <script src="js/courses.js"></script>
+    <script src="js/progress.js"></script>
     <script src="main.js"></script>
 </body>
 </html>

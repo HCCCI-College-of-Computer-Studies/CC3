@@ -1,0 +1,384 @@
+// Generated from courses.json by scripts/build-courses.cjs.
+(function (root) {
+    const courses = [
+  {
+    "id": "oop",
+    "title": "Object-Oriented Programming",
+    "syllabus": "oop-syllabus.html",
+    "lessons": [
+      {
+        "id": "week1",
+        "path": "week1.html",
+        "title": "Week 1: Class Orientation"
+      },
+      {
+        "id": "week2",
+        "path": "week2.html",
+        "title": "Week 2: Object Oriented Programming"
+      },
+      {
+        "id": "week3-4",
+        "path": "week3-4.html",
+        "title": "Week 3-4: Classes and Methods"
+      },
+      {
+        "id": "week5-6",
+        "path": "week5-6.html",
+        "title": "Week 5-6: Objects and Methods"
+      },
+      {
+        "id": "week7-8",
+        "path": "week7-8.html",
+        "title": "Week 7-8: OOP Concepts"
+      },
+      {
+        "id": "week9-10",
+        "path": "week9-10.html",
+        "title": "Week 9-10: Exception Handling"
+      },
+      {
+        "id": "week11-12",
+        "path": "week11-12.html",
+        "title": "Week 11-12: File Input and Output"
+      },
+      {
+        "id": "week13-14",
+        "path": "week13-14.html",
+        "title": "Week 13-14: User Interface 01"
+      },
+      {
+        "id": "week15-16",
+        "path": "week15-16.html",
+        "title": "Week 15-16: User Interface 02"
+      },
+      {
+        "id": "week17-18",
+        "path": "week17-18.html",
+        "title": "Week 17-18: Project Presentation"
+      }
+    ]
+  },
+  {
+    "id": "programming2",
+    "title": "Programming 2: Fundamentals",
+    "syllabus": "programming2-syllabus.html",
+    "lessons": [
+      {
+        "id": "lesson1",
+        "path": "lessons/lesson1-selection-structures.html",
+        "title": "Lesson I: Selection Structures"
+      },
+      {
+        "id": "lesson2",
+        "path": "lessons/lesson2-iterative-structures.html",
+        "title": "Lesson II: Iterative Structures"
+      },
+      {
+        "id": "lesson3",
+        "path": "lessons/lesson3-arrays.html",
+        "title": "Lesson III: Arrays"
+      },
+      {
+        "id": "lesson4",
+        "path": "lessons/lesson4-functions.html",
+        "title": "Lesson IV: Functions"
+      },
+      {
+        "id": "lesson5",
+        "path": "lessons/lesson5-functions-with-arrays.html",
+        "title": "Lesson V: Functions with Arrays"
+      },
+      {
+        "id": "lesson6",
+        "path": "lessons/lesson6-enumerations.html",
+        "title": "Lesson VI: Enumerations"
+      },
+      {
+        "id": "lesson7",
+        "path": "lessons/lesson7-file-handling.html",
+        "title": "Lesson VII: Accessing Files"
+      },
+      {
+        "id": "lesson8",
+        "path": "lessons/lesson8-regular-expressions.html",
+        "title": "Lesson VIII: Regular Expressions"
+      },
+      {
+        "id": "lesson9",
+        "path": "lessons/lesson9-essential-java-classes.html",
+        "title": "Lesson IX: Essential Java Classes"
+      }
+    ]
+  },
+  {
+    "id": "ipt1",
+    "title": "Integrative Programming and Technologies 1",
+    "syllabus": "ipt1-syllabus.html",
+    "lessons": [
+      {
+        "id": "ipt1-week1-orientation",
+        "path": "lessons/ipt1-week1-orientation.html",
+        "title": "Week 1: Course Orientation"
+      },
+      {
+        "id": "ipt1-week2-architectures",
+        "path": "lessons/ipt1-week2-architectures.html",
+        "title": "Week 2: Introduction to Web System Architectures"
+      },
+      {
+        "id": "ipt1-week3-presentation-layer",
+        "path": "lessons/ipt1-week3-presentation-layer.html",
+        "title": "Week 3: The Presentation Layer Basics"
+      },
+      {
+        "id": "ipt1-week4-tailwind",
+        "path": "lessons/ipt1-week4-tailwind.html",
+        "title": "Week 4: Rapid UI Styling Frameworks (Tailwind CSS)"
+      },
+      {
+        "id": "ipt1-week5-javascript",
+        "path": "lessons/ipt1-week5-javascript.html",
+        "title": "Week 5: Client-Side Behavior with JavaScript"
+      },
+      {
+        "id": "ipt1-week6-php-foundations",
+        "path": "lessons/ipt1-week6-php-foundations.html",
+        "title": "Week 6: Server-Side Foundations (PHP)"
+      },
+      {
+        "id": "ipt1-week7-php-control-structures",
+        "path": "lessons/ipt1-week7-php-control-structures.html",
+        "title": "Week 7: PHP Control Structures and Functions"
+      },
+      {
+        "id": "ipt1-week8-mysql-design",
+        "path": "lessons/ipt1-week8-mysql-design.html",
+        "title": "Week 8: Relational Database Design and MySQL"
+      },
+      {
+        "id": "ipt1-week10-sql-core",
+        "path": "lessons/ipt1-week10-sql-core.html",
+        "title": "Week 10: Structured Query Language (SQL) Core"
+      },
+      {
+        "id": "ipt1-week11-pdo-crud",
+        "path": "lessons/ipt1-week11-pdo-crud.html",
+        "title": "Week 11: PHP-MySQL Native Connections (PDO)"
+      },
+      {
+        "id": "ipt1-week12-secure-database",
+        "path": "lessons/ipt1-week12-secure-database.html",
+        "title": "Week 12: Secure Database Interfacing Operations"
+      },
+      {
+        "id": "ipt1-week13-session-management",
+        "path": "lessons/ipt1-week13-session-management.html",
+        "title": "Week 13: Session Management and Application Flow"
+      },
+      {
+        "id": "ipt1-week14-json-data-exchange",
+        "path": "lessons/ipt1-week14-json-data-exchange.html",
+        "title": "Week 14: Internal Data Exchanges and JSON"
+      },
+      {
+        "id": "ipt1-week15-16-integration",
+        "path": "lessons/ipt1-week15-16-integration.html",
+        "title": "Weeks 15-16: Unified Web Application Development"
+      }
+    ]
+  },
+  {
+    "id": "programming1",
+    "title": "Computer Programming 1",
+    "syllabus": "programming1-syllabus.html",
+    "lessons": [
+      {
+        "id": "cc2-lesson1-basic-programming",
+        "path": "lessons/cc2-lesson1-basic-programming.html",
+        "title": "Week 1-2: Basic Programming Concepts"
+      },
+      {
+        "id": "cc2-lesson2-elements-of-python",
+        "path": "lessons/cc2-lesson2-elements-of-python.html",
+        "title": "Week 3-4: Elements of Python"
+      },
+      {
+        "id": "cc2-lesson3-data-types",
+        "path": "lessons/cc2-lesson3-data-types.html",
+        "title": "Week 5: Data Types"
+      },
+      {
+        "id": "cc2-lesson4-operators",
+        "path": "lessons/cc2-lesson4-operators.html",
+        "title": "Week 6-7: Basic Operators & Precedence"
+      },
+      {
+        "id": "cc2-lesson5-expressions",
+        "path": "lessons/cc2-lesson5-expressions.html",
+        "title": "Week 8: Expressions"
+      },
+      {
+        "id": "cc2-lesson6-input-output",
+        "path": "lessons/cc2-lesson6-input-output.html",
+        "title": "Week 10: Input and Output"
+      },
+      {
+        "id": "cc2-lesson7-selection",
+        "path": "lessons/cc2-lesson7-selection.html",
+        "title": "Week 11-12: Control Structures (Selection)"
+      },
+      {
+        "id": "cc2-lesson8-repetition",
+        "path": "lessons/cc2-lesson8-repetition.html",
+        "title": "Week 13-14: Control Structures (Repetition)"
+      },
+      {
+        "id": "cc2-lesson9-strings",
+        "path": "lessons/cc2-lesson9-strings.html",
+        "title": "Week 15: Strings"
+      },
+      {
+        "id": "cc2-lesson10-collections",
+        "path": "lessons/cc2-lesson10-collections.html",
+        "title": "Week 16: Python Collections"
+      },
+      {
+        "id": "cc2-lesson11-functions",
+        "path": "lessons/cc2-lesson11-functions.html",
+        "title": "Week 17: Functions and Recursion"
+      }
+    ]
+  },
+  {
+    "id": "pf1",
+    "title": "PF 1: Object-Oriented Programming",
+    "syllabus": "pf1-oop-syllabus.html",
+    "lessons": [
+      {
+        "id": "pf1-week1",
+        "path": "pf1-week1.html",
+        "title": "Week 1: Course Orientation"
+      },
+      {
+        "id": "pf1-week2-3",
+        "path": "pf1-week2-3.html",
+        "title": "Week 2-3: Iterative Structures"
+      },
+      {
+        "id": "pf1-week4-5",
+        "path": "pf1-week4-5.html",
+        "title": "Week 4-5: Python Collections"
+      },
+      {
+        "id": "pf1-week6-7",
+        "path": "pf1-week6-7.html",
+        "title": "Week 6-7: Functions and Methods"
+      },
+      {
+        "id": "pf1-week8",
+        "path": "pf1-week8.html",
+        "title": "Week 8: OOP Concepts (Part 1)"
+      },
+      {
+        "id": "pf1-week10-11",
+        "path": "pf1-week10-11.html",
+        "title": "Week 10-11: OOP Concepts (Part 2) & Exception Handling"
+      },
+      {
+        "id": "pf1-week12-13",
+        "path": "pf1-week12-13.html",
+        "title": "Week 12-13: Tkinter GUI Basics"
+      },
+      {
+        "id": "pf1-week14-15",
+        "path": "pf1-week14-15.html",
+        "title": "Week 14-15: Tkinter Advanced & Python MySQL"
+      },
+      {
+        "id": "pf1-week16-17",
+        "path": "pf1-week16-17.html",
+        "title": "Week 16-17: Tkinter Application with Database"
+      }
+    ]
+  },
+  {
+    "id": "net1",
+    "title": "Networking 1",
+    "syllabus": "net1-syllabus.html",
+    "lessons": [
+      {
+        "id": "net1-week1-orientation",
+        "path": "lessons/net1-week1-orientation.html",
+        "title": "Week 1: Course Orientation"
+      },
+      {
+        "id": "net1-week2-network-fundamentals",
+        "path": "lessons/net1-week2-network-fundamentals.html",
+        "title": "Week 2: Network Fundamentals"
+      },
+      {
+        "id": "net1-week3-4-network-models",
+        "path": "lessons/net1-week3-4-network-models.html",
+        "title": "Weeks 3–4: Network Models and Protocols"
+      },
+      {
+        "id": "net1-week5-physical-layer",
+        "path": "lessons/net1-week5-physical-layer.html",
+        "title": "Week 5: The Physical Layer"
+      },
+      {
+        "id": "net1-week6-data-link-layer",
+        "path": "lessons/net1-week6-data-link-layer.html",
+        "title": "Week 6: The Data Link Layer and Ethernet"
+      },
+      {
+        "id": "net1-week7-switch-config",
+        "path": "lessons/net1-week7-switch-config.html",
+        "title": "Week 7: Basic Switch Configuration"
+      },
+      {
+        "id": "net1-week8-network-layer",
+        "path": "lessons/net1-week8-network-layer.html",
+        "title": "Week 8: The Network Layer"
+      },
+      {
+        "id": "net1-week10-ipv4-basics",
+        "path": "lessons/net1-week10-ipv4-basics.html",
+        "title": "Week 10: IPv4 Addressing Basics"
+      },
+      {
+        "id": "net1-week11-12-subnetting",
+        "path": "lessons/net1-week11-12-subnetting.html",
+        "title": "Weeks 11–12: Subnetting IPv4 Networks"
+      },
+      {
+        "id": "net1-week13-ipv6",
+        "path": "lessons/net1-week13-ipv6.html",
+        "title": "Week 13: IPv6 Addressing"
+      },
+      {
+        "id": "net1-week14-transport-layer",
+        "path": "lessons/net1-week14-transport-layer.html",
+        "title": "Week 14: The Transport Layer"
+      },
+      {
+        "id": "net1-week15-application-layer",
+        "path": "lessons/net1-week15-application-layer.html",
+        "title": "Week 15: The Application Layer"
+      },
+      {
+        "id": "net1-week16-router-config",
+        "path": "lessons/net1-week16-router-config.html",
+        "title": "Week 16: Basic Router Configuration"
+      },
+      {
+        "id": "net1-week17-integration",
+        "path": "lessons/net1-week17-integration.html",
+        "title": "Week 17: Network Integration and Troubleshooting"
+      }
+    ]
+  }
+];
+    if (typeof module === "object" && module.exports) module.exports = courses;
+    else root.CCSCourses = courses;
+})(typeof globalThis !== "undefined" ? globalThis : this);

@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="main-header">
         <div class="header-container">
             <div class="logo-section">
@@ -32,6 +33,8 @@
             </nav>
         </div>
     </header>
+
+    <main id="main-content" tabindex="-1">
 
     <section class="container">
         <h2>Week 15-16: User Interface 02</h2>
@@ -543,7 +546,7 @@ public class MouseEventsComplete extends JFrame {
         tabs.addTab("Mouse Listener", createMouseListenerDemo());
         tabs.addTab("Mouse Motion", createMouseMotionDemo());
         tabs.addTab("Drawing Canvas", createDrawingDemo());
-        tabs.addTab("Drag & Drop", createDragDropDemo());
+        tabs.addTab("Drag &amp; Drop", createDragDropDemo());
         
         add(tabs, BorderLayout.CENTER);
         
@@ -640,7 +643,7 @@ public class MouseEventsComplete extends JFrame {
         // Tracking panel
         JPanel trackPanel = new JPanel() {
             private Point mousePos = new Point(0, 0);
-            private ArrayList<Point> trail = new ArrayList<>();
+            private ArrayList&lt;Point&gt; trail = new ArrayList<>();
             
             {
                 setBackground(Color.WHITE);
@@ -727,7 +730,7 @@ public class MouseEventsComplete extends JFrame {
         clearBtn.addActionListener(e -> drawingPanel.clear());
         
         String[] colors = {"Black", "Red", "Blue", "Green"};
-        JComboBox<String> colorCombo = new JComboBox<>(colors);
+        JComboBox&lt;String&gt; colorCombo = new JComboBox<>(colors);
         colorCombo.addActionListener(e -> {
             String selected = (String) colorCombo.getSelectedItem();
             switch (selected) {
@@ -840,7 +843,7 @@ public class MouseEventsComplete extends JFrame {
 
 // Drawing Panel for canvas example
 class DrawingPanel extends JPanel {
-    private ArrayList<DrawPoint> points = new ArrayList<>();
+    private ArrayList&lt;DrawPoint&gt; points = new ArrayList<>();
     private Color drawColor = Color.BLACK;
     private int brushSize = 3;
     
@@ -886,7 +889,7 @@ class DrawingPanel extends JPanel {
             g2d.setStroke(new BasicStroke(p.size, BasicStroke.CAP_ROUND, 
                                          BasicStroke.JOIN_ROUND));
             
-            if (!p.newStroke && prev != null) {
+            if (!p.newStroke &amp;&amp; prev != null) {
                 g2d.drawLine(prev.point.x, prev.point.y, p.point.x, p.point.y);
             }
             prev = p;
@@ -984,10 +987,10 @@ public class KeyboardEventsDemo extends JFrame {
         
         // Instructions
         JLabel instructions = new JLabel(
-            "<html><b>Key Events:</b><br>" +
-            "• keyPressed - fires when key goes down<br>" +
-            "• keyReleased - fires when key comes up<br>" +
-            "• keyTyped - fires for character keys only</html>");
+            "&lt;html&gt;&lt;b&gt;Key Events:&lt;/b&gt;&lt;br&gt;" +
+            "• keyPressed - fires when key goes down&lt;br&gt;" +
+            "• keyReleased - fires when key comes up&lt;br&gt;" +
+            "• keyTyped - fires for character keys only&lt;/html&gt;");
         panel.add(instructions, BorderLayout.SOUTH);
         
         return panel;
@@ -1193,8 +1196,8 @@ public class KeyboardEventsDemo extends JFrame {
         panel.add(new JScrollPane(textArea), BorderLayout.CENTER);
         
         JLabel info = new JLabel(
-            "<html><b>Keyboard Shortcuts Implementation:</b><br>" +
-            "Use InputMap + ActionMap for reusable shortcuts</html>");
+            "&lt;html&gt;&lt;b&gt;Keyboard Shortcuts Implementation:&lt;/b&gt;&lt;br&gt;" +
+            "Use InputMap + ActionMap for reusable shortcuts&lt;/html&gt;");
         panel.add(info, BorderLayout.SOUTH);
         
         return panel;
@@ -1296,12 +1299,12 @@ public class InteractiveCalculator extends JFrame {
                 String label = buttons[row][col];
                 
                 // Skip duplicate "0"
-                if (row == 4 && col == 1) continue;
+                if (row == 4 &amp;&amp; col == 1) continue;
                 
                 JButton button = createButton(label);
                 
                 // Special handling for "0" button (spans 2 columns)
-                if (row == 4 && col == 0) {
+                if (row == 4 &amp;&amp; col == 0) {
                     // We'll handle this with GridBagLayout instead
                     // For simplicity, just add regular button
                 }
@@ -1423,7 +1426,7 @@ public class InteractiveCalculator extends JFrame {
     }
     
     private void handleOperator(String op) {
-        if (!operator.isEmpty() && !startNewNumber) {
+        if (!operator.isEmpty() &amp;&amp; !startNewNumber) {
             calculateResult();
         }
         num1 = Double.parseDouble(display.getText());
@@ -1550,10 +1553,12 @@ public class InteractiveCalculator extends JFrame {
 }</code></pre>
         </div>
         
-        <a href="index.html#syllabus" class="btn">Back to Syllabus</a>
+        <a href="oop-syllabus.html" class="btn">Back to Syllabus</a>
         <a href="week13-14.html" class="btn">← Previous: Week 13-14</a>
         <a href="week17-18.html" class="btn">Next: Week 17-18 →</a>
     </section>
+    </main>
+
 
     <footer class="main-footer">
         <div class="footer-container">
@@ -1576,9 +1581,9 @@ public class InteractiveCalculator extends JFrame {
                     <div class="footer-column">
                         <h4>Resources</h4>
                         <ul>
-                            <li><a href="#">Lecture Notes</a></li>
-                            <li><a href="#">Coding Standards</a></li>
-                            <li><a href="#">Reference Books</a></li>
+                            <li><a href="oop-syllabus.html">Lecture Notes</a></li>
+                            <li><span class="resource-unavailable">Coding Standards <small>(not yet available)</small></span></li>
+                            <li><span class="resource-unavailable">Reference Books <small>(not yet available)</small></span></li>
                         </ul>
                     </div>
                     <div class="footer-column">
@@ -1607,6 +1612,8 @@ public class InteractiveCalculator extends JFrame {
         </div>
     </footer>
 
+    <script src="js/courses.js"></script>
+    <script src="js/progress.js"></script>
     <script src="main.js"></script>
 </body>
 </html>

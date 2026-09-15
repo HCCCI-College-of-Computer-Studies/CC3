@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- Header -->
     <header class="main-header">
         <div class="header-container">
@@ -28,16 +29,18 @@
                 <ul class="nav-links">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="index.html#courses">Courses</a></li>
-                    <li><a href="index.html#lessons">Lessons</a></li>
+                    <li><a href="index.html#courses">Lessons</a></li>
                     <li><a href="lab-exercises.html">Activities</a></li>
                     <li><a href="quiz.html" class="active">Quiz</a></li>
                     <li><a href="complete-code.html">Complete Code</a></li>
-                    <li><a href="index.html#profile" class="profile-link">Profile</a></li>
+                    <li><a href="index.html#progress" class="profile-link">Profile</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
+    <main id="main-content" tabindex="-1">
+    <p class="quiz-sr-only" id="quiz-status" role="status" aria-atomic="true"></p>
     <!-- Quiz Hero -->
     <section class="quiz-hero">
         <div class="container">
@@ -49,46 +52,46 @@
     <!-- Quiz Topic Selection -->
     <section class="quiz-topics" id="quiz-topics">
         <div class="container">
-            <h2>Choose a Topic</h2>
+            <h2 id="topics-heading">Choose a Topic</h2>
             <p class="quiz-intro">Each topic includes multiple choice, true/false, fill in the blanks, and predict the output questions.</p>
             
             <div class="topics-grid">
-                <div class="topic-card" onclick="startQuiz('basics')">
+                <button type="button" class="topic-card" data-topic="basics" onclick="startQuiz('basics')">
                     <span class="topic-icon">01</span>
-                    <h3>Java Basics</h3>
-                    <p>Variables, data types, operators</p>
+                    <span class="topic-title">Java Basics</span>
+                    <span class="topic-description">Variables, data types, operators</span>
                     <span class="question-count">19 Questions</span>
-                </div>
-                <div class="topic-card" onclick="startQuiz('selection')">
+                </button>
+                <button type="button" class="topic-card" data-topic="selection" onclick="startQuiz('selection')">
                     <span class="topic-icon">02</span>
-                    <h3>Selection Structures</h3>
-                    <p>If-else, switch statements</p>
+                    <span class="topic-title">Selection Structures</span>
+                    <span class="topic-description">If-else, switch statements</span>
                     <span class="question-count">16 Questions</span>
-                </div>
-                <div class="topic-card" onclick="startQuiz('loops')">
+                </button>
+                <button type="button" class="topic-card" data-topic="loops" onclick="startQuiz('loops')">
                     <span class="topic-icon">03</span>
-                    <h3>Loops</h3>
-                    <p>For, while, do-while loops</p>
+                    <span class="topic-title">Loops</span>
+                    <span class="topic-description">For, while, do-while loops</span>
                     <span class="question-count">17 Questions</span>
-                </div>
-                <div class="topic-card" onclick="startQuiz('arrays')">
+                </button>
+                <button type="button" class="topic-card" data-topic="arrays" onclick="startQuiz('arrays')">
                     <span class="topic-icon">04</span>
-                    <h3>Arrays</h3>
-                    <p>1D and 2D arrays</p>
+                    <span class="topic-title">Arrays</span>
+                    <span class="topic-description">1D and 2D arrays</span>
                     <span class="question-count">17 Questions</span>
-                </div>
-                <div class="topic-card" onclick="startQuiz('methods')">
+                </button>
+                <button type="button" class="topic-card" data-topic="methods" onclick="startQuiz('methods')">
                     <span class="topic-icon">05</span>
-                    <h3>Methods</h3>
-                    <p>Functions, parameters, return</p>
+                    <span class="topic-title">Methods</span>
+                    <span class="topic-description">Functions, parameters, return</span>
                     <span class="question-count">16 Questions</span>
-                </div>
-                <div class="topic-card mixed-card" onclick="startQuiz('mixed')">
+                </button>
+                <button type="button" class="topic-card mixed-card" data-topic="mixed" onclick="startQuiz('mixed')">
                     <span class="topic-icon">MIX</span>
-                    <h3>Mixed Quiz</h3>
-                    <p>All topics combined</p>
+                    <span class="topic-title">Mixed Quiz</span>
+                    <span class="topic-description">All topics combined</span>
                     <span class="question-count">15 Questions</span>
-                </div>
+                </button>
             </div>
         </div>
     </section>
@@ -112,7 +115,7 @@
                 <div class="question-header">
                     <span class="difficulty-badge" id="difficulty-badge">Medium</span>
                 </div>
-                <h2 class="question-text" id="question-text">Loading question...</h2>
+                <h2 class="question-text" id="question-text" tabindex="-1" aria-describedby="question-number">Loading question...</h2>
                 
                 <!-- Code Block (if any) -->
                 <div class="question-code" id="question-code" style="display: none;">
@@ -126,7 +129,7 @@
 
                 <!-- Feedback -->
                 <div class="feedback-box" id="feedback-box" style="display: none;">
-                    <div class="feedback-icon" id="feedback-icon"></div>
+                    <div class="feedback-icon" id="feedback-icon" aria-hidden="true"></div>
                     <div class="feedback-text" id="feedback-text"></div>
                 </div>
 
@@ -145,7 +148,7 @@
         <div class="container">
             <div class="results-card">
                 <div class="results-icon" id="results-icon">A+</div>
-                <h2 id="results-title">Quiz Complete!</h2>
+                <h2 id="results-title" tabindex="-1" aria-describedby="score-details">Quiz Complete!</h2>
                 <div class="score-circle">
                     <span class="score-percentage" id="score-percentage">0%</span>
                     <span class="score-label">Score</span>
@@ -155,8 +158,8 @@
                 
                 <!-- Answer Review -->
                 <div class="answer-review" id="answer-review">
-                    <h3>Answer Review</h3>
-                    <div class="review-list" id="review-list">
+                    <h3 id="review-heading">Answer Review</h3>
+                    <div class="review-list" id="review-list" tabindex="0" role="region" aria-labelledby="review-heading">
                         <!-- Review items will be inserted here -->
                     </div>
                 </div>
@@ -168,6 +171,8 @@
             </div>
         </div>
     </section>
+
+    </main>
 
     <!-- Footer -->
     <footer class="main-footer">
@@ -223,6 +228,9 @@
         </div>
     </footer>
 
+    <script src="js/courses.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="main.js"></script>
     <script src="js/quiz.js"></script>
 </body>
 </html>
