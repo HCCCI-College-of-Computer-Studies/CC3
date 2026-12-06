@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 11: Indexing and Physical Database Design - IM 1 Fundamentals of Database Systems</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../im1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 11 &middot; Week 14</span>
+                    <h2>Indexing and Physical Database Design</h2>
+                    <p>Explain indexing techniques, compare different types of indexes, and discuss physical database design considerations.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="im1-lesson10-normalization.html">&larr; Previous: Normalization</a></div>
+                <div class="nav-group"><a href="im1-lesson12-query-optimization.html">Next: Query Processing and Optimization &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Even a perfectly designed schema can be slow if the DBMS must read every row to answer each query. <strong>Indexes</strong> are auxiliary structures that let the DBMS find rows quickly, the way a book&rsquo;s index lets you find a topic without reading every page. Choosing the right indexes is the most common performance technique, and part of the <strong>advanced SQL features</strong> graded in MA 2.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3><ul class="outcomes-list"><li>Explain indexing techniques.</li><li>Compare different types of indexes.</li><li>Discuss physical database design considerations.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Storage Architecture</h3>
+                <ul>
+                    <li>Data lives on <strong>disk</strong> (large, permanent, slow) and is processed in <strong>memory</strong> (small, fast). The unit of transfer is a <strong>page (block)</strong>, commonly 4 to 16 KB, holding many rows.</li>
+                    <li>Query cost is dominated by the <em>number of pages read</em>. Reducing page reads is the goal of indexes and good file organization.</li>
+                    <li>A <strong>buffer pool</strong> in memory caches recently used pages.</li>
+                    <li>SSDs reduce, but do not remove, the gap between disk and memory.</li>
+                </ul>
+                <table class="syntax-table">
+                    <thead><tr><th>File organization</th><th>How rows are stored</th><th>Good for</th><th>Weak at</th></tr></thead>
+                    <tbody><tr><td><strong>Heap</strong> (unordered)</td><td>Appended in arrival order</td><td>Fast inserts, full scans</td><td>Searching for specific rows</td></tr><tr><td><strong>Sorted (ordered)</strong></td><td>Sorted by a key</td><td>Range queries and ordered reports</td><td>Inserts (must keep order)</td></tr><tr><td><strong>Hashed</strong></td><td>Row location computed by a hash function of the key</td><td>Exact-match lookups in about one page read</td><td>Range queries and ordering</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Hashing</h3>
+                <p>A <strong>hash function</strong> maps a key to a bucket (page): <code>bucket = hash(key) mod N</code>. Lookup by key is very fast, but ranges (<code>BETWEEN</code>) require scanning all buckets, and collisions create overflow pages. <strong>Extendible and linear hashing</strong> let the number of buckets grow as data grows. Many in-memory and key-value systems use hashing; relational systems more often use B+-trees.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Index Types and Structures</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Type</th><th>Description</th><th>Notes</th></tr></thead>
+                    <tbody><tr><td><strong>Primary index</strong></td><td>On the ordered <em>key</em> of a sorted file; one entry per page</td><td>At most one per file</td></tr><tr><td><strong>Clustering index</strong></td><td>On a non-key ordering field; rows with the same value are stored together</td><td>At most one per file (InnoDB clusters on the primary key)</td></tr><tr><td><strong>Secondary index</strong></td><td>On any other column(s); points to rows wherever they are</td><td>Many allowed; <strong>dense</strong> (an entry per row)</td></tr><tr><td><strong>Unique index</strong></td><td>Also enforces that values are unique</td><td>Created by <code>PRIMARY KEY</code> and <code>UNIQUE</code></td></tr><tr><td><strong>Composite (multi-column) index</strong></td><td>On several columns in a given order</td><td>Useful for queries that filter on the leftmost columns first</td></tr><tr><td><strong>Covering index</strong></td><td>Contains every column a query needs, so the table is not read</td><td>Reported as COVERING INDEX in the plan</td></tr></tbody>
+                </table>
+                <h4>The B+-tree</h4>
+                <p>Most DBMS indexes are <strong>B+-trees</strong>: balanced, multi-level trees where each node is a page. Internal nodes hold keys and pointers; <em>leaf nodes</em> hold all the keys (and row pointers) in sorted order and are linked together, which makes both exact lookups and ranges fast.</p>
+<pre>
+                    [ 40 | 80 ]                      &lt;- root
+                   /     |      \
+        [10|20|30]  [50|60|70]  [90|100|110]       &lt;- leaf pages, linked in order
+          -&gt;  -&gt;  -&gt;  -&gt;  -&gt;  -&gt;  -&gt;  -&gt;  -&gt;  -&gt;
+
+  Lookup of 60: root -&gt; middle child -&gt; leaf: about 3 page reads,
+  even for millions of rows, because each node has hundreds of children.
+</pre>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Using Indexes in SQL</h3>
+                <div class="code-example">
+                    <span class="code-label">SQL</span>
+<pre>
+CREATE INDEX idx_student_name ON student (name);
+CREATE UNIQUE INDEX idx_student_email ON student (email);
+CREATE INDEX idx_enroll_course_grade ON enrollment (course_code, grade);  -- composite
+DROP INDEX idx_student_name;
+</pre>
+                </div>
+                <ul>
+                    <li><strong>Create indexes on:</strong> primary and foreign keys, columns used often in <code>WHERE</code>, <code>JOIN</code>, <code>ORDER BY</code>, and <code>GROUP BY</code>, and columns with <em>high selectivity</em> (many distinct values).</li>
+                    <li><strong>Avoid indexes on:</strong> tiny tables, columns with few distinct values (a Yes/No flag), and columns rarely used in queries.</li>
+                    <li><strong>Costs:</strong> every index uses storage and must be updated on every <code>INSERT</code>, <code>UPDATE</code>, and <code>DELETE</code>. Too many indexes slow writes.</li>
+                    <li><strong>Composite index order matters:</strong> an index on (course_code, grade) helps <code>WHERE course_code = ?</code> but not <code>WHERE grade = ?</code> alone.</li>
+                    <li>Wrapping an indexed column in a function or expression, or starting a <code>LIKE</code> pattern with <code>%</code>, usually prevents index use.</li>
+                </ul>
+                <div class="try-it-section">
+                    <h4>Try It: See the Query Plan Change</h4>
+                    <div id="try-index"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Physical Design Considerations</h3><ul><li><strong>Workload first:</strong> list the most frequent and most important queries and the read/write ratio before choosing indexes.</li><li><strong>Data types:</strong> use the smallest suitable type (<code>INT</code> not <code>BIGINT</code>, <code>DECIMAL</code> for money, <code>DATE</code> for dates).</li><li><strong>Partitioning:</strong> split very large tables by range or hash so queries touch fewer pages.</li><li><strong>Denormalization and summary tables</strong> for heavy reports (Lesson 10), measured first.</li><li><strong>Storage and redundancy:</strong> RAID or replication for availability; separate log and data disks for write performance.</li><li><strong>Maintenance:</strong> update statistics, rebuild fragmented indexes, remove unused indexes, and re-test after data volume grows.</li><li><strong>MySQL storage engines:</strong> InnoDB (transactions, foreign keys, clustered primary key) is the default; MyISAM is older and lacks transactions.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activity: Indexing Lab</h3>
+                <p>In the editor above, using the <code>enrollment_big</code> table:</p><ol><li>Predict, then check, whether <code>SELECT * FROM enrollment_big WHERE course_code = &#39;C7&#39; AND grade &lt; 2</code> can use <code>idx_big_course_grade</code>.</li><li>Create an index that would help <code>SELECT * FROM enrollment_big WHERE grade = 1.5</code> and show the plan before and after.</li><li>Drop <code>idx_big_student</code> and show the plan for <code>student_id = 123</code> again.</li><li>Write a short note (3 to 5 sentences): which of your indexes is worth keeping, and what does it cost on writes?</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    
+                    <p>1. Yes: the leftmost column <code>course_code</code> is filtered by equality, and <code>grade</code> by a range. 2. <code>CREATE INDEX idx_big_grade ON enrollment_big(grade);</code> The plan changes from <code>SCAN</code> to <code>SEARCH &hellip; USING INDEX</code>. 3. It returns to <code>SCAN enrollment_big</code>. 4. Keep indexes used by frequent queries; each one adds work to every insert, update of the indexed column, and delete, and uses extra storage.</p>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>Quick Check</h3><ol><li>Why do indexes speed up reads but slow down writes?</li><li>Which structure do most relational indexes use?</li><li>What is a covering index?</li><li>Why would an index on a Yes/No column rarely help?</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol><li>Reads can search the sorted structure; writes must also update every index.</li><li>The B+-tree.</li><li>An index that contains all the columns a query needs, so the table is not read.</li><li>It has very low selectivity: half the rows match, so reading the table is as cheap.</li></ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus reference: <strong>Chapters 16-17</strong> of the course textbook. The syllabus lists chapter numbers only, and its reference list (Section V) is blank, so confirm the textbook and edition with your instructor.</p>
+                <ul><li><a href="https://www.sqlite.org/queryplanner.html" target="_blank" rel="noopener noreferrer">SQLite Query Planner</a> and <a href="https://www.sqlite.org/lang_createindex.html" target="_blank" rel="noopener noreferrer">CREATE INDEX</a>.</li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/mysql-indexes.html" target="_blank" rel="noopener noreferrer">MySQL: How MySQL uses indexes</a> and <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-storage-engine.html" target="_blank" rel="noopener noreferrer">the InnoDB storage engine</a>.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3><ul class="summary-list"><li>Query cost is dominated by page reads; indexes reduce them.</li><li>File organizations: heap, sorted, hashed. Hashing is fast for exact matches; B+-trees support exact matches and ranges.</li><li>Index types: primary, clustering, secondary, unique, composite, covering.</li><li>Index keys, join columns, and selective filter columns; avoid over-indexing because every index slows writes.</li><li>Design from the workload, measure with query plans, and maintain statistics and indexes over time.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="im1-lesson10-normalization.html">&larr; Previous: Normalization</a>
+                <a href="im1-lesson12-query-optimization.html">Next: Query Processing and Optimization &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            createCodeRunner("try-index", "-- A table with 5,000 rows generated by a recursive query\nCREATE TABLE enrollment_big (id INTEGER PRIMARY KEY, student_id INTEGER, course_code TEXT, grade REAL);\nWITH RECURSIVE seq(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM seq WHERE n < 5000)\nINSERT INTO enrollment_big\nSELECT n, (n * 37) % 1000, 'C' || (n % 20), 1 + (n % 40) / 10.0 FROM seq;\nSELECT COUNT(*) AS row_count FROM enrollment_big;\n\n-- No index on student_id: the DBMS must scan the whole table\nEXPLAIN QUERY PLAN SELECT * FROM enrollment_big WHERE student_id = 123;\n\nCREATE INDEX idx_big_student ON enrollment_big(student_id);\n\n-- Now it can search the index instead of scanning\nEXPLAIN QUERY PLAN SELECT * FROM enrollment_big WHERE student_id = 123;\n\n-- A composite index that covers the query: the table itself is never read\nCREATE INDEX idx_big_course_grade ON enrollment_big(course_code, grade);\nEXPLAIN QUERY PLAN SELECT AVG(grade) FROM enrollment_big WHERE course_code = 'C5';\n\n-- Indexes are not used when the column is wrapped in an expression\nEXPLAIN QUERY PLAN SELECT * FROM enrollment_big WHERE student_id + 0 = 123;\n-- or when a LIKE pattern starts with a wildcard\nEXPLAIN QUERY PLAN SELECT * FROM enrollment_big WHERE course_code LIKE '%5';\n\n-- The primary key is always indexed\nEXPLAIN QUERY PLAN SELECT * FROM enrollment_big WHERE id = 2500;\n", "sql");
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

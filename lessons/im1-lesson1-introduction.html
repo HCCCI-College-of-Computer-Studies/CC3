@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 1: Introduction to Databases - IM 1 Fundamentals of Database Systems</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../im1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 1 &middot; Week 2</span>
+                    <h2>Introduction to Databases</h2>
+                    <p>Define databases and database systems, weigh the advantages and disadvantages of using a DBMS, and identify the different types of database users.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="im1-lesson0-orientation.html">&larr; Previous: Course Orientation</a></div>
+                <div class="nav-group"><a href="im1-lesson2-architecture.html">Next: DB System Concepts and Architecture &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Every organization needs to store, retrieve, and update data reliably. This lesson defines the basic vocabulary of the field and explains why organizations use a database management system (DBMS) instead of keeping separate files for each application.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3><ul class="outcomes-list"><li>Define databases and database systems.</li><li>Explain the advantages and disadvantages of using a DBMS.</li><li>Identify different types of database users.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Basic Definitions</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+                    <tbody><tr><td><strong>Data</strong></td><td>Known facts that can be recorded and have implicit meaning.</td><td>The name <em>Ana Reyes</em>, the number <em>1.5</em>.</td></tr><tr><td><strong>Database</strong></td><td>A collection of related data about some aspect of the real world (the &ldquo;miniworld&rdquo;), designed and populated for a specific purpose.</td><td>All student, course, and enrollment records of a college.</td></tr><tr><td><strong>DBMS</strong> (Database Management System)</td><td>Software that lets users define, create, maintain, and control access to a database.</td><td>MySQL, PostgreSQL, SQLite, Oracle, SQL Server.</td></tr><tr><td><strong>Database system</strong></td><td>The database together with the DBMS software (and the applications that use it).</td><td>The enrollment system: data, DBMS, and the registrar&rsquo;s application.</td></tr><tr><td><strong>Metadata</strong></td><td>Data about the data: table names, column types, constraints.</td><td>The definition <code>balance REAL CHECK (balance &gt;= 0)</code>.</td></tr></tbody>
+                </table>
+                <p>A DBMS provides four basic functions: <strong>define</strong> the structure (data types, constraints), <strong>construct</strong> (store the data), <strong>manipulate</strong> (query, update, report), and <strong>share</strong> (let many users and programs access the data at the same time safely).</p>
+            </div>
+
+            <div class="section-card">
+                <h3>2. File Processing versus the Database Approach</h3>
+                <p>In traditional <em>file processing</em>, each application keeps its own files in its own format. The registrar, the cashier, and the library each store their own copy of a student&rsquo;s name and program. This causes duplication and inconsistency. In the <em>database approach</em>, one shared, centrally managed collection of data serves all of them.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Problem in file processing</th><th>How the database approach responds</th></tr></thead>
+                    <tbody><tr><td>Data redundancy and wasted storage</td><td>Data is stored once and shared; controlled redundancy only where needed.</td></tr><tr><td>Inconsistent copies (the name is updated in one file but not another)</td><td>One update is visible to all users.</td></tr><tr><td>Program-data dependence: changing a file format means rewriting every program</td><td>Programs are insulated from the storage structure (data independence).</td></tr><tr><td>Hard to answer new questions</td><td>A query language (SQL) retrieves data in new ways without writing a new program.</td></tr><tr><td>Weak security, no recovery after a crash</td><td>Access control, backup, and recovery services built into the DBMS.</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Main Characteristics of the Database Approach</h3>
+                <ul>
+                    <li><strong>Self-describing nature.</strong> The database holds a <em>catalog</em> (system tables) that describes its own structure. Run the first example below and see the schema stored inside the database.</li>
+                    <li><strong>Insulation between programs and data (data abstraction).</strong> The user sees a conceptual representation, not the storage details.</li>
+                    <li><strong>Support of multiple views.</strong> Different users see different parts of the data (for example the cashier does not see grades).</li>
+                    <li><strong>Sharing of data and multiuser transaction processing.</strong> Many users update the same data at the same time without corrupting it. The DBMS provides concurrency control and transactions.</li>
+                </ul>
+                <div class="try-it-section">
+                    <h4>Try It: The Catalog Describes the Database</h4>
+                    <div id="try-catalog"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Advantages and Disadvantages of Using a DBMS</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Advantages</th><th>Disadvantages (costs)</th></tr></thead>
+                    <tbody><tr><td>Controlling redundancy</td><td>High initial investment in hardware, software, and training</td></tr><tr><td>Restricting unauthorized access (security)</td><td>Generality has overhead: may be slower than a custom program for one narrow task</td></tr><tr><td>Persistent storage and efficient query processing (indexes)</td><td>Cost of data conversion when moving from existing files</td></tr><tr><td>Backup and recovery after failures</td><td>Added complexity: needs trained staff, such as a DBA</td></tr><tr><td>Multiple user interfaces and views</td><td>The DBMS becomes a single point of failure if not made redundant</td></tr><tr><td>Representing relationships among data</td><td>Over-kill for very small, single-user, simple applications</td></tr><tr><td>Enforcing integrity constraints</td><td></td></tr><tr><td>Reduced application development time; flexibility to change the structure; up-to-date, consistent information</td><td></td></tr></tbody>
+                </table>
+                <p><strong>When not to use a DBMS:</strong> very simple, well-defined applications that will not change, strict real-time requirements that the DBMS overhead cannot meet, or single-user data where a spreadsheet or a plain file is enough.</p>
+                <div class="try-it-section">
+                    <h4>Try It: The DBMS Enforces Integrity Rules</h4>
+                    <div id="try-integrity"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Database Users</h3>
+                <h4>Actors on the scene (people who use the database daily)</h4>
+                <table class="syntax-table">
+                    <thead><tr><th>Role</th><th>What they do</th></tr></thead>
+                    <tbody><tr><td><strong>Database Administrator (DBA)</strong></td><td>Authorizes access, coordinates and monitors use, manages security, backup, recovery, and performance.</td></tr><tr><td><strong>Database Designer</strong></td><td>Identifies the data to store and chooses structures to represent and store it, in consultation with users.</td></tr><tr><td><strong>End users: casual</strong></td><td>Occasional users who query the database with a query language or tool (for example a manager).</td></tr><tr><td><strong>End users: naive (parametric)</strong></td><td>Use prepared forms and canned transactions repeatedly (bank tellers, cashiers, online shoppers).</td></tr><tr><td><strong>End users: sophisticated</strong></td><td>Engineers, analysts, and scientists who write their own queries to meet complex needs.</td></tr><tr><td><strong>End users: standalone</strong></td><td>Maintain a personal database with a ready-made package.</td></tr><tr><td><strong>System analysts and application programmers</strong></td><td>Specify requirements for naive users and implement the programs that access the database.</td></tr></tbody>
+                </table>
+                <h4>Workers behind the scene</h4>
+                <ul>
+                    <li><strong>DBMS designers and implementers</strong> build the DBMS software itself.</li>
+                    <li><strong>Tool developers</strong> create design, performance monitoring, and simulation tools.</li>
+                    <li><strong>Operators and maintenance personnel</strong> run and maintain the hardware and software environment.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activity: Quiz 1, Short Essay on DBMS Benefits</h3>
+                <p>Write a short essay (about 150 to 200 words) in your own words:</p>
+                <blockquote>A small college keeps student records in separate spreadsheets for the registrar, the cashier, and the library. Explain three benefits the college would gain by moving to a DBMS and one cost or risk it should plan for.</blockquote>
+                <details>
+                    <summary>What a strong answer includes</summary>
+                    
+                    <p><strong>A strong answer</strong> names specific benefits and ties each to the scenario, for example:</p>
+                    <ul>
+                        <li>Redundancy and inconsistency: a change of program is recorded once and appears everywhere.</li>
+                        <li>Integrity and security: rules such as &ldquo;grade between 1.0 and 5.0&rdquo; are enforced centrally; the cashier cannot see grades.</li>
+                        <li>Sharing and concurrency: the registrar and cashier can work at the same time safely.</li>
+                        <li>Cost or risk: training, setup cost, a DBA, and a plan for backup so the DBMS does not become a single point of failure.</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>Quick Check</h3><ol><li>What is the difference between a database and a DBMS?</li><li>Which characteristic lets one program ignore how data is physically stored?</li><li>Who is responsible for granting access and monitoring performance?</li><li>Give one disadvantage of using a DBMS.</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol><li>A database is the collection of related data; the DBMS is the software that manages it.</li><li>Insulation between programs and data (data abstraction / data independence).</li><li>The database administrator (DBA).</li><li>Examples: initial cost, added complexity, performance overhead for simple tasks.</li></ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus reference: <strong>Chapter 1</strong> of the course textbook. The syllabus lists chapter numbers only, and its reference list (Section V) is blank, so confirm the textbook and edition with your instructor.</p>
+                <ul><li><a href="https://www.sqlite.org/about.html" target="_blank" rel="noopener noreferrer">About SQLite</a> (an example of a small, embedded DBMS) and <a href="https://dev.mysql.com/doc/refman/8.4/en/introduction.html" target="_blank" rel="noopener noreferrer">MySQL: General Information</a>.</li><li>The practice SQL in this lesson uses the SQLite catalog (<code>sqlite_master</code>); MySQL exposes the same idea through <code>INFORMATION_SCHEMA</code>.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3><ul class="summary-list"><li>A database is an organized collection of related data; a DBMS is the software that manages it; together with applications they form a database system.</li><li>The database approach removes the redundancy, inconsistency, and program-data dependence of file processing.</li><li>Key characteristics: self-describing catalog, data abstraction, multiple views, and shared multiuser access.</li><li>A DBMS adds integrity, security, and recovery, at the cost of money, complexity, and some overhead.</li><li>Users range from DBAs and designers to casual, naive, sophisticated, and standalone end users.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="im1-lesson0-orientation.html">&larr; Previous: Course Orientation</a>
+                <a href="im1-lesson2-architecture.html">Next: DB System Concepts and Architecture &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            createCodeRunner("try-catalog", "-- A database is a collection of related data; the DBMS manages it.\nCREATE TABLE book (\n  isbn   TEXT PRIMARY KEY,\n  title  TEXT NOT NULL,\n  copies INTEGER DEFAULT 1\n);\nINSERT INTO book VALUES ('978-1', 'Database Basics', 3), ('978-2', 'SQL in Practice', 2);\nSELECT * FROM book;\n\n-- Self-describing: the catalog stores the definition of the data, not just the data.\nSELECT name, type FROM sqlite_master;\nSELECT name, type, \"notnull\", pk FROM pragma_table_info('book');\n", "sql");
+            createCodeRunner("try-integrity", "-- The DBMS enforces rules so that every program shares the same integrity checks.\nCREATE TABLE account (\n  acct_no INTEGER PRIMARY KEY,\n  owner   TEXT NOT NULL,\n  balance REAL CHECK (balance >= 0)\n);\nINSERT INTO account VALUES (1, 'Ana', 500);\nINSERT INTO account VALUES (2, 'Ben', -50);    -- rejected: negative balance\nINSERT INTO account VALUES (1, 'Cara', 100);   -- rejected: duplicate key\nINSERT INTO account VALUES (3, NULL, 100);     -- rejected: owner is required\nSELECT * FROM account;\n", "sql");
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

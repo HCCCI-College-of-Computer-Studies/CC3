@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 2: Database System Concepts and Architecture - IM 1 Fundamentals of Database Systems</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../im1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 2 &middot; Week 3</span>
+                    <h2>Database System Concepts and Architecture</h2>
+                    <p>Describe data models and schemas, explain the three-schema architecture, classify DBMSs, and identify the components of a database system.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="im1-lesson1-introduction.html">&larr; Previous: Introduction to Databases</a></div>
+                <div class="nav-group"><a href="im1-lesson3-er-model.html">Next: Entity-Relationship Model &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>A database system is more than tables. It is a layered design that separates what users see from how data is stored. This separation, expressed by <em>data models</em>, <em>schemas</em>, and the <em>three-schema architecture</em>, is what makes databases flexible and long-lived.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3><ul class="outcomes-list"><li>Describe data models and schemas.</li><li>Explain the three-schema architecture.</li><li>Classify different types of DBMS.</li><li>Identify database system components.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Data Models</h3>
+                <p>A <strong>data model</strong> is a collection of concepts used to describe the structure of a database, including data types, relationships, and constraints. It usually also includes operations for retrieval and update.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Category</th><th>Description</th><th>Examples</th></tr></thead>
+                    <tbody><tr><td><strong>Conceptual (high-level)</strong></td><td>Close to how users perceive data: entities, attributes, relationships.</td><td>ER model, EER model</td></tr><tr><td><strong>Representational (implementation)</strong></td><td>Between conceptual and physical; used by most commercial DBMSs.</td><td>Relational, (older) hierarchical and network, key-value, document, graph</td></tr><tr><td><strong>Physical (low-level)</strong></td><td>Describes how data is stored: file formats, record layouts, access paths.</td><td>Indexes, B-trees, file organizations</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Schemas, Instances, and State</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Term</th><th>Meaning</th><th>Changes how often?</th></tr></thead>
+                    <tbody><tr><td><strong>Database schema</strong></td><td>The description of the database: structure, types, and constraints (the &ldquo;intension&rdquo;).</td><td>Rarely</td></tr><tr><td><strong>Database state / instance</strong></td><td>The actual data in the database at a particular moment (the &ldquo;extension&rdquo;).</td><td>Constantly</td></tr><tr><td><strong>Schema diagram</strong></td><td>A picture of the schema showing structure but not the data.</td><td>&ndash;</td></tr></tbody>
+                </table>
+                <p>When you define a new database it has the <em>empty state</em>; loading data gives the <em>initial state</em>; every insert, update, or delete produces a new <em>current state</em>. The DBMS checks that each state is <strong>valid</strong>, meaning it satisfies the schema&rsquo;s constraints.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>3. The Three-Schema Architecture</h3>
+<pre>
+ USERS / APPLICATIONS
+ +--------------+  +--------------+  +--------------+
+ | External     |  | External     |  | External     |    External level
+ | view 1       |  | view 2       |  | view n       |    (what each user sees)
+ +------+-------+  +------+-------+  +------+-------+
+        \                |                 /
+         +---- external/conceptual mapping --+
+                          |
+              +-----------+-----------+
+              |   Conceptual schema   |                  Conceptual level
+              | (whole database:      |                  (the community's view)
+              |  entities, relations, |
+              |  constraints)         |
+              +-----------+-----------+
+                          |   conceptual/internal mapping
+              +-----------+-----------+
+              |    Internal schema    |                  Internal level
+              | (files, indexes,      |                  (physical storage)
+              |  storage structures)  |
+              +-----------------------+
+</pre>
+                <ul>
+                    <li><strong>Internal level:</strong> physical storage structure and access paths.</li>
+                    <li><strong>Conceptual level:</strong> the structure of the whole database for all users, hiding storage details.</li>
+                    <li><strong>External level (views):</strong> the part of the database each user group cares about, hiding the rest.</li>
+                </ul>
+                <h4>Data independence</h4>
+                <table class="syntax-table">
+                    <thead><tr><th>Type</th><th>Ability to&hellip;</th><th>Example</th></tr></thead>
+                    <tbody><tr><td><strong>Logical data independence</strong></td><td>Change the conceptual schema without changing external schemas or application programs.</td><td>Add a column to a table; existing views keep working.</td></tr><tr><td><strong>Physical data independence</strong></td><td>Change the internal schema without changing the conceptual or external schemas.</td><td>Add an index or move the data file; queries are unchanged.</td></tr></tbody>
+                </table>
+                <div class="try-it-section">
+                    <h4>Try It: Views and Data Independence</h4>
+                    <div id="try-threeschema"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>4. DBMS Languages and Interfaces</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Sub-language</th><th>Purpose</th><th>Typical statements</th></tr></thead>
+                    <tbody><tr><td><strong>DDL</strong>: Data Definition Language</td><td>Define and change the schema</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code></td></tr><tr><td><strong>DML</strong>: Data Manipulation Language</td><td>Retrieve and modify data</td><td><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td></tr><tr><td><strong>DCL</strong>: Data Control Language</td><td>Grant and revoke privileges</td><td><code>GRANT</code>, <code>REVOKE</code> (MySQL; not in SQLite)</td></tr><tr><td><strong>TCL</strong>: Transaction Control Language</td><td>Group statements into transactions</td><td><code>BEGIN</code>/<code>START TRANSACTION</code>, <code>COMMIT</code>, <code>ROLLBACK</code></td></tr></tbody>
+                </table>
+                <p>SQL combines all of these in one language. DBMS <strong>interfaces</strong> include menu-based and form-based interfaces, graphical interfaces, natural-language interfaces, command-line and query tools, application programming interfaces (such as JDBC and PDO), and DBA interfaces.</p>
+                <div class="try-it-section">
+                    <h4>Try It: DDL, DML, and TCL in One Script</h4>
+                    <div id="try-sublang"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Components of a Database System</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Component</th><th>Role</th></tr></thead>
+                    <tbody><tr><td><strong>DDL compiler</strong> and <strong>catalog</strong> (data dictionary)</td><td>Process schema definitions and store the metadata.</td></tr><tr><td><strong>Query processor</strong> (parser, optimizer)</td><td>Parse queries and choose an efficient execution plan.</td></tr><tr><td><strong>Storage manager</strong> (buffer manager, file manager)</td><td>Read and write disk pages; manage memory buffers and access paths.</td></tr><tr><td><strong>Transaction manager</strong> (concurrency control, recovery)</td><td>Keep concurrent execution correct and recover after failures.</td></tr><tr><td><strong>Utilities</strong></td><td>Loading, backup, reorganization, performance monitoring.</td></tr><tr><td><strong>Client programs and application tools</strong></td><td>Query tools, forms, report generators, application programs.</td></tr></tbody>
+                </table>
+                <p>In a <em>client/server</em> architecture, clients (a browser, a desktop app) send requests to a database server that runs the DBMS. In a <em>three-tier</em> web architecture, a web or application server sits between the browser and the database server.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>6. Classification of DBMSs</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Criterion</th><th>Types</th></tr></thead>
+                    <tbody><tr><td>Data model</td><td>Relational, object, key-value, document, column-family, graph</td></tr><tr><td>Number of users</td><td>Single-user or multiuser</td></tr><tr><td>Number of sites</td><td>Centralized or distributed</td></tr><tr><td>Purpose</td><td>General purpose or special purpose (for example airline reservation, search)</td></tr><tr><td>Cost and licensing</td><td>Open source (MySQL, PostgreSQL, SQLite) or commercial (Oracle, SQL Server)</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activity: Concept Mapping</h3>
+                <p>Draw a concept map (on paper or with a diagramming tool) with <strong>Database System</strong> at the center. Include at least these nodes and label each link with a verb phrase (for example &ldquo;is described by&rdquo;, &ldquo;is managed by&rdquo;, &ldquo;provides&rdquo;): data model, schema, instance, DBMS, three schema levels, data independence (two kinds), DDL, DML, catalog, query processor, storage manager.</p>
+                <details>
+                    <summary>Check your map</summary>
+                    
+                    <ul>
+                        <li>Database system <em>consists of</em> a database and a DBMS.</li>
+                        <li>Database <em>is described by</em> a schema; the data at one time is an instance (state).</li>
+                        <li>Schema <em>is expressed in</em> a data model (conceptual, representational, or physical).</li>
+                        <li>Three-schema architecture <em>has</em> external, conceptual, and internal levels and <em>provides</em> logical and physical data independence.</li>
+                        <li>DBMS <em>provides</em> DDL and DML, <em>stores</em> metadata in the catalog, and <em>contains</em> a query processor and storage manager.</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>Quick Check</h3><ol><li>Which changes more often: the schema or the state?</li><li>A column is added to a table, and no existing view has to change. Which independence is this?</li><li>Which sub-language includes <code>CREATE</code> and <code>ALTER</code>?</li><li>Name two components of a DBMS.</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol><li>The state (the data).</li><li>Logical data independence.</li><li>DDL.</li><li>For example the query processor, storage manager, catalog, transaction manager.</li></ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus reference: <strong>Chapter 2</strong> of the course textbook. The syllabus lists chapter numbers only, and its reference list (Section V) is blank, so confirm the textbook and edition with your instructor.</p>
+                <ul><li><a href="https://www.sqlite.org/lang.html" target="_blank" rel="noopener noreferrer">SQLite SQL language reference</a> (DDL, DML, and transaction statements).</li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/sql-statements.html" target="_blank" rel="noopener noreferrer">MySQL SQL Statements</a> (including data definition, data manipulation, and account management statements).</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3><ul class="summary-list"><li>Data models describe database structure; conceptual, representational, and physical models serve different audiences.</li><li>The schema is the database description (rarely changes); the state is the data at a moment (changes constantly).</li><li>The three-schema architecture (external, conceptual, internal) provides logical and physical data independence.</li><li>SQL contains DDL, DML, DCL, and transaction control statements.</li><li>A DBMS has a catalog, query processor, storage manager, and transaction manager, and can be classified by model, users, sites, purpose, and cost.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="im1-lesson1-introduction.html">&larr; Previous: Introduction to Databases</a>
+                <a href="im1-lesson3-er-model.html">Next: Entity-Relationship Model &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            createCodeRunner("try-sublang", "-- DDL: define structure\nCREATE TABLE employee (emp_id INTEGER PRIMARY KEY, name TEXT, dept TEXT, salary REAL);\n-- DML: manipulate data\nINSERT INTO employee VALUES (1, 'Ana', 'IT', 32000), (2, 'Ben', 'HR', 28000), (3, 'Cara', 'IT', 35000);\nUPDATE employee SET salary = salary * 1.05 WHERE dept = 'IT';\nSELECT * FROM employee;\n-- TCL: control transactions\nBEGIN;\nDELETE FROM employee WHERE dept = 'HR';\nROLLBACK;\nSELECT COUNT(*) AS employees_after_rollback FROM employee;\n", "sql");
+            createCodeRunner("try-threeschema", "CREATE TABLE employee (emp_id INTEGER PRIMARY KEY, name TEXT, dept TEXT, salary REAL);\nINSERT INTO employee VALUES (1, 'Ana', 'IT', 32000), (2, 'Ben', 'HR', 28000), (3, 'Cara', 'IT', 35000);\n\n-- External schema (view): HR clerks never see salaries\nCREATE VIEW employee_public AS SELECT emp_id, name, dept FROM employee;\nSELECT * FROM employee_public;\n\n-- Logical data independence: change the conceptual schema; the external view still works\nALTER TABLE employee ADD COLUMN email TEXT;\nSELECT * FROM employee_public;\n\n-- Physical data independence: add an index (internal schema); queries are unchanged\nCREATE INDEX idx_employee_dept ON employee(dept);\nSELECT * FROM employee_public WHERE dept = 'IT';\n", "sql");
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

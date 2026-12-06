@@ -3,6 +3,51 @@
 
 const RUNNER_LIMITS = Object.freeze({ localMs: 2000, pythonMs: 10000, pythonLoadMs: 90000, requestMs: 15000, outputChars: 16384, outputLines: 200, codeChars: 100000, responseBytes: 1048576 });
 const PYODIDE_BASE_URL = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+// SQL examples run on SQLite (Python's sqlite3 inside Pyodide); results print as text tables.
+const SQL_RUNNER_PYTHON = String.raw`import sqlite3, json, re
+SQL = json.loads(__SQL__)
+con = sqlite3.connect(":memory:", isolation_level=None)
+con.execute("PRAGMA foreign_keys = ON")
+
+def show(cur):
+    cols = [d[0] for d in cur.description]
+    rows = [["NULL" if v is None else str(v) for v in r] for r in cur.fetchall()]
+    widths = [max([len(c)] + [len(r[i]) for r in rows]) for i, c in enumerate(cols)]
+    line = "+-" + "-+-".join("-" * w for w in widths) + "-+"
+    print(line)
+    print("| " + " | ".join(c.ljust(w) for c, w in zip(cols, widths)) + " |")
+    print(line)
+    for r in rows:
+        print("| " + " | ".join(v.ljust(w) for v, w in zip(r, widths)) + " |")
+    print(line)
+    print("(" + str(len(rows)) + " row" + ("" if len(rows) == 1 else "s") + ")\n")
+
+def words(stmt):
+    return re.sub(r"--[^\n]*|/\*.*?\*/", " ", stmt, flags=re.S).split()
+
+def run(stmt):
+    try:
+        cur = con.execute(stmt)
+    except sqlite3.Error as err:
+        print("ERROR: " + str(err) + "\n  in: " + " ".join(words(stmt))[:70] + "\n")
+        return
+    w = [x.upper() for x in words(stmt)]
+    if cur.description:
+        show(cur)
+    elif w and w[0] in ("INSERT", "UPDATE", "DELETE"):
+        print("OK: " + w[0] + " (" + str(cur.rowcount) + " row" + ("" if cur.rowcount == 1 else "s") + ")")
+    else:
+        print("OK: " + " ".join(w[:2]).replace(";", ""))
+
+buffer = ""
+for text in SQL.splitlines(keepends=True):
+    buffer += text
+    if sqlite3.complete_statement(buffer):
+        run(buffer.strip())
+        buffer = ""
+if words(buffer):
+    run(buffer.strip())
+`;
 const runnerScriptURL = typeof document !== 'undefined' && document.currentScript ? document.currentScript.src : '';
 
 function executionResult(status, stdout = '', diagnostics = '', infrastructureError = null) {
@@ -195,6 +240,7 @@ function pythonWorker(baseURL, limits) {
         if (inputLines[inputLines.length - 1] === '') inputLines.pop();
         let next = 0;
         pyodide.setStdin({ stdin: () => next < inputLines.length ? inputLines[next++] : undefined });
+        try { await pyodide.loadPackagesFromImports(code); } catch (_) {}
         send({ type: 'started' });
         const globals = pyodide.globals.get('dict')();
         let status = 'success', diagnostics = '';
@@ -270,7 +316,7 @@ class CodeRunner {
             <div class="code-runner-status"><span class="status-text" role="status" aria-live="polite">Ready to run</span><span class="status-hint">Ctrl+Enter to run</span></div>`;
         runner.querySelector('.code-runner-lang').textContent = language.toUpperCase();
         runner.querySelector('.code-runner-editor').value = code;
-        if (language === 'javascript') runner.querySelector('.code-runner-input-wrapper').hidden = true;
+        if (language === 'javascript' || language === 'sql') runner.querySelector('.code-runner-input-wrapper').hidden = true;
         return runner;
     }
 
@@ -347,6 +393,7 @@ class CodeRunner {
     async executeCode(code, language, stdin = '', options = {}) {
         if (code.length > RUNNER_LIMITS.codeChars) return executionResult('runtime_error', '', 'This example is too large. Use at most 100,000 characters.');
         if (language.toLowerCase() === 'javascript') return this.executeJavaScriptLocally(code, options);
+        if (language.toLowerCase() === 'sql') return this.executePythonLocally(SQL_RUNNER_PYTHON.replace('__SQL__', () => JSON.stringify(JSON.stringify(code))), '', options);
         if (language.toLowerCase() === 'python' && !this.options.config?.runtimes?.python) return this.executePythonLocally(code, stdin, options);
         return this.executeRemote(code, language.toLowerCase(), stdin, options);
     }
@@ -546,7 +593,7 @@ class CodeRunner {
     detectLanguage(element) {
         for (const name of element.classList) {
             const language = name.replace(/^language-/, '');
-            if (['java', 'python', 'javascript', 'c', 'cpp'].includes(language)) return language;
+            if (['java', 'python', 'sql', 'javascript', 'c', 'cpp'].includes(language)) return language;
         }
         return 'java';
     }

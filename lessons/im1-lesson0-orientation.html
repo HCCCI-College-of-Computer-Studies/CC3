@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weeks 1-2: Course Orientation - IM 1 Fundamentals of Database Systems</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../im1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Weeks 1-2</span>
+                    <h2>Course Orientation</h2>
+                    <p>Understand the course objectives and structure, why database systems matter, and how you will be assessed.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="../im1-syllabus.html">&larr; Course Outline</a></div>
+                <div class="nav-group"><a href="im1-lesson1-introduction.html">Next: Introduction to Databases &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>IM 1 <strong>Fundamentals of Database Systems</strong> is a 3-unit BSIT course for first-year students in the second semester. It covers the principles and practices of database systems: database design and development, relational models, ER diagrams, relational algebra, SQL, normalization, and database security. It also explores transaction management, concurrency control, performance tuning, and emerging trends such as NoSQL databases. Learning is hands-on, through projects, laboratory work, and case studies.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3><ul class="outcomes-list"><li>Understand the course objectives and structure.</li><li>Recognize the importance of database systems.</li><li>Identify expectations and assessment criteria.</li><li>Engage in an open dialogue about the course.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. HCCCI Vision, Mission and Core Values</h3>
+                <table class="syntax-table">
+                    <thead><tr><th></th><th></th></tr></thead>
+                    <tbody><tr><td><strong>Vision</strong></td><td>A leading provider of highly-skilled professionals who are globally competitive.</td></tr><tr><td><strong>Mission</strong></td><td>Nurturing and training technologically-advanced individuals to improve people&rsquo;s lives in the community and the world.</td></tr><tr><td><strong>Core Values</strong></td><td>Spiritual growth; Teamwork and Creativity; Accountability and Discipline; Integrity and Trust; Reliability; Serviceability and Social Responsibility.</td></tr></tbody>
+                </table>
+                <p>Databases hold what people trust organizations to keep: grades, savings, medical records. <strong>Integrity and Trust</strong>, <strong>Reliability</strong>, and <strong>Accountability</strong> are not abstract values in this course; they are design requirements for every system you build.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Course Information</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+                    <tbody><tr><td>Course Code and Title</td><td>IM1: Fundamentals of Database Systems</td></tr><tr><td>Units</td><td>Lecture 2, Laboratory 1, Credit 3</td></tr><tr><td>Pre-requisite / Co-requisite</td><td>None / None</td></tr><tr><td>Contact Hours</td><td>54 hours per semester</td></tr><tr><td>Program, Level, Semester</td><td>BSIT, 1st Year, Second Semester</td></tr><tr><td>Prepared by</td><td>Jastine M. Gatdula (Faculty)</td></tr><tr><td>Reviewed by</td><td>Marivic O. Baldon, MIT, LPT (Computer Studies Program Head)</td></tr><tr><td>Approved by</td><td>Erwin M. Faller, PhD (Academic Director)</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Graduate Attributes, Program Outcomes and Performance Indicators</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Institutional Graduate Attribute</th><th>Program Graduate Outcome</th><th>Performance Indicator</th></tr></thead>
+                    <tbody><tr><td>IGA 1. Competent</td><td>PGO 1. Apply knowledge through the use of current techniques, skills, tools, and practices necessary for the IT profession.</td><td>Used an integrated development environment.</td></tr><tr><td></td><td>PGO 2. Apply knowledge of computing, science and mathematics appropriate to the discipline.</td><td>Deploy and use effectively skills, tools and techniques necessary for information systems practice.</td></tr><tr><td>IGA 2. Strategic Problem Solver</td><td>PGO 3. Analyze complex problems, and identify and define the computing requirements appropriate to its solution.</td><td>Documented software/hardware requirements specifications following computing industry standards.</td></tr><tr><td>IGA 3. Collaborative Innovator</td><td>PGO 4. Function effectively as a member or leader of a development team recognizing the different roles within a team to accomplish a common goal.</td><td>Worked in a group to develop a machine project.</td></tr><tr><td>IGA 4. Mission Driven</td><td>PGO 5. Communicate effectively with the computing community and with society at large about complex computing activities through logical writing, presentations, and clear instructions.</td><td>Presented a proposed solution in class or in a public forum.</td></tr><tr><td>IGA 5. Social Impact Oriented</td><td>PGO 6. Analyze the local and global impact of computing information technology on individuals, organizations, and society.</td><td>Immersed/exposed in an actual working environment in industry.</td></tr><tr><td>IGA 6. Lifelong Learning</td><td>PGO 7. Recognize the need for and engage in planning self-learning and improving performance as a foundation for continuing professional development.</td><td>Created a report on a conducted independent learning activity.</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Course Outcomes</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>CO</th><th>Outcome</th><th>PGO 1</th><th>PGO 2</th><th>PGO 3</th><th>PGO 4</th><th>PGO 5</th><th>PGO 6</th><th>PGO 7</th></tr></thead>
+                    <tbody><tr><td>CO 1</td><td><strong>Design and Develop Databases:</strong> design and develop efficient and normalized relational databases using appropriate data models and database management tools.</td><td>&#10003;</td><td>&#10003;</td><td></td><td>&#10003;</td><td></td><td></td><td>&#10003;</td></tr><tr><td>CO 2</td><td><strong>Apply Querying and Management Techniques:</strong> use Structured Query Language (SQL) to create, query, and manipulate databases effectively, while employing advanced features such as triggers, views, and indexes.</td><td></td><td></td><td>&#10003;</td><td></td><td>&#10003;</td><td>&#10003;</td><td></td></tr><tr><td>CO 3</td><td><strong>Analyze and Optimize Database Systems:</strong> assess and improve database performance through techniques like normalization, indexing, and transaction management, ensuring security, reliability, and scalability.</td><td></td><td></td><td></td><td></td><td>&#10003;</td><td></td><td></td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Learning Plan at a Glance</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Week</th><th>Topic</th><th>Textbook chapter</th><th>Assessment task</th></tr></thead>
+                    <tbody><tr><td>1-2</td><td>Course overview; importance of database systems</td><td>Syllabus</td><td>Participation in orientation activities</td></tr><tr><td>2</td><td><a href="im1-lesson1-introduction.html">Introduction to Databases</a></td><td>Ch. 1</td><td>Quiz 1: short essay on DBMS benefits</td></tr><tr><td>3</td><td><a href="im1-lesson2-architecture.html">Database System Concepts and Architecture</a></td><td>Ch. 2</td><td>Concept mapping activity</td></tr><tr><td>4-5</td><td><a href="im1-lesson3-er-model.html">Entity-Relationship (ER) Model</a></td><td>Ch. 3</td><td>ER diagram assignment</td></tr><tr><td>6</td><td><a href="im1-lesson4-eer-uml.html">Enhanced ER (EER) Model and UML</a></td><td>Ch. 4</td><td>Quiz 2; mini-project</td></tr><tr><td>7-8</td><td><a href="im1-lesson5-relational-sql.html">Relational Model and SQL Basics</a></td><td>Ch. 5-6</td><td>SQL query exercise</td></tr><tr><td>9</td><td><a href="im1-lesson6-advanced-sql.html">Advanced SQL: Views, Triggers, Schema Modification</a></td><td>Ch. 7</td><td>SQL project</td></tr><tr><td>10</td><td><a href="im1-lesson7-relational-algebra.html">Relational Algebra and Calculus</a></td><td>Ch. 8</td><td>Quiz 3</td></tr><tr><td>11</td><td><a href="im1-lesson8-er-to-relational.html">ER/EER to Relational Mapping</a></td><td>Ch. 9</td><td>Schema mapping assignment</td></tr><tr><td>12</td><td><a href="im1-lesson9-db-programming.html">Database Programming</a></td><td>Ch. 10-11</td><td>Programming task</td></tr><tr><td>13</td><td><a href="im1-lesson10-normalization.html">Normalization and Functional Dependencies</a></td><td>Ch. 14-15</td><td>Normalization quiz</td></tr><tr><td>14</td><td><a href="im1-lesson11-indexing.html">Indexing and Physical Database Design</a></td><td>Ch. 16-17</td><td>Indexing lab</td></tr><tr><td>15</td><td><a href="im1-lesson12-query-optimization.html">Query Processing and Optimization</a></td><td>Ch. 18-19</td><td>Optimization report</td></tr><tr><td>16</td><td><a href="im1-lesson13-transactions.html">Transaction Processing and Recovery</a></td><td>Ch. 20-22</td><td>Case study analysis</td></tr><tr><td>17</td><td><a href="im1-lesson14-advanced-topics.html">Advanced Topics: NoSQL, Big Data, Security, Data Mining</a></td><td>Ch. 23-30</td><td>Final project</td></tr><tr><td>18</td><td><a href="im1-exam-review.html">Final Examination</a></td><td>&ndash;</td><td>Periodic examination</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>6. Assessments and Grading System</h3>
+                <p>All assessments are evaluated on a <strong>40-based grading</strong> system. There are two grading periods (Midterm and Final). The course grade is the <strong>average of the periodic grades</strong>.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Assessment task</th><th>Midterm</th><th>Final</th><th>CO 1</th><th>CO 2</th><th>CO 3</th></tr></thead>
+                    <tbody><tr><td><strong>MA 1:</strong> Database Design Project</td><td>30%</td><td>30%</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr><tr><td><strong>MA 2:</strong> SQL Implementation and Query Development</td><td>&ndash;</td><td>20%</td><td></td><td>&#10003;</td><td></td></tr><tr><td><strong>MA 3:</strong> Final Project and Presentation</td><td>20%</td><td>&ndash;</td><td></td><td>&#10003;</td><td>&#10003;</td></tr><tr><td>Written and Other Evidences (WOE)</td><td>20%</td><td>20%</td><td></td><td></td><td></td></tr><tr><td>Periodic Examination (60 points)</td><td>30%</td><td>30%</td><td></td><td></td><td></td></tr><tr><td><strong>Total</strong></td><td><strong>100%</strong></td><td><strong>100%</strong></td><td></td><td></td><td></td></tr></tbody>
+                </table>
+                <ul>
+                    <li><strong>MA 1: Database Design Project.</strong> Design a database system for a real-world scenario (for example a library, online store, or student management system): an ER diagram, relational schemas, and proper normalization.</li>
+                    <li><strong>MA 2: SQL Implementation and Query Development.</strong> Implement the designed database and demonstrate it with SQL: create tables, insert data, write complex queries, and create triggers and views.</li>
+                    <li><strong>MA 3: Final Project and Presentation.</strong> In groups, develop a fully functional database system for a specific use case, test it, analyze its performance, and present your findings.</li>
+                    <li><strong>WOE.</strong> Objective tests, reflection or critique writing, and computational activities. The rating is the accumulated score of all written works; rubrics are provided for non-objective tasks.</li>
+                    <li><strong>Periodic Examination.</strong> A 60-point assessment of the concepts, guidelines, and theories discussed. Items require you to analyze situations and apply your knowledge, understanding, and skills.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>7. What the Rubrics Reward</h3>
+                <p>Each major assessment is scored per criterion on a four-point scale: <em>Excellent (4)</em>, <em>Good (3)</em>, <em>Satisfactory (2)</em>, <em>Needs Improvement (1)</em>.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>MA 1: Database Design</th><th>MA 2: SQL Implementation</th><th>MA 3: Final Project</th></tr></thead>
+                    <tbody><tr><td><strong>Clarity of ER Diagram:</strong> complete, accurate, visually clear; all entities, attributes, relationships</td><td><strong>SQL Script Accuracy:</strong> error-free scripts implementing all tables, data, and constraints</td><td><strong>Database Functionality:</strong> fully functional, meets all requirements, effective use of database concepts</td></tr><tr><td><strong>Normalization:</strong> fully normalized (up to BCNF where applicable) with clear justification</td><td><strong>Query Complexity:</strong> joins, nested queries, advanced functions</td><td><strong>Presentation Clarity:</strong> clear, well-structured, engaging, effective visuals</td></tr><tr><td><strong>Justification of Design:</strong> choices thoroughly explained and aligned to requirements</td><td><strong>Functionality and Testing:</strong> all queries execute and results match expectations</td><td><strong>Collaboration:</strong> all members contribute equally; teamwork is evident</td></tr><tr><td><strong>Creativity and Complexity:</strong> appropriate to project scope</td><td><strong>Use of Advanced Features:</strong> triggers, views, and indexing used effectively and appropriately</td><td><strong>Innovation and Relevance:</strong> innovative and closely aligned to the chosen use case</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>8. Classroom Policies</h3><ol><li><strong>Attendance:</strong> Attend classes regularly and punctually. Arriving 15 minutes after the start of class is recorded as absent. A cumulative absence of 20% of the course hours means being dropped from the course. No special assessment tasks are given for unexcused tardiness or absence.</li><li><strong>Compliance:</strong> You are responsible for complying with course requirements on time. The instructor, in consultation with the institution&rsquo;s academic supervisors, decides academic concerns of the course.</li><li><strong>Academic honesty:</strong> Any form of dishonesty, including plagiarism and cheating, is prohibited. If you are unsure whether using a tool or source is allowed, ask your instructor before you submit.</li></ol>
+            </div>
+
+            <div class="section-card">
+                <h3>9. Why Database Systems Matter</h3>
+                <p>Almost every information system stores data in a database: enrollment and grading, banking, online stores, hospitals, government records, social media. Good database design makes data <strong>accurate</strong>, <strong>shareable</strong>, <strong>secure</strong>, and <strong>fast to retrieve</strong>; poor design leads to duplicate records, wrong totals, slow systems, and lost data.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Domain</th><th>Examples of stored data</th><th>Why design quality matters</th></tr></thead>
+                    <tbody><tr><td>School</td><td>Students, courses, enrollments, grades</td><td>A grade must belong to exactly one student and one course.</td></tr><tr><td>Retail</td><td>Products, customers, orders, payments</td><td>Stock counts and payments must stay consistent when many orders arrive at once.</td></tr><tr><td>Health</td><td>Patients, visits, prescriptions</td><td>Records are sensitive and must be secure and correct.</td></tr><tr><td>Banking</td><td>Accounts, transactions</td><td>A transfer must never debit one account without crediting another.</td></tr></tbody>
+                </table>
+                <div class="info-box">
+                <strong>Your tools:</strong> The practice examples in this course run on <strong>SQLite</strong> directly in your browser. Where MySQL behaves differently (for example <code>AUTO_INCREMENT</code>, stored procedures, <code>GRANT</code>), the lesson says so. Your instructor will tell you which DBMS to use for graded laboratory work and for MA 2 and MA 3.</div>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activity: Participation in Orientation</h3>
+                <p>Prepare short written answers for the open discussion:</p><ol><li>Name three databases you used in the last week (for example a school portal, a mobile wallet, or a social media app). What data does each store?</li><li>What could go wrong for the user if one of those systems stored data badly (duplicates, lost records, wrong totals)?</li><li>Which course outcome (CO 1, CO 2, or CO 3) do you expect to be the most challenging for you, and why?</li><li>What question about the syllabus, grading, or schedule do you want clarified?</li></ol>
+            </div>
+
+            <div class="section-card">
+                <h3>References</h3><ul><li>HCCCI. <em>IM1: Fundamentals of Database Systems Course Syllabus</em>, Second Semester, 1st Year BSIT. Section V (Recommended Readings and References) is blank in the syllabus; ask your instructor for the required textbook.</li><li>The chapter numbers in the learning plan follow the structure of the standard <em>Fundamentals of Database Systems</em> textbook; confirm the title and edition your class uses.</li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/" target="_blank" rel="noopener noreferrer">MySQL 8.4 Reference Manual</a> and <a href="https://www.sqlite.org/docs.html" target="_blank" rel="noopener noreferrer">SQLite Documentation</a> (free, official references for practice).</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3><ul class="summary-list"><li>IM 1 teaches how to design, build, query, optimize, and secure database systems.</li><li>Three course outcomes: design and develop databases; apply querying and management techniques; analyze and optimize database systems.</li><li>Grades use a 40-based system in two periods; the course grade is the average of the periodic grades.</li><li>Major assessments: Database Design Project, SQL Implementation and Query Development, and a group Final Project with presentation.</li><li>15 minutes late counts as absent; 20% cumulative absence leads to being dropped.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="../im1-syllabus.html">&larr; Course Outline</a>
+                <a href="im1-lesson1-introduction.html">Next: Introduction to Databases &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

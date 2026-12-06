@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 18: Periodic Examination Review - IM 1 Fundamentals of Database Systems</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../im1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 18</span>
+                    <h2>Periodic Examination Review</h2>
+                    <p>Topic checklist, practice questions, and project checklists for the 60-point periodic examinations and the major assessments.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="im1-lesson14-advanced-topics.html">&larr; Previous: Advanced Topics</a></div>
+                <div class="nav-group"><a href="../im1-syllabus.html">Course Outline &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>About the Examinations</h3>
+                <p>The syllabus has two grading periods (Midterm and Final). Each includes a <strong>Periodic Examination</strong>: a <strong>60-point</strong> assessment of the concepts, guidelines, and theories discussed, weighted <strong>30%</strong> of the period grade. Items require you to <strong>analyze situations and apply</strong> your knowledge, understanding, and skills to solve problems, so expect design scenarios, queries to write, schemas to normalize, and plans to read.</p>
+                <div class="info-box">
+                <strong>Which topics are in which exam?</strong> The syllabus does not assign weeks to each period. Ask your instructor for the coverage of your examination, then use the checklist below to study exactly those weeks.</div>
+            </div>
+
+            <div class="section-card">
+                <h3>Topic Checklist by Week</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Week</th><th>Lesson</th><th>You should be able to&hellip;</th></tr></thead>
+                    <tbody><tr><td>2</td><td><a href="im1-lesson1-introduction.html">Introduction to Databases</a></td><td>&#9744; Define database, DBMS, and database system; list the advantages and disadvantages of a DBMS; identify database users.</td></tr><tr><td>3</td><td><a href="im1-lesson2-architecture.html">Concepts and Architecture</a></td><td>&#9744; Explain the three-schema architecture and both kinds of data independence; classify DBMSs; name DBMS components.</td></tr><tr><td>4-5</td><td><a href="im1-lesson3-er-model.html">ER Model</a></td><td>&#9744; Identify entities, attributes (all types), relationships, cardinality, participation, weak entities; draw an ER diagram from a scenario.</td></tr><tr><td>6</td><td><a href="im1-lesson4-eer-uml.html">EER and UML</a></td><td>&#9744; Apply specialization/generalization and its constraints; compare ER and UML class diagrams.</td></tr><tr><td>7-8</td><td><a href="im1-lesson5-relational-sql.html">Relational Model and SQL</a></td><td>&#9744; Define keys and integrity constraints; write CREATE, INSERT, SELECT with WHERE, GROUP BY, HAVING, UPDATE, DELETE.</td></tr><tr><td>9</td><td><a href="im1-lesson6-advanced-sql.html">Advanced SQL</a></td><td>&#9744; Write joins, subqueries, and set operations; create views and triggers; use ALTER TABLE.</td></tr><tr><td>10</td><td><a href="im1-lesson7-relational-algebra.html">Relational Algebra</a></td><td>&#9744; Write and read &sigma;, &pi;, &cup;, &cap;, &minus;, &times;, &bowtie;, division; translate between algebra and SQL.</td></tr><tr><td>11</td><td><a href="im1-lesson8-er-to-relational.html">ER/EER Mapping</a></td><td>&#9744; Apply the mapping rules for entities, weak entities, 1:1, 1:N, M:N, multivalued attributes, and specialization.</td></tr><tr><td>12</td><td><a href="im1-lesson9-db-programming.html">Database Programming</a></td><td>&#9744; Compare embedded SQL, APIs, and stored procedures; write parameterized queries; explain SQL injection.</td></tr><tr><td>13</td><td><a href="im1-lesson10-normalization.html">Normalization</a></td><td>&#9744; Find keys with attribute closure; normalize to 3NF and BCNF; identify anomalies and MVDs.</td></tr><tr><td>14</td><td><a href="im1-lesson11-indexing.html">Indexing</a></td><td>&#9744; Compare index types; explain B+-trees and hashing; choose indexes for a workload.</td></tr><tr><td>15</td><td><a href="im1-lesson12-query-optimization.html">Query Optimization</a></td><td>&#9744; Apply heuristic optimization rules; read an execution plan.</td></tr><tr><td>16</td><td><a href="im1-lesson13-transactions.html">Transactions</a></td><td>&#9744; Explain ACID, concurrency problems, locking, isolation levels, and recovery.</td></tr><tr><td>17</td><td><a href="im1-lesson14-advanced-topics.html">Advanced Topics</a></td><td>&#9744; Compare NoSQL models; explain CAP and BASE; apply security techniques; describe data mining.</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Questions</h3>
+                <h4>Part A: Concepts and Design</h4><ol><li>State two differences between a file-processing system and a DBMS. 
+                <details>
+                    <summary>Show answers</summary>
+                    <p>Any two: data redundancy and inconsistency versus controlled sharing; program-data dependence versus data independence; weak versus strong security and integrity; no recovery and concurrency control versus built-in services.</p>
+                </details></li><li>A column is added to a table and a view of that table keeps working. Which kind of independence is shown? 
+                <details>
+                    <summary>Show answers</summary>
+                    <p>Logical data independence.</p>
+                </details></li><li>Each department has many employees; each employee works for exactly one department. State the cardinality ratio and the participation of EMPLOYEE. 
+                <details>
+                    <summary>Show answers</summary>
+                    <p>1:N from DEPARTMENT to EMPLOYEE; EMPLOYEE participates totally (every employee must belong to a department).</p>
+                </details></li><li>Give an example of a weak entity and explain how it is identified. 
+                <details>
+                    <summary>Show answers</summary>
+                    <p>DEPENDENT of EMPLOYEE: identified by the employee&rsquo;s key plus the dependent&rsquo;s name (partial key); it cannot exist without its owner.</p>
+                </details></li><li>PERSON is specialized into STUDENT and EMPLOYEE, and a person can be both. Is the specialization disjoint or overlapping? 
+                <details>
+                    <summary>Show answers</summary>
+                    <p>Overlapping.</p>
+                </details></li></ol>
+                <h4>Part B: Relational Model, Algebra, and Mapping</h4><ol><li>In a 1:N relationship, where does the foreign key go? In an M:N relationship? 
+                <details>
+                    <summary>Show answers</summary>
+                    <p>1:N: the table on the N side. M:N: a new table whose primary key combines the two entities&rsquo; keys.</p>
+                </details></li><li>Write the relational algebra expression for the names of BSIT students. 
+                <details>
+                    <summary>Show answers</summary>
+                    <p>&pi;<sub>name</sub>(&sigma;<sub>program=&lsquo;BSIT&rsquo;</sub>(STUDENT))</p>
+                </details></li></ol>
+                <h4>Part C: SQL (run these in the editor below)</h4>
+                <p>Use the sample database (<code>student</code>, <code>course</code>, <code>enrollment</code>) with an added student, Fe Ramos, who has no enrollments.</p><ol><li>List the students who are not enrolled in any course. 
+                <details>
+                    <summary>Show answers</summary>
+                    
+<pre>
+SELECT name FROM student WHERE student_id NOT IN (SELECT student_id FROM enrollment);
+</pre>
+                </details></li><li>Show each program with its number of students and average year level, only for programs whose average year level is above 1.2. 
+                <details>
+                    <summary>Show answers</summary>
+                    
+<pre>
+SELECT program, COUNT(*), AVG(year_level) FROM student GROUP BY program HAVING AVG(year_level) &gt; 1.2;
+</pre>
+                </details></li><li>Find the student with the best (lowest) IM1 grade. 
+                <details>
+                    <summary>Show answers</summary>
+                    
+<pre>
+SELECT s.name, e.grade FROM enrollment e JOIN student s USING (student_id)
+WHERE e.course_code = 'IM1'
+  AND e.grade = (SELECT MIN(grade) FROM enrollment WHERE course_code = 'IM1');
+</pre>
+                </details></li></ol>
+                <div class="try-it-section">
+                    <h4>Run and Check Questions 8 to 10</h4>
+                    <div id="try-review"></div>
+                </div>
+                <h4>Part D: Normalization, Physical Design, and Optimization</h4><ol><li>R(A, B, C, D) with A,B &rarr; C and B &rarr; D. Find the key and the highest normal form, then decompose. 
+                <details>
+                    <summary>Show answers</summary>
+                    <p>Key: (A, B). B &rarr; D is a partial dependency, so R is in 1NF only. Decompose to R1(B, D) and R2(A, B, C), which are in BCNF and lossless.</p>
+                </details></li><li>A query filters on <code>course_code</code> with equality and on <code>grade</code> with a range. Which single index helps most? 
+                <details>
+                    <summary>Show answers</summary>
+                    <p>A composite index on (course_code, grade): equality column first, then the range column.</p>
+                </details></li><li>Explain why pushing a selection below a join improves performance. 
+                <details>
+                    <summary>Show answers</summary>
+                    <p>The join processes fewer rows, so intermediate results and the cost are smaller.</p>
+                </details></li><li>MySQL EXPLAIN shows <code>type: ALL</code> and <code>key: NULL</code> on a large table. What does it mean and what can you do? 
+                <details>
+                    <summary>Show answers</summary>
+                    <p>A full table scan with no index used. Add an index on the filtered or joined column, or rewrite the condition so it can use an existing index.</p>
+                </details></li></ol>
+                <h4>Part E: Transactions and Advanced Topics</h4><ol><li>Two transactions read the same balance and both write back a new value; one update disappears. Name the problem and one fix. 
+                <details>
+                    <summary>Show answers</summary>
+                    <p>Lost update. Fix with locking (<code>SELECT &hellip; FOR UPDATE</code>), a higher isolation level, or one atomic <code>UPDATE balance = balance - x</code>.</p>
+                </details></li><li>Which ACID property is guaranteed by the write-ahead log after a crash? 
+                <details>
+                    <summary>Show answers</summary>
+                    <p>Durability (redo of committed work) and atomicity (undo of uncommitted work).</p>
+                </details></li><li>State the CAP theorem in one sentence. 
+                <details>
+                    <summary>Show answers</summary>
+                    <p>A distributed data store cannot provide consistency, availability, and partition tolerance all at once; during a partition it must trade consistency against availability.</p>
+                </details></li><li>Write the MySQL statement that gives <code>report_user</code> read-only access to the <code>student</code> table of database <code>school</code>. 
+                <details>
+                    <summary>Show answers</summary>
+                    
+<pre>
+GRANT SELECT ON school.student TO 'report_user'@'localhost';
+</pre>
+                </details></li><li>How do parameterized queries stop SQL injection? 
+                <details>
+                    <summary>Show answers</summary>
+                    <p>The SQL text and the values are sent separately, so input is always treated as data and never as SQL.</p>
+                </details></li></ol>
+            </div>
+
+            <div class="section-card">
+                <h3>Major Assessment Checklists</h3>
+                <h4>MA 1: Database Design Project</h4><ul><li>&#9744; <strong>Clarity of ER diagram:</strong> all entities, attributes, relationships, keys, cardinalities, and participation shown with a legend.</li><li>&#9744; <strong>Normalization:</strong> every table in 3NF (BCNF where applicable); functional dependencies listed; anomalies explained.</li><li>&#9744; <strong>Justification:</strong> each design choice explained and tied to a requirement.</li><li>&#9744; <strong>Creativity and complexity:</strong> scope appropriate to the scenario (enough entities, at least one M:N relationship, a weak entity or specialization).</li></ul>
+                <h4>MA 2: SQL Implementation and Query Development</h4><ul><li>&#9744; <strong>Script accuracy:</strong> one script runs from scratch with no errors; tables, constraints, and sample data are complete.</li><li>&#9744; <strong>Query complexity:</strong> joins, subqueries, aggregates, and set operations.</li><li>&#9744; <strong>Functionality and testing:</strong> a test table of queries with expected and actual results.</li><li>&#9744; <strong>Advanced features:</strong> at least one view, one trigger, and one index, each with a stated purpose.</li></ul>
+                <h4>MA 3: Final Project and Presentation</h4><ul><li>&#9744; <strong>Database functionality:</strong> all requirements work in a live demo.</li><li>&#9744; <strong>Presentation clarity:</strong> structured, with visuals and a clear explanation.</li><li>&#9744; <strong>Collaboration:</strong> equal contributions, documented in a task log.</li><li>&#9744; <strong>Innovation and relevance:</strong> closely aligned to the chosen use case.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Examination Tips</h3><ul><li>For design questions, state assumptions and constraints before drawing.</li><li>For SQL, write the clauses in order: SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY. Check every <code>JOIN</code> has an <code>ON</code> condition.</li><li>For normalization, list the functional dependencies first, then find the key, then test each normal form in order.</li><li>For plans and transactions, draw the table or timeline; do not answer from memory of terms alone.</li><li>Re-run your own laboratory work and review feedback on graded activities.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus reference: <strong>All chapters in the learning plan</strong> of the course textbook. The syllabus lists chapter numbers only, and its reference list (Section V) is blank, so confirm the textbook and edition with your instructor.</p>
+                <ul><li>Review each lesson&rsquo;s reference list for official documentation: <a href="https://dev.mysql.com/doc/refman/8.4/en/" target="_blank" rel="noopener noreferrer">MySQL 8.4 Reference Manual</a> and <a href="https://www.sqlite.org/lang.html" target="_blank" rel="noopener noreferrer">SQLite SQL language</a>.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3><ul class="summary-list"><li>Each periodic examination is 60 points and tests analysis and application, not just definitions.</li><li>Confirm the coverage of each examination with your instructor and study with the weekly checklist.</li><li>Use the MA 1, MA 2, and MA 3 checklists, which mirror the rubric criteria, before you submit.</li><li>Practice by running real SQL and drawing real diagrams, not by rereading.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="im1-lesson14-advanced-topics.html">&larr; Previous: Advanced Topics</a>
+                <a href="../im1-syllabus.html">Course Outline &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            createCodeRunner("try-review", "CREATE TABLE student (\n  student_id INTEGER PRIMARY KEY,\n  name       VARCHAR(50) NOT NULL,\n  program    VARCHAR(10) NOT NULL,\n  year_level INTEGER CHECK (year_level BETWEEN 1 AND 4)\n);\nCREATE TABLE course (\n  course_code VARCHAR(10) PRIMARY KEY,\n  title       VARCHAR(60) NOT NULL,\n  units       INTEGER NOT NULL\n);\nCREATE TABLE enrollment (\n  student_id  INTEGER NOT NULL,\n  course_code VARCHAR(10) NOT NULL,\n  grade       REAL,\n  PRIMARY KEY (student_id, course_code),\n  FOREIGN KEY (student_id)  REFERENCES student(student_id),\n  FOREIGN KEY (course_code) REFERENCES course(course_code)\n);\nINSERT INTO student VALUES\n  (1, 'Ana Reyes', 'BSIT', 1), (2, 'Ben Cruz', 'BSIT', 1), (3, 'Cara Santos', 'BSCS', 2),\n  (4, 'Dan Lopez', 'BSIT', 2), (5, 'Eva Mendoza', 'BSCS', 1);\nINSERT INTO course VALUES\n  ('IM1', 'Fundamentals of Database Systems', 3), ('CC3', 'Computer Programming 2', 3),\n  ('IT101', 'Introduction to Computing', 3), ('MATH1', 'Discrete Mathematics', 3);\nINSERT INTO enrollment VALUES\n  (1, 'IM1', 1.5), (1, 'CC3', 1.75), (2, 'IM1', 2.0), (2, 'CC3', 2.5), (3, 'IM1', 1.25),\n  (3, 'MATH1', 1.75), (4, 'CC3', 3.0), (4, 'IT101', 2.25), (5, 'IM1', NULL), (5, 'IT101', 1.5);\nINSERT INTO student VALUES (6, 'Fe Ramos', 'BSIT', 1);\n\n-- Q8: students not enrolled in any course\nSELECT name FROM student WHERE student_id NOT IN (SELECT student_id FROM enrollment);\n\n-- Q9: programs whose average year level is above 1.2, with the student count\nSELECT program, COUNT(*) AS students, ROUND(AVG(year_level), 2) AS avg_year\nFROM student GROUP BY program HAVING AVG(year_level) > 1.2;\n\n-- Q10: the name of the student with the best (lowest) grade in IM1\nSELECT s.name, e.grade FROM enrollment e JOIN student s USING (student_id)\nWHERE e.course_code = 'IM1' AND e.grade = (SELECT MIN(grade) FROM enrollment WHERE course_code = 'IM1');\n", "sql");
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 13: Transaction Processing and Recovery - IM 1 Fundamentals of Database Systems</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../im1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 13 &middot; Week 16</span>
+                    <h2>Transaction Processing and Recovery</h2>
+                    <p>Explain transaction properties (ACID), apply concurrency control techniques, and identify database recovery methods.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="im1-lesson12-query-optimization.html">&larr; Previous: Query Processing and Optimization</a></div>
+                <div class="nav-group"><a href="im1-lesson14-advanced-topics.html">Next: Advanced Topics &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>A bank transfer is two updates: subtract from one account and add to another. If the system crashes between them, money disappears. And when thousands of users act at once, their operations must not interfere. A <strong>transaction</strong> groups operations into one logical unit of work that the DBMS makes safe against both failures and interference.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3><ul class="outcomes-list"><li>Explain transaction properties (ACID).</li><li>Apply concurrency control techniques.</li><li>Identify database recovery methods.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Transactions and the ACID Properties</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Property</th><th>Meaning</th><th>Ensured mainly by</th></tr></thead>
+                    <tbody><tr><td><strong>A</strong>tomicity</td><td>All operations happen or none do (&ldquo;all or nothing&rdquo;).</td><td>Recovery (logging and rollback)</td></tr><tr><td><strong>C</strong>onsistency</td><td>A transaction takes the database from one valid state to another, satisfying all constraints.</td><td>Constraints, plus the programmer&rsquo;s correct logic</td></tr><tr><td><strong>I</strong>solation</td><td>Concurrent transactions behave as if they ran one at a time.</td><td>Concurrency control (locking, multiversion)</td></tr><tr><td><strong>D</strong>urability</td><td>Once committed, changes survive crashes.</td><td>Recovery (write-ahead log, flushing)</td></tr></tbody>
+                </table>
+                <h4>Transaction states</h4>
+<pre>
+   BEGIN --&gt; ACTIVE --&gt; PARTIALLY COMMITTED --&gt; COMMITTED
+                |                |
+                +--&gt; FAILED &lt;----+
+                       |
+                       +--&gt; ABORTED (rolled back; may be restarted)
+</pre>
+                <p>SQL control statements: <code>BEGIN</code> or <code>START TRANSACTION</code>, <code>COMMIT</code> (make permanent), <code>ROLLBACK</code> (undo), <code>SAVEPOINT name</code> and <code>ROLLBACK TO name</code> (undo part). Many systems run in <em>autocommit</em> mode: each statement is its own transaction unless you begin one explicitly. In MySQL, use InnoDB tables for transactions.</p>
+                <div class="try-it-section">
+                    <h4>Try It: Commit, Rollback, and Savepoint</h4>
+                    <div id="try-transaction"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Concurrency Problems</h3>
+                <p>Two transactions T1 and T2 interleave their operations. Without control, these problems can occur:</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Problem</th><th>What happens</th><th>Example</th></tr></thead>
+                    <tbody><tr><td><strong>Lost update</strong></td><td>Two transactions read the same value and both write; one update overwrites the other.</td><td>Stock is 5. T1 sells 1 and T2 sells 2, and both read 5. The final stock is 3 (T2 overwrote T1) instead of 2.</td></tr><tr><td><strong>Dirty read</strong></td><td>A transaction reads data written by another that later rolls back.</td><td>T2 shows a balance that T1 then cancels.</td></tr><tr><td><strong>Non-repeatable read</strong></td><td>A transaction reads the same row twice and gets different values because another transaction committed in between.</td><td>A report shows two different grades for the same row.</td></tr><tr><td><strong>Phantom read</strong></td><td>A repeated query returns new rows inserted and committed by another transaction.</td><td>COUNT(*) of a class changes during a report.</td></tr></tbody>
+                </table>
+<pre>
+  Lost update:
+   time   T1                    T2
+    1     read stock (5)
+    2                           read stock (5)
+    3     stock = 5 - 1 = 4
+    4     write 4
+    5                           stock = 5 - 2 = 3
+    6                           write 3       &lt;-- T1's update is lost (should be 2)
+</pre>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Schedules and Serializability</h3>
+                <p>A <strong>schedule</strong> is the order in which operations of concurrent transactions execute. A <strong>serial schedule</strong> runs transactions one after another and is always correct, but slow. A schedule is <strong>serializable</strong> if its effect equals that of some serial schedule; the DBMS aims for serializable schedules while keeping concurrency high. Two operations <em>conflict</em> if they belong to different transactions, access the same item, and at least one is a write. A schedule is <em>conflict-serializable</em> if its <strong>precedence graph</strong> (an edge Ti &rarr; Tj when an operation of Ti conflicts with a later operation of Tj) has <strong>no cycle</strong>.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Concurrency Control Techniques</h3>
+                <h4>Locking</h4>
+                <table class="syntax-table">
+                    <thead><tr><th>Lock</th><th>Allows</th><th>Compatible with</th></tr></thead>
+                    <tbody><tr><td><strong>Shared (S, read)</strong></td><td>Read the item</td><td>Other shared locks</td></tr><tr><td><strong>Exclusive (X, write)</strong></td><td>Read and write</td><td>Nothing (blocks all other locks)</td></tr></tbody>
+                </table>
+                <ul>
+                    <li><strong>Two-phase locking (2PL):</strong> a transaction first acquires locks (<em>growing phase</em>) and, once it releases a lock, may not acquire any new ones (<em>shrinking phase</em>). 2PL guarantees conflict-serializability. <strong>Strict 2PL</strong> holds exclusive locks until commit, which also prevents dirty reads and cascading rollbacks.</li>
+                    <li><strong>Deadlock:</strong> T1 waits for a lock held by T2 while T2 waits for one held by T1. The DBMS detects the cycle in the <em>wait-for graph</em> and aborts a victim, or prevents it (timeouts, ordering locks). Applications should be ready to retry.</li>
+                    <li><strong>Timestamp ordering:</strong> each transaction gets a timestamp; operations that would violate timestamp order cause the transaction to abort and restart.</li>
+                    <li><strong>Multiversion concurrency control (MVCC):</strong> readers see a consistent snapshot of older versions while writers create new versions, so reads do not block writes. Used by InnoDB and PostgreSQL.</li>
+                    <li><strong>Granularity:</strong> locks may cover a row, page, or table. Finer locks allow more concurrency but cost more overhead.</li>
+                </ul>
+                <h4>SQL isolation levels</h4>
+                <table class="syntax-table">
+                    <thead><tr><th>Level</th><th>Dirty read</th><th>Non-repeatable read</th><th>Phantom</th></tr></thead>
+                    <tbody><tr><td>READ UNCOMMITTED</td><td>Possible</td><td>Possible</td><td>Possible</td></tr><tr><td>READ COMMITTED</td><td>Prevented</td><td>Possible</td><td>Possible</td></tr><tr><td>REPEATABLE READ (MySQL InnoDB default)</td><td>Prevented</td><td>Prevented</td><td>Possible in the standard (InnoDB prevents many with gap locks)</td></tr><tr><td>SERIALIZABLE</td><td>Prevented</td><td>Prevented</td><td>Prevented</td></tr></tbody>
+                </table>
+                <div class="code-example">
+                    <span class="code-label">MySQL</span>
+<pre>
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+START TRANSACTION;
+SELECT stock FROM product WHERE product_id = 10 FOR UPDATE;   -- locks the row
+UPDATE product SET stock = stock - 1 WHERE product_id = 10;
+COMMIT;
+</pre>
+                </div>
+                <div class="info-box">
+                <strong>Practical rule:</strong> keep transactions short, touch rows in a consistent order, and use <code>SELECT &hellip; FOR UPDATE</code> when you read a value you are about to change. A single atomic statement such as <code>UPDATE product SET stock = stock - 1 WHERE stock &gt; 0</code> avoids the lost-update pattern entirely.</div>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Recovery</h3>
+                <p>Failures include <strong>transaction failures</strong> (error, deadlock victim), <strong>system crashes</strong> (power loss; memory lost, disk intact), and <strong>media failures</strong> (disk damage). Recovery restores a consistent state.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Technique</th><th>Idea</th></tr></thead>
+                    <tbody><tr><td><strong>Write-ahead logging (WAL)</strong></td><td>Before a change is written to the database, a log record (transaction ID, item, old value, new value) is written to stable storage. Logs are written <em>first</em>; data pages later.</td></tr><tr><td><strong>Undo (rollback)</strong></td><td>Use old values in the log to reverse changes of uncommitted transactions.</td></tr><tr><td><strong>Redo</strong></td><td>Use new values in the log to reapply changes of committed transactions that never reached the disk.</td></tr><tr><td><strong>Checkpoints</strong></td><td>Periodically flush buffers and record a checkpoint so recovery starts from there, not from the beginning of the log.</td></tr><tr><td><strong>Shadow paging</strong></td><td>Keep a copy of the page table and write changes to new pages; discard them to roll back.</td></tr><tr><td><strong>Backups and archiving</strong></td><td>Full, incremental, and log backups protect against media failure; restore the last backup and replay the log (point-in-time recovery).</td></tr></tbody>
+                </table>
+                <p><strong>After a crash:</strong> committed transactions are <em>redone</em> and uncommitted ones are <em>undone</em>. This is how the DBMS provides atomicity and durability (the ARIES algorithm used by many systems follows this analysis, redo, undo pattern). Test your restores: a backup you have never restored is not yet a backup.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activity: Case Study Analysis</h3>
+                <blockquote>An online enrollment system lets students enroll in classes with limited slots. At 8:00 AM, two students, Ana and Ben, click &ldquo;Enroll&rdquo; for the last open slot in IM1 at the same moment. The application reads <code>slots_left</code> (value 1), checks that it is greater than 0, inserts an enrollment, and sets <code>slots_left = slots_left - 1</code>. Later the registrar finds that IM1 has 31 students for 30 slots.</blockquote><ol><li>Which concurrency problem occurred? Draw the timeline.</li><li>Which ACID property was violated?</li><li>Propose two different fixes (one in SQL, one with transactions and locks).</li><li>The server crashed after Ana&rsquo;s enrollment row was inserted but before <code>slots_left</code> was updated. Which recovery action should the DBMS take, and which ACID property does it protect?</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol><li>A lost update (and a race condition on the check-then-act step): both read <code>slots_left = 1</code> before either wrote.</li><li>Isolation (and consistency: the capacity rule was broken).</li><li>SQL: a single atomic statement, <code>UPDATE class SET slots_left = slots_left - 1 WHERE class_id = ? AND slots_left &gt; 0</code>, then check that one row was changed. Transactional: <code>START TRANSACTION; SELECT slots_left &hellip; FOR UPDATE; INSERT &hellip;; UPDATE &hellip;; COMMIT;</code>.</li><li>Undo the uncommitted transaction (remove the enrollment row), which protects atomicity.</li></ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>Quick Check</h3><ol><li>Which ACID property does a write-ahead log mainly support?</li><li>What does <code>ROLLBACK</code> do?</li><li>What is a deadlock and how is it resolved?</li><li>Which isolation level prevents all three read anomalies?</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol><li>Atomicity and durability.</li><li>Undoes all changes made since the transaction began (or since a savepoint, with <code>ROLLBACK TO</code>).</li><li>Two or more transactions wait for each other&rsquo;s locks; the DBMS aborts one (the victim) so the others can continue.</li><li>SERIALIZABLE.</li></ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus reference: <strong>Chapters 20-22</strong> of the course textbook. The syllabus lists chapter numbers only, and its reference list (Section V) is blank, so confirm the textbook and edition with your instructor.</p>
+                <ul><li><a href="https://www.sqlite.org/lang_transaction.html" target="_blank" rel="noopener noreferrer">SQLite: BEGIN, COMMIT, ROLLBACK</a> and <a href="https://www.sqlite.org/lang_savepoint.html" target="_blank" rel="noopener noreferrer">SAVEPOINT</a>.</li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-transaction-model.html" target="_blank" rel="noopener noreferrer">MySQL InnoDB: locking and the transaction model</a> and <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html" target="_blank" rel="noopener noreferrer">isolation levels</a>.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3><ul class="summary-list"><li>A transaction is an atomic, consistent, isolated, durable unit of work.</li><li>Uncontrolled concurrency causes lost updates, dirty reads, non-repeatable reads, and phantoms.</li><li>Serializable schedules have the effect of serial execution; 2PL, timestamps, and MVCC enforce them.</li><li>Isolation levels trade correctness for concurrency; deadlocks are detected and a victim is aborted.</li><li>Recovery uses write-ahead logging, undo, redo, checkpoints, and backups.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="im1-lesson12-query-optimization.html">&larr; Previous: Query Processing and Optimization</a>
+                <a href="im1-lesson14-advanced-topics.html">Next: Advanced Topics &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            createCodeRunner("try-transaction", "CREATE TABLE account (\n  acct_no INTEGER PRIMARY KEY,\n  owner   TEXT NOT NULL,\n  balance REAL NOT NULL CHECK (balance >= 0)\n);\nINSERT INTO account VALUES (1, 'Ana', 1000), (2, 'Ben', 200);\n\n-- A successful transfer: both updates happen, or neither does\nBEGIN;\nUPDATE account SET balance = balance - 300 WHERE acct_no = 1;\nUPDATE account SET balance = balance + 300 WHERE acct_no = 2;\nCOMMIT;\nSELECT * FROM account;\n\n-- A failing transfer: the second update breaks the CHECK constraint, so we undo everything\nBEGIN;\nUPDATE account SET balance = balance + 5000 WHERE acct_no = 1;\nUPDATE account SET balance = balance - 5000 WHERE acct_no = 2;\nROLLBACK;\nSELECT * FROM account;\n\n-- SAVEPOINT: undo only part of a transaction\nBEGIN;\nUPDATE account SET balance = balance - 100 WHERE acct_no = 1;\nSAVEPOINT after_first;\nUPDATE account SET balance = balance - 100 WHERE acct_no = 1;\nROLLBACK TO after_first;\nCOMMIT;\nSELECT * FROM account;\n", "sql");
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

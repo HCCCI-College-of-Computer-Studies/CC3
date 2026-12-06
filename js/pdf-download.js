@@ -129,10 +129,24 @@ async function generateLessonPDF() {
         const pageTitle = document.title || '';
         const path = window.location.pathname || '';
         const isCC3 = /cc3-/i.test(path) || /\bCC\s*3\b/i.test(pageTitle);
+        const isIM1 = /im1-/i.test(path) || /\bIM\s*1\b/i.test(pageTitle);
         const isPF1 = /pf1-/i.test(path) || /\bPF\s*1\b/i.test(pageTitle) || /Object-Oriented Programming/i.test(pageTitle);
         const isIPT1 = /ipt1-/i.test(path) || /\bIPT\s*1\b/i.test(pageTitle) || /Integrative Programming and Technologies 1/i.test(pageTitle);
         const isCC2 = /cc2-/i.test(path) || /CC2 Computer Programming 1/i.test(pageTitle);
         const isNET1 = /net1-/i.test(path) || /\bNET\s*1\b/i.test(pageTitle);
+
+        if (isIM1) {
+            return {
+                coverLabel: 'IM 1 - Fundamentals of Database Systems',
+                footerLabel: 'IM 1: Fundamentals of Database Systems',
+                references: [
+                    'HCCCI. (2026). IM1: Fundamentals of Database Systems Course Syllabus, A.Y. 2026-2027.',
+                    'Oracle Corporation. (n.d.). MySQL 8.4 Reference Manual. https://dev.mysql.com/doc/refman/8.4/en/',
+                    'SQLite Consortium. (n.d.). SQLite Documentation. https://www.sqlite.org/docs.html',
+                    'Python Software Foundation. (n.d.). sqlite3: DB-API 2.0 interface for SQLite databases. https://docs.python.org/3/library/sqlite3.html'
+                ]
+            };
+        }
 
         if (isCC3) {
             return {

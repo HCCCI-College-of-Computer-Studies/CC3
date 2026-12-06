@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 5: Relational Model and SQL Basics - IM 1 Fundamentals of Database Systems</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../im1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 5 &middot; Weeks 7-8</span>
+                    <h2>Relational Model and SQL Basics</h2>
+                    <p>Describe relational model concepts, apply constraints and keys in a relational schema, and construct and execute basic SQL queries.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="im1-lesson4-eer-uml.html">&larr; Previous: EER Model and UML</a></div>
+                <div class="nav-group"><a href="im1-lesson6-advanced-sql.html">Next: Advanced SQL &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>The <strong>relational model</strong> represents all data as simple tables called relations. It is the foundation of MySQL, PostgreSQL, Oracle, SQL Server, and SQLite, and SQL is its standard language. This lesson covers the model&rsquo;s vocabulary and integrity rules, then the core SQL statements for defining tables and working with data.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3><ul class="outcomes-list"><li>Describe relational model concepts.</li><li>Apply constraints and keys in a relational schema.</li><li>Construct and execute basic SQL queries.</li><li>Differentiate between relational algebra and SQL.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Relational Model Concepts</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Formal term</th><th>Everyday term</th><th>Meaning</th></tr></thead>
+                    <tbody><tr><td>Relation</td><td>Table</td><td>A set of tuples with the same attributes</td></tr><tr><td>Tuple</td><td>Row (record)</td><td>One fact: a single entity or relationship instance</td></tr><tr><td>Attribute</td><td>Column (field)</td><td>A named property with a domain</td></tr><tr><td>Domain</td><td>Data type and allowed values</td><td>The set of atomic values an attribute may hold</td></tr><tr><td>Degree</td><td>Number of columns</td><td></td></tr><tr><td>Cardinality</td><td>Number of rows</td><td></td></tr><tr><td>Relation schema</td><td>Table definition</td><td>Name and attributes, written R(A1, A2, &hellip;, An)</td></tr><tr><td>Relation state</td><td>Table contents</td><td>The set of tuples at a moment</td></tr></tbody>
+                </table>
+                <h4>Characteristics of relations</h4>
+                <ul>
+                    <li>Tuples have <strong>no duplicates</strong> in the formal model and <strong>no order</strong>; attribute values are <strong>atomic</strong> (not lists).</li>
+                    <li>Missing or unknown values are represented by <strong>NULL</strong>. NULL is not zero and not an empty string; comparisons with NULL are neither true nor false (they are unknown), so test with <code>IS NULL</code>.</li>
+                    <li>SQL tables are really <em>bags</em>: SQL allows duplicate rows unless a key or <code>DISTINCT</code> prevents it.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Keys and Integrity Constraints</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Key</th><th>Definition</th></tr></thead>
+                    <tbody><tr><td>Superkey</td><td>Any set of attributes that uniquely identifies tuples</td></tr><tr><td>Candidate key</td><td>A minimal superkey (no attribute can be removed)</td></tr><tr><td>Primary key</td><td>The candidate key chosen to identify tuples; never NULL</td></tr><tr><td>Alternate key</td><td>Candidate keys not chosen as the primary key (declare with <code>UNIQUE</code>)</td></tr><tr><td>Foreign key</td><td>Attribute(s) referencing the primary key of another (or the same) table</td></tr></tbody>
+                </table>
+                <h4>Constraint types</h4>
+                <table class="syntax-table">
+                    <thead><tr><th>Constraint</th><th>Rule</th><th>SQL</th></tr></thead>
+                    <tbody><tr><td>Domain</td><td>Each value is of the declared type and allowed set</td><td>Data types, <code>CHECK</code>, <code>NOT NULL</code>, <code>DEFAULT</code></td></tr><tr><td>Key</td><td>No two tuples have the same key value</td><td><code>PRIMARY KEY</code>, <code>UNIQUE</code></td></tr><tr><td>Entity integrity</td><td>Primary key values are never NULL</td><td><code>PRIMARY KEY</code></td></tr><tr><td>Referential integrity</td><td>A foreign key value must match an existing primary key value, or be NULL</td><td><code>FOREIGN KEY &hellip; REFERENCES</code></td></tr></tbody>
+                </table>
+                <p>Referential actions decide what happens when a referenced row is deleted or updated: <code>RESTRICT</code>/<code>NO ACTION</code> (reject), <code>CASCADE</code> (propagate), <code>SET NULL</code>, <code>SET DEFAULT</code>.</p>
+                <div class="try-it-section">
+                    <h4>Try It: Constraints Protect the Data</h4>
+                    <div id="try-ddl"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>3. SQL Data Definition</h3>
+                <p>Common data types: <code>INT</code>/<code>INTEGER</code>, <code>DECIMAL(p,s)</code>, <code>FLOAT</code>/<code>REAL</code>, <code>CHAR(n)</code>, <code>VARCHAR(n)</code>, <code>TEXT</code>, <code>DATE</code>, <code>DATETIME</code>, <code>BOOLEAN</code>. Use <code>DECIMAL</code> for money.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Feature</th><th>MySQL</th><th>SQLite (these examples)</th></tr></thead>
+                    <tbody><tr><td>Auto-numbered key</td><td><code>id INT AUTO_INCREMENT PRIMARY KEY</code></td><td><code>id INTEGER PRIMARY KEY</code> (automatic)</td></tr><tr><td>String concatenation</td><td><code>CONCAT(a, b)</code></td><td><code>a || b</code></td></tr><tr><td>Dates</td><td><code>DATE</code>, <code>DATETIME</code> types, <code>CURDATE()</code></td><td>Stored as text; <code>date(&#39;now&#39;)</code></td></tr><tr><td>Foreign keys</td><td>Enforced by InnoDB tables</td><td>Enforced when <code>PRAGMA foreign_keys = ON</code> (turned on in this editor)</td></tr><tr><td>Strict typing</td><td>Strict</td><td>Flexible: a column&rsquo;s type is an affinity</td></tr></tbody>
+                </table>
+                <p><code>CREATE TABLE</code> defines columns and constraints; <code>ALTER TABLE</code> changes them; <code>DROP TABLE</code> removes a table. Order matters: create referenced (parent) tables before the tables that reference them.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>4. SQL Queries and Data Modification</h3>
+                <p>The basic query form is:</p>
+<pre>
+SELECT   [DISTINCT] column_list | aggregate functions
+FROM     table(s)
+[WHERE   row condition]
+[GROUP BY columns]
+[HAVING  group condition]
+[ORDER BY columns [ASC | DESC]]
+[LIMIT n]
+</pre>
+                <table class="syntax-table">
+                    <thead><tr><th>Clause</th><th>Purpose</th><th>Runs in this order</th></tr></thead>
+                    <tbody><tr><td>FROM</td><td>Choose the table(s)</td><td>1</td></tr><tr><td>WHERE</td><td>Filter rows before grouping</td><td>2</td></tr><tr><td>GROUP BY</td><td>Form groups</td><td>3</td></tr><tr><td>HAVING</td><td>Filter groups (can use aggregates)</td><td>4</td></tr><tr><td>SELECT</td><td>Compute the output columns</td><td>5</td></tr><tr><td>ORDER BY / LIMIT</td><td>Sort and limit</td><td>6</td></tr></tbody>
+                </table>
+                <ul>
+                    <li><strong>Operators:</strong> <code>=, &lt;&gt;, &lt;, &gt;, &lt;=, &gt;=</code>, <code>BETWEEN</code>, <code>IN</code>, <code>LIKE</code> (<code>%</code> any text, <code>_</code> one character), <code>IS NULL</code>, <code>AND</code>, <code>OR</code>, <code>NOT</code>.</li>
+                    <li><strong>Aggregates:</strong> <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>. Aggregates ignore NULL, except <code>COUNT(*)</code>.</li>
+                    <li><strong>Modification:</strong> <code>INSERT INTO t (cols) VALUES (&hellip;)</code>, <code>UPDATE t SET c = v WHERE &hellip;</code>, <code>DELETE FROM t WHERE &hellip;</code>.</li>
+                </ul>
+                <div class="warning-box">
+                <strong>Always write a WHERE clause</strong> with <code>UPDATE</code> and <code>DELETE</code>. Without it, every row is changed or removed.</div>
+                <div class="try-it-section">
+                    <h4>Try It: Queries on the Sample Database</h4>
+                    <div id="try-select"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Relational Algebra versus SQL</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Relational algebra</th><th>SQL</th></tr></thead>
+                    <tbody><tr><td>A <em>procedural</em> formal language: you specify the operations in order</td><td>A <em>declarative</em> language: you state what result you want; the DBMS chooses how</td></tr><tr><td>Relations are <strong>sets</strong>: duplicates are removed automatically</td><td>Tables are <strong>bags</strong>: duplicates stay unless you use <code>DISTINCT</code></td></tr><tr><td>Selection &sigma;, projection &pi;, join &bowtie;</td><td><code>WHERE</code>, <code>SELECT</code> column list, <code>JOIN</code></td></tr><tr><td>Used internally to represent and optimize queries</td><td>The language you write (Lesson 7 maps one to the other)</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activity: SQL Query Exercise</h3>
+                <p>Use the sample database from the second example (<code>student</code>, <code>course</code>, <code>enrollment</code>). Write one query for each task, then compare with the answers.</p><ol><li>List the names of all BSCS students in alphabetical order.</li><li>List each program with the number of students in it.</li><li>Show the IM1 enrollments that have a grade, best grade first.</li><li>Find students whose name begins with &ldquo;C&rdquo; or &ldquo;D&rdquo;.</li><li>Show the average grade of all graded enrollments, rounded to two decimals.</li><li>List the course codes that have at least two enrollments.</li><li>Add a new student, &ldquo;Fe Ramos&rdquo; (ID 6, BSIT, year 1).</li><li>Change the program of student 2 to BSCS.</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    
+<pre>
+1. SELECT name FROM student WHERE program = 'BSCS' ORDER BY name;
+2. SELECT program, COUNT(*) AS students FROM student GROUP BY program;
+3. SELECT student_id, grade FROM enrollment
+   WHERE course_code = 'IM1' AND grade IS NOT NULL ORDER BY grade ASC;
+4. SELECT * FROM student WHERE name LIKE 'C%' OR name LIKE 'D%';
+5. SELECT ROUND(AVG(grade), 2) FROM enrollment;
+6. SELECT course_code FROM enrollment GROUP BY course_code HAVING COUNT(*) &gt;= 2;
+7. INSERT INTO student VALUES (6, 'Fe Ramos', 'BSIT', 1);
+8. UPDATE student SET program = 'BSCS' WHERE student_id = 2;
+</pre><p>Paste each query into the editor above (after the setup statements) to check it.</p>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>Quick Check</h3><ol><li>What is the difference between a candidate key and the primary key?</li><li>Which constraint guarantees that an enrollment refers to a real student?</li><li>Why does <code>WHERE grade = NULL</code> never match any row?</li><li>In which clause can you use <code>COUNT(*)</code> to filter groups?</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol><li>A candidate key is any minimal unique identifier; the primary key is the one chosen.</li><li>Referential integrity (a foreign key).</li><li>Comparisons with NULL are unknown, not true; use <code>IS NULL</code>.</li><li><code>HAVING</code>.</li></ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus reference: <strong>Chapters 5-6</strong> of the course textbook. The syllabus lists chapter numbers only, and its reference list (Section V) is blank, so confirm the textbook and edition with your instructor.</p>
+                <ul><li><a href="https://www.sqlite.org/lang_createtable.html" target="_blank" rel="noopener noreferrer">SQLite: CREATE TABLE</a>, <a href="https://www.sqlite.org/lang_select.html" target="_blank" rel="noopener noreferrer">SELECT</a>, <a href="https://www.sqlite.org/foreignkeys.html" target="_blank" rel="noopener noreferrer">Foreign key support</a>.</li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/create-table.html" target="_blank" rel="noopener noreferrer">MySQL: CREATE TABLE</a>, <a href="https://dev.mysql.com/doc/refman/8.4/en/select.html" target="_blank" rel="noopener noreferrer">SELECT</a>, <a href="https://dev.mysql.com/doc/refman/8.4/en/data-types.html" target="_blank" rel="noopener noreferrer">Data types</a>.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3><ul class="summary-list"><li>Relational model vocabulary: relation, tuple, attribute, domain, degree, cardinality, schema, and state.</li><li>Keys: superkey, candidate, primary, alternate, foreign. Integrity: domain, key, entity, and referential.</li><li>SQL DDL defines tables with constraints; DML selects and modifies data.</li><li>Clause order of evaluation: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY.</li><li>Relational algebra is procedural and set-based; SQL is declarative and bag-based.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="im1-lesson4-eer-uml.html">&larr; Previous: EER Model and UML</a>
+                <a href="im1-lesson6-advanced-sql.html">Next: Advanced SQL &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            createCodeRunner("try-ddl", "-- DDL with constraints\nCREATE TABLE student (\n  student_id INTEGER PRIMARY KEY,\n  name       VARCHAR(50) NOT NULL,\n  program    VARCHAR(10) NOT NULL DEFAULT 'BSIT',\n  year_level INTEGER CHECK (year_level BETWEEN 1 AND 4),\n  email      VARCHAR(80) UNIQUE\n);\nCREATE TABLE course (\n  course_code VARCHAR(10) PRIMARY KEY,\n  title       VARCHAR(60) NOT NULL\n);\nCREATE TABLE enrollment (\n  student_id  INTEGER NOT NULL,\n  course_code VARCHAR(10) NOT NULL,\n  grade       REAL CHECK (grade IS NULL OR grade BETWEEN 1.0 AND 5.0),\n  PRIMARY KEY (student_id, course_code),\n  FOREIGN KEY (student_id)  REFERENCES student(student_id) ON DELETE CASCADE,\n  FOREIGN KEY (course_code) REFERENCES course(course_code)\n);\nINSERT INTO student (student_id, name, year_level, email) VALUES (1, 'Ana Reyes', 1, 'ana@hccci.edu.ph');\nINSERT INTO course VALUES ('IM1', 'Fundamentals of Database Systems');\nINSERT INTO enrollment VALUES (1, 'IM1', 1.5);\n\n-- Each statement below violates a different integrity constraint\nINSERT INTO student (student_id, name, year_level) VALUES (1, 'Duplicate', 1);          -- entity integrity (key)\nINSERT INTO student (student_id, name, year_level) VALUES (2, 'Too High', 9);           -- domain (CHECK)\nINSERT INTO student (student_id, name, email) VALUES (3, 'Same Email', 'ana@hccci.edu.ph'); -- UNIQUE\nINSERT INTO enrollment VALUES (99, 'IM1', 2.0);                                         -- referential integrity (FK)\nINSERT INTO enrollment VALUES (1, 'IM1', 7.5);                                          -- domain (CHECK)\n\n-- ON DELETE CASCADE: deleting the student removes the dependent enrollment\nDELETE FROM student WHERE student_id = 1;\nSELECT COUNT(*) AS enrollments_left FROM enrollment;\n", "sql");
+            createCodeRunner("try-select", "CREATE TABLE student (\n  student_id INTEGER PRIMARY KEY,\n  name       VARCHAR(50) NOT NULL,\n  program    VARCHAR(10) NOT NULL,\n  year_level INTEGER CHECK (year_level BETWEEN 1 AND 4)\n);\nCREATE TABLE course (\n  course_code VARCHAR(10) PRIMARY KEY,\n  title       VARCHAR(60) NOT NULL,\n  units       INTEGER NOT NULL\n);\nCREATE TABLE enrollment (\n  student_id  INTEGER NOT NULL,\n  course_code VARCHAR(10) NOT NULL,\n  grade       REAL,\n  PRIMARY KEY (student_id, course_code),\n  FOREIGN KEY (student_id)  REFERENCES student(student_id),\n  FOREIGN KEY (course_code) REFERENCES course(course_code)\n);\nINSERT INTO student VALUES\n  (1, 'Ana Reyes', 'BSIT', 1), (2, 'Ben Cruz', 'BSIT', 1), (3, 'Cara Santos', 'BSCS', 2),\n  (4, 'Dan Lopez', 'BSIT', 2), (5, 'Eva Mendoza', 'BSCS', 1);\nINSERT INTO course VALUES\n  ('IM1', 'Fundamentals of Database Systems', 3), ('CC3', 'Computer Programming 2', 3),\n  ('IT101', 'Introduction to Computing', 3), ('MATH1', 'Discrete Mathematics', 3);\nINSERT INTO enrollment VALUES\n  (1, 'IM1', 1.5), (1, 'CC3', 1.75), (2, 'IM1', 2.0), (2, 'CC3', 2.5), (3, 'IM1', 1.25),\n  (3, 'MATH1', 1.75), (4, 'CC3', 3.0), (4, 'IT101', 2.25), (5, 'IM1', NULL), (5, 'IT101', 1.5);\n\n-- Selection and projection\nSELECT name, program FROM student WHERE year_level = 1 ORDER BY name;\nSELECT DISTINCT program FROM student;\n\n-- Pattern, list, and NULL tests\nSELECT * FROM student WHERE name LIKE '%a%' AND program IN ('BSIT', 'BSCS');\nSELECT student_id, course_code FROM enrollment WHERE grade IS NULL;\n\n-- Aggregates, grouping, and filtering groups\nSELECT course_code, COUNT(*) AS enrolled, ROUND(AVG(grade), 2) AS avg_grade\nFROM enrollment\nGROUP BY course_code\nHAVING COUNT(*) >= 2\nORDER BY enrolled DESC, course_code;\n\n-- Modify data\nUPDATE enrollment SET grade = 2.0 WHERE student_id = 5 AND course_code = 'IM1';\nDELETE FROM enrollment WHERE student_id = 4 AND course_code = 'IT101';\nSELECT COUNT(*) AS total_enrollments FROM enrollment;\n", "sql");
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

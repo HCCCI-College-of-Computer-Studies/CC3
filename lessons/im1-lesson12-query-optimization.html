@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 12: Query Processing and Optimization - IM 1 Fundamentals of Database Systems</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../im1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 12 &middot; Week 15</span>
+                    <h2>Query Processing and Optimization</h2>
+                    <p>Describe query processing techniques, explain query optimization methods, and analyze query execution plans.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="im1-lesson11-indexing.html">&larr; Previous: Indexing and Physical Design</a></div>
+                <div class="nav-group"><a href="im1-lesson13-transactions.html">Next: Transaction Processing and Recovery &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>SQL says <em>what</em> you want; the DBMS decides <em>how</em> to get it. Between the two sits the <strong>query processor</strong>, which can pick among many equivalent ways to run the same query, sometimes differing in cost by orders of magnitude. Knowing how it decides lets you write queries and design indexes that it can run efficiently. The MA 3 project requires you to analyze system performance.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3><ul class="outcomes-list"><li>Describe query processing techniques.</li><li>Explain query optimization methods.</li><li>Analyze query execution plans.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Phases of Query Processing</h3>
+<pre>
+  SQL text
+     |  1. Scanning, parsing, validation (syntax, table/column names, privileges)
+     v
+  Query tree / relational algebra expression
+     |  2. Query optimization (choose an execution plan)
+     v
+  Execution plan (physical operators: index scan, hash join, sort ...)
+     |  3. Code generation and execution by the runtime database processor
+     v
+  Result
+</pre>
+                <p>An <strong>execution plan</strong> is the chosen sequence of physical operations (which index to use, which join algorithm, in what order). It is what <code>EXPLAIN</code> displays.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Algorithms for Common Operations</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Operation</th><th>Common algorithms</th><th>Cost idea</th></tr></thead>
+                    <tbody><tr><td><strong>Selection</strong></td><td>Linear scan; index lookup (B+-tree or hash); range scan on an index</td><td>Scan reads every page; index reads a few</td></tr><tr><td><strong>Sorting</strong></td><td>In-memory sort; external merge sort for large data</td><td>Needed by <code>ORDER BY</code>, <code>DISTINCT</code>, merge joins</td></tr><tr><td><strong>Join</strong></td><td>Nested-loop join; index nested-loop join; sort-merge join; hash join</td><td>Best choice depends on table sizes, indexes, and sort order</td></tr><tr><td><strong>Projection / set ops</strong></td><td>Duplicate elimination by sorting or hashing</td><td>Extra work for <code>DISTINCT</code> and <code>UNION</code> (use <code>UNION ALL</code> if duplicates are fine)</td></tr><tr><td><strong>Aggregation</strong></td><td>Sorting or hashing groups</td><td><code>GROUP BY</code> benefits from an index on the grouping column</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Optimization Methods</h3>
+                <h4>Heuristic (rule-based) optimization</h4>
+                <p>Apply transformations that almost always reduce work:</p><ol><li><strong>Push selections down</strong>: filter rows as early as possible so joins process fewer rows.</li><li><strong>Push projections down</strong>: drop unneeded columns early.</li><li>Replace a <strong>Cartesian product followed by a selection</strong> with a join.</li><li>Apply the <strong>most restrictive</strong> selections and joins first; reorder joins to keep intermediate results small.</li><li>Combine adjacent operations into a single pass (<strong>pipelining</strong>) instead of storing temporary results.</li></ol>
+                <h4>Cost-based optimization</h4>
+                <p>The optimizer estimates the cost (mostly disk pages read, plus CPU) of several candidate plans and chooses the cheapest. It relies on <strong>statistics</strong>: number of rows and pages per table, number of distinct values per column, and value distributions. From these it estimates <strong>selectivity</strong>: the fraction of rows a condition keeps. Old statistics lead to bad plans, so run <code>ANALYZE</code> (SQLite and MySQL: <code>ANALYZE TABLE</code>) after large data changes.</p>
+                <div class="try-it-section">
+                    <h4>Try It: Compare Plans, Equivalent Queries, and Statistics</h4>
+                    <div id="try-plans"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Reading an Execution Plan</h3>
+                <p>In MySQL, put <code>EXPLAIN</code> in front of a query (<code>EXPLAIN ANALYZE</code> also runs it and shows real timings). In SQLite use <code>EXPLAIN QUERY PLAN</code>.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>MySQL EXPLAIN column</th><th>What to look for</th></tr></thead>
+                    <tbody><tr><td><code>type</code></td><td>Access method, best to worst: <code>system</code>/<code>const</code>, <code>eq_ref</code>, <code>ref</code>, <code>range</code>, <code>index</code>, <code>ALL</code> (full table scan: usually the thing to fix)</td></tr><tr><td><code>key</code> / <code>possible_keys</code></td><td>The index chosen / indexes that could be used. NULL means no index used.</td></tr><tr><td><code>rows</code></td><td>Estimated rows examined; smaller is better</td></tr><tr><td><code>Extra</code></td><td><code>Using index</code> (covering index: good); <code>Using filesort</code> or <code>Using temporary</code> (extra work)</td></tr></tbody>
+                </table>
+                <table class="syntax-table">
+                    <thead><tr><th>SQLite plan wording</th><th>Meaning</th></tr></thead>
+                    <tbody><tr><td><code>SCAN table</code></td><td>Reads every row (full table scan)</td></tr><tr><td><code>SEARCH table USING INDEX idx (col=?)</code></td><td>Uses the index to jump to matching rows</td></tr><tr><td><code>SEARCH &hellip; USING COVERING INDEX</code></td><td>Index alone answers the query</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Practical Tuning Checklist</h3><ul><li>Select only the columns you need; avoid <code>SELECT *</code> in application code.</li><li>Filter early and be specific: restrictive <code>WHERE</code> conditions on indexed columns.</li><li>Do not wrap indexed columns in functions or expressions in <code>WHERE</code> (rewrite <code>YEAR(date) = 2026</code> as a date range).</li><li>Join on indexed key columns of the same type.</li><li>Use <code>LIMIT</code> for pagination and <code>EXISTS</code> when you only need to know whether a row exists.</li><li>Measure with <code>EXPLAIN</code> before and after each change; change one thing at a time.</li><li>Keep statistics fresh and remove unused indexes.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activity: Optimization Report</h3>
+                <p>Choose three queries from your MA 2 database (one join, one aggregate, one search by text). For each, submit a one-page report with these headings:</p><ol><li><strong>Query and purpose</strong></li><li><strong>Plan before tuning</strong> (paste <code>EXPLAIN</code> output; identify scans, filesorts, or temporary tables)</li><li><strong>Change made</strong> (index, rewritten query, or statistics) and why it should help</li><li><strong>Plan after tuning</strong> and the measured result (rows examined or timing)</li><li><strong>Trade-off</strong> (for example write cost of a new index)</li></ol>
+                <details>
+                    <summary>How reports are judged</summary>
+                    
+                    <p>Evaluation focus: Did you read the plan correctly (scan versus index)? Is the change justified by the plan rather than guessed? Is the evidence (before and after) shown? Is a trade-off named?</p>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>Quick Check</h3><ol><li>Which optimization step reduces the size of intermediate results the most?</li><li>What does cost-based optimization need in order to choose a plan?</li><li>What does <code>type = ALL</code> in MySQL EXPLAIN indicate?</li><li>Why can <code>WHERE YEAR(order_date) = 2026</code> be slow even with an index on <code>order_date</code>?</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol><li>Pushing selections (and projections) down before joins.</li><li>Statistics about table sizes, distinct values, and distributions.</li><li>A full table scan.</li><li>The function on the column prevents the index from being used; use <code>order_date &gt;= &#39;2026-01-01&#39; AND order_date &lt; &#39;2027-01-01&#39;</code>.</li></ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus reference: <strong>Chapters 18-19</strong> of the course textbook. The syllabus lists chapter numbers only, and its reference list (Section V) is blank, so confirm the textbook and edition with your instructor.</p>
+                <ul><li><a href="https://www.sqlite.org/eqp.html" target="_blank" rel="noopener noreferrer">SQLite: EXPLAIN QUERY PLAN</a> and <a href="https://www.sqlite.org/optoverview.html" target="_blank" rel="noopener noreferrer">The SQLite Query Optimizer Overview</a>.</li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/explain.html" target="_blank" rel="noopener noreferrer">MySQL: EXPLAIN statement</a> and <a href="https://dev.mysql.com/doc/refman/8.4/en/optimization.html" target="_blank" rel="noopener noreferrer">MySQL: Optimization</a>.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3><ul class="summary-list"><li>The query processor parses, optimizes, and executes; the optimizer picks an execution plan.</li><li>Heuristics (push selections and projections down, join instead of product) cut intermediate sizes.</li><li>Cost-based optimization estimates plan cost from statistics and selectivity.</li><li>EXPLAIN reveals scans, indexes, join order, and extra sorts; tune one thing at a time and re-measure.</li><li>Keep statistics up to date and write queries the optimizer can index.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="im1-lesson11-indexing.html">&larr; Previous: Indexing and Physical Design</a>
+                <a href="im1-lesson13-transactions.html">Next: Transaction Processing and Recovery &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            createCodeRunner("try-plans", "CREATE TABLE student_big (student_id INTEGER PRIMARY KEY, name TEXT, program TEXT);\nCREATE TABLE enroll_big  (student_id INTEGER, course_code TEXT, grade REAL);\nWITH RECURSIVE s(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM s WHERE n < 1000)\nINSERT INTO student_big SELECT n, 'Student ' || n, CASE WHEN n % 2 = 0 THEN 'BSIT' ELSE 'BSCS' END FROM s;\nWITH RECURSIVE e(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM e WHERE n < 4000)\nINSERT INTO enroll_big SELECT (n * 7) % 1000 + 1, 'C' || (n % 10), 1 + (n % 30) / 10.0 FROM e;\n\n-- Plan 1: no index on the filter or join columns\nEXPLAIN QUERY PLAN\nSELECT s.name, e.grade\nFROM student_big s JOIN enroll_big e ON e.student_id = s.student_id\nWHERE e.course_code = 'C3';\n\nCREATE INDEX idx_enroll_course  ON enroll_big (course_code);\nCREATE INDEX idx_enroll_student ON enroll_big (student_id);\n\n-- Plan 2: same query, same result, a different (cheaper) plan\nEXPLAIN QUERY PLAN\nSELECT s.name, e.grade\nFROM student_big s JOIN enroll_big e ON e.student_id = s.student_id\nWHERE e.course_code = 'C3';\n\n-- Equivalent queries: a subquery rewritten as a join (optimizers often do this themselves)\nSELECT COUNT(*) AS via_subquery FROM student_big\nWHERE student_id IN (SELECT student_id FROM enroll_big WHERE course_code = 'C3');\nSELECT COUNT(DISTINCT s.student_id) AS via_join\nFROM student_big s JOIN enroll_big e ON e.student_id = s.student_id WHERE e.course_code = 'C3';\n\n-- Statistics the optimizer uses to estimate costs\nANALYZE;\nSELECT tbl, idx, stat FROM sqlite_stat1 ORDER BY tbl, idx;\n", "sql");
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

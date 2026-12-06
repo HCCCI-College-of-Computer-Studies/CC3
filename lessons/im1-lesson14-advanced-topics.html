@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 14: Advanced Topics (NoSQL, Big Data, Security, Data Mining) - IM 1 Fundamentals of Database Systems</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../im1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 14 &middot; Week 17</span>
+                    <h2>Advanced Topics: NoSQL, Big Data, Security, Data Mining</h2>
+                    <p>Discuss NoSQL and Big Data concepts, explain data security techniques, analyze data mining applications, and explore trends in database technologies.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="im1-lesson13-transactions.html">&larr; Previous: Transaction Processing and Recovery</a></div>
+                <div class="nav-group"><a href="im1-exam-review.html">Next: Periodic Examination Review &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Relational databases are not the only way to store data, and not every problem fits them. This final content week surveys the technologies that complement or compete with them (NoSQL, Big Data), the security measures every database needs, an introduction to extracting knowledge from data (data mining), and current trends. It also prepares you for the <strong>final project and presentation (MA 3)</strong>.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3><ul class="outcomes-list"><li>Discuss NoSQL and Big Data concepts.</li><li>Explain data security techniques.</li><li>Analyze data mining applications.</li><li>Explore trends in database technologies.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. NoSQL Databases</h3>
+                <p><strong>NoSQL</strong> (&ldquo;not only SQL&rdquo;) systems use data models other than fixed-schema relational tables. They emerged to handle massive scale, high write rates, flexible or changing data, and geographically distributed users.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Type</th><th>Data model</th><th>Best for</th><th>Examples</th></tr></thead>
+                    <tbody><tr><td><strong>Key-value</strong></td><td>A key maps to a value</td><td>Caching, sessions, shopping carts</td><td>Redis, DynamoDB</td></tr><tr><td><strong>Document</strong></td><td>JSON-like documents with nested fields</td><td>Content, catalogs, user profiles</td><td>MongoDB, CouchDB</td></tr><tr><td><strong>Column-family (wide column)</strong></td><td>Rows with flexible sets of columns, grouped in families</td><td>Huge write-heavy datasets, time series</td><td>Cassandra, HBase</td></tr><tr><td><strong>Graph</strong></td><td>Nodes and edges with properties</td><td>Social networks, recommendations, fraud detection</td><td>Neo4j</td></tr></tbody>
+                </table>
+                <h4>CAP theorem and BASE</h4>
+                <p>A distributed data store cannot guarantee all three of <strong>Consistency</strong> (every read sees the latest write), <strong>Availability</strong> (every request gets a response), and <strong>Partition tolerance</strong> (the system keeps working when the network splits). Since network partitions happen, systems choose between consistency and availability during a partition.</p>
+                <table class="syntax-table">
+                    <thead><tr><th></th><th>ACID (relational)</th><th>BASE (many NoSQL systems)</th></tr></thead>
+                    <tbody><tr><td>Philosophy</td><td>Strong consistency first</td><td>Availability and scale first</td></tr><tr><td>Meaning</td><td>Atomic, Consistent, Isolated, Durable</td><td><strong>B</strong>asically <strong>A</strong>vailable, <strong>S</strong>oft state, <strong>E</strong>ventually consistent</td></tr><tr><td>Schema</td><td>Fixed, enforced by the DBMS</td><td>Flexible, enforced by the application</td></tr><tr><td>Scaling</td><td>Typically up (bigger server), also out with effort</td><td>Out (add servers): sharding and replication</td></tr><tr><td>Joins</td><td>Powerful</td><td>Limited or none; denormalized data instead</td></tr></tbody>
+                </table>
+                <div class="try-it-section">
+                    <h4>Try It: Documents, Key-Value, and Password Hashing</h4>
+                    <div id="try-nosql"></div>
+                </div>
+                <div class="info-box">
+                <strong>Choose by need, not fashion:</strong> relational databases remain the best default for structured data with relationships and transactions. Many applications use both (<em>polyglot persistence</em>): for example a relational database for orders and Redis for caching. Modern relational systems also store JSON columns.</div>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Big Data</h3>
+                <p><strong>Big Data</strong> is data so large, fast, or varied that traditional tools struggle. It is often described by the &ldquo;V&rdquo;s:</p>
+                <table class="syntax-table">
+                    <thead><tr><th>V</th><th>Meaning</th><th>Example</th></tr></thead>
+                    <tbody><tr><td>Volume</td><td>Very large amounts of data</td><td>Billions of transactions</td></tr><tr><td>Velocity</td><td>Data arrives and must be processed quickly</td><td>Sensor streams, clicks</td></tr><tr><td>Variety</td><td>Structured, semi-structured, and unstructured data</td><td>Tables, JSON, logs, images, text</td></tr><tr><td>Veracity</td><td>Data quality and trustworthiness</td><td>Noisy or incomplete data</td></tr><tr><td>Value</td><td>The useful insight extracted</td><td>Better decisions</td></tr></tbody>
+                </table>
+                <ul>
+                    <li><strong>Distributed storage and processing:</strong> data is split across many machines (<em>sharding</em>) and copied (<em>replication</em>); the <strong>MapReduce</strong> idea processes each chunk locally (<em>map</em>) and combines results (<em>reduce</em>). Examples: Hadoop (HDFS), Spark.</li>
+                    <li><strong>Data warehouses and OLAP</strong> store historical data for analysis, in contrast to <strong>OLTP</strong> systems that run day-to-day transactions. Warehouses often use <em>star schemas</em> (a central fact table linked to dimension tables).</li>
+                    <li><strong>Cloud databases</strong> (managed MySQL, PostgreSQL, DynamoDB, BigQuery) provide scalability and backups as a service.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Database Security</h3>
+                <p>Security protects the <strong>confidentiality</strong>, <strong>integrity</strong>, and <strong>availability</strong> of data. It relies on several layers:</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Technique</th><th>Purpose</th><th>Example</th></tr></thead>
+                    <tbody><tr><td><strong>Authentication</strong></td><td>Verify who the user is</td><td>Passwords (stored as salted hashes), certificates, multi-factor authentication</td></tr><tr><td><strong>Authorization (access control)</strong></td><td>Control what each user may do</td><td><code>GRANT</code> / <code>REVOKE</code>, roles, views that hide columns and rows</td></tr><tr><td><strong>Least privilege</strong></td><td>Give only the permissions that are needed</td><td>The web application account can <code>SELECT</code> and <code>INSERT</code> but not <code>DROP</code></td></tr><tr><td><strong>Encryption</strong></td><td>Protect data if storage or network traffic is stolen</td><td>TLS in transit; encrypted tablespaces and backups at rest</td></tr><tr><td><strong>Input handling</strong></td><td>Block injection attacks</td><td>Parameterized queries (Lesson 9)</td></tr><tr><td><strong>Auditing and monitoring</strong></td><td>Detect and trace misuse</td><td>Audit tables and triggers (Lesson 6), server logs</td></tr><tr><td><strong>Backup and recovery</strong></td><td>Survive attacks such as ransomware and disasters</td><td>Regular, tested, off-site backups</td></tr></tbody>
+                </table>
+                <div class="code-example">
+                    <span class="code-label">MySQL</span>
+<pre>
+CREATE USER 'report_user'@'localhost' IDENTIFIED BY 'use-a-long-random-password';
+GRANT SELECT ON school.student TO 'report_user'@'localhost';             -- read-only access to one table
+GRANT SELECT, INSERT, UPDATE ON school.enrollment TO 'registrar'@'localhost';
+REVOKE UPDATE ON school.enrollment FROM 'registrar'@'localhost';        -- take a privilege back
+
+CREATE ROLE 'grader';                                                    -- MySQL 8 roles
+GRANT SELECT, UPDATE (grade) ON school.enrollment TO 'grader';           -- column-level privilege
+GRANT 'grader' TO 'prof_gatdula'@'localhost';
+
+CREATE VIEW school.student_public AS SELECT student_id, name, program FROM school.student;
+GRANT SELECT ON school.student_public TO 'kiosk'@'localhost';           -- hides sensitive columns
+</pre>
+                </div>
+                <p>Security also means respecting the law and ethics: collect only needed data, restrict access to personal data, and follow the Data Privacy Act of 2012 (Republic Act No. 10173) in the Philippines.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Data Mining and Analytics</h3>
+                <p><strong>Data mining</strong> is the process of discovering useful patterns in large data sets, a core step of <em>knowledge discovery in databases</em> (KDD): select, clean, transform, mine, and interpret.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Technique</th><th>Question it answers</th><th>Application</th></tr></thead>
+                    <tbody><tr><td><strong>Association rules</strong></td><td>Which items occur together?</td><td>Market-basket analysis, product placement</td></tr><tr><td><strong>Classification</strong></td><td>Which category does this record belong to? (supervised, with labeled examples)</td><td>Credit risk, spam detection, predicting at-risk students</td></tr><tr><td><strong>Clustering</strong></td><td>Which records are similar? (unsupervised)</td><td>Customer segmentation</td></tr><tr><td><strong>Regression / prediction</strong></td><td>What numeric value is likely?</td><td>Sales forecasting</td></tr><tr><td><strong>Anomaly detection</strong></td><td>Which records are unusual?</td><td>Fraud detection</td></tr></tbody>
+                </table>
+                <p>For association rules, <strong>support</strong> = fraction of transactions containing the items; <strong>confidence</strong> of A &rarr; B = support(A and B) / support(A). The example below computes both with ordinary SQL, which shows that a well-designed database is the foundation of analytics.</p>
+                <div class="try-it-section">
+                    <h4>Try It: Association Rules with SQL</h4>
+                    <div id="try-mining"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Trends in Database Technologies</h3><ul><li><strong>Cloud and database-as-a-service</strong> with automatic backups and scaling.</li><li><strong>NewSQL and distributed SQL:</strong> SQL with horizontal scalability and ACID transactions.</li><li><strong>Multi-model and JSON support</strong> in relational systems; <strong>vector databases</strong> for AI and similarity search.</li><li><strong>In-memory</strong> and <strong>columnar</strong> databases for fast analytics; <strong>time-series</strong> databases for sensor data.</li><li><strong>Data governance, privacy, and ethics:</strong> consent, retention, and the responsible use of data and AI.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activity: Final Project (MA 3) and Presentation</h3>
+                <p>In groups, develop a fully functional database system for a specific use case, test it, analyze its performance, and present it in a seminar. The rubric scores <strong>Database Functionality</strong>, <strong>Presentation Clarity</strong>, <strong>Collaboration</strong>, and <strong>Innovation and Relevance</strong> (each from 1 to 4).</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Deliverable</th><th>Contents</th><th>Lessons used</th></tr></thead>
+                    <tbody><tr><td>Requirements and scope</td><td>Use case, users, and main queries</td><td>1-2</td></tr><tr><td>Design</td><td>ER/EER diagram, relational schema, normalization justification</td><td>3, 4, 8, 10</td></tr><tr><td>Implementation</td><td>SQL scripts: tables, constraints, sample data, views, triggers, procedures</td><td>5, 6, 9</td></tr><tr><td>Testing</td><td>Query test table with expected and actual results; constraint and error tests</td><td>5, 6</td></tr><tr><td>Performance analysis</td><td>Indexes and EXPLAIN before/after; transaction test</td><td>11, 12, 13</td></tr><tr><td>Security</td><td>Roles and privileges; protection against injection if there is an application</td><td>9, 14</td></tr><tr><td>Presentation</td><td>Demo of the working system and findings, with visuals and clear roles for every member</td><td>All</td></tr></tbody>
+                </table>
+                <h4>Presentation outline (10 to 15 minutes)</h4><ol><li>Problem and use case (1 minute)</li><li>Design: ER diagram and key design decisions (3 minutes)</li><li>Live demo of the main features (4 minutes)</li><li>Performance and security findings (2 minutes)</li><li>Lessons learned, limitations, and contributions of each member (2 minutes)</li></ol>
+                <details>
+                    <summary>What earns top marks</summary>
+                    <ul><li>Excellent functionality: all requirements met, concepts used effectively and visibly in the demo.</li><li>Excellent collaboration: equal contributions that are evident in the output; keep a task log.</li><li>Excellent innovation: a clearly relevant twist on the use case (for example analytics dashboard queries or an audit trail).</li><li>Practice the demo with the same data you will present, and keep a backup of the database in case of failures.</li></ul>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>Quick Check</h3><ol><li>Name the four main NoSQL data models.</li><li>In the CAP theorem, which property must be given up (or reduced) during a network partition?</li><li>What is the principle of least privilege?</li><li>Define support and confidence in association rules.</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol><li>Key-value, document, column-family, and graph.</li><li>Either consistency or availability (partition tolerance is required in distributed systems).</li><li>Users and applications get only the permissions they need.</li><li>Support: fraction of transactions containing the itemset. Confidence of A &rarr; B: support(A and B) / support(A).</li></ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus reference: <strong>Chapters 23-30</strong> of the course textbook. The syllabus lists chapter numbers only, and its reference list (Section V) is blank, so confirm the textbook and edition with your instructor.</p>
+                <ul><li><a href="https://www.mongodb.com/docs/manual/" target="_blank" rel="noopener noreferrer">MongoDB Manual</a> and <a href="https://redis.io/docs/" target="_blank" rel="noopener noreferrer">Redis documentation</a> (document and key-value examples).</li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/grant.html" target="_blank" rel="noopener noreferrer">MySQL: GRANT</a>, <a href="https://dev.mysql.com/doc/refman/8.4/en/security.html" target="_blank" rel="noopener noreferrer">MySQL: Security</a>, and <a href="https://owasp.org/www-community/attacks/SQL_Injection" target="_blank" rel="noopener noreferrer">OWASP: SQL Injection</a>.</li><li>Republic Act No. 10173, Data Privacy Act of 2012 (Philippines).</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3><ul class="summary-list"><li>NoSQL systems (key-value, document, column-family, graph) trade strict ACID guarantees and fixed schemas for scale and flexibility; CAP explains the trade-off.</li><li>Big Data is characterized by volume, velocity, variety, veracity, and value, and uses distributed storage and processing.</li><li>Database security combines authentication, authorization with least privilege, encryption, safe input handling, auditing, and tested backups.</li><li>Data mining finds patterns (association, classification, clustering) in data held in databases.</li><li>The MA 3 project integrates design, SQL implementation, performance, and security into a working system.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="im1-lesson13-transactions.html">&larr; Previous: Transaction Processing and Recovery</a>
+                <a href="im1-exam-review.html">Next: Periodic Examination Review &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            createCodeRunner("try-mining", "-- Market-basket data: which items are bought together? (association rules)\nCREATE TABLE basket (tid INTEGER, item TEXT);\nINSERT INTO basket VALUES\n  (1, 'bread'), (1, 'milk'),\n  (2, 'bread'), (2, 'diaper'), (2, 'beer'), (2, 'eggs'),\n  (3, 'milk'),  (3, 'diaper'), (3, 'beer'), (3, 'cola'),\n  (4, 'bread'), (4, 'milk'),   (4, 'diaper'), (4, 'beer'),\n  (5, 'bread'), (5, 'milk'),   (5, 'diaper'), (5, 'cola');\n\n-- Support: how often do two items appear together?  (frequent item pairs)\nSELECT a.item AS item_a, b.item AS item_b,\n       COUNT(*) AS together,\n       ROUND(COUNT(*) * 1.0 / (SELECT COUNT(DISTINCT tid) FROM basket), 2) AS support\nFROM basket a JOIN basket b ON a.tid = b.tid AND a.item < b.item\nGROUP BY a.item, b.item\nHAVING COUNT(*) >= 3\nORDER BY together DESC, item_a, item_b;\n\n-- Confidence of the rule {diaper} -> {beer}: of the baskets with diaper, how many also have beer?\nSELECT ROUND(1.0 *\n  (SELECT COUNT(*) FROM basket x JOIN basket y ON x.tid = y.tid WHERE x.item = 'diaper' AND y.item = 'beer')\n  / (SELECT COUNT(*) FROM basket WHERE item = 'diaper'), 2) AS confidence_diaper_to_beer;\n", "sql");
+            createCodeRunner("try-nosql", "import json, hashlib, os\n\n# --- Document model: each record is a self-contained JSON document, with flexible fields ---\ndocs = [\n    {\"_id\": 1, \"name\": \"Ana Reyes\", \"program\": \"BSIT\", \"phones\": [\"0917-123-4567\", \"0928-765-4321\"],\n     \"skills\": {\"python\": 4, \"sql\": 3}},\n    {\"_id\": 2, \"name\": \"Ben Cruz\", \"program\": \"BSCS\", \"github\": \"bencruz\"},   # different fields, no schema change\n]\nprint(json.dumps(docs[0], indent=2))\nprint(\"BSIT students:\", [d[\"name\"] for d in docs if d.get(\"program\") == \"BSIT\"])\n\n# --- Key-value model: a dictionary is the simplest example ---\ncache = {\"session:abc123\": {\"user_id\": 1, \"expires\": \"2026-12-08T10:00\"}}\nprint(\"Lookup by key:\", cache[\"session:abc123\"])\n\n# --- Security: never store plaintext passwords; store a salted hash ---\ndef hash_password(password, salt=None):\n    salt = salt or os.urandom(16)\n    return salt.hex(), hashlib.sha256(salt + password.encode()).hexdigest()\n\nsalt, digest = hash_password(\"MySecret123\")\nprint()\nprint(\"salt  :\", salt)\nprint(\"hash  :\", digest)\n_, again = hash_password(\"MySecret123\", bytes.fromhex(salt))\nprint(\"same password + same salt matches:\", again == digest)\nprint(\"wrong password matches           :\", hash_password(\"guess\", bytes.fromhex(salt))[1] == digest)\n# Real systems use a deliberately slow algorithm (bcrypt, scrypt, Argon2, PBKDF2), not a bare SHA-256.\n", "python");
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

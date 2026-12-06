@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 6: Advanced SQL Queries, Views, and Triggers - IM 1 Fundamentals of Database Systems</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../im1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 6 &middot; Week 9</span>
+                    <h2>Advanced SQL: Views, Triggers, Schema Modification</h2>
+                    <p>Construct complex SQL queries, implement triggers and views, and modify database schemas using SQL.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="im1-lesson5-relational-sql.html">&larr; Previous: Relational Model and SQL Basics</a></div>
+                <div class="nav-group"><a href="im1-lesson7-relational-algebra.html">Next: Relational Algebra and Calculus &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Real applications need to combine data from several tables, answer questions that depend on other queries, present simplified or secure views of data, and enforce rules automatically. This lesson covers joins, subqueries, set operations, views, triggers, and schema changes. These skills are the heart of <strong>MA 2</strong>: SQL Implementation and Query Development.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3><ul class="outcomes-list"><li>Construct complex SQL queries.</li><li>Implement triggers and views.</li><li>Modify database schemas using SQL.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Joins, Subqueries, and Set Operations</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Join</th><th>Result</th></tr></thead>
+                    <tbody><tr><td><code>INNER JOIN</code></td><td>Only rows with a match in both tables</td></tr><tr><td><code>LEFT [OUTER] JOIN</code></td><td>All rows from the left table, with NULLs where there is no match</td></tr><tr><td><code>RIGHT [OUTER] JOIN</code></td><td>All rows from the right table (MySQL; recent SQLite versions)</td></tr><tr><td><code>CROSS JOIN</code></td><td>Every combination (Cartesian product)</td></tr><tr><td>Self join</td><td>A table joined to itself using two aliases (for example employee and supervisor)</td></tr></tbody>
+                </table>
+                <ul>
+                    <li><strong>Subquery:</strong> a query inside another. A <em>scalar</em> subquery returns one value; <code>IN</code> tests membership; <code>EXISTS</code> tests for any row; a <em>correlated</em> subquery refers to the outer row and runs once per outer row.</li>
+                    <li><strong>Set operations</strong> need union-compatible results: <code>UNION</code> (no duplicates), <code>UNION ALL</code>, <code>INTERSECT</code>, <code>EXCEPT</code> (MySQL 8.0.31+ supports all three).</li>
+                    <li><strong>Always join on a condition.</strong> A missing <code>ON</code> produces a Cartesian product with huge, meaningless results.</li>
+                </ul>
+                <div class="try-it-section">
+                    <h4>Try It: Joins, Subqueries, and Set Operations</h4>
+                    <div id="try-joins"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Views</h3>
+                <p>A <strong>view</strong> is a stored query that behaves like a virtual table. It stores no data of its own; each time it is queried, the DBMS runs the underlying query.</p>
+                <div class="code-example">
+                    <span class="code-label">SQL</span>
+<pre>
+CREATE VIEW view_name AS
+SELECT ... FROM ... WHERE ...;
+</pre>
+                </div>
+                <table class="syntax-table">
+                    <thead><tr><th>Benefit</th><th>Explanation</th></tr></thead>
+                    <tbody><tr><td>Simplicity</td><td>Hide complex joins behind a simple name</td></tr><tr><td>Security</td><td>Expose only some columns or rows to a user group (the external schema of Lesson 2)</td></tr><tr><td>Logical data independence</td><td>Applications keep working when the underlying tables change</td></tr><tr><td>Consistency</td><td>One definition of a business rule (for example &ldquo;average grade&rdquo;) used everywhere</td></tr></tbody>
+                </table>
+                <p>Views based on a single table without aggregates are usually <em>updatable</em>; views with joins, <code>GROUP BY</code>, or <code>DISTINCT</code> generally are not.</p>
+                <div class="try-it-section">
+                    <h4>Try It: Views and Schema Modification</h4>
+                    <div id="try-views"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Schema Modification</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Task</th><th>Statement</th></tr></thead>
+                    <tbody><tr><td>Add a column</td><td><code>ALTER TABLE student ADD COLUMN email VARCHAR(80);</code></td></tr><tr><td>Rename a column</td><td><code>ALTER TABLE student RENAME COLUMN name TO full_name;</code></td></tr><tr><td>Drop a column</td><td><code>ALTER TABLE student DROP COLUMN email;</code></td></tr><tr><td>Change a column type (MySQL)</td><td><code>ALTER TABLE student MODIFY COLUMN email VARCHAR(120);</code></td></tr><tr><td>Add a constraint (MySQL)</td><td><code>ALTER TABLE enrollment ADD CONSTRAINT fk_course FOREIGN KEY (course_code) REFERENCES course(course_code);</code></td></tr><tr><td>Remove a table or view</td><td><code>DROP TABLE enrollment;</code> / <code>DROP VIEW v_student_summary;</code></td></tr></tbody>
+                </table>
+                <div class="warning-box">
+                <strong>Dropping is permanent.</strong> Back up first, and drop child tables before the parent tables they reference. SQLite supports fewer <code>ALTER TABLE</code> forms than MySQL.</div>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Triggers</h3>
+                <p>A <strong>trigger</strong> is code the database runs automatically when a specified event (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>) happens on a table, <em>before</em> or <em>after</em> the change. Inside a trigger, <code>OLD</code> refers to the row before the change and <code>NEW</code> to the row after.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Typical use</th><th>Example</th></tr></thead>
+                    <tbody><tr><td>Auditing</td><td>Record who changed a grade, from what, to what</td></tr><tr><td>Validation</td><td>Reject values that simple constraints cannot express</td></tr><tr><td>Derived data</td><td>Keep a running total or stock count up to date</td></tr><tr><td>Business rules</td><td>Prevent enrolling in a full class</td></tr></tbody>
+                </table>
+                <div class="try-it-section">
+                    <h4>Try It: Audit and Validation Triggers</h4>
+                    <div id="try-triggers"></div>
+                </div>
+                <h4>The same idea in MySQL</h4>
+                <div class="code-example">
+                    <span class="code-label">MySQL</span>
+<pre>
+DELIMITER //
+CREATE TRIGGER trg_grade_check
+BEFORE UPDATE ON enrollment
+FOR EACH ROW
+BEGIN
+  IF NEW.grade IS NOT NULL AND (NEW.grade &lt; 1.0 OR NEW.grade &gt; 5.0) THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Grade must be between 1.0 and 5.0';
+  END IF;
+END //
+DELIMITER ;
+</pre>
+                </div>
+                <div class="info-box">
+                <strong>Use triggers sparingly.</strong> They run invisibly, can cascade into other triggers, and make debugging harder. Prefer constraints for simple rules and triggers for auditing or rules a constraint cannot express.</div>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activity: SQL Project</h3>
+                <p>Using the <code>student</code>, <code>course</code>, and <code>enrollment</code> tables, write a script that does all of the following and submit the script and a screenshot of the results:</p><ol><li>A query listing each student&rsquo;s name with the titles of all courses they take (three-table join).</li><li>A query listing courses that no student is enrolled in (use a <code>LEFT JOIN</code> or <code>NOT EXISTS</code>).</li><li>A query for students whose average grade is better (lower) than the overall average (subquery).</li><li>A view <code>v_honor_students</code> showing students with an average of 1.75 or better.</li><li>A trigger that prevents inserting an enrollment for a student who already has 5 courses (use <code>RAISE</code> in SQLite or <code>SIGNAL</code> in MySQL).</li><li>An <code>ALTER TABLE</code> that adds a <code>semester</code> column to <code>enrollment</code> with a default value.</li></ol>
+                <details>
+                    <summary>Sample solutions (test them in the editor)</summary>
+                    
+<pre>
+1. SELECT s.name, c.title FROM student s
+   JOIN enrollment e ON e.student_id = s.student_id
+   JOIN course c ON c.course_code = e.course_code;
+2. SELECT c.* FROM course c
+   WHERE NOT EXISTS (SELECT 1 FROM enrollment e WHERE e.course_code = c.course_code);
+3. SELECT name FROM student WHERE student_id IN (
+     SELECT student_id FROM enrollment GROUP BY student_id
+     HAVING AVG(grade) &lt; (SELECT AVG(grade) FROM enrollment));
+4. CREATE VIEW v_honor_students AS
+   SELECT s.student_id, s.name, AVG(e.grade) AS avg_grade
+   FROM student s JOIN enrollment e ON e.student_id = s.student_id
+   GROUP BY s.student_id, s.name HAVING AVG(e.grade) &lt;= 1.75;
+5. CREATE TRIGGER trg_max_courses BEFORE INSERT ON enrollment
+   WHEN (SELECT COUNT(*) FROM enrollment WHERE student_id = NEW.student_id) &gt;= 5
+   BEGIN SELECT RAISE(ABORT, 'Maximum of 5 courses'); END;
+6. ALTER TABLE enrollment ADD COLUMN semester TEXT DEFAULT '2026-2';
+</pre>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>Quick Check</h3><ol><li>What is the difference between <code>INNER JOIN</code> and <code>LEFT JOIN</code>?</li><li>Does a view store its own data?</li><li>In an <code>AFTER UPDATE</code> trigger, which keyword refers to the old values?</li><li>Which statement adds a column to an existing table?</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol><li>INNER keeps only matches; LEFT also keeps unmatched rows from the left table, with NULLs.</li><li>No. It stores only the query; data comes from the base tables.</li><li><code>OLD</code>.</li><li><code>ALTER TABLE &hellip; ADD COLUMN &hellip;</code>.</li></ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus reference: <strong>Chapter 7</strong> of the course textbook. The syllabus lists chapter numbers only, and its reference list (Section V) is blank, so confirm the textbook and edition with your instructor.</p>
+                <ul><li><a href="https://www.sqlite.org/lang_createview.html" target="_blank" rel="noopener noreferrer">SQLite: CREATE VIEW</a>, <a href="https://www.sqlite.org/lang_createtrigger.html" target="_blank" rel="noopener noreferrer">CREATE TRIGGER</a>, <a href="https://www.sqlite.org/lang_altertable.html" target="_blank" rel="noopener noreferrer">ALTER TABLE</a>.</li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/join.html" target="_blank" rel="noopener noreferrer">MySQL: JOIN</a>, <a href="https://dev.mysql.com/doc/refman/8.4/en/create-view.html" target="_blank" rel="noopener noreferrer">CREATE VIEW</a>, <a href="https://dev.mysql.com/doc/refman/8.4/en/create-trigger.html" target="_blank" rel="noopener noreferrer">CREATE TRIGGER</a>, <a href="https://dev.mysql.com/doc/refman/8.4/en/alter-table.html" target="_blank" rel="noopener noreferrer">ALTER TABLE</a>.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3><ul class="summary-list"><li>Joins combine tables; subqueries nest queries; set operations combine results of union-compatible queries.</li><li>Views are stored queries that simplify, secure, and insulate applications from schema changes.</li><li>Triggers run automatically on INSERT, UPDATE, or DELETE and are useful for auditing and validation.</li><li><code>ALTER TABLE</code> changes a schema; <code>DROP</code> is permanent, so back up first.</li><li>SQLite and MySQL differ in trigger syntax and in some <code>ALTER TABLE</code> forms.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="im1-lesson5-relational-sql.html">&larr; Previous: Relational Model and SQL Basics</a>
+                <a href="im1-lesson7-relational-algebra.html">Next: Relational Algebra and Calculus &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            createCodeRunner("try-joins", "CREATE TABLE student (\n  student_id INTEGER PRIMARY KEY,\n  name       VARCHAR(50) NOT NULL,\n  program    VARCHAR(10) NOT NULL,\n  year_level INTEGER CHECK (year_level BETWEEN 1 AND 4)\n);\nCREATE TABLE course (\n  course_code VARCHAR(10) PRIMARY KEY,\n  title       VARCHAR(60) NOT NULL,\n  units       INTEGER NOT NULL\n);\nCREATE TABLE enrollment (\n  student_id  INTEGER NOT NULL,\n  course_code VARCHAR(10) NOT NULL,\n  grade       REAL,\n  PRIMARY KEY (student_id, course_code),\n  FOREIGN KEY (student_id)  REFERENCES student(student_id),\n  FOREIGN KEY (course_code) REFERENCES course(course_code)\n);\nINSERT INTO student VALUES\n  (1, 'Ana Reyes', 'BSIT', 1), (2, 'Ben Cruz', 'BSIT', 1), (3, 'Cara Santos', 'BSCS', 2),\n  (4, 'Dan Lopez', 'BSIT', 2), (5, 'Eva Mendoza', 'BSCS', 1);\nINSERT INTO course VALUES\n  ('IM1', 'Fundamentals of Database Systems', 3), ('CC3', 'Computer Programming 2', 3),\n  ('IT101', 'Introduction to Computing', 3), ('MATH1', 'Discrete Mathematics', 3);\nINSERT INTO enrollment VALUES\n  (1, 'IM1', 1.5), (1, 'CC3', 1.75), (2, 'IM1', 2.0), (2, 'CC3', 2.5), (3, 'IM1', 1.25),\n  (3, 'MATH1', 1.75), (4, 'CC3', 3.0), (4, 'IT101', 2.25), (5, 'IM1', NULL), (5, 'IT101', 1.5);\nINSERT INTO course VALUES ('PE1', 'Physical Education', 2);\n\n-- INNER JOIN: only matching rows\nSELECT s.name, c.title, e.grade\nFROM student s\nJOIN enrollment e ON e.student_id = s.student_id\nJOIN course c     ON c.course_code = e.course_code\nWHERE e.grade IS NOT NULL\nORDER BY s.name, c.title;\n\n-- LEFT JOIN: keep courses even when nobody is enrolled\nSELECT c.course_code, COUNT(e.student_id) AS enrolled\nFROM course c LEFT JOIN enrollment e ON e.course_code = c.course_code\nGROUP BY c.course_code ORDER BY enrolled DESC, c.course_code;\n\n-- Subquery: grades better than (lower than) the overall average\nSELECT s.name, e.course_code, e.grade\nFROM enrollment e JOIN student s USING (student_id)\nWHERE e.grade < (SELECT AVG(grade) FROM enrollment)\nORDER BY e.grade;\n\n-- Correlated subquery with EXISTS\nSELECT name FROM student s\nWHERE EXISTS (SELECT 1 FROM enrollment e WHERE e.student_id = s.student_id AND e.course_code = 'CC3');\n\n-- Set operations\nSELECT student_id FROM enrollment WHERE course_code = 'IM1'\nINTERSECT\nSELECT student_id FROM enrollment WHERE course_code = 'CC3';\n\nSELECT student_id FROM enrollment WHERE course_code = 'IM1'\nEXCEPT\nSELECT student_id FROM enrollment WHERE course_code = 'CC3';\n\n-- CASE expression\nSELECT student_id, course_code, grade,\n       CASE WHEN grade IS NULL THEN 'Incomplete' WHEN grade <= 3.0 THEN 'Passed' ELSE 'Failed' END AS remark\nFROM enrollment ORDER BY student_id, course_code;\n", "sql");
+            createCodeRunner("try-views", "CREATE TABLE student (\n  student_id INTEGER PRIMARY KEY,\n  name       VARCHAR(50) NOT NULL,\n  program    VARCHAR(10) NOT NULL,\n  year_level INTEGER CHECK (year_level BETWEEN 1 AND 4)\n);\nCREATE TABLE course (\n  course_code VARCHAR(10) PRIMARY KEY,\n  title       VARCHAR(60) NOT NULL,\n  units       INTEGER NOT NULL\n);\nCREATE TABLE enrollment (\n  student_id  INTEGER NOT NULL,\n  course_code VARCHAR(10) NOT NULL,\n  grade       REAL,\n  PRIMARY KEY (student_id, course_code),\n  FOREIGN KEY (student_id)  REFERENCES student(student_id),\n  FOREIGN KEY (course_code) REFERENCES course(course_code)\n);\nINSERT INTO student VALUES\n  (1, 'Ana Reyes', 'BSIT', 1), (2, 'Ben Cruz', 'BSIT', 1), (3, 'Cara Santos', 'BSCS', 2),\n  (4, 'Dan Lopez', 'BSIT', 2), (5, 'Eva Mendoza', 'BSCS', 1);\nINSERT INTO course VALUES\n  ('IM1', 'Fundamentals of Database Systems', 3), ('CC3', 'Computer Programming 2', 3),\n  ('IT101', 'Introduction to Computing', 3), ('MATH1', 'Discrete Mathematics', 3);\nINSERT INTO enrollment VALUES\n  (1, 'IM1', 1.5), (1, 'CC3', 1.75), (2, 'IM1', 2.0), (2, 'CC3', 2.5), (3, 'IM1', 1.25),\n  (3, 'MATH1', 1.75), (4, 'CC3', 3.0), (4, 'IT101', 2.25), (5, 'IM1', NULL), (5, 'IT101', 1.5);\n\nCREATE VIEW v_student_summary AS\nSELECT s.student_id, s.name, s.program,\n       COUNT(e.course_code)  AS courses,\n       ROUND(AVG(e.grade), 2) AS avg_grade\nFROM student s LEFT JOIN enrollment e ON e.student_id = s.student_id\nGROUP BY s.student_id, s.name, s.program;\n\nSELECT * FROM v_student_summary ORDER BY avg_grade;\n\n-- A view is queried like a table, and it always reflects current data\nUPDATE enrollment SET grade = 1.0 WHERE student_id = 4 AND course_code = 'CC3';\nSELECT name, avg_grade FROM v_student_summary WHERE program = 'BSIT';\n\n-- Schema modification\nALTER TABLE student ADD COLUMN email TEXT;\nUPDATE student SET email = lower(substr(name, 1, instr(name, ' ') - 1)) || '@hccci.edu.ph';\nSELECT name, email FROM student;\nDROP VIEW v_student_summary;\n", "sql");
+            createCodeRunner("try-triggers", "CREATE TABLE student (\n  student_id INTEGER PRIMARY KEY,\n  name       VARCHAR(50) NOT NULL,\n  program    VARCHAR(10) NOT NULL,\n  year_level INTEGER CHECK (year_level BETWEEN 1 AND 4)\n);\nCREATE TABLE course (\n  course_code VARCHAR(10) PRIMARY KEY,\n  title       VARCHAR(60) NOT NULL,\n  units       INTEGER NOT NULL\n);\nCREATE TABLE enrollment (\n  student_id  INTEGER NOT NULL,\n  course_code VARCHAR(10) NOT NULL,\n  grade       REAL,\n  PRIMARY KEY (student_id, course_code),\n  FOREIGN KEY (student_id)  REFERENCES student(student_id),\n  FOREIGN KEY (course_code) REFERENCES course(course_code)\n);\nINSERT INTO student VALUES\n  (1, 'Ana Reyes', 'BSIT', 1), (2, 'Ben Cruz', 'BSIT', 1), (3, 'Cara Santos', 'BSCS', 2),\n  (4, 'Dan Lopez', 'BSIT', 2), (5, 'Eva Mendoza', 'BSCS', 1);\nINSERT INTO course VALUES\n  ('IM1', 'Fundamentals of Database Systems', 3), ('CC3', 'Computer Programming 2', 3),\n  ('IT101', 'Introduction to Computing', 3), ('MATH1', 'Discrete Mathematics', 3);\nINSERT INTO enrollment VALUES\n  (1, 'IM1', 1.5), (1, 'CC3', 1.75), (2, 'IM1', 2.0), (2, 'CC3', 2.5), (3, 'IM1', 1.25),\n  (3, 'MATH1', 1.75), (4, 'CC3', 3.0), (4, 'IT101', 2.25), (5, 'IM1', NULL), (5, 'IT101', 1.5);\n\nCREATE TABLE grade_log (\n  log_id      INTEGER PRIMARY KEY AUTOINCREMENT,\n  student_id  INTEGER, course_code TEXT, old_grade REAL, new_grade REAL,\n  changed_at  TEXT DEFAULT CURRENT_TIMESTAMP\n);\n\n-- AFTER trigger: keep an audit trail of every grade change\nCREATE TRIGGER trg_grade_audit AFTER UPDATE OF grade ON enrollment\nBEGIN\n  INSERT INTO grade_log (student_id, course_code, old_grade, new_grade)\n  VALUES (OLD.student_id, OLD.course_code, OLD.grade, NEW.grade);\nEND;\n\n-- BEFORE trigger: validate input and reject impossible grades\nCREATE TRIGGER trg_grade_check BEFORE UPDATE OF grade ON enrollment\nWHEN NEW.grade IS NOT NULL AND (NEW.grade < 1.0 OR NEW.grade > 5.0)\nBEGIN\n  SELECT RAISE(ABORT, 'Grade must be between 1.0 and 5.0');\nEND;\n\nUPDATE enrollment SET grade = 1.0 WHERE student_id = 2 AND course_code = 'IM1';\nUPDATE enrollment SET grade = 9.9 WHERE student_id = 2 AND course_code = 'IM1';\nSELECT student_id, course_code, old_grade, new_grade FROM grade_log;\nSELECT grade FROM enrollment WHERE student_id = 2 AND course_code = 'IM1';\n", "sql");
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

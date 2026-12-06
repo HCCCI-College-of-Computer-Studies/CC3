@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 10: Normalization and Functional Dependencies - IM 1 Fundamentals of Database Systems</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../im1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 10 &middot; Week 13</span>
+                    <h2>Normalization and Functional Dependencies</h2>
+                    <p>Define functional dependencies, normalize relational schemas up to 3NF and BCNF, identify anomalies, and explain multivalued dependencies.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="im1-lesson9-db-programming.html">&larr; Previous: Database Programming</a></div>
+                <div class="nav-group"><a href="im1-lesson11-indexing.html">Next: Indexing and Physical Design &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p><strong>Normalization</strong> is the process of organizing a relational schema to reduce redundancy and avoid update, insert, and delete anomalies. It uses <em>functional dependencies</em> to decide which attributes belong together. A normalized design is the key criterion of the MA 1 rubric: &ldquo;fully normalized (up to BCNF where applicable) with clear justification&rdquo;.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3><ul class="outcomes-list"><li>Define functional dependencies.</li><li>Normalize relational schemas up to 3NF and BCNF.</li><li>Identify anomalies in database design.</li><li>Explain multi-valued dependencies.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Anomalies: Why Bad Design Hurts</h3>
+                <p>When one table mixes several facts, three problems appear. Run the example to see each one happen.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Anomaly</th><th>Problem</th><th>Example</th></tr></thead>
+                    <tbody><tr><td><strong>Update</strong></td><td>The same fact is stored many times; changing it in one place leaves inconsistent copies.</td><td>A customer&rsquo;s city is updated in one order row only.</td></tr><tr><td><strong>Deletion</strong></td><td>Deleting one fact accidentally removes another.</td><td>Deleting the only order removes the customer&rsquo;s details.</td></tr><tr><td><strong>Insertion</strong></td><td>A fact cannot be stored without an unrelated one.</td><td>A customer cannot be saved until they place an order.</td></tr></tbody>
+                </table>
+                <div class="try-it-section">
+                    <h4>Try It: The Three Anomalies</h4>
+                    <div id="try-anomaly"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Functional Dependencies</h3>
+                <p>A <strong>functional dependency</strong> X &rarr; Y means that the value of X determines the value of Y: two rows with the same X must have the same Y. X is the <em>determinant</em>.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Dependency</th><th>Reading</th></tr></thead>
+                    <tbody><tr><td>student_id &rarr; name, program</td><td>A student ID determines the name and program.</td></tr><tr><td>course_code &rarr; title, units</td><td>A course code determines its title and units.</td></tr><tr><td>(student_id, course_code) &rarr; grade</td><td>Only the combination determines the grade.</td></tr></tbody>
+                </table>
+                <ul>
+                    <li>A dependency is a <strong>rule of the real world</strong>, not something to infer from sample data: get it from the requirements.</li>
+                    <li><strong>Trivial:</strong> X &rarr; Y where Y is a subset of X. <strong>Full</strong> dependency: no attribute can be removed from X. <strong>Partial</strong>: Y depends on only part of a composite X. <strong>Transitive:</strong> X &rarr; Y and Y &rarr; Z, so X &rarr; Z through Y.</li>
+                    <li>Inference rules (Armstrong&rsquo;s axioms): <em>reflexivity</em> (if Y &sube; X then X &rarr; Y), <em>augmentation</em> (X &rarr; Y gives XZ &rarr; YZ), <em>transitivity</em> (X &rarr; Y and Y &rarr; Z give X &rarr; Z).</li>
+                </ul>
+                <h4>Attribute closure: finding keys</h4>
+                <p>The <strong>closure</strong> X<sup>+</sup> is the set of all attributes determined by X. If X<sup>+</sup> contains every attribute, X is a superkey.</p>
+<pre>
+ R(order_id, product_id, product_name, qty, customer_id, customer_name, customer_city)
+ FDs:  order_id -&gt; customer_id
+       customer_id -&gt; customer_name, customer_city
+       product_id -&gt; product_name
+       (order_id, product_id) -&gt; qty
+
+ Closure of {order_id, product_id}:
+   start:        {order_id, product_id}
+   order_id -&gt;   + customer_id
+   customer_id-&gt; + customer_name, customer_city
+   product_id -&gt; + product_name
+   both -&gt;       + qty
+   = all 7 attributes  =&gt; {order_id, product_id} is a (candidate) key.
+</pre>
+            </div>
+
+            <div class="section-card">
+                <h3>3. The Normal Forms</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Normal form</th><th>Rule</th><th>Removes</th></tr></thead>
+                    <tbody><tr><td><strong>1NF</strong></td><td>All values are atomic; no repeating groups or multivalued columns; a primary key exists.</td><td>Lists inside columns</td></tr><tr><td><strong>2NF</strong></td><td>1NF and no <em>partial dependency</em>: every non-key attribute depends on the <em>whole</em> key.</td><td>Partial dependencies (only matter with composite keys)</td></tr><tr><td><strong>3NF</strong></td><td>2NF and no <em>transitive dependency</em>: for every X &rarr; A, either X is a superkey or A is part of a key.</td><td>Non-key attributes that depend on other non-key attributes</td></tr><tr><td><strong>BCNF</strong></td><td>For <em>every</em> non-trivial X &rarr; Y, X is a superkey.</td><td>Remaining anomalies from overlapping candidate keys</td></tr><tr><td><strong>4NF</strong></td><td>BCNF and no non-trivial multivalued dependency unless the determinant is a superkey.</td><td>Independent multivalued facts in one table</td></tr><tr><td><strong>5NF</strong></td><td>No join dependency that is not implied by the candidate keys.</td><td>Rare cases needing decomposition into three or more tables</td></tr></tbody>
+                </table>
+                <div class="info-box">
+                <strong>Memory aid:</strong> every non-key attribute must depend on <em>the key</em> (1NF), <em>the whole key</em> (2NF), and <em>nothing but the key</em> (3NF); BCNF says the same about <em>every</em> determinant.</div>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Worked Example: From One Table to 3NF</h3>
+                <p><strong>1NF.</strong> <code>order_flat</code> has atomic values and the key (order_id, product_id).</p>
+                <p><strong>2NF.</strong> Partial dependencies: order_id &rarr; customer_id, customer_name, customer_city (only part of the key), and product_id &rarr; product_name. Move them out:</p>
+<pre>
+ ORDER_ITEM (order_id, product_id, qty)
+ ORDERS     (order_id, customer_id, customer_name, customer_city)
+ PRODUCT    (product_id, product_name)
+</pre>
+                <p><strong>3NF.</strong> In ORDERS, customer_id &rarr; customer_name, customer_city is a transitive dependency (order_id &rarr; customer_id &rarr; city). Move it out:</p>
+<pre>
+ CUSTOMER   (customer_id, customer_name, customer_city)
+ ORDERS     (order_id, customer_id)
+ ORDER_ITEM (order_id, product_id, qty)
+ PRODUCT    (product_id, product_name)
+</pre>
+                <div class="try-it-section">
+                    <h4>Try It: The Normalized Design</h4>
+                    <div id="try-normalized"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>5. BCNF and Multivalued Dependencies</h3>
+                <h4>BCNF example</h4>
+                <p>TEACH(student, course, instructor) with the rules: each instructor teaches only one course (instructor &rarr; course), and a student has one instructor per course ((student, course) &rarr; instructor). Candidate keys: (student, course) and (student, instructor). The relation is in 3NF (course is part of a key) but <strong>not in BCNF</strong>, because instructor is a determinant that is not a superkey. Decompose:</p>
+<pre>
+ TEACHES (instructor, course)     key: instructor
+ STUDIES (student, instructor)    key: (student, instructor)
+</pre>
+                <h4>Multivalued dependency (MVD) and 4NF</h4>
+                <p>X &#8608; Y means a value of X determines a <em>set</em> of Y values independently of the other attributes. EMPLOYEE_SKILL_LANGUAGE(employee, skill, language) where an employee&rsquo;s skills and languages are independent forces every combination to be stored (3 skills &times; 2 languages = 6 rows). It violates 4NF; decompose into EMPLOYEE_SKILL(employee, skill) and EMPLOYEE_LANGUAGE(employee, language).</p>
+                <h4>Good decomposition has two properties</h4>
+                <ul>
+                    <li><strong>Lossless join:</strong> joining the parts reproduces the original relation exactly, with no spurious tuples.</li>
+                    <li><strong>Dependency preservation:</strong> every functional dependency can still be enforced within a single table. BCNF decomposition may sacrifice this; 3NF can always achieve both.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>6. When to Denormalize</h3>
+                <p>Normalization favors correctness; joins cost time. <strong>Denormalization</strong> deliberately stores some redundancy, for example a precomputed <code>order_total</code>, to speed up read-heavy reports. Do it only after measuring a real performance problem, document it, and keep the redundant copy consistent (with a trigger or application logic). Never denormalize to avoid thinking about design.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activity: Normalization Quiz</h3>
+                <p>Given STUDENT_COURSE(student_id, student_name, course_code, course_title, instructor, grade) with these dependencies: student_id &rarr; student_name; course_code &rarr; course_title, instructor; (student_id, course_code) &rarr; grade.</p><ol><li>Find the candidate key.</li><li>Which normal form is the relation in? Name the violation.</li><li>Decompose it to 3NF.</li><li>Which anomaly occurs if a course has no students yet?</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol><li>(student_id, course_code): its closure contains all attributes.</li><li>1NF only: student_name depends on part of the key (student_id) and course_title and instructor depend on part of the key (course_code), which are partial dependencies that violate 2NF.</li><li>STUDENT(<u>student_id</u>, student_name); COURSE(<u>course_code</u>, course_title, instructor); ENROLLMENT(<u>student_id, course_code</u>, grade).</li><li>An insertion anomaly: the course cannot be recorded without a student.</li></ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>Quick Check</h3><ol><li>What does X &rarr; Y mean?</li><li>Which normal form removes partial dependencies?</li><li>A relation is in 3NF but not BCNF. What kind of attribute is the problem determinant?</li><li>What two properties should a good decomposition have?</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol><li>Each X value determines exactly one Y value.</li><li>Second normal form (2NF).</li><li>A determinant that is not a superkey (the dependent attribute is part of a key).</li><li>Lossless join and dependency preservation.</li></ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus reference: <strong>Chapters 14-15</strong> of the course textbook. The syllabus lists chapter numbers only, and its reference list (Section V) is blank, so confirm the textbook and edition with your instructor.</p>
+                <ul><li><a href="https://learn.microsoft.com/en-us/office/troubleshoot/access/database-normalization-description" target="_blank" rel="noopener noreferrer">Microsoft: Description of the database normalization basics</a> (a short, beginner-friendly overview).</li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/data-types.html" target="_blank" rel="noopener noreferrer">MySQL data types</a> (choose types after the schema is normalized).</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3><ul class="summary-list"><li>Anomalies (update, deletion, insertion) come from mixing facts in one table.</li><li>Functional dependencies are real-world rules; attribute closure finds keys.</li><li>1NF atomic values; 2NF no partial dependencies; 3NF no transitive dependencies; BCNF every determinant is a superkey.</li><li>4NF and 5NF handle multivalued and join dependencies.</li><li>Decompositions must be lossless; denormalize only deliberately and after measuring.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="im1-lesson9-db-programming.html">&larr; Previous: Database Programming</a>
+                <a href="im1-lesson11-indexing.html">Next: Indexing and Physical Design &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            createCodeRunner("try-anomaly", "-- One big table that mixes customers, products, and orders\nCREATE TABLE order_flat (\n  order_id      INTEGER NOT NULL,\n  product_id    INTEGER NOT NULL,\n  product_name  TEXT,\n  qty           INTEGER,\n  customer_id   INTEGER,\n  customer_name TEXT,\n  customer_city TEXT,\n  PRIMARY KEY (order_id, product_id)\n);\nINSERT INTO order_flat VALUES\n  (1, 10, 'Notebook', 5, 100, 'Ana Reyes', 'Surallah'),\n  (1, 11, 'Pen',     10, 100, 'Ana Reyes', 'Surallah'),\n  (2, 10, 'Notebook', 2, 101, 'Ben Cruz',  'Koronadal');\n\n-- UPDATE anomaly: Ana moves, but only one of her rows is changed\nUPDATE order_flat SET customer_city = 'General Santos' WHERE order_id = 1 AND product_id = 10;\nSELECT DISTINCT customer_id, customer_city FROM order_flat WHERE customer_id = 100;\n\n-- DELETE anomaly: deleting order 2 erases everything we knew about Ben\nDELETE FROM order_flat WHERE order_id = 2;\nSELECT * FROM order_flat WHERE customer_id = 101;\n\n-- INSERT anomaly: a customer cannot be saved until they place an order\nINSERT INTO order_flat (customer_id, customer_name, customer_city) VALUES (102, 'Cara Santos', 'Tupi');\n", "sql");
+            createCodeRunner("try-normalized", "-- 3NF decomposition: each fact is stored once\nCREATE TABLE customer (customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT);\nCREATE TABLE product  (product_id  INTEGER PRIMARY KEY, product_name TEXT NOT NULL);\nCREATE TABLE orders   (order_id    INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customer(customer_id));\nCREATE TABLE order_item (\n  order_id   INTEGER REFERENCES orders(order_id),\n  product_id INTEGER REFERENCES product(product_id),\n  qty        INTEGER NOT NULL,\n  PRIMARY KEY (order_id, product_id)\n);\nINSERT INTO customer VALUES (100, 'Ana Reyes', 'Surallah'), (101, 'Ben Cruz', 'Koronadal'), (102, 'Cara Santos', 'Tupi');\nINSERT INTO product  VALUES (10, 'Notebook'), (11, 'Pen');\nINSERT INTO orders   VALUES (1, 100), (2, 101);\nINSERT INTO order_item VALUES (1, 10, 5), (1, 11, 10), (2, 10, 2);\n\n-- Update once: every query sees the change\nUPDATE customer SET city = 'General Santos' WHERE customer_id = 100;\n\n-- A customer with no orders can exist; deleting an order keeps the customer\nDELETE FROM order_item WHERE order_id = 2;\nDELETE FROM orders WHERE order_id = 2;\nSELECT * FROM customer;\n\n-- Lossless join: the original flat view can always be rebuilt\nSELECT o.order_id, p.product_id, p.product_name, i.qty, c.customer_id, c.name, c.city\nFROM order_item i\nJOIN orders o   ON o.order_id = i.order_id\nJOIN product p  ON p.product_id = i.product_id\nJOIN customer c ON c.customer_id = o.customer_id\nORDER BY o.order_id, p.product_id;\n", "sql");
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

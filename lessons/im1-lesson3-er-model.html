@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 3: Entity-Relationship (ER) Model - IM 1 Fundamentals of Database Systems</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../im1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 3 &middot; Weeks 4-5</span>
+                    <h2>Entity-Relationship (ER) Model</h2>
+                    <p>Explain the importance of data modeling and construct ER diagrams with entities, attributes, relationships, keys, cardinality, and constraints.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="im1-lesson2-architecture.html">&larr; Previous: DB System Concepts and Architecture</a></div>
+                <div class="nav-group"><a href="im1-lesson4-eer-uml.html">Next: EER Model and UML &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Before creating tables, a designer builds a <strong>conceptual model</strong> that captures the data requirements in a way users and developers can both understand. The Entity-Relationship (ER) model is the most widely used technique. A good ER diagram is the blueprint from which a correct, normalized relational database follows (Lesson 8 shows the translation), and it is the first graded artifact of <strong>MA 1</strong>.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3><ul class="outcomes-list"><li>Explain the importance of data modeling.</li><li>Construct Entity-Relationship (ER) diagrams.</li><li>Define entities, attributes, and relationships.</li><li>Apply cardinality and constraints in ER modeling.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Why Model Data?</h3>
+                <p>Jumping straight to tables leads to missing data, duplicated data, and expensive redesign. Modeling first lets you check requirements with users, find mistakes early, and communicate the design to a team. The database design process has these steps:</p><ol><li><strong>Requirements collection and analysis:</strong> interview users, read forms and reports, list the data and rules.</li><li><strong>Conceptual design:</strong> draw the ER (or EER) diagram.</li><li><strong>Logical design:</strong> map the ER diagram to relational tables and normalize them.</li><li><strong>Physical design:</strong> choose data types, indexes, and storage.</li><li><strong>Implementation and testing:</strong> create the database with SQL, load sample data, and test queries.</li></ol>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Entities, Attributes, and Keys</h3>
+                <ul>
+                    <li>An <strong>entity</strong> is a thing with independent existence (a student, a course, a book). An <strong>entity type</strong> is the collection of entities with the same attributes; an <strong>entity set</strong> is the collection of entities of that type at a time.</li>
+                    <li>An <strong>attribute</strong> is a property of an entity (<code>student_id</code>, <code>name</code>).</li>
+                </ul>
+                <table class="syntax-table">
+                    <thead><tr><th>Attribute type</th><th>Meaning</th><th>Example</th><th>Diagram</th></tr></thead>
+                    <tbody><tr><td>Simple (atomic)</td><td>Cannot be divided</td><td>Year level</td><td>Ellipse</td></tr><tr><td>Composite</td><td>Made of simpler parts</td><td>Name = first + middle + last</td><td>Ellipse with sub-ellipses</td></tr><tr><td>Single-valued</td><td>One value per entity</td><td>Birth date</td><td>Ellipse</td></tr><tr><td>Multivalued</td><td>Several values per entity</td><td>Phone numbers, skills</td><td>Double ellipse</td></tr><tr><td>Derived</td><td>Computed from other attributes</td><td>Age (from birth date)</td><td>Dashed ellipse</td></tr><tr><td>Key attribute</td><td>Uniquely identifies each entity</td><td>Student ID</td><td>Underlined</td></tr></tbody>
+                </table>
+                <p>A <strong>candidate key</strong> is a minimal set of attributes that uniquely identifies an entity; one is chosen as the <strong>primary key</strong>. A key made of several attributes is a <strong>composite key</strong>. Choose keys that never change and are never null.</p>
+                <div class="try-it-section">
+                    <h4>Try It: Attribute Types in SQL</h4>
+                    <div id="try-attrs"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Relationships, Degree, and Roles</h3>
+                <p>A <strong>relationship</strong> associates entities (a student <em>enrolls in</em> a course). The <strong>degree</strong> is the number of participating entity types: <em>unary</em> (recursive, such as employee supervises employee), <em>binary</em> (the most common), <em>ternary</em> (for example supplier supplies part to project). A recursive relationship needs <strong>role names</strong> (supervisor, subordinate). A relationship can have its own attributes (the <code>grade</code> of an enrollment belongs to the relationship, not to the student or the course).</p>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Structural Constraints: Cardinality and Participation</h3>
+                <h4>Cardinality ratio (how many?)</h4>
+                <table class="syntax-table">
+                    <thead><tr><th>Ratio</th><th>Meaning</th><th>Example</th></tr></thead>
+                    <tbody><tr><td>1:1</td><td>Each entity on one side relates to at most one on the other.</td><td>Teacher &mdash; heads &mdash; Department</td></tr><tr><td>1:N</td><td>One entity relates to many on the other side.</td><td>Department &mdash; has &mdash; Employees</td></tr><tr><td>M:N</td><td>Many on both sides.</td><td>Students &mdash; enroll in &mdash; Courses</td></tr></tbody>
+                </table>
+                <h4>Participation (must it exist?)</h4>
+                <ul>
+                    <li><strong>Total</strong> (mandatory, drawn as a double line): every entity must participate. Every enrollment must belong to a student.</li>
+                    <li><strong>Partial</strong> (optional, single line): some entities may not participate. A student may not be enrolled yet.</li>
+                </ul>
+                <p>Constraints can also be written as <strong>(min, max)</strong> pairs: <code>(0, N)</code> means optional and many; <code>(1, 1)</code> means mandatory and exactly one.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Weak Entities</h3>
+                <p>A <strong>weak entity</strong> has no key of its own; it is identified only through its relationship with an <strong>owner (identifying) entity</strong>. It always has total participation in the identifying relationship, and it has a <strong>partial key</strong> (discriminator). Example: a <em>Dependent</em> of an <em>Employee</em> is identified by the employee&rsquo;s ID plus the dependent&rsquo;s name. In Chen notation, weak entities and identifying relationships use double borders.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>6. ER Diagram Notation (Chen)</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+                    <tbody><tr><td>Rectangle</td><td>Entity type (double rectangle: weak entity)</td></tr><tr><td>Ellipse (oval)</td><td>Attribute (double: multivalued; dashed: derived; underlined text: key)</td></tr><tr><td>Diamond</td><td>Relationship type (double diamond: identifying relationship)</td></tr><tr><td>Line</td><td>Connects attributes to entities and entities to relationships; a double line shows total participation</td></tr><tr><td>1, N, M beside the line</td><td>Cardinality ratio</td></tr></tbody>
+                </table>
+                <h4>Example: Student Enrollment</h4>
+<pre>
+  (student_id)  (name)  (program)                (code)  (title)  (units)
+        \         |      /                           \      |      /
+         \        |     /                             \     |     /
+        +--------------+       +-----------+       +--------------+
+        |   STUDENT    |=======&lt; ENROLLS_IN &gt;-------|    COURSE    |
+        +--------------+  M    +-----------+    N  +--------------+
+                                    |
+                                 (grade)
+
+  =====  total participation: every enrollment must have a student
+  -----  partial participation: a course may have no enrollments yet
+  M : N  many students enroll in many courses; grade belongs to the relationship
+</pre>
+                <p>A modern alternative, <strong>crow&rsquo;s foot notation</strong>, draws entity boxes listing attributes and uses a three-pronged &ldquo;foot&rdquo; for &ldquo;many&rdquo;. Whatever notation you choose, use it consistently and include a legend.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>7. A Worked Design: Library System</h3>
+                <p><strong>Requirements:</strong> The library keeps books; each book has an ISBN, title, and publisher, and may have several authors. Members borrow books; a loan records the loan date and due date. A member may borrow many books over time; each copy is borrowed by at most one member at a time.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Step</th><th>Result</th></tr></thead>
+                    <tbody><tr><td>Entities</td><td>BOOK (<u>isbn</u>, title, publisher), AUTHOR (<u>author_id</u>, name), MEMBER (<u>member_id</u>, name, address), COPY (<u>copy_no</u>, shelf)</td></tr><tr><td>Weak entity</td><td>COPY is identified by its BOOK and copy number: BOOK (1) &mdash; has &mdash; (N) COPY (total participation)</td></tr><tr><td>Relationships</td><td>BOOK &mdash; written by &mdash; AUTHOR (M:N); MEMBER &mdash; borrows &mdash; COPY (M:N over time, with attributes loan_date and due_date)</td></tr><tr><td>Constraints</td><td>Every COPY must belong to a BOOK (total). A MEMBER may have zero loans (partial).</td></tr></tbody>
+                </table>
+                <h4>Common design mistakes</h4>
+                <ul>
+                    <li>Storing a multivalued fact (several authors) in one attribute instead of modeling an entity and relationship.</li>
+                    <li>Putting a relationship attribute (the loan date) on one of the entities.</li>
+                    <li>Using an entity where an attribute is enough (a &ldquo;Gender&rdquo; entity with two rows) or the reverse.</li>
+                    <li>Redundant relationships that can be derived from others.</li>
+                    <li>Unclear names: use singular nouns for entities and verbs for relationships.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activity: ER Diagram Assignment</h3>
+                <p>Draw an ER diagram for the scenario below. Submit the diagram, a list of entities with their attributes and keys, and a one-line justification of each relationship&rsquo;s cardinality and participation.</p>
+                <blockquote>A clinic registers <strong>patients</strong> (ID, name, birth date, one or more phone numbers). <strong>Doctors</strong> (ID, name, specialty) see patients in <strong>appointments</strong>. An appointment has a date, time, and diagnosis note; a patient may have many appointments with different doctors, and a doctor sees many patients. The clinic also tracks <strong>prescriptions</strong>: each prescription belongs to one appointment and lists medicine name, dosage, and days; prescriptions have no meaning without their appointment.</blockquote>
+                <details>
+                    <summary>Check your design</summary>
+                    
+                    <ul>
+                        <li><strong>Entities:</strong> PATIENT (<u>patient_id</u>, name {first, last}, birth_date, age [derived], phone [multivalued]); DOCTOR (<u>doctor_id</u>, name, specialty).</li>
+                        <li><strong>Relationship:</strong> PATIENT &mdash; has appointment with &mdash; DOCTOR is M:N with attributes date, time, diagnosis_note. (If you promote APPOINTMENT to an entity with its own ID, you get two 1:N relationships; justify the choice.)</li>
+                        <li><strong>Weak entity:</strong> PRESCRIPTION (partial key: medicine, with dosage, days) is identified through its APPOINTMENT: 1:N, total participation on the prescription side.</li>
+                        <li><strong>Participation:</strong> an appointment must have a patient and a doctor (total); a patient may have no appointments yet (partial).</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>Quick Check</h3><ol><li>What kind of attribute is <em>age</em> when <em>birth date</em> is stored?</li><li>Why does an enrollment&rsquo;s <em>grade</em> belong to the relationship?</li><li>What identifies a weak entity?</li><li>Express &ldquo;every course is taught by exactly one teacher&rdquo; as a (min, max) constraint on COURSE.</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol><li>Derived.</li><li>It describes one particular student in one particular course, so it depends on both.</li><li>Its owner entity&rsquo;s key together with its own partial key.</li><li>(1, 1) from COURSE to TEACHER: mandatory and exactly one.</li></ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus reference: <strong>Chapter 3</strong> of the course textbook. The syllabus lists chapter numbers only, and its reference list (Section V) is blank, so confirm the textbook and edition with your instructor.</p>
+                <ul><li>Diagram tools you may use for MA 1: draw.io (diagrams.net), Lucidchart, MySQL Workbench (EER diagrams), or pen and paper.</li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/data-types.html" target="_blank" rel="noopener noreferrer">MySQL data types</a> to prepare for choosing attribute types in the physical design.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3><ul class="summary-list"><li>Model first: requirements, then conceptual (ER), logical (tables), physical, and implementation.</li><li>Attributes can be simple, composite, multivalued, derived, or key.</li><li>Relationships have a degree, cardinality (1:1, 1:N, M:N) and participation (total or partial).</li><li>Weak entities depend on an owner entity and use a partial key.</li><li>Consistent notation, clear names, and written justification make an ER diagram complete.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="im1-lesson2-architecture.html">&larr; Previous: DB System Concepts and Architecture</a>
+                <a href="im1-lesson4-eer-uml.html">Next: EER Model and UML &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            createCodeRunner("try-attrs", "-- Attribute types in an ER design and how they appear in SQL\nCREATE TABLE student (\n  student_id INTEGER PRIMARY KEY,       -- key attribute\n  email      TEXT NOT NULL UNIQUE,      -- another candidate key\n  first_name TEXT NOT NULL,             -- parts of a composite attribute (Name)\n  last_name  TEXT NOT NULL,\n  birth_date TEXT NOT NULL              -- stored attribute\n);\nINSERT INTO student VALUES (1, 'ana@hccci.edu.ph', 'Ana', 'Reyes', '2007-03-15'),\n                           (2, 'ben@hccci.edu.ph', 'Ben', 'Cruz',  '2006-11-02');\n\n-- Age is a DERIVED attribute: compute it, do not store it\nSELECT first_name || ' ' || last_name AS full_name,\n       birth_date,\n       CAST((julianday('2026-12-07') - julianday(birth_date)) / 365.25 AS INTEGER) AS age\nFROM student;\n", "sql");
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

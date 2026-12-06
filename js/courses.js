@@ -116,6 +116,93 @@
     ]
   },
   {
+    "id": "im1",
+    "title": "IM 1: Fundamentals of Database Systems",
+    "syllabus": "im1-syllabus.html",
+    "lessons": [
+      {
+        "id": "im1-lesson0-orientation",
+        "path": "lessons/im1-lesson0-orientation.html",
+        "title": "Weeks 1-2: Course Orientation"
+      },
+      {
+        "id": "im1-lesson1-introduction",
+        "path": "lessons/im1-lesson1-introduction.html",
+        "title": "Week 2: Introduction to Databases"
+      },
+      {
+        "id": "im1-lesson2-architecture",
+        "path": "lessons/im1-lesson2-architecture.html",
+        "title": "Week 3: Database System Concepts and Architecture"
+      },
+      {
+        "id": "im1-lesson3-er-model",
+        "path": "lessons/im1-lesson3-er-model.html",
+        "title": "Weeks 4-5: Entity-Relationship (ER) Model"
+      },
+      {
+        "id": "im1-lesson4-eer-uml",
+        "path": "lessons/im1-lesson4-eer-uml.html",
+        "title": "Week 6: Enhanced ER (EER) Model and UML"
+      },
+      {
+        "id": "im1-lesson5-relational-sql",
+        "path": "lessons/im1-lesson5-relational-sql.html",
+        "title": "Weeks 7-8: Relational Model and SQL Basics"
+      },
+      {
+        "id": "im1-lesson6-advanced-sql",
+        "path": "lessons/im1-lesson6-advanced-sql.html",
+        "title": "Week 9: Advanced SQL, Views, and Triggers"
+      },
+      {
+        "id": "im1-lesson7-relational-algebra",
+        "path": "lessons/im1-lesson7-relational-algebra.html",
+        "title": "Week 10: Relational Algebra and Calculus"
+      },
+      {
+        "id": "im1-lesson8-er-to-relational",
+        "path": "lessons/im1-lesson8-er-to-relational.html",
+        "title": "Week 11: ER/EER to Relational Mapping"
+      },
+      {
+        "id": "im1-lesson9-db-programming",
+        "path": "lessons/im1-lesson9-db-programming.html",
+        "title": "Week 12: Database Programming"
+      },
+      {
+        "id": "im1-lesson10-normalization",
+        "path": "lessons/im1-lesson10-normalization.html",
+        "title": "Week 13: Normalization and Functional Dependencies"
+      },
+      {
+        "id": "im1-lesson11-indexing",
+        "path": "lessons/im1-lesson11-indexing.html",
+        "title": "Week 14: Indexing and Physical Database Design"
+      },
+      {
+        "id": "im1-lesson12-query-optimization",
+        "path": "lessons/im1-lesson12-query-optimization.html",
+        "title": "Week 15: Query Processing and Optimization"
+      },
+      {
+        "id": "im1-lesson13-transactions",
+        "path": "lessons/im1-lesson13-transactions.html",
+        "title": "Week 16: Transaction Processing and Recovery"
+      },
+      {
+        "id": "im1-lesson14-advanced-topics",
+        "path": "lessons/im1-lesson14-advanced-topics.html",
+        "title": "Week 17: Advanced Topics"
+      },
+      {
+        "id": "im1-exam-review",
+        "path": "lessons/im1-exam-review.html",
+        "title": "Week 18: Periodic Examination Review"
+      }
+    ]
+  },
+  {
     "id": "programming2",
     "title": "Programming 2: Fundamentals",
     "syllabus": "programming2-syllabus.html",

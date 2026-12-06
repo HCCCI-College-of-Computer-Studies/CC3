@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 9: Database Programming - IM 1 Fundamentals of Database Systems</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../im1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 9 &middot; Week 12</span>
+                    <h2>Database Programming</h2>
+                    <p>Explain SQL programming techniques, implement embedded SQL and stored procedures, and compare database programming approaches (JDBC, PHP, and others).</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="im1-lesson8-er-to-relational.html">&larr; Previous: ER/EER to Relational Mapping</a></div>
+                <div class="nav-group"><a href="im1-lesson10-normalization.html">Next: Normalization &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>SQL alone cannot build an application: it has no screens, no user input, and limited logic. Real systems combine SQL with a <strong>host programming language</strong> (Java, PHP, Python, C#) or with code that runs inside the database (<strong>stored procedures</strong>). This lesson compares the approaches and shows the most important safety rule: never build SQL by joining strings with user input.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3><ul class="outcomes-list"><li>Explain SQL programming techniques.</li><li>Implement embedded SQL and stored procedures.</li><li>Compare database programming techniques (JDBC, PHP, etc.).</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Approaches to Database Programming</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Approach</th><th>How it works</th><th>Examples</th></tr></thead>
+                    <tbody><tr><td><strong>Embedded SQL</strong></td><td>SQL statements are written inside the host-language source and processed by a precompiler before compilation.</td><td>SQLJ (Java), Embedded SQL in C/COBOL</td></tr><tr><td><strong>Call-level interface (API)</strong></td><td>The program calls library functions that send SQL <em>as strings</em> to the DBMS and fetch the results.</td><td>JDBC (Java), PDO and mysqli (PHP), DB-API (Python), ODBC, ADO.NET</td></tr><tr><td><strong>Stored procedures and functions</strong></td><td>Programs stored <em>in the database</em> and run on the server; applications call them by name.</td><td>MySQL <code>CREATE PROCEDURE</code>, PL/SQL (Oracle), T-SQL (SQL Server)</td></tr><tr><td><strong>ORM (object-relational mapping)</strong></td><td>A framework maps tables to objects so you work with objects instead of SQL.</td><td>Hibernate, Eloquent (Laravel), SQLAlchemy</td></tr></tbody>
+                </table>
+                <h4>The impedance mismatch</h4>
+                <p>SQL works with <em>sets of rows</em>; programming languages work with <em>one value or object at a time</em>. A <strong>cursor</strong> bridges the gap: it points to one row of a result at a time so the program can loop over the result. Data types also differ (SQL <code>NULL</code>, <code>DATE</code>, <code>DECIMAL</code> versus language types), so the API converts between them.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>2. The Call-Level Pattern</h3><ol><li><strong>Connect</strong> to the DBMS (host, database, user, password).</li><li><strong>Prepare</strong> a statement with <em>placeholders</em> (<code>?</code> or <code>:name</code>) instead of values.</li><li><strong>Bind</strong> the values and <strong>execute</strong>.</li><li><strong>Fetch</strong> rows through a cursor (for <code>SELECT</code>) or read the affected-row count (for <code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code>).</li><li><strong>Commit</strong> or <strong>roll back</strong> the transaction.</li><li><strong>Close</strong> the statement and connection, and handle exceptions.</li></ol>
+                <h4>Python (DB-API): runs in your browser</h4>
+                <div class="try-it-section">
+                    <h4>Try It: Parameterized Queries and SQL Injection</h4>
+                    <div id="try-dbapi"></div>
+                </div>
+                <h4>Java: JDBC</h4>
+                <div class="code-example">
+                    <span class="code-label">Java</span>
+<pre>
+String url = "jdbc:mysql://localhost:3306/school";
+try (Connection con = DriverManager.getConnection(url, "app_user", password);
+     PreparedStatement ps = con.prepareStatement(
+         "SELECT student_id, name FROM student WHERE program = ?")) {
+    ps.setString(1, program);
+    try (ResultSet rs = ps.executeQuery()) {
+        while (rs.next()) {                       // the cursor moves one row at a time
+            System.out.println(rs.getInt("student_id") + " " + rs.getString("name"));
+        }
+    }
+} catch (SQLException e) {
+    e.printStackTrace();
+}
+</pre>
+                </div>
+                <h4>PHP: PDO</h4>
+                <div class="code-example">
+                    <span class="code-label">PHP</span>
+<pre>
+&lt;?php
+$pdo = new PDO('mysql:host=localhost;dbname=school;charset=utf8mb4', 'app_user', $password, [
+    PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION,
+]);
+$stmt = $pdo-&gt;prepare('SELECT student_id, name FROM student WHERE program = :program');
+$stmt-&gt;execute([':program' =&gt; $program]);
+foreach ($stmt as $row) {
+    echo $row['student_id'] . ' ' . htmlspecialchars($row['name']) . "\n";
+}
+</pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>3. SQL Injection and Parameterized Queries</h3>
+                <p><strong>SQL injection</strong> happens when user input is concatenated into SQL text, so the input is interpreted as SQL. It is consistently one of the most damaging web vulnerabilities: attackers can read, change, or delete data and bypass logins. The fix is simple:</p><ul><li><strong>Always use parameterized (prepared) statements.</strong> The SQL text is fixed; values travel separately and can never become SQL.</li><li>Never build SQL with string concatenation, <code>+</code>, or string interpolation of user input.</li><li>Give the application database account only the privileges it needs (Lesson 14).</li><li>Validate input type and length as an <em>additional</em> layer, not as the only defense.</li><li>Do not show raw database error messages to users; log them privately.</li></ul>
+                <div class="warning-box">
+                <strong>Placeholders cannot replace identifiers.</strong> You cannot bind a table or column name as a parameter. If the name must vary, choose it from a fixed whitelist in your code.</div>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Stored Procedures and Functions</h3>
+                <p>A <strong>stored procedure</strong> is a named block of SQL and procedural code (variables, <code>IF</code>, loops) stored in the database. A <strong>function</strong> is similar but returns a value and can be used inside queries. <em>SQLite has no stored procedures; the code below is MySQL and is meant to be read, or run in your instructor&rsquo;s MySQL environment.</em></p>
+                <div class="code-example">
+                    <span class="code-label">MySQL</span>
+<pre>
+DELIMITER //
+
+CREATE PROCEDURE enroll_student (IN p_student INT, IN p_course VARCHAR(10))
+BEGIN
+  DECLARE v_count INT;
+  SELECT COUNT(*) INTO v_count FROM enrollment WHERE student_id = p_student;
+  IF v_count &gt;= 5 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Maximum of 5 courses';
+  ELSE
+    INSERT INTO enrollment (student_id, course_code) VALUES (p_student, p_course);
+  END IF;
+END //
+
+CREATE FUNCTION remark(p_grade DECIMAL(3,2)) RETURNS VARCHAR(10)
+DETERMINISTIC
+RETURN CASE WHEN p_grade IS NULL THEN 'Incomplete'
+            WHEN p_grade &lt;= 3.00 THEN 'Passed' ELSE 'Failed' END //
+
+DELIMITER ;
+
+CALL enroll_student(1, 'MATH1');
+SELECT student_id, course_code, remark(grade) FROM enrollment;
+</pre>
+                </div>
+                <table class="syntax-table">
+                    <thead><tr><th>Advantages of stored procedures</th><th>Disadvantages</th></tr></thead>
+                    <tbody><tr><td>Business rules in one place, shared by all applications</td><td>Logic is tied to one DBMS vendor&rsquo;s language (less portable)</td></tr><tr><td>Less network traffic: one call instead of many statements</td><td>Harder to version-control, test, and debug than application code</td></tr><tr><td>Better security: grant <code>EXECUTE</code> without table access</td><td>Puts more load on the database server</td></tr></tbody>
+                </table>
+                <p><code>DELIMITER //</code> temporarily changes the statement terminator so the semicolons inside the procedure body do not end the <code>CREATE</code> statement early.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Comparing the Techniques</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Criterion</th><th>Embedded SQL</th><th>API (JDBC, PDO, DB-API)</th><th>Stored procedures</th></tr></thead>
+                    <tbody><tr><td>SQL checked at</td><td>Compile time (precompiler)</td><td>Run time</td><td>Creation time</td></tr><tr><td>Portability</td><td>Medium</td><td>High (change driver and URL)</td><td>Low</td></tr><tr><td>Flexibility (dynamic SQL)</td><td>Limited</td><td>High</td><td>Medium</td></tr><tr><td>Performance</td><td>Good</td><td>Good</td><td>Often best for multi-step logic</td></tr><tr><td>Typical use today</td><td>Rare</td><td>Most web and desktop applications</td><td>Centralized rules, batch jobs</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activity: Programming Task</h3>
+                <p>Write a small program in Python, PHP, or Java (your instructor will choose) that connects to a database with a <code>student</code> table and offers a menu: (1) add a student, (2) list students, (3) search by program, (4) update a program, (5) delete a student. Requirements:</p><ul><li>All statements use placeholders (no string concatenation).</li><li>Wrap each change in a transaction and roll back on error.</li><li>Catch database exceptions and print a friendly message.</li><li>Close the connection at the end.</li></ul>
+                <details>
+                    <summary>Debugging checklist</summary>
+                    
+                    <p><strong>Debugging checklist:</strong> connection string and credentials correct? database and table exist? placeholders count equals the number of values? <code>commit()</code> called after changes? the cursor consumed before the connection closes? the unique key violated? Print the exception message to find the cause.</p>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>Quick Check</h3><ol><li>What problem does a cursor solve?</li><li>Why is <code>"... WHERE name = &#39;" + input + "&#39;"</code> dangerous?</li><li>Which approach runs code inside the database server?</li><li>Can a table name be passed as a bound parameter?</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol><li>The impedance mismatch: it lets a program process a set-valued result one row at a time.</li><li>User input can change the SQL text (SQL injection). Use placeholders.</li><li>Stored procedures and functions.</li><li>No. Placeholders are for values; choose identifiers from a whitelist.</li></ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus reference: <strong>Chapters 10-11</strong> of the course textbook. The syllabus lists chapter numbers only, and its reference list (Section V) is blank, so confirm the textbook and edition with your instructor.</p>
+                <ul><li><a href="https://docs.python.org/3/library/sqlite3.html" target="_blank" rel="noopener noreferrer">Python sqlite3 (DB-API)</a>, <a href="https://www.php.net/manual/en/book.pdo.php" target="_blank" rel="noopener noreferrer">PHP PDO</a>, <a href="https://docs.oracle.com/javase/tutorial/jdbc/" target="_blank" rel="noopener noreferrer">Oracle JDBC tutorial</a>.</li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/stored-objects.html" target="_blank" rel="noopener noreferrer">MySQL stored objects (procedures, functions, triggers)</a>.</li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP SQL Injection Prevention Cheat Sheet</a>.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3><ul class="summary-list"><li>Applications use embedded SQL, call-level APIs (JDBC, PDO, DB-API), stored procedures, or ORMs.</li><li>A cursor bridges the mismatch between set-oriented SQL and row-at-a-time programs.</li><li>Use prepared statements with placeholders; never concatenate user input into SQL.</li><li>Stored procedures and functions centralize logic in the database but are vendor-specific.</li><li>Always manage transactions, handle exceptions, and close connections.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="im1-lesson8-er-to-relational.html">&larr; Previous: ER/EER to Relational Mapping</a>
+                <a href="im1-lesson10-normalization.html">Next: Normalization &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            createCodeRunner("try-dbapi", "import sqlite3\n\ncon = sqlite3.connect(\":memory:\")          # connect to the database\ncur = con.cursor()                         # a cursor executes statements and walks the results\n\ncur.execute(\"\"\"CREATE TABLE student (\n    student_id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    program TEXT)\"\"\")\n\nrows = [(1, \"Ana Reyes\", \"BSIT\"), (2, \"Ben Cruz\", \"BSIT\"), (3, \"Cara Santos\", \"BSCS\")]\ncur.executemany(\"INSERT INTO student VALUES (?, ?, ?)\", rows)   # parameterized statement\ncon.commit()                               # make the changes permanent\n\ndef find_by_program(program):\n    cur.execute(\"SELECT student_id, name FROM student WHERE program = ?\", (program,))\n    return cur.fetchall()\n\nprint(\"BSIT students:\", find_by_program(\"BSIT\"))\n\nprint(\"Row by row:\")\nfor student_id, name in cur.execute(\"SELECT student_id, name FROM student ORDER BY name\"):\n    print(\"  \", student_id, name)\n\n# --- SQL injection: the unsafe way builds SQL text from user input ---\nuser_input = \"x' OR '1'='1\"\nunsafe = \"SELECT name FROM student WHERE program = '\" + user_input + \"'\"\nprint()\nprint(\"UNSAFE query text :\", unsafe)\nprint(\"UNSAFE result     :\", cur.execute(unsafe).fetchall())      # every student leaks!\nprint(\"SAFE result       :\", cur.execute(\"SELECT name FROM student WHERE program = ?\", (user_input,)).fetchall())\n", "python");
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 7: Relational Algebra and Calculus - IM 1 Fundamentals of Database Systems</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../im1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 7 &middot; Week 10</span>
+                    <h2>Relational Algebra and Calculus</h2>
+                    <p>Understand relational algebra, apply set theory operations in queries, perform joins and projections, and differentiate relational algebra from relational calculus.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="im1-lesson6-advanced-sql.html">&larr; Previous: Advanced SQL</a></div>
+                <div class="nav-group"><a href="im1-lesson8-er-to-relational.html">Next: ER/EER to Relational Mapping &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p><strong>Relational algebra</strong> is the formal, procedural language of the relational model: a set of operations that take relations as input and produce relations as output. Because the result of every operation is another relation, operations can be combined into expressions. Database systems translate SQL into relational algebra internally and optimize it (Lesson 12), so understanding it explains why SQL behaves as it does.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3><ul class="outcomes-list"><li>Understand relational algebra concepts.</li><li>Apply set theory operations in queries.</li><li>Perform joins and projections.</li><li>Differentiate between relational algebra and relational calculus.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Unary Operations</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Operation</th><th>Symbol and form</th><th>Meaning</th><th>SQL</th></tr></thead>
+                    <tbody><tr><td><strong>Selection</strong></td><td>&sigma;<sub>condition</sub>(R)</td><td>Keep the <em>rows</em> that satisfy the condition</td><td><code>WHERE</code></td></tr><tr><td><strong>Projection</strong></td><td>&pi;<sub>attributes</sub>(R)</td><td>Keep only the listed <em>columns</em>; remove duplicates</td><td><code>SELECT DISTINCT</code> columns</td></tr><tr><td><strong>Rename</strong></td><td>&rho;<sub>S(A1,&hellip;)</sub>(R)</td><td>Rename a relation or its attributes</td><td><code>AS</code></td></tr></tbody>
+                </table>
+                <p>Example: &pi;<sub>name</sub>(&sigma;<sub>program=&lsquo;BSIT&rsquo; &and; year_level=1</sub>(STUDENT)) lists the names of first-year BSIT students. Selection is applied first, then projection.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Set Operations</h3>
+                <p>These need <strong>union-compatible</strong> relations: the same number of attributes and compatible domains.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Operation</th><th>Symbol</th><th>Result</th><th>SQL</th></tr></thead>
+                    <tbody><tr><td>Union</td><td>R &cup; S</td><td>Tuples in R or S or both</td><td><code>UNION</code></td></tr><tr><td>Intersection</td><td>R &cap; S</td><td>Tuples in both R and S</td><td><code>INTERSECT</code></td></tr><tr><td>Difference</td><td>R &minus; S</td><td>Tuples in R but not in S</td><td><code>EXCEPT</code> (<code>MINUS</code> in Oracle)</td></tr><tr><td>Cartesian product</td><td>R &times; S</td><td>Every R tuple paired with every S tuple</td><td><code>CROSS JOIN</code></td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Join Operations</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Join</th><th>Symbol</th><th>Meaning</th><th>SQL</th></tr></thead>
+                    <tbody><tr><td>Theta join</td><td>R &bowtie;<sub>&theta;</sub> S</td><td>Product followed by a selection with any comparison condition</td><td><code>JOIN &hellip; ON a &lt; b</code></td></tr><tr><td>Equijoin</td><td>R &bowtie;<sub>A=B</sub> S</td><td>Theta join using only equality</td><td><code>JOIN &hellip; ON a = b</code></td></tr><tr><td>Natural join</td><td>R &bowtie; S</td><td>Equijoin on all attributes with the same name; the duplicate column appears once</td><td><code>NATURAL JOIN</code> or <code>USING</code></td></tr><tr><td>Left/right/full outer join</td><td>R &#10197; S</td><td>Keep unmatched tuples from one or both sides, padding with NULL</td><td><code>LEFT/RIGHT/FULL OUTER JOIN</code></td></tr></tbody>
+                </table>
+                <p>A join is equivalent to a Cartesian product followed by a selection, but systems never compute the full product when they can avoid it. Natural join is convenient but fragile: adding a column with a shared name silently changes the result, so prefer explicit <code>ON</code> or <code>USING</code> in real code.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Division and Aggregation</h3>
+                <ul>
+                    <li><strong>Division</strong> (R &divide; S) answers &ldquo;for <em>all</em>&rdquo; questions: &ldquo;which students have taken <em>all</em> of these courses?&rdquo;. SQL has no division operator, so write it with a double <code>NOT EXISTS</code> (shown below) or with <code>GROUP BY &hellip; HAVING COUNT(*) = n</code>.</li>
+                    <li><strong>Aggregation</strong> uses the form <sub>grouping attributes</sub>&Gscr;<sub>function(attribute)</sub>(R), for example <sub>program</sub>&Gscr;<sub>COUNT(*)</sub>(STUDENT) &rarr; <code>GROUP BY</code>.</li>
+                </ul>
+                <div class="try-it-section">
+                    <h4>Try It: Algebra Operations Written as SQL</h4>
+                    <div id="try-algebra"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Query Trees</h3>
+                <p>A <strong>query tree</strong> shows the order of operations: leaves are relations, internal nodes are operations, and data flows upward to the result.</p>
+<pre>
+  Query: names of students with a grade of 2.0 or better in IM1
+
+            pi[name]
+               |
+         sigma[course_code='IM1' AND grade&lt;=2.0]
+               |
+          STUDENT  |x|  ENROLLMENT
+          /                \
+     STUDENT           ENROLLMENT
+
+  An optimizer would "push" the selection below the join so fewer rows are joined.
+</pre>
+            </div>
+
+            <div class="section-card">
+                <h3>6. Relational Calculus</h3>
+                <p><strong>Relational calculus</strong> is <em>declarative</em>: it describes <em>what</em> to retrieve using predicate logic, not the sequence of operations. There are two variants.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Variant</th><th>Variables range over</th><th>Example: names of BSIT students</th></tr></thead>
+                    <tbody><tr><td><strong>Tuple relational calculus</strong> (TRC)</td><td>Tuples</td><td>{ t.name | STUDENT(t) &and; t.program = &lsquo;BSIT&rsquo; }</td></tr><tr><td><strong>Domain relational calculus</strong> (DRC)</td><td>Attribute values</td><td>{ n | &exist; i, p, y ( STUDENT(i, n, p, y) &and; p = &lsquo;BSIT&rsquo; ) }</td></tr></tbody>
+                </table>
+                <table class="syntax-table">
+                    <thead><tr><th></th><th>Relational algebra</th><th>Relational calculus</th></tr></thead>
+                    <tbody><tr><td>Style</td><td>Procedural: how, in what order</td><td>Declarative: what</td></tr><tr><td>Building blocks</td><td>Operators on relations</td><td>Predicates and quantifiers (&forall; for all, &exist; there exists)</td></tr><tr><td>Expressive power</td><td>Equivalent (for &ldquo;safe&rdquo; expressions): a query expressible in one is expressible in the other</td><td></td></tr><tr><td>Influence</td><td>The basis for query processing and optimization</td><td>SQL&rsquo;s declarative style comes from TRC</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activity: Quiz 3</h3>
+                <p>Using STUDENT(student_id, name, program, year_level), COURSE(course_code, title, units), and ENROLLMENT(student_id, course_code, grade):</p><ol><li>Write a relational algebra expression for the names of students enrolled in IM1.</li><li>Write an expression for students <em>not</em> enrolled in any course (hint: difference).</li><li>Which operation (selection or projection) reduces the number of <em>rows</em>? Which reduces the number of <em>columns</em>?</li><li>R has 4 tuples and S has 3. How many tuples are in R &times; S?</li><li>Translate &pi;<sub>name</sub>(&sigma;<sub>year_level=2</sub>(STUDENT)) to SQL.</li><li>Is relational algebra or relational calculus declarative?</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol><li>&pi;<sub>name</sub>(STUDENT &bowtie; &sigma;<sub>course_code=&lsquo;IM1&rsquo;</sub>(ENROLLMENT))</li><li>&pi;<sub>student_id</sub>(STUDENT) &minus; &pi;<sub>student_id</sub>(ENROLLMENT), then join back to STUDENT for the names if needed.</li><li>Selection reduces rows; projection reduces columns.</li><li>4 &times; 3 = 12.</li><li><code>SELECT DISTINCT name FROM student WHERE year_level = 2;</code></li><li>Relational calculus is declarative; relational algebra is procedural.</li></ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>Quick Check</h3><ol><li>Which operation needs union-compatible relations: join or union?</li><li>Which SQL clause corresponds to selection?</li><li>What kind of question does division answer?</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol><li>Union (and intersection and difference).</li><li><code>WHERE</code>.</li><li>&ldquo;For all&rdquo; questions, such as students who took <em>every</em> course in a set.</li></ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus reference: <strong>Chapter 8</strong> of the course textbook. The syllabus lists chapter numbers only, and its reference list (Section V) is blank, so confirm the textbook and edition with your instructor.</p>
+                <ul><li><a href="https://www.sqlite.org/lang_select.html#compound" target="_blank" rel="noopener noreferrer">SQLite: compound SELECT (UNION, INTERSECT, EXCEPT)</a>.</li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/join.html" target="_blank" rel="noopener noreferrer">MySQL: JOIN clause</a> and <a href="https://dev.mysql.com/doc/refman/8.4/en/set-operations.html" target="_blank" rel="noopener noreferrer">set operations</a>.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3><ul class="summary-list"><li>Core operations: selection &sigma;, projection &pi;, rename &rho;, union, intersection, difference, product, joins, division, and aggregation.</li><li>Selection reduces rows; projection reduces columns; set operations require union-compatible relations.</li><li>A join is a product plus a selection; natural join matches same-named attributes.</li><li>Query trees show the order of operations and are the basis for optimization.</li><li>Algebra is procedural; calculus (tuple and domain) is declarative; they have equivalent expressive power.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="im1-lesson6-advanced-sql.html">&larr; Previous: Advanced SQL</a>
+                <a href="im1-lesson8-er-to-relational.html">Next: ER/EER to Relational Mapping &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            createCodeRunner("try-algebra", "CREATE TABLE student (\n  student_id INTEGER PRIMARY KEY,\n  name       VARCHAR(50) NOT NULL,\n  program    VARCHAR(10) NOT NULL,\n  year_level INTEGER CHECK (year_level BETWEEN 1 AND 4)\n);\nCREATE TABLE course (\n  course_code VARCHAR(10) PRIMARY KEY,\n  title       VARCHAR(60) NOT NULL,\n  units       INTEGER NOT NULL\n);\nCREATE TABLE enrollment (\n  student_id  INTEGER NOT NULL,\n  course_code VARCHAR(10) NOT NULL,\n  grade       REAL,\n  PRIMARY KEY (student_id, course_code),\n  FOREIGN KEY (student_id)  REFERENCES student(student_id),\n  FOREIGN KEY (course_code) REFERENCES course(course_code)\n);\nINSERT INTO student VALUES\n  (1, 'Ana Reyes', 'BSIT', 1), (2, 'Ben Cruz', 'BSIT', 1), (3, 'Cara Santos', 'BSCS', 2),\n  (4, 'Dan Lopez', 'BSIT', 2), (5, 'Eva Mendoza', 'BSCS', 1);\nINSERT INTO course VALUES\n  ('IM1', 'Fundamentals of Database Systems', 3), ('CC3', 'Computer Programming 2', 3),\n  ('IT101', 'Introduction to Computing', 3), ('MATH1', 'Discrete Mathematics', 3);\nINSERT INTO enrollment VALUES\n  (1, 'IM1', 1.5), (1, 'CC3', 1.75), (2, 'IM1', 2.0), (2, 'CC3', 2.5), (3, 'IM1', 1.25),\n  (3, 'MATH1', 1.75), (4, 'CC3', 3.0), (4, 'IT101', 2.25), (5, 'IM1', NULL), (5, 'IT101', 1.5);\n\n-- SELECTION  sigma[year_level = 1](STUDENT)\nSELECT * FROM student WHERE year_level = 1;\n\n-- PROJECTION  pi[program](STUDENT)   (a set: duplicates removed)\nSELECT DISTINCT program FROM student;\n\n-- UNION / INTERSECTION / DIFFERENCE on union-compatible relations\nSELECT student_id FROM enrollment WHERE course_code = 'IM1'\nUNION\nSELECT student_id FROM enrollment WHERE course_code = 'CC3';\n\nSELECT student_id FROM enrollment WHERE course_code = 'IM1'\nEXCEPT\nSELECT student_id FROM enrollment WHERE course_code = 'CC3';\n\n-- NATURAL JOIN  STUDENT |x| ENROLLMENT, then project and select\nSELECT name, course_code, grade\nFROM student NATURAL JOIN enrollment\nWHERE grade <= 2.0;\n\n-- DIVISION: students who have taken ALL of {IM1, CC3}\nSELECT s.name FROM student s\nWHERE NOT EXISTS (\n  SELECT c.course_code FROM course c\n  WHERE c.course_code IN ('IM1', 'CC3')\n    AND NOT EXISTS (\n      SELECT 1 FROM enrollment e\n      WHERE e.student_id = s.student_id AND e.course_code = c.course_code));\n\n-- AGGREGATION  program G count(*), avg(year_level)\nSELECT program, COUNT(*) AS n, AVG(year_level) AS avg_year FROM student GROUP BY program;\n", "sql");
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

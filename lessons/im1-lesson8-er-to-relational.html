@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 8: ER/EER to Relational Mapping - IM 1 Fundamentals of Database Systems</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../im1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 8 &middot; Week 11</span>
+                    <h2>Relational Database Design: ER/EER to Relational Mapping</h2>
+                    <p>Convert ER and EER models into relational schemas, identify the mapping rules, and implement schema transformations.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="im1-lesson7-relational-algebra.html">&larr; Previous: Relational Algebra and Calculus</a></div>
+                <div class="nav-group"><a href="im1-lesson9-db-programming.html">Next: Database Programming &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Logical design converts the conceptual ER/EER diagram into relational tables. The conversion follows a fixed set of rules, so a well-made ER diagram leads directly to a well-structured schema (which you then check with normalization in Lesson 10). This is the step that connects the ER diagram you submit for <strong>MA 1</strong> to the SQL scripts you submit for <strong>MA 2</strong>.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3><ul class="outcomes-list"><li>Convert ER and EER models into relational schemas.</li><li>Identify mapping rules for database design.</li><li>Implement schema transformations.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. ER-to-Relational Mapping Rules</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Step</th><th>ER construct</th><th>Mapping rule</th></tr></thead>
+                    <tbody><tr><td>1</td><td><strong>Regular entity type</strong></td><td>Create a table with its simple attributes (and the simple components of composite attributes). Choose a key attribute as the primary key.</td></tr><tr><td>2</td><td><strong>Weak entity type</strong></td><td>Create a table with its attributes plus the <em>owner&rsquo;s primary key as a foreign key</em>. The primary key is (owner key + partial key). Use <code>ON DELETE CASCADE</code>.</td></tr><tr><td>3</td><td><strong>Binary 1:1 relationship</strong></td><td>Put a foreign key in the table with <em>total participation</em> (or either side), with a <code>UNIQUE</code> constraint. Merge into one table if both sides are total. Use a separate table only if both sides have low participation.</td></tr><tr><td>4</td><td><strong>Binary 1:N relationship</strong></td><td>Put the foreign key on the <strong>N side</strong> (the &ldquo;many&rdquo; table). Add the relationship&rsquo;s attributes there too.</td></tr><tr><td>5</td><td><strong>Binary M:N relationship</strong></td><td>Create a <strong>new table</strong> with the primary keys of both entities as foreign keys; together they form the primary key. Add the relationship&rsquo;s attributes.</td></tr><tr><td>6</td><td><strong>Multivalued attribute</strong></td><td>Create a new table with the attribute and the owner&rsquo;s primary key; the primary key is the combination.</td></tr><tr><td>7</td><td><strong>N-ary relationship (degree &gt; 2)</strong></td><td>Create a new table with the primary keys of all participating entities as foreign keys, plus the relationship&rsquo;s attributes.</td></tr></tbody>
+                </table>
+                <p><strong>Derived attributes</strong> are not stored. <strong>Composite attributes</strong> are split into their parts. A recursive relationship (such as employee supervises employee) puts a foreign key in the same table that refers to its own primary key.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Mapping EER Constructs (Specialization)</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Option</th><th>Description</th><th>Best when</th></tr></thead>
+                    <tbody><tr><td><strong>8A: table per class</strong></td><td>A table for the superclass and one table per subclass; each subclass table uses the superclass key as its primary and foreign key (as in Lesson 4).</td><td>Any specialization; most flexible; needs joins to see the full entity</td></tr><tr><td><strong>8B: table per subclass only</strong></td><td>No superclass table; each subclass table repeats the superclass attributes.</td><td>Disjoint and <em>total</em> specialization</td></tr><tr><td><strong>8C: single table with a type attribute</strong></td><td>One table with all attributes plus a type column; subclass-only columns are NULL for other types.</td><td>Disjoint specialization with few subclass-specific attributes</td></tr><tr><td><strong>8D: single table with type flags</strong></td><td>One table with a Boolean flag per subclass.</td><td>Overlapping specialization</td></tr></tbody>
+                </table>
+                <div class="info-box">
+                <strong>Trade-off:</strong> fewer tables means simpler queries but more NULLs; more tables means cleaner data and stricter constraints but more joins.</div>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Worked Example: Library System</h3>
+                <p>Applying the rules to the Library ER diagram of Lesson 3 gives this schema (<u>underlined</u> = primary key, <em>italic</em> = foreign key):</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Table</th><th>Columns</th><th>Rule used</th></tr></thead>
+                    <tbody><tr><td>PUBLISHER</td><td><u>publisher_id</u>, name</td><td>1</td></tr><tr><td>BOOK</td><td><u>isbn</u>, title, <em>publisher_id</em></td><td>1 and 4 (publisher&ndash;book is 1:N)</td></tr><tr><td>AUTHOR</td><td><u>author_id</u>, name</td><td>1</td></tr><tr><td>BOOK_AUTHOR</td><td><u><em>isbn</em>, <em>author_id</em></u></td><td>5 (written by is M:N)</td></tr><tr><td>COPY</td><td><u><em>isbn</em>, copy_no</u>, shelf</td><td>2 (weak entity)</td></tr><tr><td>MEMBER</td><td><u>member_id</u>, name</td><td>1</td></tr><tr><td>MEMBER_PHONE</td><td><u><em>member_id</em>, phone</u></td><td>6 (multivalued attribute)</td></tr><tr><td>LOAN</td><td><u><em>member_id</em>, <em>isbn</em>, <em>copy_no</em>, loan_date</u>, due_date</td><td>5 (borrows is M:N with attributes)</td></tr></tbody>
+                </table>
+                <div class="try-it-section">
+                    <h4>Try It: The Mapped Schema</h4>
+                    <div id="try-mapping"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Checklist Before You Implement</h3><ul><li>Every table has a primary key; every foreign key references an existing key.</li><li>No multivalued or composite attribute remains inside a single column.</li><li>Create tables in dependency order: parents first, then children.</li><li>Name columns consistently (<code>student_id</code> in every table that refers to a student).</li><li>Choose appropriate data types and constraints (<code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code>) and referential actions.</li><li>Keep a record of the transformation so MA 1 and MA 2 are consistent with each other.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activity: Schema Mapping Assignment</h3>
+                <p>Map the clinic ER diagram from Lesson 3 (PATIENT with multivalued phone, DOCTOR, APPOINTMENT as an M:N relationship with date, time, and diagnosis note, and the weak entity PRESCRIPTION) to relational tables. Submit the table list with primary and foreign keys, then the <code>CREATE TABLE</code> script.</p>
+                <details>
+                    <summary>Check your schema</summary>
+                    
+<pre>
+patient(patient_id PK, first_name, last_name, birth_date)
+patient_phone(patient_id FK, phone, PK(patient_id, phone))
+doctor(doctor_id PK, name, specialty)
+appointment(appt_id PK, patient_id FK, doctor_id FK, appt_date, appt_time, diagnosis_note)
+prescription(appt_id FK, medicine, dosage, days, PK(appt_id, medicine))
+
+Notes:
+- age is derived: not stored.
+- APPOINTMENT can be a table with its own appt_id (simpler foreign keys for PRESCRIPTION)
+  or use PK(patient_id, doctor_id, appt_date, appt_time); justify the choice.
+- PRESCRIPTION is weak: PK = owner key (appt_id) + partial key (medicine).
+</pre>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>Quick Check</h3><ol><li>Where does the foreign key go in a 1:N relationship?</li><li>How is an M:N relationship represented?</li><li>What forms the primary key of a weak entity&rsquo;s table?</li><li>What happens to a multivalued attribute?</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol><li>In the table on the N (many) side.</li><li>As a new table with the keys of both entities as foreign keys.</li><li>The owner entity&rsquo;s primary key plus the weak entity&rsquo;s partial key.</li><li>It becomes a separate table keyed by the owner key plus the value.</li></ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus reference: <strong>Chapter 9</strong> of the course textbook. The syllabus lists chapter numbers only, and its reference list (Section V) is blank, so confirm the textbook and edition with your instructor.</p>
+                <ul><li><a href="https://www.sqlite.org/foreignkeys.html" target="_blank" rel="noopener noreferrer">SQLite foreign key support</a> and <a href="https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html" target="_blank" rel="noopener noreferrer">MySQL FOREIGN KEY constraints</a>.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3><ul class="summary-list"><li>Regular entities become tables; weak entities add the owner key; 1:N puts the foreign key on the N side; M:N and n-ary relationships get their own tables; multivalued attributes get their own tables.</li><li>EER specializations map by one of four options; choose by disjointness, completeness, and the number of subclass-specific attributes.</li><li>Check keys, atomic values, and creation order before implementing.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="im1-lesson7-relational-algebra.html">&larr; Previous: Relational Algebra and Calculus</a>
+                <a href="im1-lesson9-db-programming.html">Next: Database Programming &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            createCodeRunner("try-mapping", "-- Library ER diagram mapped to tables\nCREATE TABLE publisher (publisher_id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE);\n\n-- Regular entity (publisher is a 1:N relationship, so a foreign key goes on the N side)\nCREATE TABLE book (\n  isbn         TEXT PRIMARY KEY,\n  title        TEXT NOT NULL,\n  publisher_id INTEGER NOT NULL REFERENCES publisher(publisher_id)\n);\nCREATE TABLE author (author_id INTEGER PRIMARY KEY, name TEXT NOT NULL);\n\n-- M:N relationship WRITTEN_BY becomes its own table with a composite key\nCREATE TABLE book_author (\n  isbn      TEXT    REFERENCES book(isbn),\n  author_id INTEGER REFERENCES author(author_id),\n  PRIMARY KEY (isbn, author_id)\n);\n\n-- Weak entity COPY: owner's key + partial key form the primary key\nCREATE TABLE copy (\n  isbn    TEXT    REFERENCES book(isbn) ON DELETE CASCADE,\n  copy_no INTEGER,\n  shelf   TEXT,\n  PRIMARY KEY (isbn, copy_no)\n);\n\n-- Multivalued attribute (member phone numbers) becomes a separate table\nCREATE TABLE member (member_id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE member_phone (\n  member_id INTEGER REFERENCES member(member_id) ON DELETE CASCADE,\n  phone     TEXT,\n  PRIMARY KEY (member_id, phone)\n);\n\n-- M:N BORROWS with relationship attributes\nCREATE TABLE loan (\n  member_id  INTEGER,\n  isbn       TEXT,\n  copy_no    INTEGER,\n  loan_date  TEXT NOT NULL,\n  due_date   TEXT NOT NULL,\n  PRIMARY KEY (member_id, isbn, copy_no, loan_date),\n  FOREIGN KEY (member_id) REFERENCES member(member_id),\n  FOREIGN KEY (isbn, copy_no) REFERENCES copy(isbn, copy_no)\n);\n\nINSERT INTO publisher VALUES (1, 'Pearson');\nINSERT INTO book VALUES ('978-0', 'Database Systems', 1);\nINSERT INTO author VALUES (1, 'R. Elmasri'), (2, 'S. Navathe');\nINSERT INTO book_author VALUES ('978-0', 1), ('978-0', 2);\nINSERT INTO copy VALUES ('978-0', 1, 'A1'), ('978-0', 2, 'A1');\nINSERT INTO member VALUES (1, 'Ana Reyes');\nINSERT INTO member_phone VALUES (1, '0917-123-4567'), (1, '0928-765-4321');\nINSERT INTO loan VALUES (1, '978-0', 2, '2026-12-01', '2026-12-15');\n\n-- Reassemble the information with joins\nSELECT b.title, group_concat(a.name, ', ') AS authors\nFROM book b JOIN book_author ba USING (isbn) JOIN author a USING (author_id)\nGROUP BY b.isbn;\n\nSELECT m.name, b.title, l.copy_no, l.due_date\nFROM loan l JOIN member m USING (member_id) JOIN book b USING (isbn);\n", "sql");
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

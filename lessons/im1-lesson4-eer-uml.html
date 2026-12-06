@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 4: Enhanced ER (EER) Model and UML Class Diagrams - IM 1 Fundamentals of Database Systems</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../im1-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 4 &middot; Week 6</span>
+                    <h2>Enhanced ER (EER) Model and UML</h2>
+                    <p>Describe specialization and generalization, explain inheritance in database modeling, and compare ER and UML class diagrams.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="im1-lesson3-er-model.html">&larr; Previous: Entity-Relationship Model</a></div>
+                <div class="nav-group"><a href="im1-lesson5-relational-sql.html">Next: Relational Model and SQL Basics &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>The basic ER model cannot easily express that some entities are <em>special kinds</em> of others (a student is a person; a car is a vehicle). The <strong>Enhanced ER (EER)</strong> model adds <em>subclasses, superclasses, specialization, generalization, and inheritance</em>. The <strong>UML class diagram</strong> is the object-oriented counterpart widely used in software engineering.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3><ul class="outcomes-list"><li>Describe specialization and generalization.</li><li>Explain inheritance in database modeling.</li><li>Compare ER and UML Class Diagrams.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Subclasses, Superclasses, and Inheritance</h3>
+                <ul>
+                    <li>A <strong>superclass</strong> is a general entity type (PERSON). A <strong>subclass</strong> is a subgroup with additional meaning (STUDENT, EMPLOYEE).</li>
+                    <li>Each subclass entity <em>is a</em> member of the superclass (the &ldquo;IS-A&rdquo; relationship): every student is also a person.</li>
+                    <li><strong>Inheritance:</strong> a subclass inherits all attributes and relationships of its superclass and may add its own. A student has a name and birth date (inherited) plus a program and year level (specific).</li>
+                </ul>
+                <h4>Specialization and generalization</h4>
+                <table class="syntax-table">
+                    <thead><tr><th>Process</th><th>Direction</th><th>Example</th></tr></thead>
+                    <tbody><tr><td><strong>Specialization</strong></td><td>Top-down: start from a general type and define more specific subclasses.</td><td>EMPLOYEE specialized into SECRETARY, ENGINEER, TECHNICIAN</td></tr><tr><td><strong>Generalization</strong></td><td>Bottom-up: combine entity types with common features into a superclass.</td><td>CAR and TRUCK generalized into VEHICLE</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Constraints on Specialization</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Constraint</th><th>Options</th><th>Meaning</th><th>Diagram</th></tr></thead>
+                    <tbody><tr><td><strong>Disjointness</strong></td><td>Disjoint (d) or overlapping (o)</td><td>Can an entity belong to more than one subclass?</td><td>Letter d or o in the circle</td></tr><tr><td><strong>Completeness</strong></td><td>Total or partial</td><td>Must every superclass entity belong to some subclass?</td><td>Double line (total) or single line (partial)</td></tr><tr><td><strong>Definition</strong></td><td>Attribute-defined or user-defined</td><td>Is membership decided by a rule on an attribute (for example job_type) or by the user?</td><td>Condition label on the line</td></tr></tbody>
+                </table>
+                <p>Combining the two gives four kinds: disjoint total, disjoint partial, overlapping total, and overlapping partial. Example: PERSON specialized into STUDENT and EMPLOYEE is <strong>overlapping</strong> (a student assistant is both) and <strong>partial</strong> (a visitor is neither).</p>
+                <h4>Hierarchies, lattices, and union types</h4>
+                <ul>
+                    <li>In a <strong>hierarchy</strong>, each subclass has exactly one superclass. In a <strong>lattice</strong>, a subclass may have several superclasses (<em>multiple inheritance</em>: a student assistant inherits from both STUDENT and EMPLOYEE).</li>
+                    <li>A <strong>union type (category)</strong> is a subclass of the <em>union</em> of different superclasses. Example: OWNER of a vehicle may be a PERSON or a COMPANY; each owner is <em>one of</em> them.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>3. EER Diagram Example</h3>
+<pre>
+                       +-----------+
+                       |  PERSON   |  person_id, name, birth_date
+                       +-----+-----+
+                             |
+                            (o)  overlapping, partial specialization
+                          /     \
+                +--------+       +----------+
+                | STUDENT |      | EMPLOYEE |
+                +---------+      +----------+
+                program,         position,
+                year_level       salary
+
+   Specialization circle:  d = disjoint,  o = overlapping
+   Double line to the circle = total;  single line = partial
+</pre>
+                <div class="try-it-section">
+                    <h4>Try It: Implementing the Specialization in SQL</h4>
+                    <div id="try-eer"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>4. UML Class Diagrams</h3>
+                <p>UML (Unified Modeling Language) class diagrams describe the classes of a software system. A class is drawn as a box with three compartments: <strong>name</strong>, <strong>attributes</strong>, <strong>operations (methods)</strong>.</p>
+<pre>
+ +---------------------+         enrolls in          +-------------------+
+ | Student             |  0..*                 1..*  | Course            |
+ |---------------------|-----------------------------|-------------------|
+ | - studentId: int    |                             | - code: String    |
+ | - name: String      |                             | - title: String   |
+ |---------------------|                             |-------------------|
+ | + enroll(c: Course) |                             | + addStudent(s)   |
+ +---------------------+                             +-------------------+
+          ^
+          |  (generalization: hollow arrow points to the superclass)
+ +---------------------+
+ | GraduateStudent     |
+ +---------------------+
+</pre>
+                <ul>
+                    <li><strong>Association:</strong> a line between classes, labeled with a name and <strong>multiplicities</strong> such as <code>1</code>, <code>0..1</code>, <code>0..*</code>, <code>1..*</code>.</li>
+                    <li><strong>Aggregation</strong> (hollow diamond): whole&ndash;part where the part can exist alone. <strong>Composition</strong> (filled diamond): the part cannot exist without the whole.</li>
+                    <li><strong>Generalization:</strong> a solid line with a hollow triangle pointing to the superclass.</li>
+                    <li>Visibility: <code>+</code> public, <code>-</code> private, <code>#</code> protected.</li>
+                </ul>
+                <h4>ER versus UML class diagrams</h4>
+                <table class="syntax-table">
+                    <thead><tr><th>Aspect</th><th>ER / EER</th><th>UML class diagram</th></tr></thead>
+                    <tbody><tr><td>Purpose</td><td>Design the <em>data</em> of a database</td><td>Design a <em>software system</em> (data and behavior)</td></tr><tr><td>Entity / class</td><td>Entity type with attributes</td><td>Class with attributes and <strong>operations</strong></td></tr><tr><td>Relationship</td><td>Diamond; cardinality ratio and participation</td><td>Association line; multiplicity at each end</td></tr><tr><td>Keys</td><td>Key attributes are underlined</td><td>No built-in notion of key (add a constraint or stereotype)</td></tr><tr><td>Weak entity</td><td>Double rectangle</td><td>Composition or qualified association</td></tr><tr><td>Specialization</td><td>Circle with d/o, total/partial</td><td>Generalization arrow; constraints written as <code>{disjoint, complete}</code></td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activity: Quiz 2 and Mini-Project</h3>
+                <h4>Mini-Project: UML Class Diagram</h4>
+                <blockquote>A rental shop rents <strong>vehicles</strong> (plate number, brand, daily rate). Vehicles are either <strong>cars</strong> (seats, transmission) or <strong>motorcycles</strong> (engine size). <strong>Customers</strong> (ID, name, license number) make <strong>rentals</strong> (start date, end date, total cost). A rental is for exactly one vehicle and one customer; a vehicle may be rented many times and a customer may rent many times. Customers may be individuals or companies.</blockquote>
+                <p>Draw a UML class diagram with the classes, attributes, key operations (for example <code>computeTotal()</code>), generalization, and multiplicities. Then redraw the vehicle part as an EER diagram and state whether the specialization is disjoint or overlapping and total or partial.</p>
+                <details>
+                    <summary>Check your diagram</summary>
+                    
+                    <ul>
+                        <li>VEHICLE (superclass) &larr; CAR, MOTORCYCLE (subclasses). The specialization is <strong>disjoint</strong> (a vehicle is not both) and <strong>total</strong> (every vehicle is one of the two).</li>
+                        <li>CUSTOMER &mdash; makes &mdash; RENTAL: <code>1</code> to <code>0..*</code>. VEHICLE &mdash; is rented in &mdash; RENTAL: <code>1</code> to <code>0..*</code>.</li>
+                        <li>Customers who may be individuals or companies: a specialization of CUSTOMER (disjoint, total) or an attribute <code>customer_type</code>; justify your choice.</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>Quick Check</h3><ol><li>Which specialization constraint answers &ldquo;can an entity belong to two subclasses?&rdquo;</li><li>What does a subclass inherit from its superclass?</li><li>What is the difference between specialization and generalization?</li><li>How does UML show that one student may take many courses?</li></ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol><li>Disjointness (disjoint or overlapping).</li><li>All attributes and relationships of the superclass.</li><li>Specialization is top-down (define subclasses); generalization is bottom-up (combine into a superclass).</li><li>A multiplicity such as <code>0..*</code> at the Course end of the association.</li></ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus reference: <strong>Chapter 4</strong> of the course textbook. The syllabus lists chapter numbers only, and its reference list (Section V) is blank, so confirm the textbook and edition with your instructor.</p>
+                <ul><li>Object Management Group. <a href="https://www.omg.org/spec/UML/" target="_blank" rel="noopener noreferrer">Unified Modeling Language (UML) specification</a> (the authoritative notation reference).</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3><ul class="summary-list"><li>Subclasses inherit attributes and relationships from superclasses; use specialization (top-down) and generalization (bottom-up).</li><li>Specialization constraints: disjoint or overlapping, total or partial, attribute-defined or user-defined.</li><li>Lattices allow multiple inheritance; union types model a subclass of several superclasses.</li><li>UML class diagrams show attributes, operations, associations with multiplicity, and generalization.</li><li>ER models data only; UML models data and behavior.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="im1-lesson3-er-model.html">&larr; Previous: Entity-Relationship Model</a>
+                <a href="im1-lesson5-relational-sql.html">Next: Relational Model and SQL Basics &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            createCodeRunner("try-eer", "-- One way to implement a specialization: a table per subclass sharing the superclass key\nCREATE TABLE person (person_id INTEGER PRIMARY KEY, name TEXT NOT NULL, birth_date TEXT);\nCREATE TABLE student (\n  person_id  INTEGER PRIMARY KEY REFERENCES person(person_id),\n  program    TEXT NOT NULL,\n  year_level INTEGER\n);\nCREATE TABLE employee (\n  person_id INTEGER PRIMARY KEY REFERENCES person(person_id),\n  position  TEXT NOT NULL,\n  salary    REAL\n);\nINSERT INTO person VALUES (1, 'Ana Reyes', '2007-03-15'), (2, 'Mr. Lim', '1985-06-01'),\n                          (3, 'Ben Cruz', '1999-09-09'), (4, 'Visitor', NULL);\nINSERT INTO student  VALUES (1, 'BSIT', 1), (3, 'BSIT', 4);\nINSERT INTO employee VALUES (2, 'Instructor', 30000), (3, 'Student Assistant', 9000);\n\n-- Inheritance: a student row = the person row + student-specific attributes\nSELECT p.name, p.birth_date, s.program FROM person p JOIN student s ON s.person_id = p.person_id;\n\n-- Overlapping: Ben is both a student and an employee\nSELECT p.name FROM person p JOIN student s USING (person_id) JOIN employee e USING (person_id);\n\n-- Partial: some persons belong to no subclass\nSELECT name FROM person\nWHERE person_id NOT IN (SELECT person_id FROM student UNION SELECT person_id FROM employee);\n", "sql");
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>
