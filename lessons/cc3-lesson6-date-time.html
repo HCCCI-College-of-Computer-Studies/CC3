@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 6: Python Date &amp; Time - CC 3 Computer Programming 2</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../cc3-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 6 &middot; Week 16</span>
+                    <h2>Python Date &amp; Time</h2>
+                    <p>Work with dates, times, durations, and timestamps using the <code>datetime</code> and <code>time</code> modules.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc3-lesson5-file-handling.html">&larr; Previous: Accessing Files</a></div>
+                <div class="nav-group"><a href="cc3-lesson7-regular-expressions.html">Next: Regular Expressions &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Many systems record when something happened: a login time, a due date, a transaction timestamp. Python's standard library provides the <code>datetime</code> module for calendar dates and clock times and the <code>time</code> module for timestamps and delays.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Define various methods used in Python dates and time.</li>
+                    <li>Analyze the benefits of using date and time in specific programming problems and requirements.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Date Methods</h3>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+from datetime import date, datetime
+
+today = date.today()
+print(today)                    # 2026-12-06
+print(today.year, today.month, today.day)
+print(today.weekday())          # 0 = Monday ... 6 = Sunday
+print(today.isoformat())        # '2026-12-06'
+
+d = date(2027, 3, 15)           # create a specific date
+print(d.strftime("%B %d, %Y"))  # March 15, 2027
+print(d.strftime("%A"))         # Monday
+</pre>
+                </div>
+                <h4>Common <code>strftime</code> codes</h4>
+                <table class="syntax-table">
+                    <thead><tr><th>Code</th><th>Meaning</th><th>Example</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>%Y</code> / <code>%y</code></td><td>Year (4 / 2 digits)</td><td>2026 / 26</td></tr>
+                        <tr><td><code>%m</code></td><td>Month number</td><td>03</td></tr>
+                        <tr><td><code>%B</code> / <code>%b</code></td><td>Month name (full / short)</td><td>March / Mar</td></tr>
+                        <tr><td><code>%d</code></td><td>Day of month</td><td>15</td></tr>
+                        <tr><td><code>%A</code> / <code>%a</code></td><td>Weekday name (full / short)</td><td>Monday / Mon</td></tr>
+                        <tr><td><code>%H</code> / <code>%I %p</code></td><td>Hour (24h / 12h with AM/PM)</td><td>14 / 02 PM</td></tr>
+                        <tr><td><code>%M</code> / <code>%S</code></td><td>Minute / Second</td><td>05 / 09</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Time Methods</h3>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+from datetime import datetime, time as dtime
+import time
+
+now = datetime.now()
+print(now)                                   # 2026-12-06 14:30:15.123456
+print(now.hour, now.minute, now.second)
+print(now.strftime("%I:%M %p"))              # 02:30 PM
+print(now.time(), now.date())                # split time and date
+
+t = dtime(8, 30)                             # a clock time object
+print(t.strftime("%H:%M"))
+
+# time module
+print(time.time())                           # seconds since Jan 1, 1970 (epoch)
+start = time.perf_counter()
+total = sum(range(1_000_000))
+elapsed = time.perf_counter() - start
+print(f"Took {elapsed:.4f} seconds")           # measure running time
+time.sleep(1)                                # pause the program for 1 second
+</pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Parsing and Arithmetic</h3>
+                <p><code>strptime</code> converts text to a <code>datetime</code>; <code>timedelta</code> represents a duration. Subtracting two dates gives a <code>timedelta</code>.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+from datetime import datetime, date, timedelta
+
+# Text -> datetime
+born = datetime.strptime("2006-08-21", "%Y-%m-%d").date()
+
+# Age calculation
+today = date.today()
+age = today.year - born.year - ((today.month, today.day) &lt; (born.month, born.day))
+print("Age:", age)
+
+# Date arithmetic
+due = today + timedelta(days=14)
+print("Due date:", due)
+
+# Difference between dates
+exam = date(2027, 6, 1)
+remaining = exam - today
+print("Days left:", remaining.days)
+
+# Compare dates
+if today &gt; due:
+    print("Overdue")
+</pre>
+                </div>
+                <div class="warning-box">
+                    <strong>Invalid input:</strong> <code>strptime</code> raises <code>ValueError</code> if the text does not match the format, so wrap user-entered dates in <code>try...except ValueError</code>.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Why Date and Time Matter</h3>
+                <ul>
+                    <li><strong>Records:</strong> timestamp each CRUD entry (<code>created_at</code>) in your CSV file.</li>
+                    <li><strong>Business rules:</strong> due dates, late fees, expiry checks, age validation.</li>
+                    <li><strong>Performance:</strong> measure how long an algorithm takes.</li>
+                    <li><strong>State-driven apps:</strong> reminders, schedules, session timeouts.</li>
+                </ul>
+                <div class="code-example">
+                    <span class="code-label">Python - Library late-fee calculator</span>
+<pre>
+from datetime import date
+
+def late_fee(due, returned, rate=5):
+    days_late = (returned - due).days
+    return days_late * rate if days_late &gt; 0 else 0
+
+print(late_fee(date(2026, 12, 1), date(2026, 12, 6)))   # 25
+</pre>
+                </div>
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <div id="try-datetime"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Going Deeper: Date and Time Details from the Python Docs</h3>
+
+                <h4>Naive versus aware objects</h4>
+                <p>A <strong>naive</strong> <code>datetime</code> has no time zone information; an <strong>aware</strong> one does. Objects of type <code>date</code> are always naive. You cannot subtract or order-compare a naive and an aware <code>datetime</code> (<code>TypeError</code>). For this course, naive local times are fine; just do not mix the two kinds.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+from datetime import datetime, timezone, timedelta
+
+local_now = datetime.now()                   # naive local time (preferred over today())
+utc_now = datetime.now(timezone.utc)         # aware UTC time
+ph_time = datetime.now(timezone(timedelta(hours=8)))   # fixed UTC+8 offset
+print(local_now.tzinfo, utc_now.tzinfo)      # None UTC
+</pre>
+                </div>
+                <div class="info-box">
+                    <strong>Tip:</strong> <code>datetime.utcnow()</code> is deprecated since Python 3.12; use <code>datetime.now(timezone.utc)</code>. The docs also suggest <code>import datetime as dt</code> to avoid confusing the module with the class of the same name.
+                </div>
+
+                <h4>Store dates as ISO 8601 text</h4>
+                <p>The <code>YYYY-MM-DD</code> format sorts correctly as text, is unambiguous, and round-trips with <code>isoformat()</code> and <code>fromisoformat()</code>. Use it for date columns in your CSV files.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+from datetime import date, datetime
+
+d = date(2027, 3, 15)
+text = d.isoformat()                  # '2027-03-15'  (store this in the CSV)
+print(date.fromisoformat(text) == d)  # True
+
+stamp = datetime.now().isoformat(timespec="seconds")   # e.g. '2026-12-06T14:30:15'
+print(datetime.fromisoformat(stamp))
+</pre>
+                </div>
+
+                <h4><code>timedelta</code> pitfalls</h4>
+                <ul>
+                    <li>Only <code>days</code>, <code>seconds</code>, and <code>microseconds</code> are stored. A <code>timedelta</code> of 11,235,813 seconds has <code>.days = 130</code> and <code>.seconds = 3813</code>. The <code>.seconds</code> attribute is only the remainder, so use <code>.total_seconds()</code> for the full duration.</li>
+                    <li>Subtracting two dates gives a <code>timedelta</code>; adding a <code>timedelta</code> to a date gives a date.</li>
+                    <li>Comparing a <code>date</code> with a <code>datetime</code> using <code>&lt;</code> raises <code>TypeError</code>; convert with <code>.date()</code> first.</li>
+                </ul>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+from datetime import timedelta
+
+duration = timedelta(seconds=11235813)
+print(duration.days, duration.seconds)    # 130 3813
+print(duration.total_seconds())            # 11235813.0
+</pre>
+                </div>
+
+                <h4><code>strptime</code> pitfalls</h4>
+                <ul>
+                    <li>The format must match the text exactly or <code>ValueError</code> is raised. <code>%m</code> is the month, but <code>%M</code> is the minute.</li>
+                    <li>Missing parts default to <code>1900-01-01 00:00</code>. Because 1900 is not a leap year, parsing a month and day such as <code>"02/29"</code> without a year fails. Always include a year in the format.</li>
+                    <li>Formats without separators can be ambiguous (<code>%Y%m%d</code> on <code>2026111</code>); use separators.</li>
+                    <li>Names such as <code>%A</code> and <code>%B</code> depend on the computer's locale, and some format codes vary by platform.</li>
+                </ul>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+from datetime import datetime
+
+def read_date(text):
+    try:
+        return datetime.strptime(text, "%Y-%m-%d").date()
+    except ValueError:
+        return None            # invalid format or impossible date (e.g. 2027-02-30)
+
+print(read_date("2027-02-28"))   # 2027-02-28
+print(read_date("2027-02-30"))   # None
+print(read_date("15/03/2027"))   # None (wrong format)
+</pre>
+                </div>
+
+                <h4>The <code>time</code> module</h4>
+                <table class="syntax-table">
+                    <thead><tr><th>Function</th><th>Use</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>time.time()</code></td><td>Seconds since the epoch (Jan 1, 1970 UTC) as a float; good for timestamps.</td></tr>
+                        <tr><td><code>time.perf_counter()</code></td><td>High-resolution timer for measuring how long code takes.</td></tr>
+                        <tr><td><code>time.sleep(seconds)</code></td><td>Pause the program, for example between retries or animation frames.</td></tr>
+                        <tr><td><code>time.localtime()</code>, <code>time.strftime()</code></td><td>Convert a timestamp to a calendar structure and format it.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activities</h3>
+
+                <h4>Seatwork: Predict the Output</h4>
+                <ol>
+                    <li><code>print((date(2026, 12, 25) - date(2026, 12, 6)).days)</code></li>
+                    <li><code>print(date(2026, 12, 6).weekday())</code> (Monday is 0)</li>
+                    <li><code>print(date(2026, 1, 31) + timedelta(days=30))</code></li>
+                    <li><code>print(datetime(2026, 3, 5, 14, 7).strftime("%d/%m/%y %I:%M %p"))</code></li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li><code>19</code></li>
+                        <li><code>6</code> (December 6, 2026 is a Sunday)</li>
+                        <li><code>2026-03-02</code> (January 31 plus 30 days passes through February's 28 days)</li>
+                        <li><code>05/03/26 02:07 PM</code></li>
+                    </ol>
+                </details>
+
+                <h4>Programming Activity: Date and Time-Based Program</h4>
+                <p>Work in a small group to build a <em>Task Deadline Tracker</em>.</p>
+                <ul>
+                    <li>Store tasks (ID, title, due date, created timestamp) in a CSV file using ISO dates.</li>
+                    <li>Ask for the due date as <code>YYYY-MM-DD</code>; re-ask until <code>strptime</code> accepts it and the date is not in the past.</li>
+                    <li>List tasks sorted by due date with a status: <em>Overdue</em>, <em>Due today</em>, or <em>N days left</em>.</li>
+                    <li>Show a summary: how many tasks are overdue, due this week, and later.</li>
+                    <li>Time how long the listing takes with <code>time.perf_counter()</code> and print it.</li>
+                </ul>
+                <p>This is a "state-driven" application: the displayed status depends on the current date, not on stored text.</p>
+
+                <h4>Quiz Practice</h4>
+                <ol>
+                    <li>What type is the result of subtracting two <code>date</code> objects?</li>
+                    <li>Why is <code>total_seconds()</code> better than <code>.seconds</code> for measuring a long duration?</li>
+                    <li>Which method converts text into a <code>datetime</code>?</li>
+                    <li>What is the difference between a naive and an aware <code>datetime</code>?</li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li><code>timedelta</code>.</li>
+                        <li><code>.seconds</code> is only the seconds component (0 to 86,399); <code>total_seconds()</code> includes the days.</li>
+                        <li><code>datetime.strptime(text, format)</code>.</li>
+                        <li>An aware object carries time zone information; a naive one does not.</li>
+                    </ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus references for Week 16: <strong>1</strong>, <strong>2</strong>, <strong>4</strong>, and <strong>5</strong>.</p>
+                <ul>
+                    <li>Python Software Foundation. <a href="https://docs.python.org/3/library/datetime.html" target="_blank" rel="noopener noreferrer">datetime: Basic date and time types</a>, including <a href="https://docs.python.org/3/library/datetime.html#strftime-and-strptime-behavior" target="_blank" rel="noopener noreferrer">strftime() and strptime() behavior</a> and <a href="https://docs.python.org/3/library/datetime.html#timedelta-objects" target="_blank" rel="noopener noreferrer">timedelta objects</a>; and the <a href="https://docs.python.org/3/library/time.html" target="_blank" rel="noopener noreferrer">time</a> module.</li>
+                    <li>Matthes, E. (2023). <em>Python Crash Course</em> (3rd ed.). No Starch Press; Gaddis, T. (2021). <em>Starting Out with Python</em> (5th ed.). Pearson. Use the index to find the sections that use the <code>datetime</code> and <code>time</code> modules.</li>
+                    <li>Automate the Boring Stuff with Python, Chapter 19 "Keeping Time, Scheduling Tasks, and Launching Programs" (3rd ed., free online). <a href="https://automatetheboringstuff.com/3e/chapter19.html" target="_blank" rel="noopener noreferrer">Read online</a>.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li><code>date.today()</code> and <code>datetime.now()</code> return the current date and date-time.</li>
+                    <li><code>strftime()</code> formats to text; <code>strptime()</code> parses text.</li>
+                    <li><code>timedelta</code> adds or subtracts durations; subtracting dates yields a <code>timedelta</code>.</li>
+                    <li><code>time.time()</code>, <code>time.perf_counter()</code>, and <code>time.sleep()</code> handle timestamps, timing, and delays.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc3-lesson5-file-handling.html">&larr; Previous: Accessing Files</a>
+                <a href="cc3-lesson7-regular-expressions.html">Next: Regular Expressions &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-datetime')) {
+                createCodeRunner('try-datetime', `# Date and time practice
+from datetime import date, datetime, timedelta
+import time
+
+today = date.today()
+print("Today:", today.strftime("%A, %B %d, %Y"))
+
+now = datetime.now()
+print("Time now:", now.strftime("%I:%M %p"))
+
+born = datetime.strptime("2006-08-21", "%Y-%m-%d").date()
+age = today.year - born.year - ((today.month, today.day) < (born.month, born.day))
+print("Age:", age)
+
+due = today + timedelta(days=14)
+print("Due in 14 days:", due)
+
+exam = date(2027, 6, 1)
+print("Days until exam:", (exam - today).days)
+
+def late_fee(due, returned, rate=5):
+    days_late = (returned - due).days
+    return days_late * rate if days_late > 0 else 0
+
+print("Late fee:", late_fee(date(2026, 12, 1), date(2026, 12, 6)))
+
+start = time.perf_counter()
+total = sum(range(1_000_000))
+print(f"Summing took {time.perf_counter() - start:.4f} seconds")`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

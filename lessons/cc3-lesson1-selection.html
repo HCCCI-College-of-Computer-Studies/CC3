@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 1: Selection Structures - CC 3 Computer Programming 2</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../cc3-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 1 &middot; Weeks 2-3</span>
+                    <h2>Selection Structures</h2>
+                    <p>Make programs decide. Choose the right decision structure for the number of conditions in a problem and trace nested decisions to predict output.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc3-lesson0-orientation.html">&larr; Previous: Course Orientation</a></div>
+                <div class="nav-group"><a href="cc3-lesson2-iteration.html">Next: Iterative Structures &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>A program that always runs the same statements in the same order cannot solve real problems. Selection structures let a program choose between paths based on conditions that evaluate to <code>True</code> or <code>False</code>. This lesson covers <code>if</code>, <code>if...else</code>, <code>if...elif...else</code>, <code>match case</code>, and nested decisions.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Identify the appropriate selection structure (<code>if</code>, <code>elif</code>, <code>match</code>) based on the number of conditions in a problem.</li>
+                    <li>Analyze the logic flow of nested decision structures to predict program output.</li>
+                    <li>Create a multi-path decision program that solves real-world conditional scenarios efficiently.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. The <code>if</code> Statement</h3>
+                <p>The <code>if</code> statement runs a block of code only when its condition is <code>True</code>. The block is defined by <strong>indentation</strong> after the colon.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+temperature = 34
+
+if temperature &gt; 32:
+    print("It's a hot day. Stay hydrated!")
+
+print("Program finished.")   # always runs (not indented)
+</pre>
+                </div>
+                <div class="info-box">
+                    <strong>Condition tips:</strong><br>
+                    &bull; Use relational operators: <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>.<br>
+                    &bull; Combine conditions with <code>and</code>, <code>or</code>, <code>not</code>.<br>
+                    &bull; <code>=</code> assigns a value; <code>==</code> compares values.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>2. The <code>if...else</code> Statement</h3>
+                <p>Use two-way selection when exactly one of two paths must run.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+grade = 82
+
+if grade &gt;= 75:
+    print("Passed")
+else:
+    print("Failed")
+</pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>3. The <code>if...elif...else</code> Statement</h3>
+                <p>Use multi-way selection when there are three or more mutually exclusive outcomes. Conditions are tested top to bottom and the <strong>first</strong> true branch runs; the rest are skipped.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+score = 88
+
+if score &gt;= 90:
+    letter = "A"
+elif score &gt;= 80:
+    letter = "B"
+elif score &gt;= 70:
+    letter = "C"
+else:
+    letter = "F"
+
+print(f"Letter grade: {letter}")   # B
+</pre>
+                </div>
+                <div class="info-box">
+                    <strong>Order matters:</strong> If <code>score &gt;= 70</code> were tested first, a score of 95 would be labeled "C". Test the most specific or highest threshold first.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>4. The <code>match case</code> Statement</h3>
+                <p>Python 3.10 introduced structural pattern matching, which is Python's equivalent of <code>switch</code>. It is ideal when one value is compared against many fixed choices. The wildcard <code>_</code> acts as the default case.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+day = 3
+
+match day:
+    case 1:
+        name = "Monday"
+    case 2:
+        name = "Tuesday"
+    case 3:
+        name = "Wednesday"
+    case 6 | 7:            # multiple values with |
+        name = "Weekend"
+    case _:
+        name = "Invalid or other day"
+
+print(name)
+</pre>
+                </div>
+                <table class="syntax-table">
+                    <thead><tr><th>Situation</th><th>Best structure</th></tr></thead>
+                    <tbody>
+                        <tr><td>One condition, optional action</td><td><code>if</code></td></tr>
+                        <tr><td>Two exclusive outcomes</td><td><code>if...else</code></td></tr>
+                        <tr><td>Ranges or several different conditions</td><td><code>if...elif...else</code></td></tr>
+                        <tr><td>One value matched against fixed choices</td><td><code>match case</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Nested Decisions</h3>
+                <p>A decision structure placed inside another is <strong>nested</strong>. The inner decision is evaluated only if the outer condition is true.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+age = 20
+has_id = True
+
+if age &gt;= 18:
+    if has_id:
+        print("Access granted")
+    else:
+        print("Please present a valid ID")
+else:
+    print("Access denied: under 18")
+</pre>
+                </div>
+                <h4>Tracing Output</h4>
+                <p>To predict output, build a trace table: write the value of each variable, evaluate each condition from the top, and cross out branches that are skipped.</p>
+                <div class="code-example">
+                    <span class="code-label">Trace this</span>
+<pre>
+x = 12
+y = 5
+
+if x &gt; 10:
+    if y &gt; 10:
+        print("A")
+    elif y &gt; 3:
+        print("B")
+    else:
+        print("C")
+else:
+    print("D")
+# Output: B   (x &gt; 10 is True, y &gt; 10 is False, y &gt; 3 is True)
+</pre>
+                </div>
+                <div class="info-box">
+                    <strong>Keep it flat:</strong> Deep nesting is hard to read. Combine conditions with <code>and</code> when possible: <code>if age &gt;= 18 and has_id:</code>.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Practical Example: Multi-Path Decision Program</h3>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+amount = float(input("Enter purchase amount: "))
+is_member = input("Member? (yes/no): ").lower() == "yes"
+
+if amount &gt;= 5000:
+    discount = 0.15 if is_member else 0.10
+elif amount &gt;= 1000:
+    discount = 0.10 if is_member else 0.05
+else:
+    discount = 0.05 if is_member else 0.0
+
+total = amount * (1 - discount)
+print(f"Discount: {discount:.0%}")
+print(f"Total due: P{total:,.2f}")
+</pre>
+                </div>
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <div id="try-selection"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Going Deeper: How Python Makes Decisions</h3>
+                <p>The official Python tutorial notes that an <code>if</code> ... <code>elif</code> ... <code>elif</code> sequence is a substitute for the <code>switch</code> or <code>case</code> statements found in other languages, and that <code>match</code> is useful when you compare the same value to several constants.</p>
+
+                <h4>Rules of <code>match</code></h4>
+                <ul>
+                    <li>Only the <strong>first</strong> matching pattern runs. If nothing matches and there is no <code>case _</code>, no branch runs.</li>
+                    <li><code>_</code> is a wildcard that never fails to match.</li>
+                    <li>Patterns can resemble unpacking assignments and <strong>bind variables</strong>. A <strong>guard</strong> (<code>if</code> after the pattern) refines a case; capture happens before the guard is evaluated.</li>
+                    <li>Tuple and list patterns match sequences but <strong>not strings</strong>.</li>
+                    <li>Literals compare by equality, but <code>True</code>, <code>False</code>, and <code>None</code> compare by identity.</li>
+                </ul>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+def describe(point):
+    match point:
+        case (0, 0):
+            return "Origin"
+        case (0, y):
+            return f"On the Y axis at {y}"
+        case (x, 0):
+            return f"On the X axis at {x}"
+        case (x, y) if x == y:
+            return f"On the diagonal at {x}"
+        case (x, y):
+            return f"Point at {x}, {y}"
+        case _:
+            return "Not a point"
+
+for p in [(0, 0), (0, 5), (3, 0), (4, 4), (2, 7), "hi"]:
+    print(p, "-&gt;", describe(p))
+</pre>
+                </div>
+
+                <h4>Writing better conditions</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+age = 25
+if 18 &lt;= age &lt; 60:              # chained comparison: no need for "and"
+    print("Working age")
+
+name = ""
+if not name:                     # empty string, 0, [], and None are all falsy
+    print("Name is required")
+
+items = []
+if items and items[0] == "x":    # 'and' stops at the first False, so no IndexError
+    print("First item is x")
+</pre>
+                </div>
+
+                <h4>Common mistakes</h4>
+                <table class="syntax-table">
+                    <thead><tr><th>Mistake</th><th>What Python reports</th><th>Fix</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>if x = 5:</code></td><td><code>SyntaxError</code></td><td>Use <code>==</code> to compare.</td></tr>
+                        <tr><td>Missing colon after the condition</td><td><code>SyntaxError: expected ':'</code></td><td>End the line with <code>:</code>.</td></tr>
+                        <tr><td>Body not indented</td><td><code>IndentationError: expected an indented block</code></td><td>Indent the body by 4 spaces.</td></tr>
+                        <tr><td><code>age = input(...)</code> then <code>age &gt; 18</code></td><td><code>TypeError</code>: <code>'&gt;'</code> not supported between <code>'str'</code> and <code>'int'</code></td><td>Convert: <code>age = int(input(...))</code>.</td></tr>
+                        <tr><td>Several separate <code>if</code>s instead of <code>elif</code></td><td>No error, but more than one branch runs</td><td>Chain with <code>elif</code> when branches are exclusive.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activities</h3>
+
+                <h4>Seatwork: Predict the Program Output</h4>
+                <ol>
+                    <li>
+<pre>
+x = 7
+if x % 2 == 0:
+    print("even")
+elif x &gt; 5:
+    print("big odd")
+else:
+    print("small odd")
+</pre></li>
+                    <li>
+<pre>
+a, b = 4, 9
+if a &gt; 3 and b &lt; 5:
+    print("A")
+elif a &gt; 3 or b &lt; 5:
+    print("B")
+else:
+    print("C")
+</pre></li>
+                    <li>
+<pre>
+n = 0
+match n:
+    case 0 | 1:
+        print("low")
+    case _:
+        print("other")
+</pre></li>
+                    <li>What is printed when <code>score = 95</code>? Compare this with an <code>if/elif/elif</code> chain.
+<pre>
+if score &gt;= 90: print("A")
+if score &gt;= 80: print("B")
+if score &gt;= 70: print("C")
+</pre></li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li><code>big odd</code> (7 is odd, so the first test fails; 7 &gt; 5 is true).</li>
+                        <li><code>B</code> (the <code>and</code> test fails because <code>b &lt; 5</code> is false; the <code>or</code> test succeeds).</li>
+                        <li><code>low</code> (0 matches the pattern <code>0 | 1</code>).</li>
+                        <li><code>A</code>, <code>B</code>, and <code>C</code> are all printed because each <code>if</code> is independent. An <code>elif</code> chain would print only <code>A</code>.</li>
+                    </ol>
+                </details>
+
+                <h4>Laboratory Exercise: Multi-Path Decision Program</h4>
+                <p>Write <em>Movie Ticket Pricing</em>. The program asks for the customer's age and the day of the week and prints the amount due.</p>
+                <ul>
+                    <li>Under 12: P100. Ages 12 to 59: P180. Ages 60 and above: P120 (senior).</li>
+                    <li>On Tuesday, apply an extra 20% discount (use <code>match</code> on the day name).</li>
+                    <li>Reject negative ages and unknown day names with a clear message (use a nested decision).</li>
+                    <li>Display the result with f-strings, for example <code>Total due: P144.00</code>.</li>
+                </ul>
+                <p><strong>Checks:</strong> age 10 on Monday gives P100.00; age 30 on Tuesday gives P144.00; age 65 on Friday gives P120.00; age -3 gives an error message.</p>
+
+                <h4>Quick Check</h4>
+                <ol>
+                    <li>Which structure fits "assign a letter grade from a numeric score"?</li>
+                    <li>What does <code>case _</code> do?</li>
+                    <li>Why does <code>if x = 5:</code> fail?</li>
+                    <li>True or false: in an <code>if/elif/else</code> chain, every true condition runs.</li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li><code>if...elif...else</code>, because the tests are ranges.</li>
+                        <li>It is the wildcard (default) case and always matches.</li>
+                        <li><code>=</code> assigns a value; a comparison needs <code>==</code>.</li>
+                        <li>False. Only the first true branch runs.</li>
+                    </ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus references for Weeks 2-3: <strong>1</strong> and <strong>5</strong>.</p>
+                <ul>
+                    <li>Gaddis, T. (2021). <em>Starting Out with Python</em> (5th ed.). Pearson. See the chapter on decision structures and Boolean logic.</li>
+                    <li>Severance, C. R. (2016). <em>Python for Everybody</em>. See the chapter on conditional execution. <a href="https://www.py4e.com/html3/" target="_blank" rel="noopener noreferrer">Free online edition</a>.</li>
+                    <li>Python Software Foundation. <a href="https://docs.python.org/3/tutorial/controlflow.html#if-statements" target="_blank" rel="noopener noreferrer">The Python Tutorial: if Statements</a> and <a href="https://docs.python.org/3/tutorial/controlflow.html#match-statements" target="_blank" rel="noopener noreferrer">match Statements</a>.</li>
+                    <li>Automate the Boring Stuff with Python, Chapter 2 "if-else and Flow Control" (3rd ed., free online). <a href="https://automatetheboringstuff.com/3e/chapter2.html" target="_blank" rel="noopener noreferrer">Read online</a>.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li><code>if</code> runs a block only when the condition is true.</li>
+                    <li><code>if...else</code> chooses between two paths; <code>elif</code> adds more paths.</li>
+                    <li>Only the first true branch of an <code>if...elif...else</code> chain runs.</li>
+                    <li><code>match case</code> compares one value against many patterns; <code>_</code> is the default.</li>
+                    <li>Nested decisions run the inner test only when the outer test is true.</li>
+                    <li>Trace code with a variable table to predict output.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc3-lesson0-orientation.html">&larr; Previous: Course Orientation</a>
+                <a href="cc3-lesson2-iteration.html">Next: Iterative Structures &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-selection')) {
+                createCodeRunner('try-selection', `# Multi-path decision practice
+score = 88
+
+if score >= 90:
+    letter = "A"
+elif score >= 80:
+    letter = "B"
+elif score >= 70:
+    letter = "C"
+else:
+    letter = "F"
+print(f"Score {score} -> {letter}")
+
+day = 3
+match day:
+    case 1 | 2 | 3 | 4 | 5:
+        print("Weekday")
+    case 6 | 7:
+        print("Weekend")
+    case _:
+        print("Invalid day")
+
+age = 20
+has_id = True
+if age >= 18:
+    if has_id:
+        print("Access granted")
+    else:
+        print("Please present a valid ID")
+else:
+    print("Access denied: under 18")`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

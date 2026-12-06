@@ -128,10 +128,26 @@ async function generateLessonPDF() {
     function getCourseInfo() {
         const pageTitle = document.title || '';
         const path = window.location.pathname || '';
+        const isCC3 = /cc3-/i.test(path) || /\bCC\s*3\b/i.test(pageTitle);
         const isPF1 = /pf1-/i.test(path) || /\bPF\s*1\b/i.test(pageTitle) || /Object-Oriented Programming/i.test(pageTitle);
         const isIPT1 = /ipt1-/i.test(path) || /\bIPT\s*1\b/i.test(pageTitle) || /Integrative Programming and Technologies 1/i.test(pageTitle);
         const isCC2 = /cc2-/i.test(path) || /CC2 Computer Programming 1/i.test(pageTitle);
         const isNET1 = /net1-/i.test(path) || /\bNET\s*1\b/i.test(pageTitle);
+
+        if (isCC3) {
+            return {
+                coverLabel: 'CC 3 - Computer Programming 2',
+                footerLabel: 'CC 3: Computer Programming 2',
+                references: [
+                    'Gaddis, T. (2021). Starting Out with Python (5th ed.). Pearson.',
+                    'Matthes, E. (2023). Python Crash Course: A Hands-On, Project-Based Introduction to Programming (3rd ed.). No Starch Press.',
+                    'Sweigart, A. (2019). Automate the Boring Stuff with Python (2nd ed.). No Starch Press.',
+                    "Downey, A. B. (2015). Think Python: How to Think Like a Computer Scientist (2nd ed.). O'Reilly Media.",
+                    'Severance, C. R. (2016). Python for Everybody: Exploring Data in Python 3. CreateSpace.',
+                    'Python Software Foundation. (n.d.). Python Official Documentation and Tutorials. Retrieved from https://docs.python.org/3/'
+                ]
+            };
+        }
 
         if (isNET1) {
             return {

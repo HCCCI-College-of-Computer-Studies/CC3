@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 7: Regular Expressions - CC 3 Computer Programming 2</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../cc3-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 7 &middot; Week 17</span>
+                    <h2>Regular Expressions</h2>
+                    <p>Describe text patterns precisely and build an input-validation module that accepts or rejects user data against organizational rules.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc3-lesson6-date-time.html">&larr; Previous: Date &amp; Time</a></div>
+                <div class="nav-group"><a href="cc3-final-review.html">Next: Final Exam Review &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>A <strong>regular expression</strong> (regex) is a compact pattern that describes a set of strings. Regex lets you check whether an email address, phone number, or student ID follows the required format with one line instead of many <code>if</code> statements. Python provides regex through the built-in <code>re</code> module.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Identify standard regex metacharacters and their functions in pattern matching.</li>
+                    <li>Analyze complex regex strings to predict which input patterns will be validated or rejected.</li>
+                    <li>Develop a robust input-validation module that filters user data against specific organizational rules.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Metacharacters</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Pattern</th><th>Meaning</th><th>Example</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>.</code></td><td>Any single character except newline</td><td><code>c.t</code> matches cat, cut</td></tr>
+                        <tr><td><code>^</code> / <code>$</code></td><td>Start / end of string</td><td><code>^Hi</code> matches "Hi there"</td></tr>
+                        <tr><td><code>*</code></td><td>Zero or more of the previous</td><td><code>ab*</code> matches a, ab, abbb</td></tr>
+                        <tr><td><code>+</code></td><td>One or more</td><td><code>ab+</code> matches ab, abbb</td></tr>
+                        <tr><td><code>?</code></td><td>Zero or one (optional)</td><td><code>colou?r</code> matches color, colour</td></tr>
+                        <tr><td><code>{n}</code>, <code>{n,m}</code></td><td>Exactly n, or n to m times</td><td><code>\d{4}</code> matches 2026</td></tr>
+                        <tr><td><code>[abc]</code>, <code>[a-z]</code></td><td>Any one character from the set or range</td><td><code>[A-Z]</code> matches one capital</td></tr>
+                        <tr><td><code>[^abc]</code></td><td>Any character NOT in the set</td><td><code>[^0-9]</code> matches a non-digit</td></tr>
+                        <tr><td><code>\d</code> / <code>\D</code></td><td>Digit / non-digit</td><td><code>\d+</code> matches 123</td></tr>
+                        <tr><td><code>\w</code> / <code>\W</code></td><td>Letter, digit, or underscore / opposite</td><td><code>\w+</code> matches user_1</td></tr>
+                        <tr><td><code>\s</code> / <code>\S</code></td><td>Whitespace / non-whitespace</td><td><code>\s+</code> matches spaces, tabs</td></tr>
+                        <tr><td><code>|</code></td><td>Alternation (or)</td><td><code>cat|dog</code></td></tr>
+                        <tr><td><code>( )</code></td><td>Group and capture</td><td><code>(\d{3})-(\d{4})</code></td></tr>
+                        <tr><td><code>\</code></td><td>Escape a metacharacter</td><td><code>\.</code> matches a literal dot</td></tr>
+                    </tbody>
+                </table>
+                <div class="info-box">
+                    <strong>Use raw strings:</strong> Write patterns as <code>r"\d+"</code>. The <code>r</code> prefix stops Python from treating the backslash as an escape character.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>2. The <code>re</code> Module</h3>
+                <table class="syntax-table">
+                    <thead><tr><th>Function</th><th>Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>re.fullmatch(p, s)</code></td><td>The <strong>entire</strong> string must match (best for validation)</td></tr>
+                        <tr><td><code>re.match(p, s)</code></td><td>Match at the <strong>start</strong> of the string</td></tr>
+                        <tr><td><code>re.search(p, s)</code></td><td>Find the first match <strong>anywhere</strong></td></tr>
+                        <tr><td><code>re.findall(p, s)</code></td><td>List of all matches</td></tr>
+                        <tr><td><code>re.sub(p, repl, s)</code></td><td>Replace matches</td></tr>
+                        <tr><td><code>re.split(p, s)</code></td><td>Split a string at matches</td></tr>
+                        <tr><td><code>re.compile(p)</code></td><td>Precompile a pattern for reuse</td></tr>
+                    </tbody>
+                </table>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+import re
+
+text = "Call 0917-123-4567 or 0928-765-4321 today."
+
+print(re.search(r"\d{4}-\d{3}-\d{4}", text).group())   # 0917-123-4567
+print(re.findall(r"\d{4}-\d{3}-\d{4}", text))          # both numbers
+print(re.sub(r"\d", "#", "ID 2026-001"))               # ID ####-###
+print(re.split(r"[,;]\s*", "a, b;c,  d"))              # ['a', 'b', 'c', 'd']
+
+m = re.fullmatch(r"(\d{4})-(\d{3})", "2026-001")
+if m:
+    print(m.group(1), m.group(2))                     # 2026 001
+</pre>
+                </div>
+                <div class="warning-box">
+                    <strong>match vs fullmatch:</strong> <code>re.match(r"\d+", "123abc")</code> succeeds because only the start must match. For validation, use <code>fullmatch</code> (or anchor with <code>^...$</code>) so extra characters are rejected.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Reading Complex Patterns</h3>
+                <p>Break a pattern into parts and predict which inputs pass.</p>
+<pre>
+^[A-Z][a-z]+(\s[A-Z][a-z]+)*$
+ |  |      | |             |
+ |  |      | |             +-- end of string
+ |  |      | +---------------- zero or more additional words
+ |  |      +------------------- one or more lowercase letters
+ |  +-------------------------- one capital letter
+ +----------------------------- start of string
+
+"Juan"        -> accepted
+"Juan Dela"   -> accepted
+"juan"        -> rejected (starts lowercase)
+"Juan  Dela"  -> rejected (two spaces)
+</pre>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Building an Input-Validation Module</h3>
+                <p>Define one pattern per rule, wrap each in a small function, and reuse them in your C.R.U.D. system from Lesson 5.</p>
+                <div class="code-example">
+                    <span class="code-label">Python - validators.py</span>
+<pre>
+import re
+
+PATTERNS = {
+    "student_id": r"\d{4}-\d{4}",                          # 2026-0001
+    "name":       r"[A-Za-z]+(?:[ '-][A-Za-z]+)*",
+    "email":      r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+",
+    "phone":      r"(?:\+63|0)9\d{9}",                     # PH mobile
+    "password":   r"(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}",  # 8+ chars, upper, lower, digit
+    "grade":      r"[1-3](?:\.\d{1,2})?|5\.00",
+}
+
+def is_valid(kind, value):
+    return re.fullmatch(PATTERNS[kind], value.strip()) is not None
+
+def ask(kind, prompt):
+    while True:
+        value = input(prompt).strip()
+        if is_valid(kind, value):
+            return value
+        print(f"Invalid {kind.replace('_', ' ')}. Try again.")
+
+# Usage in the CRUD system
+# student_id = ask("student_id", "Student ID (YYYY-NNNN): ")
+</pre>
+                </div>
+                <div class="info-box">
+                    <strong>Validate, don't trust:</strong> Regex checks <em>format</em>, not truth. A well-formed email may still not exist, and a valid date format may still be an impossible date. Combine regex with other checks (such as <code>datetime.strptime</code>).
+                </div>
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <div id="try-regex"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Going Deeper: Regex Details from the Python Docs</h3>
+
+                <h4>Greedy and non-greedy matching</h4>
+                <p><code>*</code>, <code>+</code>, and <code>?</code> match as much text as possible. Add <code>?</code> after the quantifier to match as little as possible.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+import re
+
+text = "&lt;a&gt; b &lt;c&gt;"
+print(re.search(r"&lt;.*&gt;", text).group())    # '&lt;a&gt; b &lt;c&gt;'  (greedy)
+print(re.search(r"&lt;.*?&gt;", text).group())   # '&lt;a&gt;'        (non-greedy)
+</pre>
+                </div>
+
+                <h4>Validation traps</h4>
+                <ul>
+                    <li><strong><code>\d</code> matches any Unicode digit</strong> in <code>str</code> patterns, not just <code>0-9</code>. Use <code>[0-9]</code> or the <code>re.ASCII</code> flag when only ASCII digits are valid.</li>
+                    <li><strong><code>$</code> matches just before a trailing newline</strong>, so <code>^\d+$</code> accepts <code>"123\n"</code>. <code>re.fullmatch</code> rejects it.</li>
+                    <li>Special characters lose their meaning inside <code>[]</code>: <code>[(+*)]</code> matches those literal characters. A <code>-</code> at the start or end of a set is literal.</li>
+                    <li>Alternation tries branches left to right and accepts the first full success: <code>cat|category</code> prefers <code>cat</code>. Put longer alternatives first when it matters.</li>
+                </ul>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+print(re.fullmatch(r"\d+", "\u0661\u0662\u0663"))              # matches (Arabic-Indic digits)
+print(re.fullmatch(r"\d+", "\u0661\u0662\u0663", re.ASCII))    # None
+print(re.search(r"^\d+$", "123\n"))                            # matches!
+print(re.fullmatch(r"\d+", "123\n"))                           # None
+</pre>
+                </div>
+
+                <h4>Flags and readable patterns</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+re.fullmatch(r"yes|no", "YES", re.IGNORECASE)      # case-insensitive
+
+phone = re.compile(r"""
+    (?:\+63|0)     # country code or leading zero
+    9\d{9}         # mobile prefix 9 plus nine digits
+""", re.VERBOSE)                                    # whitespace and comments allowed
+print(bool(phone.fullmatch("09171234567")))         # True
+</pre>
+                </div>
+
+                <h4>Named groups</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+m = re.fullmatch(r"(?P&lt;year&gt;\d{4})-(?P&lt;month&gt;\d{2})-(?P&lt;day&gt;\d{2})", "2026-12-06")
+print(m.groupdict())      # {'year': '2026', 'month': '12', 'day': '06'}
+print(m["month"])          # '12'
+</pre>
+                </div>
+
+                <h4>Other useful tools</h4>
+                <ul>
+                    <li><code>re.compile()</code> saves a pattern object for reuse (recent patterns are also cached automatically).</li>
+                    <li><code>re.escape(text)</code> makes user text safe to include in a pattern: <code>re.escape("a.b")</code> gives <code>a\.b</code>.</li>
+                    <li><code>re.finditer()</code> yields match objects with positions (<code>m.start()</code>, <code>m.end()</code>).</li>
+                    <li>Lookahead such as <code>(?=.*\d)</code> checks that something appears later without consuming text; the password pattern uses three of them.</li>
+                    <li>A failed <code>search</code> or <code>fullmatch</code> returns <code>None</code>, so test the result (<code>if m:</code>) before calling <code>.group()</code>.</li>
+                </ul>
+                <div class="info-box">
+                    <strong>Python 3.15 note:</strong> the newest documentation introduces <code>re.prefixmatch()</code> as the explicit name for <code>re.match()</code> (match at the <em>start</em> of the string). Both names work; <code>re.match()</code> is retained for compatibility with older versions.
+                </div>
+
+                <h4>Pattern library for your validation module</h4>
+                <table class="syntax-table">
+                    <thead><tr><th>Field</th><th>Pattern (use with <code>fullmatch</code>)</th><th>Accepts</th></tr></thead>
+                    <tbody>
+                        <tr><td>Student ID</td><td><code>\d{4}-\d{4}</code></td><td>2026-0001</td></tr>
+                        <tr><td>Name</td><td><code>[A-Za-z]+(?:[ '-][A-Za-z]+)*</code></td><td>Juan Dela Cruz, Mary-Ann</td></tr>
+                        <tr><td>PH mobile</td><td><code>(?:\+63|0)9\d{9}</code></td><td>09171234567, +639171234567</td></tr>
+                        <tr><td>Time (24h)</td><td><code>([01]\d|2[0-3]):[0-5]\d</code></td><td>08:30, 23:59</td></tr>
+                        <tr><td>Date (shape only)</td><td><code>\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])</code></td><td>2026-12-06 (still check real calendar dates with <code>strptime</code>)</td></tr>
+                        <tr><td>Price</td><td><code>\d+(?:\.\d{1,2})?</code></td><td>45, 45.5, 45.50</td></tr>
+                    </tbody>
+                </table>
+                <div class="warning-box">
+                    <strong>Limits of regex:</strong> The docs describe even a short email pattern as a "poor" email matcher; real email syntax is far more complex. Use simple patterns that match your organization's rules, and remember that format checks cannot prove that data is true.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activities</h3>
+
+                <h4>Seatwork: Accepted or Rejected?</h4>
+                <p>Predict the result of <code>re.fullmatch</code> for each input.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Pattern</th><th>Inputs</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>[A-Z]{2}\d{3}</code></td><td>AB123, ab123, ABC12, AB1234</td></tr>
+                        <tr><td><code>(cat|dog)s?</code></td><td>cats, dogs, bird, catss</td></tr>
+                        <tr><td><code>colou?r</code></td><td>color, colour, colouur</td></tr>
+                    </tbody>
+                </table>
+                <p>Also predict: (a) <code>re.findall(r"\d+", "a1b22c333")</code> (b) <code>re.sub(r"\s+", " ", "a   b \t c")</code> (c) <code>re.split(r"[,;]", "a,b;c")</code></p>
+                <details>
+                    <summary>Show answers</summary>
+                    <ul>
+                        <li><code>[A-Z]{2}\d{3}</code>: AB123 accepted; ab123 rejected (lowercase); ABC12 rejected; AB1234 rejected (four digits).</li>
+                        <li><code>(cat|dog)s?</code>: cats and dogs accepted; bird and catss rejected.</li>
+                        <li><code>colou?r</code>: color and colour accepted; colouur rejected.</li>
+                        <li>(a) <code>['1', '22', '333']</code> (b) <code>'a b c'</code> (c) <code>['a', 'b', 'c']</code></li>
+                    </ul>
+                </details>
+
+                <h4>Programming Activity: Validation Module</h4>
+                <p>Create <code>validators.py</code> and use it from your MA 3 project.</p>
+                <ul>
+                    <li>At least six validators (student ID, name, email, mobile number, password strength, grade or price), each returning <code>(True, "")</code> or <code>(False, "reason")</code>.</li>
+                    <li>A date validator that combines a regex shape check with <code>strptime</code>.</li>
+                    <li>A test script with at least three valid and three invalid inputs per validator, printing a pass/fail table.</li>
+                    <li>An <code>ask(kind, prompt)</code> helper that repeats the question until the input is valid.</li>
+                    <li>Document each pattern with a comment (or use <code>re.VERBOSE</code>) so a classmate can read it.</li>
+                </ul>
+
+                <h4>Quiz Practice</h4>
+                <ol>
+                    <li>What is the difference between <code>re.match</code> and <code>re.fullmatch</code>?</li>
+                    <li>Write a pattern for exactly four digits.</li>
+                    <li>What does <code>^[A-Z]</code> check?</li>
+                    <li>Why should patterns be written as raw strings?</li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li><code>match</code> only needs the beginning of the string to match; <code>fullmatch</code> needs the entire string to match.</li>
+                        <li><code>\d{4}</code> (or <code>[0-9]{4}</code> for ASCII digits only), used with <code>fullmatch</code>.</li>
+                        <li>That the string starts with an uppercase letter A-Z.</li>
+                        <li>So Python does not treat backslashes as string escapes; <code>r"\d"</code> keeps the backslash for the regex engine.</li>
+                    </ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus references for Week 17: <strong>1</strong>, <strong>2</strong>, <strong>4</strong>, and <strong>5</strong>.</p>
+                <ul>
+                    <li>Python Software Foundation. <a href="https://docs.python.org/3/library/re.html" target="_blank" rel="noopener noreferrer">re: Regular expression operations</a> and the <a href="https://docs.python.org/3/howto/regex.html" target="_blank" rel="noopener noreferrer">Regular Expression HOWTO</a>.</li>
+                    <li>Severance, C. R. (2016). <em>Python for Everybody</em>. See the chapter on regular expressions. <a href="https://www.py4e.com/html3/" target="_blank" rel="noopener noreferrer">Free online edition</a>.</li>
+                    <li>Matthes, E. (2023). <em>Python Crash Course</em> (3rd ed.) and Gaddis, T. (2021). <em>Starting Out with Python</em> (5th ed.): consult the index for string-processing and pattern-matching topics.</li>
+                    <li>Additional reading (not in the syllabus list): Sweigart, A. <em>Automate the Boring Stuff with Python</em>, Chapter 9 "Text Pattern Matching with Regular Expressions" (3rd ed., free online). <a href="https://automatetheboringstuff.com/3e/chapter9.html" target="_blank" rel="noopener noreferrer">Read online</a>.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>Regex describes text patterns using metacharacters such as <code>.</code>, <code>*</code>, <code>+</code>, <code>?</code>, <code>[]</code>, <code>{}</code>, <code>^</code>, <code>$</code>, <code>\d</code>, <code>\w</code>, <code>\s</code>.</li>
+                    <li>Write patterns in raw strings (<code>r"..."</code>).</li>
+                    <li>Use <code>re.fullmatch</code> for validation, <code>re.search</code> / <code>re.findall</code> to find data, and <code>re.sub</code> to clean it.</li>
+                    <li>Parentheses create groups you can read with <code>.group(n)</code>.</li>
+                    <li>Centralize patterns in a validation module and reuse it across your application.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc3-lesson6-date-time.html">&larr; Previous: Date &amp; Time</a>
+                <a href="cc3-final-review.html">Next: Final Exam Review &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-regex')) {
+                createCodeRunner('try-regex', `# Regex validation practice
+import re
+
+PATTERNS = {
+    "student_id": r"\\d{4}-\\d{4}",
+    "name":       r"[A-Za-z]+(?:[ '-][A-Za-z]+)*",
+    "email":      r"[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+",
+    "phone":      r"(?:\\+63|0)9\\d{9}",
+    "password":   r"(?=.*[A-Z])(?=.*[a-z])(?=.*\\d).{8,}",
+}
+
+def is_valid(kind, value):
+    return re.fullmatch(PATTERNS[kind], value.strip()) is not None
+
+tests = [
+    ("student_id", "2026-0001"),
+    ("student_id", "2026-001"),
+    ("name", "Juan Dela Cruz"),
+    ("name", "juan123"),
+    ("email", "jgatdula@hccci.edu.ph"),
+    ("email", "not-an-email"),
+    ("phone", "09171234567"),
+    ("phone", "9171234567"),
+    ("password", "Secret123"),
+    ("password", "weak"),
+]
+for kind, value in tests:
+    print(f"{kind:<11} {value:<24} {'VALID' if is_valid(kind, value) else 'INVALID'}")
+
+text = "Call 0917-123-4567 or 0928-765-4321 today."
+print(re.findall(r"\\d{4}-\\d{3}-\\d{4}", text))
+print(re.sub(r"\\d", "#", "ID 2026-001"))`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

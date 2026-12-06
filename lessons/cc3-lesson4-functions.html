@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 4: Functions - CC 3 Computer Programming 2</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../cc3-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 4 &middot; Weeks 10-12</span>
+                    <h2>Functions</h2>
+                    <p>Build modular, reusable programs with parameterized functions, return values, recursion, and lambda expressions.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc3-midterm-review.html">&larr; Previous: Midterm Review</a></div>
+                <div class="nav-group"><a href="cc3-lesson5-file-handling.html">Next: Accessing Files &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>A <strong>function</strong> is a named block of code that performs one task and can be reused. Breaking a program into functions (modularization) makes it easier to read, test, and debug. This lesson covers the four parameter/return combinations, recursion, and lambda functions.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Recall the syntax for declaring functions with various parameter and return combinations.</li>
+                    <li>Analyze the call stack during recursive calls to determine base cases.</li>
+                    <li>Evaluate the efficiency of iterative versus recursive solutions to a mathematical problem.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Introduction to Functions</h3>
+                <p>Define a function with <code>def</code>, then <strong>call</strong> it by name. Code inside runs only when the function is called.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+def greet():                 # definition
+    print("Hello, student!")
+
+greet()                      # call
+greet()                      # reuse
+</pre>
+                </div>
+                <div class="info-box">
+                    <strong>Terms:</strong> A <em>parameter</em> is the variable in the definition; an <em>argument</em> is the actual value passed in a call. A function with no <code>return</code> statement returns <code>None</code>.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Parameter and Return Value Combinations</h3>
+
+                <h4>A. No parameters, no return value</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+def show_menu():
+    print("1. Add\n2. View\n3. Exit")
+
+show_menu()
+</pre>
+                </div>
+
+                <h4>B. No parameters, with return value</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+def get_age():
+    return int(input("Enter age: "))
+
+age = get_age()
+</pre>
+                </div>
+
+                <h4>C. With parameters, no return value</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+def print_receipt(item, price):
+    print(f"{item}: P{price:.2f}")
+
+print_receipt("Notebook", 45)
+</pre>
+                </div>
+
+                <h4>D. With parameters and return value</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+def compute_average(scores):
+    return sum(scores) / len(scores)
+
+def is_passing(grade, passing=75):       # default parameter
+    return grade &gt;= passing
+
+avg = compute_average([85, 90, 78])
+print(avg, is_passing(avg))
+print(is_passing(grade=70, passing=60))  # keyword arguments
+</pre>
+                </div>
+                <div class="info-box">
+                    <strong>Returning many values:</strong> Python can return a tuple: <code>return low, high</code>, then unpack with <code>lo, hi = get_range(data)</code>.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Variable Scope</h3>
+                <p>Variables created inside a function are <strong>local</strong> and disappear when it returns. Pass data in with parameters and out with <code>return</code> instead of relying on global variables.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+total = 0                    # global
+
+def add_tax(price):
+    tax = price * 0.12       # local to add_tax
+    return price + tax
+
+print(add_tax(100))          # 112.0
+# print(tax)                 # NameError: tax is not defined here
+
+def double_all(items):       # lists are passed by reference
+    for i in range(len(items)):
+        items[i] *= 2        # modifies the caller's list
+
+nums = [1, 2, 3]
+double_all(nums)
+print(nums)                  # [2, 4, 6]
+</pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Recursive Functions</h3>
+                <p>A <strong>recursive</strong> function calls itself on a smaller version of the problem. Every recursive function needs:</p>
+                <ul>
+                    <li>a <strong>base case</strong> that stops the recursion, and</li>
+                    <li>a <strong>recursive case</strong> that moves toward the base case.</li>
+                </ul>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+def factorial(n):
+    if n &lt;= 1:                 # base case
+        return 1
+    return n * factorial(n - 1)   # recursive case
+
+print(factorial(5))   # 120
+</pre>
+                </div>
+                <h4>Stack trace of <code>factorial(4)</code></h4>
+<pre>
+factorial(4)
+  = 4 * factorial(3)
+        = 3 * factorial(2)
+              = 2 * factorial(1)
+                    = 1               &larr; base case reached
+              = 2 * 1 = 2
+        = 3 * 2 = 6
+  = 4 * 6 = 24
+</pre>
+                <div class="warning-box">
+                    <strong>No base case, no end:</strong> Missing or unreachable base cases cause <code>RecursionError: maximum recursion depth exceeded</code> (default limit about 1000 calls).
+                </div>
+
+                <h4>Iterative vs. Recursive</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+def fib_recursive(n):               # exponential time: repeats work
+    if n &lt; 2:
+        return n
+    return fib_recursive(n - 1) + fib_recursive(n - 2)
+
+def fib_iterative(n):               # linear time: one pass
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+print(fib_recursive(10), fib_iterative(10))   # 55 55
+</pre>
+                </div>
+                <table class="syntax-table">
+                    <thead><tr><th></th><th>Iterative</th><th>Recursive</th></tr></thead>
+                    <tbody>
+                        <tr><td>Memory</td><td>Constant</td><td>One stack frame per call</td></tr>
+                        <tr><td>Speed</td><td>Usually faster</td><td>Function-call overhead</td></tr>
+                        <tr><td>Best for</td><td>Simple repetition</td><td>Naturally recursive problems (trees, divide and conquer)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Lambda Functions</h3>
+                <p>A <code>lambda</code> is a small anonymous function written as a single expression: <code>lambda parameters: expression</code>.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+square = lambda x: x ** 2
+print(square(6))                          # 36
+
+students = [("Ana", 90), ("Ben", 85), ("Cara", 95)]
+students.sort(key=lambda s: s[1], reverse=True)   # sort by grade
+print(students)
+
+evens = list(filter(lambda n: n % 2 == 0, range(10)))
+doubled = list(map(lambda n: n * 2, [1, 2, 3]))
+</pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Practical Example: Modular Toolkit</h3>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+def is_palindrome(text):
+    text = text.lower()
+    if len(text) &lt; 2:
+        return True
+    if text[0] != text[-1]:
+        return False
+    return is_palindrome(text[1:-1])
+
+def sum_digits(n):
+    return n if n &lt; 10 else n % 10 + sum_digits(n // 10)
+
+def main():
+    print(is_palindrome("Level"), sum_digits(2468))
+
+main()
+</pre>
+                </div>
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <div id="try-functions"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Going Deeper: Function Details from the Python Docs</h3>
+
+                <h4>How arguments are passed</h4>
+                <p>The Python tutorial describes argument passing as <strong>call by value where the value is always an object reference</strong>. If you pass a mutable object such as a list, the function can change the caller's object. If you assign a new value to the parameter inside the function, the caller's variable is not changed. Each call, including each recursive call, gets its own new local symbol table.</p>
+
+                <h4>Scope lookup</h4>
+                <p>A variable reference is looked up first in the <strong>local</strong> scope, then in <strong>enclosing</strong> functions, then <strong>global</strong>, and finally in the <strong>built-in</strong> names. Assigning to a name inside a function creates a local variable unless it is declared <code>global</code> (or <code>nonlocal</code>). This is why the code below fails:</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+count = 0
+
+def add_one():
+    count += 1        # UnboundLocalError: assignment makes 'count' local
+
+def add_one_better(value):
+    return value + 1  # pass in, return out
+
+count = add_one_better(count)
+</pre>
+                </div>
+                <p>The MA 2 rubric places solutions that rely heavily on global variables in the <em>Expected</em> band at best. Prefer parameters and return values.</p>
+
+                <h4>The mutable default argument trap</h4>
+                <p>Default values are evaluated <strong>once</strong>, when the function is defined. A mutable default such as a list is shared between calls.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+def add_item(item, bag=[]):          # BUG: one shared list
+    bag.append(item)
+    return bag
+
+print(add_item(1))   # [1]
+print(add_item(2))   # [1, 2]  (surprise!)
+
+def add_item_safe(item, bag=None):   # correct pattern
+    if bag is None:
+        bag = []
+    bag.append(item)
+    return bag
+</pre>
+                </div>
+
+                <h4>Flexible parameters</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+def average(*numbers):                 # any number of positional arguments (a tuple)
+    return sum(numbers) / len(numbers)
+
+def describe(name, **details):         # any keyword arguments (a dict)
+    print(name, details)
+
+print(average(80, 90, 100))            # 90.0
+describe("Ana", course="BSIT", year=1)
+
+scores = [80, 90, 100]
+print(average(*scores))                # * unpacks a list into arguments
+</pre>
+                </div>
+
+                <h4>Docstrings and <code>main()</code></h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+def is_passing(grade, passing=75):
+    """Return True if grade meets the passing mark."""
+    return grade &gt;= passing
+
+def main():
+    print(is_passing(82))
+
+if __name__ == "__main__":      # run main() only when this file is executed directly
+    main()
+</pre>
+                </div>
+
+                <h4>More recursion patterns</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+def gcd(a, b):                       # Euclid's algorithm
+    return a if b == 0 else gcd(b, a % b)
+# gcd(48, 18) -&gt; gcd(18, 12) -&gt; gcd(12, 6) -&gt; gcd(6, 0) -&gt; 6
+
+def reverse(text):
+    return text if len(text) &lt;= 1 else reverse(text[1:]) + text[0]
+
+def to_binary(n):
+    return str(n) if n &lt; 2 else to_binary(n // 2) + str(n % 2)
+
+print(gcd(48, 18), reverse("python"), to_binary(10))   # 6 nohtyp 1010
+</pre>
+                </div>
+                <p>Python limits recursion depth (about 1000 calls by default). Deep recursion raises <code>RecursionError</code>, so prefer loops for long repetitions. Repeated sub-problems can be cached:</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+from functools import cache
+
+@cache
+def fib(n):
+    return n if n &lt; 2 else fib(n - 1) + fib(n - 2)
+
+print(fib(50))    # 12586269025, computed instantly
+</pre>
+                </div>
+
+                <h4>Lambda and closures</h4>
+                <p>A lambda is syntactically limited to a single expression but may use variables from the enclosing scope:</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+def make_incrementor(n):
+    return lambda x: x + n
+
+add5 = make_incrementor(5)
+print(add5(10))     # 15
+</pre>
+                </div>
+
+                <h4>Common mistakes</h4>
+                <table class="syntax-table">
+                    <thead><tr><th>Mistake</th><th>Symptom</th><th>Fix</th></tr></thead>
+                    <tbody>
+                        <tr><td>Using <code>print</code> instead of <code>return</code></td><td>Result is <code>None</code> when stored in a variable</td><td>Return the value; print it in the caller.</td></tr>
+                        <tr><td>Calling <code>greet</code> without parentheses</td><td>Nothing runs; the function object is referenced</td><td>Write <code>greet()</code>.</td></tr>
+                        <tr><td>Recursion without a reachable base case</td><td><code>RecursionError</code></td><td>Ensure each call moves toward the base case.</td></tr>
+                        <tr><td>Assigning to a global inside a function</td><td><code>UnboundLocalError</code></td><td>Pass the value in and return the result.</td></tr>
+                        <tr><td>Mutable default argument</td><td>Data "leaks" between calls</td><td>Use <code>None</code> and create the list inside.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activities</h3>
+
+                <h4>Seatwork: Predict the Output</h4>
+                <ol>
+                    <li>
+<pre>
+def f(x):
+    x = x + 1
+    return x
+n = 5
+print(f(n), n)
+</pre></li>
+                    <li>
+<pre>
+def add(item, bag=[]):
+    bag.append(item)
+    return bag
+print(add(1))
+print(add(2))
+</pre></li>
+                    <li>
+<pre>
+def m(n):
+    if n == 0:
+        return 0
+    return n + m(n - 1)
+print(m(4))
+</pre></li>
+                    <li><code>print(list(map(lambda x: x * x, [1, 2, 3])))</code></li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li><code>6 5</code>. The parameter is a local name; the caller's <code>n</code> is unchanged.</li>
+                        <li><code>[1]</code> then <code>[1, 2]</code> because the default list is shared.</li>
+                        <li><code>10</code> (4 + 3 + 2 + 1 + 0).</li>
+                        <li><code>[1, 4, 9]</code></li>
+                    </ol>
+                </details>
+
+                <h4>Laboratory Exercise: Recursive Program</h4>
+                <p>Create a <em>Recursion Toolkit</em> with these functions. Each must have a docstring, a clear base case, and no global variables.</p>
+                <ul>
+                    <li><code>factorial(n)</code>, <code>power(base, exp)</code>, <code>sum_digits(n)</code>, <code>gcd(a, b)</code></li>
+                    <li><code>reverse(text)</code> and <code>is_palindrome(text)</code></li>
+                    <li><code>to_binary(n)</code> (convert a non-negative integer to a binary string)</li>
+                    <li><code>fib_recursive(n)</code> and <code>fib_iterative(n)</code>; measure both for <code>n = 25</code> with <code>time.perf_counter()</code> and write one sentence explaining the difference.</li>
+                    <li>A menu-driven <code>main()</code> that calls the functions, validates input, and loops until the user exits.</li>
+                </ul>
+                <p><strong>Checks:</strong> <code>factorial(6) = 720</code>, <code>power(2, 8) = 256</code>, <code>sum_digits(1234) = 10</code>, <code>gcd(84, 36) = 12</code>, <code>to_binary(13) = "1101"</code>.</p>
+
+                <h4>MA 2 Preview: Refactoring</h4>
+                <p>For MA 2 you will take a "monolithic" script (all logic in one block) and refactor it into reusable, parameterized functions. Practice now: take your Lesson 3 grade processor and split it into <code>load_grades()</code>, <code>compute_average(row)</code>, <code>find_top(students, grades)</code>, and <code>print_report(...)</code>.</p>
+
+                <h4>Quiz Practice: Functions and Recursion</h4>
+                <ol>
+                    <li>Classify: <code>def show(): print("Hi")</code></li>
+                    <li>What is the base case of <code>power(base, exp)</code>?</li>
+                    <li>What does a function return if it has no <code>return</code> statement?</li>
+                    <li>Which is usually faster for long repetition: iteration or recursion, and why?</li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li>No parameters, no return value.</li>
+                        <li><code>exp == 0</code>, which returns <code>1</code>.</li>
+                        <li><code>None</code>.</li>
+                        <li>Iteration, because recursion adds a stack frame and call overhead for every call.</li>
+                    </ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus references for Weeks 10-12: <strong>3</strong> and <strong>5</strong>.</p>
+                <ul>
+                    <li>Sweigart, A. (2019). <em>Automate the Boring Stuff with Python</em> (2nd ed.). No Starch Press. See the chapter on functions. The 3rd edition is free online: <a href="https://automatetheboringstuff.com/3e/chapter4.html" target="_blank" rel="noopener noreferrer">Chapter 4 "Functions"</a> and <a href="https://automatetheboringstuff.com/3e/chapter5.html" target="_blank" rel="noopener noreferrer">Chapter 5 "Debugging"</a>.</li>
+                    <li>Severance, C. R. (2016). <em>Python for Everybody</em>. See the chapter on functions. <a href="https://www.py4e.com/html3/" target="_blank" rel="noopener noreferrer">Free online edition</a>.</li>
+                    <li>Gaddis, T. (2021). <em>Starting Out with Python</em> (5th ed.). Pearson. See the chapters on functions and on recursion.</li>
+                    <li>Downey, A. B. (2015). <em>Think Python</em> (2nd ed.). See the chapters on functions, fruitful functions, and conditionals and recursion. <a href="https://greenteapress.com/thinkpython2/html/index.html" target="_blank" rel="noopener noreferrer">Free online edition</a>.</li>
+                    <li>Python Software Foundation. The Python Tutorial: <a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions" target="_blank" rel="noopener noreferrer">Defining Functions</a>, <a href="https://docs.python.org/3/tutorial/controlflow.html#default-argument-values" target="_blank" rel="noopener noreferrer">Default Argument Values</a>, and <a href="https://docs.python.org/3/tutorial/controlflow.html#lambda-expressions" target="_blank" rel="noopener noreferrer">Lambda Expressions</a>. Also <a href="https://docs.python.org/3/library/functools.html" target="_blank" rel="noopener noreferrer">functools</a>.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>Functions are defined with <code>def</code> and reused by calling them.</li>
+                    <li>Four combinations: with/without parameters and with/without return values.</li>
+                    <li>Local variables live only inside the function; pass data via parameters and return values.</li>
+                    <li>Recursion requires a base case and progress toward it.</li>
+                    <li>Iteration is usually more efficient; recursion is often clearer for self-similar problems.</li>
+                    <li><code>lambda</code> creates short anonymous functions, common with <code>sort</code>, <code>map</code>, and <code>filter</code>.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc3-midterm-review.html">&larr; Previous: Midterm Review</a>
+                <a href="cc3-lesson5-file-handling.html">Next: Accessing Files &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-functions')) {
+                createCodeRunner('try-functions', `# Functions and recursion practice
+def compute_average(scores):
+    return sum(scores) / len(scores)
+
+def is_passing(grade, passing=75):
+    return grade >= passing
+
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+def fib_recursive(n):
+    if n < 2:
+        return n
+    return fib_recursive(n - 1) + fib_recursive(n - 2)
+
+def fib_iterative(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+def is_palindrome(text):
+    text = text.lower()
+    if len(text) < 2:
+        return True
+    if text[0] != text[-1]:
+        return False
+    return is_palindrome(text[1:-1])
+
+avg = compute_average([85, 90, 78])
+print("Average:", round(avg, 2), "Passing:", is_passing(avg))
+print("5! =", factorial(5))
+print("fib(10):", fib_recursive(10), fib_iterative(10))
+print("Level palindrome?", is_palindrome("Level"))
+
+students = [("Ana", 90), ("Ben", 85), ("Cara", 95)]
+students.sort(key=lambda s: s[1], reverse=True)
+print(students)`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

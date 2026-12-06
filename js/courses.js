@@ -59,6 +59,63 @@
     ]
   },
   {
+    "id": "cc3",
+    "title": "CC 3: Computer Programming 2 (Python)",
+    "syllabus": "cc3-syllabus.html",
+    "lessons": [
+      {
+        "id": "cc3-lesson0-orientation",
+        "path": "lessons/cc3-lesson0-orientation.html",
+        "title": "Week 1: Course Orientation"
+      },
+      {
+        "id": "cc3-lesson1-selection",
+        "path": "lessons/cc3-lesson1-selection.html",
+        "title": "Weeks 2-3: Selection Structures"
+      },
+      {
+        "id": "cc3-lesson2-iteration",
+        "path": "lessons/cc3-lesson2-iteration.html",
+        "title": "Weeks 4-5: Iterative Structures"
+      },
+      {
+        "id": "cc3-lesson3-arrays-lists",
+        "path": "lessons/cc3-lesson3-arrays-lists.html",
+        "title": "Weeks 6-8: Arrays & Lists"
+      },
+      {
+        "id": "cc3-midterm-review",
+        "path": "lessons/cc3-midterm-review.html",
+        "title": "Week 9: Midterm Examination Review"
+      },
+      {
+        "id": "cc3-lesson4-functions",
+        "path": "lessons/cc3-lesson4-functions.html",
+        "title": "Weeks 10-12: Functions"
+      },
+      {
+        "id": "cc3-lesson5-file-handling",
+        "path": "lessons/cc3-lesson5-file-handling.html",
+        "title": "Weeks 13-15: Accessing Files"
+      },
+      {
+        "id": "cc3-lesson6-date-time",
+        "path": "lessons/cc3-lesson6-date-time.html",
+        "title": "Week 16: Python Date & Time"
+      },
+      {
+        "id": "cc3-lesson7-regular-expressions",
+        "path": "lessons/cc3-lesson7-regular-expressions.html",
+        "title": "Week 17: Regular Expressions"
+      },
+      {
+        "id": "cc3-final-review",
+        "path": "lessons/cc3-final-review.html",
+        "title": "Week 18: Final Examination Review"
+      }
+    ]
+  },
+  {
     "id": "programming2",
     "title": "Programming 2: Fundamentals",
     "syllabus": "programming2-syllabus.html",

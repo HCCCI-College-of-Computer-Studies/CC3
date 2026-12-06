@@ -1,7 +1,8 @@
 /* Interactive editors. See RUNNER.md for isolation and the optional remote endpoint contract. */
 'use strict';
 
-const RUNNER_LIMITS = Object.freeze({ localMs: 2000, requestMs: 15000, outputChars: 16384, outputLines: 200, codeChars: 100000, responseBytes: 1048576 });
+const RUNNER_LIMITS = Object.freeze({ localMs: 2000, pythonMs: 10000, pythonLoadMs: 90000, requestMs: 15000, outputChars: 16384, outputLines: 200, codeChars: 100000, responseBytes: 1048576 });
+const PYODIDE_BASE_URL = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
 const runnerScriptURL = typeof document !== 'undefined' && document.currentScript ? document.currentScript.src : '';
 
 function executionResult(status, stdout = '', diagnostics = '', infrastructureError = null) {
@@ -142,11 +143,86 @@ function sandboxWorker() {
     });
 }
 
+// Runs ONLY inside the opaque-origin frame. Hosts the Python worker and relays its messages.
+function pythonHost(workerBootstrap, baseURL, limits) {
+    let worker, workerURL, port;
+    function init(event) {
+        if (event.source !== parent || event.data?.type !== 'init' || event.ports.length !== 1) return;
+        removeEventListener('message', init);
+        port = event.ports[0];
+        try {
+            workerURL = URL.createObjectURL(new Blob(['(' + workerBootstrap + ')(' + JSON.stringify(baseURL) + ',' + JSON.stringify(limits) + ')'], { type: 'text/javascript' }));
+            worker = new Worker(workerURL);
+            worker.onmessage = message => port.postMessage(message.data);
+            worker.onerror = () => port.postMessage({ type: 'fatal', diagnostics: 'The Python worker stopped unexpectedly.' });
+            port.onmessage = message => worker.postMessage(message.data);
+        } catch (error) {
+            port.postMessage({ type: 'fatal', diagnostics: 'Isolated Python execution is unavailable in this browser: ' + error.message });
+        }
+    }
+    addEventListener('message', init);
+    addEventListener('pagehide', () => { if (worker) worker.terminate(); if (workerURL) URL.revokeObjectURL(workerURL); }, { once: true });
+}
+
+// Loads Pyodide (CPython compiled to WebAssembly) once, then runs each program in a fresh namespace.
+function pythonWorker(baseURL, limits) {
+    let pyodide;
+    const ready = (async () => {
+        self.postMessage({ type: 'loading' });
+        importScripts(baseURL + 'pyodide.js');
+        pyodide = await loadPyodide({ indexURL: baseURL });
+    })();
+    ready.catch(() => {});
+    self.onmessage = async event => {
+        const { runId, code, stdin } = event.data;
+        const send = message => self.postMessage({ runId, ...message });
+        try { await ready; }
+        catch (_) { send({ type: 'complete', status: 'service_error', diagnostics: 'Could not load the Python runtime. Check your internet connection and retry.' }); return; }
+        const decoder = new TextDecoder();
+        let bytes = [], stderrBytes = [], characters = 0, lines = 0, stopped = false;
+        const flush = () => {
+            if (!bytes.length) return;
+            const text = decoder.decode(new Uint8Array(bytes));
+            bytes = [];
+            send({ type: 'output', text: text.slice(0, Math.max(0, limits.outputChars - characters)) });
+            characters += text.length;
+            lines += 1;
+            if (characters >= limits.outputChars || lines >= limits.outputLines) stopped = true;
+        };
+        pyodide.setStdout({ raw: byte => { if (stopped) throw new Error('Output limit reached'); bytes.push(byte); if (byte === 10) flush(); } });
+        pyodide.setStderr({ raw: byte => { if (stderrBytes.length < limits.outputChars) stderrBytes.push(byte); } });
+        const inputLines = String(stdin || '').split('\n').map(line => line.replace(/\r$/, ''));
+        if (inputLines[inputLines.length - 1] === '') inputLines.pop();
+        let next = 0;
+        pyodide.setStdin({ stdin: () => next < inputLines.length ? inputLines[next++] : undefined });
+        send({ type: 'started' });
+        const globals = pyodide.globals.get('dict')();
+        let status = 'success', diagnostics = '';
+        try { await pyodide.runPythonAsync(code, { globals }); }
+        catch (error) {
+            const message = String(error && error.message || error);
+            const start = message.indexOf('  File "<exec>"');
+            diagnostics = (start >= 0 ? 'Traceback (most recent call last):\n' + message.slice(start) : message).trim();
+            const last = diagnostics.split('\n').filter(Boolean).pop() || '';
+            status = /^(SyntaxError|IndentationError|TabError)/.test(last) ? 'syntax_error' : 'runtime_error';
+            if (/^EOFError/.test(last)) diagnostics += '\nThe program asked for input. Type the values in the Program input box, one per line.';
+        }
+        finally { globals.destroy(); }
+        try { flush(); } catch (_) {}
+        const warnings = decoder.decode(new Uint8Array(stderrBytes)).trim();
+        if (warnings && status === 'success') diagnostics = warnings;
+        if (stopped) { status = 'output_limit'; diagnostics = 'Output limit reached; execution was stopped.'; }
+        send({ type: 'complete', status, diagnostics });
+    };
+}
+
 class CodeRunner {
     constructor(options = {}) {
         this.options = options;
         this.jobs = new WeakMap();
         this.counter = 0;
+        this.pythonHost = null;
+        this.pythonQueue = Promise.resolve();
         this.configURL = runnerScriptURL ? new URL('runner-config.json', runnerScriptURL).href : '';
         if (typeof document !== 'undefined' && options.initialize !== false) this.init();
     }
@@ -225,7 +301,7 @@ class CodeRunner {
             status.className = 'status-text running';
             const started = performance.now();
             try {
-                const result = await this.executeCode(editor.value, runner.dataset.language || 'java', runner.querySelector('.code-runner-input')?.value || '', { signal: controller.signal });
+                const result = await this.executeCode(editor.value, runner.dataset.language || 'java', runner.querySelector('.code-runner-input')?.value || '', { signal: controller.signal, onStatus: text => { if (this.jobs.get(runner) === controller) status.textContent = text; } });
                 if (this.jobs.get(runner) !== controller) return;
                 output.textContent = [result.stdout, result.diagnostics].filter(Boolean).join('\n') || '(No output)';
                 output.className = 'code-runner-output ' + (result.success ? 'success' : 'error');
@@ -271,7 +347,84 @@ class CodeRunner {
     async executeCode(code, language, stdin = '', options = {}) {
         if (code.length > RUNNER_LIMITS.codeChars) return executionResult('runtime_error', '', 'This example is too large. Use at most 100,000 characters.');
         if (language.toLowerCase() === 'javascript') return this.executeJavaScriptLocally(code, options);
+        if (language.toLowerCase() === 'python' && !this.options.config?.runtimes?.python) return this.executePythonLocally(code, stdin, options);
         return this.executeRemote(code, language.toLowerCase(), stdin, options);
+    }
+
+    executePythonLocally(code, stdin, options = {}) {
+        const task = this.pythonQueue.then(() => this.runPython(code, stdin, options));
+        this.pythonQueue = task.catch(() => {});
+        return task;
+    }
+
+    getPythonHost() {
+        if (this.pythonHost) return this.pythonHost;
+        const iframe = document.createElement('iframe');
+        iframe.hidden = true;
+        iframe.dataset.runnerSandbox = 'python';
+        iframe.setAttribute('sandbox', 'allow-scripts');
+        iframe.setAttribute('aria-hidden', 'true');
+        iframe.title = 'Isolated Python runtime';
+        const channel = new MessageChannel();
+        const host = { iframe, port: channel.port1, current: null };
+        channel.port1.onmessage = event => host.current?.(event.data || {});
+        iframe.onload = () => iframe.contentWindow.postMessage({ type: 'init' }, '*', [channel.port2]);
+        const bootstrap = '(' + pythonHost.toString() + ')(' + JSON.stringify(pythonWorker.toString()) + ',' + JSON.stringify(PYODIDE_BASE_URL) + ',' + JSON.stringify(RUNNER_LIMITS) + ');';
+        const csp = "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src blob:; connect-src https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'";
+        iframe.srcdoc = '<!doctype html><meta http-equiv="Content-Security-Policy" content="' + csp + '"><script>' + bootstrap.replace(/<\/script/gi, '<\\/script') + '</script>';
+        document.body.appendChild(iframe);
+        this.pythonHost = host;
+        return host;
+    }
+
+    disposePythonHost(host) {
+        if (this.pythonHost === host) this.pythonHost = null;
+        host.current = null;
+        host.port.onmessage = null;
+        host.port.close();
+        // Removing the owner frame terminates the worker even if Python is stuck in a loop.
+        host.iframe.remove();
+    }
+
+    runPython(code, stdin, { signal, timeoutMs = RUNNER_LIMITS.pythonMs, onStatus } = {}) {
+        return new Promise(resolve => {
+            if (signal?.aborted) { resolve(executionResult('cancelled', '', 'Execution cancelled.')); return; }
+            const host = this.getPythonHost();
+            const runId = crypto.randomUUID();
+            let settled = false, stdout = '', loadTimer, execTimer;
+            const finish = (status, diagnostics = '') => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(loadTimer);
+                clearTimeout(execTimer);
+                signal?.removeEventListener('abort', onAbort);
+                if (host.current === handler) host.current = null;
+                if (!['success', 'syntax_error', 'runtime_error'].includes(status)) this.disposePythonHost(host);
+                resolve(executionResult(status, stdout, diagnostics));
+            };
+            const onAbort = () => finish('cancelled', 'Execution cancelled.');
+            const handler = data => {
+                if (settled) return;
+                if (data.type === 'fatal') { finish('service_error', typeof data.diagnostics === 'string' ? data.diagnostics : 'The Python runtime stopped unexpectedly.'); return; }
+                if (data.type === 'loading') { onStatus?.('Loading Python (first run only)…'); return; }
+                if (data.runId !== runId) return;
+                if (data.type === 'started') {
+                    clearTimeout(loadTimer);
+                    onStatus?.('Executing…');
+                    execTimer = setTimeout(() => finish('timeout', 'Execution stopped after the ' + (timeoutMs / 1000) + '-second time limit. Check for an infinite loop.'), timeoutMs);
+                } else if (data.type === 'output' && typeof data.text === 'string') {
+                    const available = RUNNER_LIMITS.outputChars - stdout.length;
+                    stdout += data.text.slice(0, available);
+                    if (data.text.length > available) finish('output_limit', 'Output limit reached; execution was stopped.');
+                } else if (data.type === 'complete' && ['success', 'syntax_error', 'runtime_error', 'output_limit', 'service_error'].includes(data.status)) {
+                    finish(data.status, typeof data.diagnostics === 'string' ? data.diagnostics : '');
+                }
+            };
+            host.current = handler;
+            signal?.addEventListener('abort', onAbort, { once: true });
+            loadTimer = setTimeout(() => finish('timeout', 'The Python runtime did not start. Check your internet connection and retry.'), RUNNER_LIMITS.pythonLoadMs);
+            host.port.postMessage({ runId, code, stdin });
+        });
     }
 
     executeJavaScriptLocally(code, { signal, timeoutMs = RUNNER_LIMITS.localMs } = {}) {
@@ -353,7 +506,7 @@ class CodeRunner {
                 } finally { await reader.cancel().catch(() => {}); }
             };
             const config = this.options.config || await readJSON(await fetcher(this.configURL, { signal: controller.signal, credentials: 'omit', cache: 'no-store' }));
-            if (!config?.endpoint) return executionResult('unavailable', '', 'Java, Python, C and C++ execution is not configured yet. You can still edit and copy examples. Use the JavaScript tab to run code in this browser, or ask your instructor to enable the execution service.');
+            if (!config?.endpoint) return executionResult('unavailable', '', 'Java, C and C++ execution is not configured yet. You can still edit and copy examples. Use the Python or JavaScript tabs to run code in this browser, or ask your instructor to enable the execution service.');
             const runtime = config.runtimes?.[language];
             if (!runtime || !['piston', 'wandbox'].includes(config.provider)) return executionResult('unavailable', '', 'This language is not configured on the execution service. Ask your instructor to enable it.');
             const endpoint = new URL(config.endpoint, this.configURL || (typeof location !== 'undefined' ? location.href : 'http://localhost/'));

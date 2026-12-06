@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 18: Final Examination Review - CC 3 Computer Programming 2</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../cc3-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 18</span>
+                    <h2>Final Examination Review</h2>
+                    <p>Coverage, format, and practice questions for the final period (Weeks 10-17): functions and recursion, file C.R.U.D. and CSV, date and time, and regular expressions.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc3-lesson7-regular-expressions.html">&larr; Previous: Regular Expressions</a></div>
+                <div class="nav-group"><a href="../cc3-syllabus.html">Course Outline &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>About the Final Period</h3>
+                <p>The Final Examination (FE) is a <strong>60-point</strong> assessment covering the concepts, guidelines, and theories of the final period. Like the midterm, items ask you to <strong>analyze situations and apply</strong> your skills: tracing recursion, reading file-handling code, predicting regex results, and writing short programs.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Final component</th><th>Weight</th></tr></thead>
+                    <tbody>
+                        <tr><td>MA 2: Modular Library &amp; Recursion Toolkit</td><td>25%</td></tr>
+                        <tr><td>MA 3: Persistent CRUD Information System</td><td>20%</td></tr>
+                        <tr><td>Written and Other Evidences (WOE)</td><td>25%</td></tr>
+                        <tr><td>Final Examination (FE)</td><td>30%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Coverage Checklist</h3>
+                <h4>Functions (<a href="cc3-lesson4-functions.html">Lesson 4</a>)</h4>
+                <ul>
+                    <li>&#9744; Write functions for all four parameter and return combinations.</li>
+                    <li>&#9744; Explain local versus global scope and pass data through parameters and return values.</li>
+                    <li>&#9744; Identify base case and recursive case; trace the call stack.</li>
+                    <li>&#9744; Compare iterative and recursive solutions for efficiency.</li>
+                    <li>&#9744; Write and use <code>lambda</code> functions with <code>sort</code>, <code>map</code>, and <code>filter</code>.</li>
+                </ul>
+                <h4>Accessing Files (<a href="cc3-lesson5-file-handling.html">Lesson 5</a>)</h4>
+                <ul>
+                    <li>&#9744; Select the correct file mode (<code>r</code>, <code>w</code>, <code>a</code>) and explain what each does to existing data.</li>
+                    <li>&#9744; Read, create, update, and delete records stored in text and CSV files.</li>
+                    <li>&#9744; Explain why the <code>csv</code> module is safer than <code>str.split(",")</code>.</li>
+                    <li>&#9744; Handle <code>FileNotFoundError</code>, <code>PermissionError</code>, and bad user input with <code>try...except</code>.</li>
+                </ul>
+                <h4>Date &amp; Time (<a href="cc3-lesson6-date-time.html">Lesson 6</a>)</h4>
+                <ul>
+                    <li>&#9744; Get the current date and time; format with <code>strftime</code>; parse with <code>strptime</code>.</li>
+                    <li>&#9744; Compute durations and due dates with <code>timedelta</code>.</li>
+                </ul>
+                <h4>Regular Expressions (<a href="cc3-lesson7-regular-expressions.html">Lesson 7</a>)</h4>
+                <ul>
+                    <li>&#9744; Identify metacharacters and read a pattern piece by piece.</li>
+                    <li>&#9744; Predict which inputs a pattern accepts or rejects; choose between <code>fullmatch</code>, <code>search</code>, <code>findall</code>, and <code>sub</code>.</li>
+                    <li>&#9744; Write patterns for IDs, phone numbers, emails, dates, and passwords.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Questions</h3>
+
+                <h4>Part A: Functions and Recursion</h4>
+                <ol>
+                    <li>Classify each function by its parameters and return value.
+<pre>
+def a():            print("Hi")
+def b():            return 42
+def c(x, y):        print(x + y)
+def d(x, y):        return x + y
+</pre>
+                        <details><summary>Answer</summary><p>a: no parameters, no return value. b: no parameters, with return value. c: with parameters, no return value. d: with parameters and return value.</p></details></li>
+                    <li>What does this print?
+<pre>
+def digit_sum(n):
+    if n &lt;= 0:
+        return 0
+    return n % 10 + digit_sum(n // 10)
+
+print(digit_sum(472))
+</pre>
+                        <details><summary>Answer</summary><p><code>13</code>. digit_sum(472) = 2 + digit_sum(47) = 2 + 7 + digit_sum(4) = 2 + 7 + 4 + digit_sum(0) = 13. The base case is <code>n &lt;= 0</code>.</p></details></li>
+                    <li>What is wrong with this function, and what happens when it is called?
+<pre>
+def count_down(n):
+    print(n)
+    count_down(n - 1)
+</pre>
+                        <details><summary>Answer</summary><p>It has no base case. It keeps calling itself until Python raises <code>RecursionError: maximum recursion depth exceeded</code>. Fix: add <code>if n &lt; 0: return</code> before the recursive call.</p></details></li>
+                    <li>Write a recursive function <code>power(base, exp)</code> for non-negative <code>exp</code>.
+                        <details><summary>Model answer</summary>
+<pre>
+def power(base, exp):
+    if exp == 0:          # base case
+        return 1
+    return base * power(base, exp - 1)
+</pre></details></li>
+                    <li>Why is a naive recursive Fibonacci slow for <code>n = 30</code>, and how can it be improved?
+                        <details><summary>Answer</summary><p>It recomputes the same values many times: about 2.7 million calls for <code>fib(30)</code>. Use a loop, or cache results with <code>functools.cache</code>.</p></details></li>
+                    <li>What does <code>sorted(["pear", "fig", "banana"], key=lambda s: len(s))</code> return?
+                        <details><summary>Answer</summary><p><code>['fig', 'pear', 'banana']</code>, sorted by length.</p></details></li>
+                </ol>
+
+                <h4>Part B: Files and CSV</h4>
+                <ol start="7">
+                    <li>A file already contains data. What happens to the data when you open it with mode <code>"w"</code>? With <code>"a"</code>?
+                        <details><summary>Answer</summary><p><code>"w"</code> erases the existing content before writing. <code>"a"</code> keeps the content and adds new data at the end.</p></details></li>
+                    <li>The line is <code>3,"Santos, Cara",BSCS</code>. How many fields does <code>csv.reader</code> return, and how many does <code>line.split(",")</code> return?
+                        <details><summary>Answer</summary><p><code>csv.reader</code> returns 3 fields: <code>['3', 'Santos, Cara', 'BSCS']</code>. <code>split(",")</code> returns 4 pieces because it breaks the quoted comma: <code>['3', '"Santos', ' Cara"', 'BSCS']</code>.</p></details></li>
+                    <li>Put these steps for <em>deleting a record</em> from a CSV file in the correct order: (a) write the remaining records to the file, (b) load all records into a list, (c) build a new list without the matching ID.
+                        <details><summary>Answer</summary><p>b, c, a. Files cannot be edited in the middle, so load, filter in memory, then rewrite.</p></details></li>
+                    <li>Write a function <code>count_records(path)</code> that returns the number of data rows in a CSV file with a header, and returns <code>0</code> with a message if the file does not exist.
+                        <details><summary>Model answer</summary>
+<pre>
+import csv
+
+def count_records(path):
+    try:
+        with open(path, newline="", encoding="utf-8") as f:
+            return sum(1 for _ in csv.DictReader(f))
+    except FileNotFoundError:
+        print("File not found.")
+        return 0
+</pre></details></li>
+                </ol>
+
+                <h4>Part C: Date and Time</h4>
+                <ol start="11">
+                    <li>What is <code>(date(2027, 3, 1) - date(2027, 2, 1)).days</code>?
+                        <details><summary>Answer</summary><p><code>28</code>. February 2027 has 28 days, and subtracting two dates gives a <code>timedelta</code>.</p></details></li>
+                    <li>What does <code>date(2027, 3, 15).strftime("%A, %B %d, %Y")</code> return?
+                        <details><summary>Answer</summary><p><code>'Monday, March 15, 2027'</code>.</p></details></li>
+                </ol>
+
+                <h4>Part D: Regular Expressions</h4>
+                <ol start="13">
+                    <li>Which inputs does <code>re.fullmatch(r"09\d{9}", text)</code> accept: <code>09171234567</code>, <code>9171234567</code>, <code>0917123456</code>?
+                        <details><summary>Answer</summary><p>Only <code>09171234567</code>. The pattern needs <code>09</code> followed by exactly 9 digits (11 characters in total).</p></details></li>
+                    <li>Write patterns for (a) a student ID like <code>2026-0001</code> and (b) a 24-hour time such as <code>08:30</code>.
+                        <details><summary>Model answer</summary>
+<pre>
+r"\d{4}-\d{4}"                      # (a)
+r"([01]\d|2[0-3]):[0-5]\d"          # (b) rejects 24:00 and 7:5
+</pre></details></li>
+                    <li>Why use <code>fullmatch</code> instead of <code>match</code> for validation?
+                        <details><summary>Answer</summary><p><code>match</code> only requires the pattern to match at the start, so <code>"123abc"</code> passes <code>\d+</code>. <code>fullmatch</code> requires the whole string to match.</p></details></li>
+                </ol>
+
+                <div class="try-it-section">
+                    <h4>Run the Answers</h4>
+                    <p>Run this program to verify questions 2, 4, 6, 8, 11, 12, 13 and 14.</p>
+                    <div id="try-final"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>MA 2 and MA 3 Submission Checklists</h3>
+                <h4>MA 2: Modular Library &amp; Recursion Toolkit</h4>
+                <ul>
+                    <li>&#9744; <strong>Modularity:</strong> each function does one task; <code>main()</code> only coordinates.</li>
+                    <li>&#9744; <strong>Recursion:</strong> at least one recursive function with a clear base case, compared with an iterative version.</li>
+                    <li>&#9744; <strong>Data Passing:</strong> values move through parameters and return values; no reliance on global variables.</li>
+                    <li>&#9744; <strong>Execution:</strong> tested with normal, boundary, and invalid inputs.</li>
+                </ul>
+                <h4>MA 3: Persistent CRUD Information System</h4>
+                <ul>
+                    <li>&#9744; <strong>CRUD Reliability:</strong> Create, Read, Update, and Delete all persist correctly across program restarts.</li>
+                    <li>&#9744; <strong>Data Validation:</strong> every user-entered field is checked with a regex pattern (and a date check where relevant).</li>
+                    <li>&#9744; <strong>Integration:</strong> menu, logic, and file storage are separate, connected parts.</li>
+                    <li>&#9744; <strong>Error Handling:</strong> <code>try...except</code> around file access and user input; the program never crashes on bad data.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Examination Tips</h3>
+                <ul>
+                    <li>For recursion questions, write the call stack as indented lines and fill in return values as the calls unwind.</li>
+                    <li>For regex questions, split the pattern into parts and test each sample input against each part.</li>
+                    <li>For file questions, note the mode, the working directory, and what already exists in the file.</li>
+                    <li>Review your own laboratory code. Questions are modeled after the exercises you have done.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>References</h3>
+                <ul>
+                    <li>Syllabus references 1 to 5 for Weeks 10-17 (see each lesson's reference list).</li>
+                    <li>Python documentation: <a href="https://docs.python.org/3/library/csv.html" target="_blank" rel="noopener noreferrer">csv</a>, <a href="https://docs.python.org/3/library/datetime.html" target="_blank" rel="noopener noreferrer">datetime</a>, <a href="https://docs.python.org/3/library/re.html" target="_blank" rel="noopener noreferrer">re</a>, and <a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions" target="_blank" rel="noopener noreferrer">Defining Functions</a>.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc3-lesson7-regular-expressions.html">&larr; Previous: Regular Expressions</a>
+                <a href="../cc3-syllabus.html">Course Outline &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-final')) {
+                createCodeRunner('try-final', `import csv
+import io
+import re
+from datetime import date
+
+def digit_sum(n):
+    if n <= 0:
+        return 0
+    return n % 10 + digit_sum(n // 10)
+print("Q2:", digit_sum(472))
+
+def power(base, exp):
+    if exp == 0:
+        return 1
+    return base * power(base, exp - 1)
+print("Q4:", power(2, 10))
+
+print("Q6:", sorted(["pear", "fig", "banana"], key=lambda s: len(s)))
+
+line = '3,"Santos, Cara",BSCS'
+print("Q8 csv.reader:", next(csv.reader(io.StringIO(line))))
+print("Q8 split:", line.split(","))
+
+print("Q11:", (date(2027, 3, 1) - date(2027, 2, 1)).days)
+print("Q12:", date(2027, 3, 15).strftime("%A, %B %d, %Y"))
+
+for text in ["09171234567", "9171234567", "0917123456"]:
+    print("Q13:", text, bool(re.fullmatch(r"09\\d{9}", text)))
+
+time_re = r"([01]\\d|2[0-3]):[0-5]\\d"
+for t in ["08:30", "24:00", "7:5"]:
+    print("Q14b:", t, bool(re.fullmatch(time_re, t)))
+print("Q14a:", bool(re.fullmatch(r"\\d{4}-\\d{4}", "2026-0001")))`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

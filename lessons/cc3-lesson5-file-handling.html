@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 5: Accessing Files - CC 3 Computer Programming 2</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../cc3-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 5 &middot; Weeks 13-15</span>
+                    <h2>Accessing Files</h2>
+                    <p>Make data persistent. Read and write text and CSV files and build a complete Create, Read, Update, Delete (C.R.U.D.) application.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc3-lesson4-functions.html">&larr; Previous: Functions</a></div>
+                <div class="nav-group"><a href="cc3-lesson6-date-time.html">Next: Date &amp; Time &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Variables vanish when a program ends. Files store data permanently so a program can load it on the next run. This lesson covers file handling with <code>open()</code>, working with <code>.csv</code> files, and combining them into a C.R.U.D. information system, the core of Major Assessment 3.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Analyze the structure of <code>.csv</code> files to determine the delimiters needed for data parsing.</li>
+                    <li>Create a persistent information system that performs full C.R.U.D. operations on external files.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Opening and Closing Files</h3>
+                <p>Use <code>open(filename, mode)</code> inside a <code>with</code> statement, which closes the file automatically even if an error occurs.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Mode</th><th>Meaning</th><th>If file missing</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>"r"</code></td><td>Read (default)</td><td>Raises <code>FileNotFoundError</code></td></tr>
+                        <tr><td><code>"w"</code></td><td>Write; <strong>erases</strong> existing content</td><td>Creates the file</td></tr>
+                        <tr><td><code>"a"</code></td><td>Append to the end</td><td>Creates the file</td></tr>
+                        <tr><td><code>"x"</code></td><td>Create; fails if it exists</td><td>Creates the file</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Text File C.R.U.D.</h3>
+                <h4>Create / Write</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+with open("notes.txt", "w", encoding="utf-8") as f:
+    f.write("Line one\n")
+    f.write("Line two\n")
+    f.writelines(["Line three\n", "Line four\n"])
+</pre>
+                </div>
+                <h4>Read</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+with open("notes.txt", "r", encoding="utf-8") as f:
+    content = f.read()              # whole file as one string
+
+with open("notes.txt", "r", encoding="utf-8") as f:
+    for line in f:                  # one line at a time (memory friendly)
+        print(line.strip())
+
+with open("notes.txt", encoding="utf-8") as f:
+    lines = f.readlines()           # list of lines
+</pre>
+                </div>
+                <h4>Update (append) and Delete</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+with open("notes.txt", "a", encoding="utf-8") as f:
+    f.write("Line five\n")                 # append
+
+import os
+if os.path.exists("notes.txt"):
+    os.remove("notes.txt")                 # delete the file itself
+</pre>
+                </div>
+                <div class="info-box">
+                    <strong>Updating or deleting a line:</strong> Files cannot be edited in the middle. Read all lines into a list, change the list, then rewrite the file with mode <code>"w"</code>.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Handling File Errors</h3>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+try:
+    with open("students.csv", "r", encoding="utf-8") as f:
+        data = f.read()
+except FileNotFoundError:
+    print("File not found. Creating a new one...")
+except PermissionError:
+    print("You do not have permission to open this file.")
+except OSError as err:
+    print("File error:", err)
+</pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Accessing <code>.csv</code> Files</h3>
+                <p>A CSV (comma-separated values) file stores a table as plain text: one record per line, fields separated by a <strong>delimiter</strong> (usually a comma). The first line is often a header.</p>
+<pre>
+id,name,course,grade
+1,Ana Reyes,BSIT,1.50
+2,Ben Cruz,BSIT,1.75
+3,"Santos, Cara",BSCS,2.00
+</pre>
+                <p>Note that the last record contains a comma inside quotes. Splitting on <code>","</code> by hand would break it. Use the <code>csv</code> module, which handles quoting for you.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+import csv
+
+# Write rows (newline="" prevents blank lines on Windows)
+with open("students.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    writer.writerow(["id", "name", "course", "grade"])
+    writer.writerow([1, "Ana Reyes", "BSIT", 1.50])
+    writer.writerow([3, "Santos, Cara", "BSCS", 2.00])
+
+# Read as lists
+with open("students.csv", newline="", encoding="utf-8") as f:
+    for row in csv.reader(f):
+        print(row)
+
+# Read as dictionaries keyed by header names
+with open("students.csv", newline="", encoding="utf-8") as f:
+    for record in csv.DictReader(f):
+        print(record["name"], record["grade"])
+</pre>
+                </div>
+                <div class="warning-box">
+                    <strong>All CSV values are strings.</strong> Convert them yourself: <code>float(record["grade"])</code>. For other delimiters use <code>csv.reader(f, delimiter=";")</code>.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Building a C.R.U.D. System</h3>
+                <p>Separate the program into small functions: file access (load/save), operations (create, read, update, delete), and a menu. Load the file into a list of dictionaries, change it in memory, then save the whole list back.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+import csv
+import os
+
+FILE = "students.csv"
+FIELDS = ["id", "name", "course", "grade"]
+
+def load_records():
+    if not os.path.exists(FILE):
+        return []
+    with open(FILE, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+def save_records(records):
+    with open(FILE, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows(records)
+
+def create(records, name, course, grade):
+    new_id = max((int(r["id"]) for r in records), default=0) + 1
+    records.append({"id": str(new_id), "name": name, "course": course, "grade": grade})
+    save_records(records)
+
+def read_all(records):
+    for r in records:
+        print(f'{r["id"]:&gt;3}  {r["name"]:&lt;20} {r["course"]:&lt;6} {r["grade"]}')
+
+def update(records, rec_id, **changes):
+    for r in records:
+        if r["id"] == str(rec_id):
+            r.update(changes)
+            save_records(records)
+            return True
+    return False
+
+def delete(records, rec_id):
+    remaining = [r for r in records if r["id"] != str(rec_id)]
+    if len(remaining) == len(records):
+        return False
+    save_records(remaining)
+    return True
+</pre>
+                </div>
+                <div class="code-example">
+                    <span class="code-label">Python - menu</span>
+<pre>
+def main():
+    records = load_records()
+    while True:
+        print("\n1) Add  2) View  3) Update  4) Delete  5) Exit")
+        choice = input("Choice: ").strip()
+        match choice:
+            case "1":
+                create(records, input("Name: "), input("Course: "), input("Grade: "))
+            case "2":
+                read_all(records)
+            case "3":
+                ok = update(records, input("ID: "), grade=input("New grade: "))
+                print("Updated." if ok else "ID not found.")
+            case "4":
+                records = load_records() if delete(records, input("ID: ")) else records
+            case "5":
+                break
+            case _:
+                print("Invalid choice.")
+
+main()
+</pre>
+                </div>
+                <div class="info-box">
+                    <strong>MA 3 reminder:</strong> Your system will be graded on CRUD reliability, data validation (Regular Expressions, Lesson 7), integration of UI, logic and storage, and error handling with <code>try...except</code>.
+                </div>
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <div id="try-files"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Going Deeper: Files and CSV in Practice</h3>
+
+                <h4>What the <code>csv</code> module does and does not do</h4>
+                <ul>
+                    <li><code>csv.reader</code> returns each row as a <strong>list of strings</strong>. No data type conversion happens automatically.</li>
+                    <li><code>csv.DictReader</code> uses the first row as field names and returns each row as a dictionary. If a row has <em>fewer</em> fields than the header, the missing values are <code>None</code>; if it has <em>more</em>, the extras are stored in a list under the key <code>None</code>.</li>
+                    <li><code>csv.DictWriter</code> requires <code>fieldnames</code>. A dictionary containing an unknown key raises <code>ValueError</code> unless you set <code>extrasaction="ignore"</code>. A value of <code>None</code> is written as an empty string, and all other values are converted with <code>str()</code>.</li>
+                    <li>Always open CSV files with <code>newline=""</code>. Otherwise newlines embedded inside quoted fields are misread, and on Windows an extra carriage return can be added when writing.</li>
+                    <li>The CSV "format" is not strictly standardized, so programs differ in details. The module hides most of the differences through <em>dialects</em> and parameters such as <code>delimiter</code> and <code>quotechar</code>.</li>
+                </ul>
+
+                <h4>Choosing the delimiter</h4>
+                <table class="syntax-table">
+                    <thead><tr><th>Sample line</th><th>Delimiter</th><th>Reader</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>1,Ana,BSIT</code></td><td>Comma (default)</td><td><code>csv.reader(f)</code></td></tr>
+                        <tr><td><code>1;Ana;BSIT</code></td><td>Semicolon (common in some regions)</td><td><code>csv.reader(f, delimiter=";")</code></td></tr>
+                        <tr><td><code>1&lt;TAB&gt;Ana&lt;TAB&gt;BSIT</code></td><td>Tab</td><td><code>csv.reader(f, delimiter="\t")</code></td></tr>
+                        <tr><td><code>1,"Santos, Cara",BSCS</code></td><td>Comma, with quoted field</td><td><code>csv.reader(f)</code> handles the quotes</td></tr>
+                    </tbody>
+                </table>
+                <p>Open the file in a text editor first to determine the delimiter and whether there is a header line. <code>csv.Sniffer</code> can guess the format, but the docs describe it as a rough heuristic, so confirm by checking the output.</p>
+
+                <h4>Safer saving: write to a temporary file, then replace</h4>
+                <p>The MA 3 rubric penalizes "data corruption during updates". If the program crashes while rewriting the file, the original is lost. Write the new data to a temporary file first, then swap it in.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+import csv
+import os
+
+def save_records(records):
+    tmp = FILE + ".tmp"
+    with open(tmp, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows(records)
+    os.replace(tmp, FILE)      # replaces the old file only after the new one is complete
+</pre>
+                </div>
+
+                <h4>Error handling for files and input</h4>
+                <p>The rubric asks for robust <code>try...except</code> that covers <em>both</em> file exceptions and user input errors.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+import csv
+
+def ask_int(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Please enter a whole number.")
+
+def read_students(path):
+    try:
+        with open(path, newline="", encoding="utf-8") as f:
+            reader = csv.reader(f)
+            try:
+                return list(reader)
+            except csv.Error as err:                       # malformed CSV content
+                print(f"{path}, line {reader.line_num}: {err}")
+                return []
+    except FileNotFoundError:
+        print("File not found; starting with an empty list.")
+        return []
+    except PermissionError:
+        print("No permission to read the file.")
+        return []
+</pre>
+                </div>
+                <p>A <code>try</code> statement may also have an <code>else</code> block (runs only if no exception occurred) and a <code>finally</code> block (always runs).</p>
+
+                <h4>Design tips for the C.R.U.D. project</h4>
+                <ul>
+                    <li><strong>Unique IDs:</strong> generate the next ID as <code>max(existing) + 1</code> instead of using the row number, so deleting a record never reuses or duplicates an ID.</li>
+                    <li><strong>Separate responsibilities:</strong> a storage layer (load/save), a logic layer (create, update, delete, search, validate), and a user-interface layer (menu and prompts).</li>
+                    <li><strong>Specify encoding:</strong> pass <code>encoding="utf-8"</code> so files read the same on every computer.</li>
+                    <li><strong>Relative paths:</strong> a path like <code>"students.csv"</code> is relative to the folder the program is <em>run from</em>, not necessarily the folder of the script.</li>
+                    <li><strong>Confirm destructive actions:</strong> ask "Delete this record? (y/n)" before removing data.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activities</h3>
+
+                <h4>Seatwork: Predict the Result</h4>
+                <ol>
+                    <li>
+<pre>
+with open("t.txt", "w") as f:
+    f.write("A\n")
+with open("t.txt", "a") as f:
+    f.write("B\n")
+with open("t.txt") as f:
+    print(f.read().splitlines())
+</pre></li>
+                    <li>If the program then runs <code>open("t.txt", "w")</code> again and closes it immediately, what does the file contain?</li>
+                    <li><code>row = ["1", "Ana", "1.5"]</code> &rarr; <code>print(row[2] + 1)</code></li>
+                    <li>How does <code>csv.writer</code> write the row <code>["Santos, Cara", "BSCS"]</code>?</li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li><code>['A', 'B']</code></li>
+                        <li>Nothing: mode <code>"w"</code> erases the content.</li>
+                        <li><code>TypeError</code>: values from CSV are strings. Use <code>float(row[2]) + 1</code>.</li>
+                        <li><code>"Santos, Cara",BSCS</code>: the field containing the delimiter is quoted.</li>
+                    </ol>
+                </details>
+
+                <h4>Major Laboratory Project (MA 3): Persistent CRUD Information System</h4>
+                <p>Build a menu-driven, file-based system for a domain of your choice (for example student records, a small inventory, library books, or canteen orders).</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Requirement</th><th>Rubric area</th></tr></thead>
+                    <tbody>
+                        <tr><td>At least 5 fields, including a unique ID and a date field. Full Create, Read (list and search), Update, and Delete. Data survives restarts.</td><td>CRUD Reliability</td></tr>
+                        <tr><td>Every user-entered field validated with regular expressions (Lesson 7); dates checked with <code>strptime</code> (Lesson 6).</td><td>Data Validation</td></tr>
+                        <tr><td>Separate storage, logic, and interface functions (or modules) that work together as one program.</td><td>Integration</td></tr>
+                        <tr><td><code>try...except</code> for missing or locked files, malformed rows, and invalid input; the program never crashes.</td><td>Error Handling</td></tr>
+                    </tbody>
+                </table>
+                <h4>Suggested milestones</h4>
+                <ul>
+                    <li><strong>Week 13:</strong> design the record layout; implement load, save, Create, and Read.</li>
+                    <li><strong>Week 14:</strong> implement Update, Delete, search, and CSV edge cases (commas in fields, empty file).</li>
+                    <li><strong>Week 15:</strong> add validation and error handling, integrate the menu, test with bad data, and prepare your demo.</li>
+                </ul>
+                <p><strong>Submission checklist:</strong> program file(s), a sample data file, and a short test table showing valid and invalid inputs and the result of each. Remember the 15% limit on AI-generated content.</p>
+
+                <h4>Quick Check</h4>
+                <ol>
+                    <li>Which mode creates a file but erases any existing content?</li>
+                    <li>Why does the <code>csv</code> module recommend <code>newline=""</code>?</li>
+                    <li>Which CSV class requires you to supply the field names?</li>
+                    <li>What are the three steps to delete a record from a CSV file?</li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li><code>"w"</code>.</li>
+                        <li>So newlines inside quoted fields are handled correctly and Windows does not add an extra carriage return.</li>
+                        <li><code>DictWriter</code> (for <code>DictReader</code> the field names are optional).</li>
+                        <li>Load all records, build a list without the matching record, write the list back.</li>
+                    </ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus references for Weeks 13-15: <strong>3</strong>, <strong>4</strong>, and <strong>5</strong>.</p>
+                <ul>
+                    <li>Sweigart, A. (2019). <em>Automate the Boring Stuff with Python</em> (2nd ed.). No Starch Press. See the chapters on reading and writing files, and on CSV and JSON. The 3rd edition is free online: <a href="https://automatetheboringstuff.com/3e/chapter10.html" target="_blank" rel="noopener noreferrer">Chapter 10 "Reading and Writing Files"</a> and <a href="https://automatetheboringstuff.com/3e/chapter18.html" target="_blank" rel="noopener noreferrer">Chapter 18 "CSV, JSON, and XML Files"</a>.</li>
+                    <li>Downey, A. B. (2015). <em>Think Python</em> (2nd ed.). See the chapter on files. <a href="https://greenteapress.com/thinkpython2/html/index.html" target="_blank" rel="noopener noreferrer">Free online edition</a>.</li>
+                    <li>Severance, C. R. (2016). <em>Python for Everybody</em>. See the chapter on files. <a href="https://www.py4e.com/html3/" target="_blank" rel="noopener noreferrer">Free online edition</a>.</li>
+                    <li>Python Software Foundation. <a href="https://docs.python.org/3/library/csv.html" target="_blank" rel="noopener noreferrer">csv: CSV file reading and writing</a>; <a href="https://docs.python.org/3/tutorial/inputoutput.html" target="_blank" rel="noopener noreferrer">The Python Tutorial: Input and Output</a>; <a href="https://docs.python.org/3/tutorial/errors.html" target="_blank" rel="noopener noreferrer">Errors and Exceptions</a>.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>Always open files with <code>with open(...)</code> so they close automatically.</li>
+                    <li><code>"w"</code> overwrites, <code>"a"</code> appends, <code>"r"</code> reads.</li>
+                    <li>To update or delete a record, load, modify the list in memory, then rewrite the file.</li>
+                    <li>Use the <code>csv</code> module (<code>reader</code>, <code>writer</code>, <code>DictReader</code>, <code>DictWriter</code>) and <code>newline=""</code>.</li>
+                    <li>CSV values are text; convert types when needed.</li>
+                    <li>Wrap file access in <code>try...except</code> for <code>FileNotFoundError</code> and <code>PermissionError</code>.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc3-lesson4-functions.html">&larr; Previous: Functions</a>
+                <a href="cc3-lesson6-date-time.html">Next: Date &amp; Time &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-files')) {
+                createCodeRunner('try-files', `# File CRUD with CSV (runs without keyboard input)
+import csv
+import os
+
+FILE = "students.csv"
+FIELDS = ["id", "name", "course", "grade"]
+
+def load_records():
+    if not os.path.exists(FILE):
+        return []
+    with open(FILE, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+def save_records(records):
+    with open(FILE, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows(records)
+
+def create(records, name, course, grade):
+    new_id = max((int(r["id"]) for r in records), default=0) + 1
+    records.append({"id": str(new_id), "name": name, "course": course, "grade": grade})
+    save_records(records)
+
+def read_all(records):
+    for r in records:
+        print(f'{r["id"]:>3}  {r["name"]:<20} {r["course"]:<6} {r["grade"]}')
+
+def update(records, rec_id, **changes):
+    for r in records:
+        if r["id"] == str(rec_id):
+            r.update(changes)
+            save_records(records)
+            return True
+    return False
+
+def delete(records, rec_id):
+    remaining = [r for r in records if r["id"] != str(rec_id)]
+    if len(remaining) == len(records):
+        return False
+    save_records(remaining)
+    return True
+
+records = []
+create(records, "Ana Reyes", "BSIT", "1.50")
+create(records, "Ben Cruz", "BSIT", "1.75")
+create(records, "Santos, Cara", "BSCS", "2.00")
+print("--- after create ---")
+read_all(load_records())
+
+update(records, 2, grade="1.25")
+print("--- after update ---")
+read_all(load_records())
+
+delete(records, 1)
+print("--- after delete ---")
+read_all(load_records())
+
+os.remove(FILE)`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

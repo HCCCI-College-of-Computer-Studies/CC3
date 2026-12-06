@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 3: Arrays &amp; Lists - CC 3 Computer Programming 2</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../cc3-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 3 &middot; Weeks 6-8</span>
+                    <h2>Arrays &amp; Lists</h2>
+                    <p>Organize data with one- and multi-dimensional lists, traverse them, and choose between lists, tuples, sets, and dictionaries.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc3-lesson2-iteration.html">&larr; Previous: Iterative Structures</a></div>
+                <div class="nav-group"><a href="cc3-midterm-review.html">Next: Midterm Review &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Real programs process many values at once: scores of a class, rows of a spreadsheet, items in a cart. Python's built-in <code>list</code> serves as its array, and a list of lists models a table. Tuples, sets, and dictionaries cover other organization needs.</p>
+                <div class="info-box">
+                    <strong>Note:</strong> Python has no built-in fixed-type <em>array</em> in everyday use. The <code>list</code> plays that role, and the <code>array</code> module is rarely needed. Lists are indexed from <code>0</code>.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Illustrate the memory layout and indexing of one-dimensional and multi-dimensional lists.</li>
+                    <li>Analyze array traversal techniques to locate or modify specific elements.</li>
+                    <li>Differentiate between lists, tuples, sets, and dictionaries and select the right one.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. One-Dimensional Lists</h3>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+scores = [85, 92, 78, 95, 88]
+
+# Index:   0   1   2   3   4
+# Negative: -5 -4  -3  -2  -1
+
+print(scores[0])        # 85  first element
+print(scores[-1])       # 88  last element
+print(scores[1:4])      # [92, 78, 95]  slice (stop is exclusive)
+print(len(scores))      # 5
+
+scores[2] = 80          # modify an element
+scores.append(90)       # add to the end
+scores.insert(0, 100)   # add at an index
+scores.remove(95)       # remove by value
+last = scores.pop()     # remove and return the last item
+scores.sort()           # sort ascending in place
+</pre>
+                </div>
+                <div class="warning-box">
+                    <strong>Off-by-one errors:</strong> A list of length <code>n</code> has valid indexes <code>0</code> to <code>n-1</code>. Accessing <code>scores[len(scores)]</code> raises <code>IndexError</code>.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Array Traversal and Common Algorithms</h3>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+scores = [85, 92, 78, 95, 88]
+
+# Traverse by value
+for s in scores:
+    print(s)
+
+# Traverse by index (needed to modify elements)
+for i in range(len(scores)):
+    scores[i] += 5               # curve every score
+
+# Index and value together
+for i, s in enumerate(scores):
+    print(f"[{i}] = {s}")
+
+# Linear search
+target = 95
+found_at = -1
+for i in range(len(scores)):
+    if scores[i] == target:
+        found_at = i
+        break
+print("Found at index", found_at)
+
+# Summarize: total, average, highest, lowest
+total = sum(scores)
+print("Average:", total / len(scores))
+print("Max:", max(scores), "Min:", min(scores))
+</pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Multi-Dimensional Lists</h3>
+                <p>A two-dimensional list is a list whose elements are lists. Access an element with <code>table[row][column]</code>.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+#            Quiz1 Quiz2 Quiz3
+grades = [
+    [85, 90, 78],    # row 0: Student 1
+    [92, 88, 95],    # row 1: Student 2
+    [76, 82, 89],    # row 2: Student 3
+]
+
+print(grades[1][2])              # 95
+print(len(grades))               # 3 rows
+print(len(grades[0]))            # 3 columns
+
+# Row averages (nested loop)
+for r in range(len(grades)):
+    row_total = 0
+    for c in range(len(grades[r])):
+        row_total += grades[r][c]
+    print(f"Student {r + 1}: {row_total / len(grades[r]):.2f}")
+
+# Column totals
+for c in range(len(grades[0])):
+    col_total = 0
+    for r in range(len(grades)):
+        col_total += grades[r][c]
+    print(f"Quiz {c + 1} total: {col_total}")
+</pre>
+                </div>
+                <h4>Creating an empty grid safely</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+rows, cols = 3, 4
+grid = [[0 for _ in range(cols)] for _ in range(rows)]   # correct
+
+# WRONG: [[0] * cols] * rows  -> every row is the SAME list object
+</pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Tuples, Sets, and Dictionaries</h3>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+# Tuple: ordered, immutable
+point = (10, 20)
+x, y = point
+
+# Set: unordered, unique items only
+tags = {"python", "java", "python"}   # {'python', 'java'}
+tags.add("c")
+print("java" in tags)                 # fast membership test
+a, b = {1, 2, 3}, {2, 3, 4}
+print(a | b, a &amp; b, a - b)            # union, intersection, difference
+
+# Dictionary: key-value pairs
+student = {"name": "Ana", "course": "BSIT", "year": 1}
+student["gpa"] = 1.5
+print(student.get("email", "N/A"))
+for key, value in student.items():
+    print(key, "=", value)
+</pre>
+                </div>
+                <table class="syntax-table">
+                    <thead><tr><th>Type</th><th>Syntax</th><th>Ordered</th><th>Mutable</th><th>Duplicates</th><th>Use for</th></tr></thead>
+                    <tbody>
+                        <tr><td>List</td><td><code>[1, 2]</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Changing sequences</td></tr>
+                        <tr><td>Tuple</td><td><code>(1, 2)</code></td><td>Yes</td><td>No</td><td>Yes</td><td>Fixed records, coordinates</td></tr>
+                        <tr><td>Set</td><td><code>{1, 2}</code></td><td>No</td><td>Yes</td><td>No</td><td>Unique items, membership tests</td></tr>
+                        <tr><td>Dictionary</td><td><code>{"k": 1}</code></td><td>Insertion order</td><td>Yes</td><td>Unique keys</td><td>Labeled data lookup</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Practical Example: 2D Array Data Processor</h3>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+students = ["Ana", "Ben", "Cara"]
+grades = [[85, 90, 78], [92, 88, 95], [76, 82, 89]]
+
+best_avg, best_name = 0, ""
+for r in range(len(grades)):
+    avg = sum(grades[r]) / len(grades[r])
+    print(f"{students[r]:<6} {avg:6.2f}")
+    if avg &gt; best_avg:
+        best_avg, best_name = avg, students[r]
+print("Top student:", best_name)
+</pre>
+                </div>
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <div id="try-lists"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Going Deeper: How Lists Work</h3>
+
+                <h4>Memory and indexing</h4>
+                <p>A Python list stores <strong>references</strong> to objects in consecutive slots. This is why one list can hold mixed types, and why reading <code>items[i]</code> takes the same time for any <code>i</code>. A 2D list is a list whose slots refer to other lists, so rows can be different lengths (a <em>ragged</em> array) and each row is its own object.</p>
+<pre>
+index:     0     1     2     3
+         +-----+-----+-----+-----+
+scores   | ref | ref | ref | ref |   -&gt; 85, 92, 78, 95
+         +-----+-----+-----+-----+
+
+grid[0] -&gt; [1, 2, 3]
+grid[1] -&gt; [4, 5, 6]        grid[1][2] means: go to row 1, then column 2 -&gt; 6
+</pre>
+
+                <h4>Aliasing and copying</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+a = [1, 2, 3]
+b = a              # b is another name for the SAME list
+b.append(4)
+print(a)           # [1, 2, 3, 4]
+
+c = a.copy()       # a new list (also a[:] or list(a))
+c.append(5)
+print(a)           # [1, 2, 3, 4]  unchanged
+
+import copy
+m = [[1, 2], [3, 4]]
+shallow = m.copy()         # rows are still shared
+deep = copy.deepcopy(m)    # rows are copied too
+m[0][0] = 99
+print(shallow[0][0], deep[0][0])   # 99 1
+</pre>
+                </div>
+
+                <h4>More traversal techniques</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+names = ["Ana", "Ben", "Cara"]
+scores = [90, 85, 95]
+
+for name, score in zip(names, scores):       # parallel lists
+    print(name, score)
+for name in reversed(names):                 # backwards
+    print(name)
+print(sorted(scores, reverse=True))          # new sorted list; original unchanged
+
+m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+diagonal = sum(m[i][i] for i in range(len(m)))                      # 15
+transpose = [[m[r][c] for r in range(len(m))] for c in range(len(m[0]))]
+print(transpose)                              # [[1, 4, 7], [2, 5, 8], [3, 6, 9]]
+</pre>
+                </div>
+
+                <h4>Safe searching</h4>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+scores = [85, 92, 78]
+print(92 in scores)             # True: membership test
+print(scores.index(92))         # 1
+# scores.index(100) raises ValueError when the value is missing, so test first:
+if 100 in scores:
+    print(scores.index(100))
+</pre>
+                </div>
+
+                <h4>Choosing a structure</h4>
+                <table class="syntax-table">
+                    <thead><tr><th>Problem</th><th>Best choice</th><th>Why</th></tr></thead>
+                    <tbody>
+                        <tr><td>Quiz scores of one student, in order</td><td>List</td><td>Ordered and changeable.</td></tr>
+                        <tr><td>Scores of many students across many quizzes</td><td>2D list</td><td>Rows and columns (PI 3.1: choose 1D versus 2D).</td></tr>
+                        <tr><td>A fixed latitude and longitude pair</td><td>Tuple</td><td>Immutable record.</td></tr>
+                        <tr><td>Unique student IDs already enrolled</td><td>Set</td><td>No duplicates; fast <code>in</code> checks.</td></tr>
+                        <tr><td>Look up a student record by ID</td><td>Dictionary</td><td>Key-value access.</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <strong>Typed arrays:</strong> Python also has an <code>array</code> module for compact arrays of one numeric type. In this course, "array" means list, which is the standard tool for everyday work.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activities</h3>
+
+                <h4>Seatwork: Predict the Output</h4>
+                <ol>
+                    <li><code>data = [10, 20, 30, 40]</code> &rarr; <code>print(data[-2], data[1:3], data[::-1])</code></li>
+                    <li><code>grid = [[1, 2, 3], [4, 5, 6]]</code> &rarr; <code>print(grid[1][2], len(grid), len(grid[0]))</code></li>
+                    <li>
+<pre>
+grid = [[0] * 2] * 2
+grid[0][0] = 1
+print(grid)
+</pre></li>
+                    <li><code>a = {1, 2, 3}; b = {3, 4}</code> &rarr; <code>print(a &amp; b, a | b, a - b)</code></li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li><code>30 [20, 30] [40, 30, 20, 10]</code></li>
+                        <li><code>6 2 3</code></li>
+                        <li><code>[[1, 0], [1, 0]]</code> (both rows are the same list object).</li>
+                        <li><code>{3} {1, 2, 3, 4} {1, 2}</code></li>
+                    </ol>
+                </details>
+
+                <h4>Laboratory Exercise: 2D Array Data Processor</h4>
+                <p>This exercise prepares you for <strong>MA 1</strong>. Store grades for 5 students in 4 subjects in a 2D list, then produce a report.</p>
+                <ul>
+                    <li>Print a formatted table with student names, four grades, and the average of each student (2 decimal places).</li>
+                    <li>Show the highest grade in each subject and who earned it.</li>
+                    <li>Show the class average, the top student, and the number of grades below 75.</li>
+                    <li>Let the user add one more student; your code must work for any number of rows and columns (use <code>len()</code>, never hard-coded sizes).</li>
+                    <li>Use descriptive names and comments. These match the rubric areas: Logic &amp; Control, Array Handling, Data Processing, Code Quality.</li>
+                </ul>
+
+                <h4>Programming Assignment</h4>
+                <p>Write a program that uses a dictionary mapping each student ID to a list of grades. Add, search, and display students; print each student's average; and use a set to report the distinct grade values in the class.</p>
+
+                <h4>Quick Check</h4>
+                <ol>
+                    <li>What is the highest valid index of a list with 8 items?</li>
+                    <li>Which structure removes duplicates from a list of IDs?</li>
+                    <li>How do you copy a nested list so that changing the copy never changes the original?</li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li><code>7</code> (or <code>-1</code> for the last item).</li>
+                        <li>A set: <code>list(set(ids))</code> (the original order is not preserved).</li>
+                        <li><code>copy.deepcopy(original)</code>.</li>
+                    </ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus references for Weeks 6-8: <strong>1</strong>, <strong>2</strong>, <strong>4</strong>, and <strong>5</strong>.</p>
+                <ul>
+                    <li>Gaddis, T. (2021). <em>Starting Out with Python</em> (5th ed.). Pearson. See the chapters on lists and tuples, and on dictionaries and sets.</li>
+                    <li>Matthes, E. (2023). <em>Python Crash Course</em> (3rd ed.). No Starch Press. See the chapters on working with lists and on dictionaries.</li>
+                    <li>Downey, A. B. (2015). <em>Think Python</em> (2nd ed.). See the chapters on lists, dictionaries, and tuples. <a href="https://greenteapress.com/thinkpython2/html/index.html" target="_blank" rel="noopener noreferrer">Free online edition</a>.</li>
+                    <li>Severance, C. R. (2016). <em>Python for Everybody</em>. See the chapters on lists, dictionaries, and tuples. <a href="https://www.py4e.com/html3/" target="_blank" rel="noopener noreferrer">Free online edition</a>.</li>
+                    <li>Python Software Foundation. <a href="https://docs.python.org/3/tutorial/datastructures.html" target="_blank" rel="noopener noreferrer">The Python Tutorial: Data Structures</a>.</li>
+                    <li>Automate the Boring Stuff with Python, Chapters 6 "Lists" and 7 "Dictionaries and Structuring Data" (3rd ed., free online). <a href="https://automatetheboringstuff.com/3e/chapter6.html" target="_blank" rel="noopener noreferrer">Lists</a> | <a href="https://automatetheboringstuff.com/3e/chapter7.html" target="_blank" rel="noopener noreferrer">Dictionaries</a>.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>Lists are indexed from 0; negative indexes count from the end.</li>
+                    <li>Traverse by value for reading, by index to modify elements.</li>
+                    <li>Access 2D lists with <code>table[row][col]</code> and process them with nested loops.</li>
+                    <li>Build grids with a comprehension, never <code>[[0] * c] * r</code>.</li>
+                    <li>Tuples are immutable, sets hold unique items, dictionaries map keys to values.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc3-lesson2-iteration.html">&larr; Previous: Iterative Structures</a>
+                <a href="cc3-midterm-review.html">Next: Midterm Review &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-lists')) {
+                createCodeRunner('try-lists', `# Lists and 2D lists practice
+students = ["Ana", "Ben", "Cara"]
+grades = [[85, 90, 78], [92, 88, 95], [76, 82, 89]]
+
+best_avg, best_name = 0, ""
+for r in range(len(grades)):
+    avg = sum(grades[r]) / len(grades[r])
+    print(f"{students[r]:<6} {avg:6.2f}")
+    if avg > best_avg:
+        best_avg, best_name = avg, students[r]
+print("Top student:", best_name)
+
+print("\\nColumn totals:")
+for c in range(len(grades[0])):
+    col_total = 0
+    for r in range(len(grades)):
+        col_total += grades[r][c]
+    print(f"Quiz {c + 1}: {col_total}")
+
+print("\\nSets:")
+a, b = {1, 2, 3}, {2, 3, 4}
+print("union:", a | b, "intersection:", a & b, "difference:", a - b)
+
+print("\\nDictionary:")
+student = {"name": "Ana", "course": "BSIT", "year": 1}
+for key, value in student.items():
+    print(key, "=", value)`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

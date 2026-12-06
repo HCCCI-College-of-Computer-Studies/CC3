@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 2: Iterative Structures - CC 3 Computer Programming 2</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../cc3-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson 2 &middot; Weeks 4-5</span>
+                    <h2>Iterative Structures</h2>
+                    <p>Repeat work efficiently with <code>while</code> and <code>for</code> loops, control them with <code>break</code> and <code>continue</code>, and nest them to produce patterns.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc3-lesson1-selection.html">&larr; Previous: Selection Structures</a></div>
+                <div class="nav-group"><a href="cc3-lesson3-arrays-lists.html">Next: Arrays &amp; Lists &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Loops execute a block of code repeatedly. Python provides two loop statements: <code>while</code>, which repeats as long as a condition is true, and <code>for</code>, which iterates over a sequence. Choosing the right one makes code shorter and less error-prone.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Distinguish between pre-test (<code>while</code>) and counted/sequence (<code>for</code>) loops.</li>
+                    <li>Analyze the behavior of <code>break</code> and <code>continue</code> within nested loop iterations.</li>
+                    <li>Create an algorithmic solution that uses nested loops to process complex repeating patterns.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. The <code>while</code> Loop</h3>
+                <p>A <code>while</code> loop is a <strong>pre-test loop</strong>: the condition is checked <em>before</em> each iteration. If it is false at the start, the body never runs. Use it when the number of repetitions is not known in advance.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+count = 1
+while count &lt;= 5:
+    print("Count:", count)
+    count += 1          # update the variable or the loop never ends
+
+# Sentinel-controlled loop
+total = 0
+number = int(input("Enter a number (0 to stop): "))
+while number != 0:
+    total += number
+    number = int(input("Enter a number (0 to stop): "))
+print("Total:", total)
+</pre>
+                </div>
+                <div class="warning-box">
+                    <strong>Infinite loops:</strong> Always make sure something inside the loop changes the condition. Press <code>Ctrl + C</code> to stop a runaway program.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>2. The <code>for</code> Loop</h3>
+                <p>A <code>for</code> loop iterates over each item of a sequence such as a <code>range()</code>, string, or list. Use it when the number of repetitions is known or when visiting every item.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+for i in range(5):            # 0, 1, 2, 3, 4
+    print(i)
+
+for i in range(1, 11, 2):     # start, stop (exclusive), step
+    print(i)                  # 1, 3, 5, 7, 9
+
+for letter in "HCCCI":
+    print(letter)
+
+total = 0
+for n in range(1, 101):
+    total += n
+print("Sum 1..100 =", total)  # 5050
+</pre>
+                </div>
+                <table class="syntax-table">
+                    <thead><tr><th>Use <code>while</code> when...</th><th>Use <code>for</code> when...</th></tr></thead>
+                    <tbody>
+                        <tr><td>Repetitions depend on a condition (input validation, sentinel values)</td><td>The count is known or you are visiting every item</td></tr>
+                        <tr><td>The loop may run zero or many times</td><td>You iterate a range, string, list, or file</td></tr>
+                    </tbody>
+                </table>
+                <div class="info-box">
+                    <strong>Python has no <code>do...while</code>.</strong> Emulate it with <code>while True:</code> and a <code>break</code> at the end of the body.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>3. <code>break</code> and <code>continue</code></h3>
+                <ul>
+                    <li><code>break</code> exits the <strong>nearest enclosing</strong> loop immediately.</li>
+                    <li><code>continue</code> skips the rest of the current iteration and moves to the next one.</li>
+                </ul>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+for n in range(1, 11):
+    if n == 3:
+        continue      # skip 3
+    if n == 8:
+        break         # stop the loop at 8
+    print(n)
+# Output: 1 2 4 5 6 7
+
+# Validation loop using break
+while True:
+    pin = input("Enter 4-digit PIN: ")
+    if len(pin) == 4 and pin.isdigit():
+        break
+    print("Invalid PIN, try again.")
+</pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Nested Loops</h3>
+                <p>A loop inside another loop runs its full cycle for <em>every</em> iteration of the outer loop. If the outer loop runs 3 times and the inner runs 4 times, the inner body executes 12 times.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+# Multiplication table
+for row in range(1, 4):
+    for col in range(1, 6):
+        print(row * col, end="\t")
+    print()                       # newline after each row
+
+# Right triangle pattern
+for i in range(1, 6):
+    print("*" * i)
+
+# Pyramid pattern
+rows = 5
+for i in range(1, rows + 1):
+    print(" " * (rows - i) + "*" * (2 * i - 1))
+</pre>
+                </div>
+                <h4><code>break</code> in nested loops</h4>
+                <p><code>break</code> only exits the loop it is written in. The outer loop continues.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+for i in range(1, 4):
+    for j in range(1, 4):
+        if j == 2:
+            break              # leaves the inner loop only
+        print(i, j)
+# Output: 1 1 / 2 1 / 3 1
+</pre>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Practical Example: Prime Number Checker</h3>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+for num in range(2, 30):
+    is_prime = True
+    for d in range(2, int(num ** 0.5) + 1):
+        if num % d == 0:
+            is_prime = False
+            break
+    if is_prime:
+        print(num, end=" ")
+</pre>
+                </div>
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <div id="try-loops"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Going Deeper: Loop Details from the Python Docs</h3>
+
+                <h4><code>for</code> loops and <code>range()</code></h4>
+                <ul>
+                    <li>Python's <code>for</code> iterates over the items of <em>any</em> sequence, in order. It does not just count through an arithmetic progression.</li>
+                    <li>The end point given to <code>range()</code> is never part of the sequence: <code>range(10)</code> gives 10 values, the legal indexes of a 10-item sequence. A negative step counts down: <code>range(-10, -100, -30)</code> gives <code>-10, -40, -70</code>.</li>
+                    <li><code>range</code> is an iterable object, not a list; it produces values as needed, which saves memory. Wrap it with <code>list()</code> to see the values.</li>
+                    <li>To loop over indexes <em>and</em> values together, <code>enumerate()</code> is usually cleaner than <code>range(len(items))</code>.</li>
+                </ul>
+
+                <h4>The loop <code>else</code> clause</h4>
+                <p>A loop may have an <code>else</code> block that runs when the loop finishes <em>without</em> executing <code>break</code>. This is useful for "search and report if not found" logic.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+for n in range(2, 10):
+    for x in range(2, n):
+        if n % x == 0:
+            print(n, "equals", x, "*", n // x)
+            break
+    else:
+        print(n, "is a prime number")   # no factor found
+</pre>
+                </div>
+
+                <h4>Do not modify a list while looping over it</h4>
+                <p>The tutorial warns that code which modifies a collection while iterating over it is tricky to get right. Loop over a copy or build a new collection instead.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+nums = [2, 4, 6, 8]
+for n in nums:
+    if n % 2 == 0:
+        nums.remove(n)
+print(nums)                        # [4, 8]  (expected [])
+
+nums = [2, 4, 6, 8, 9]
+odds = [n for n in nums if n % 2 != 0]   # build a new list instead
+print(odds)                        # [9]
+</pre>
+                </div>
+
+                <h4>"Pre-test" and "post-test" in Python</h4>
+                <p>The course outline contrasts <code>while</code> (condition-controlled) with <code>for</code> (count- or sequence-controlled) loops. Both tests happen <em>before</em> each pass in Python, and Python has no built-in post-test (<code>do...while</code>) loop. To run the body at least once, use <code>while True:</code> with a <code>break</code> at the end of the body.</p>
+                <div class="code-example">
+                    <span class="code-label">Python</span>
+<pre>
+while True:                          # post-test behavior
+    answer = input("Continue? (y/n): ").lower()
+    if answer in ("y", "n"):
+        break
+    print("Please type y or n.")
+</pre>
+                </div>
+
+                <h4>Common mistakes</h4>
+                <table class="syntax-table">
+                    <thead><tr><th>Mistake</th><th>Result</th><th>Fix</th></tr></thead>
+                    <tbody>
+                        <tr><td>Forgetting to update the loop variable in <code>while</code></td><td>Infinite loop</td><td>Change the variable in the body; stop with <code>Ctrl + C</code>.</td></tr>
+                        <tr><td><code>range(1, 5)</code> when 5 is needed</td><td>Off-by-one: prints 1 to 4</td><td>Use <code>range(1, 6)</code>.</td></tr>
+                        <tr><td>Expecting <code>break</code> to leave all nested loops</td><td>Only the inner loop ends</td><td>Use a flag variable or move the loops into a function and <code>return</code>.</td></tr>
+                        <tr><td>Using <code>continue</code> before the update statement in a <code>while</code> loop</td><td>Infinite loop</td><td>Update the variable before <code>continue</code>.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activities</h3>
+
+                <h4>Seatwork: Predict the Output</h4>
+                <ol>
+                    <li>
+<pre>
+for i in range(1, 4):
+    for j in range(i):
+        print(j, end=" ")
+    print()
+</pre></li>
+                    <li>
+<pre>
+total = 0
+for n in range(1, 6):
+    if n == 4:
+        continue
+    total += n
+print(total)
+</pre></li>
+                    <li>
+<pre>
+n, c = 10, 0
+while n &gt; 1:
+    n //= 2
+    c += 1
+print(c)
+</pre></li>
+                    <li>
+<pre>
+for n in [3, 5, 7]:
+    if n % 2 == 0:
+        break
+else:
+    print("no even")
+</pre></li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li>Three lines: <code>0</code>, then <code>0 1</code>, then <code>0 1 2</code>.</li>
+                        <li><code>11</code> (1 + 2 + 3 + 5; 4 is skipped).</li>
+                        <li><code>3</code> (n becomes 5, 2, 1 after three halvings).</li>
+                        <li><code>no even</code> (no <code>break</code> occurred, so the <code>else</code> runs).</li>
+                    </ol>
+                </details>
+
+                <h4>Laboratory Exercise: Pattern Generator</h4>
+                <p>Write a menu-driven program that asks for a size <code>n</code> from 1 to 9 and a pattern, then prints it using nested loops.</p>
+                <ul>
+                    <li>(a) Right triangle of <code>*</code></li>
+                    <li>(b) Inverted triangle of <code>*</code></li>
+                    <li>(c) Centered pyramid of <code>*</code></li>
+                    <li>(d) Number triangle: row <em>i</em> prints <code>1</code> to <em>i</em> (for example <code>1 2 3</code> on row 3)</li>
+                    <li>Use <code>while True</code> for the menu, <code>continue</code> to re-ask on invalid input, and <code>break</code> to quit.</li>
+                </ul>
+                <p><strong>Check:</strong> for <code>n = 3</code>, option (c) prints <code>  *</code>, <code> ***</code>, <code>*****</code> on separate lines (with the leading spaces).</p>
+
+                <h4>Quiz Practice: Loops and Loop Control</h4>
+                <ol>
+                    <li>How many times does the inner body run? <code>for i in range(4): for j in range(3): ...</code></li>
+                    <li>A <code>break</code> inside the inner loop of a nested loop ends which loop?</li>
+                    <li>Why is the earlier <code>nums.remove(n)</code> example wrong?</li>
+                    <li>When should you prefer <code>while</code> over <code>for</code>?</li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li>12 times (4 &times; 3).</li>
+                        <li>Only the inner loop; the outer loop continues.</li>
+                        <li>Removing items shifts the remaining items, so the loop skips some of them.</li>
+                        <li>When repetition depends on a condition and the count is unknown, such as input validation or sentinel values.</li>
+                    </ol>
+                </details>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus references for Weeks 4-5: <strong>1</strong>, <strong>4</strong>, and <strong>5</strong>.</p>
+                <ul>
+                    <li>Gaddis, T. (2021). <em>Starting Out with Python</em> (5th ed.). Pearson. See the chapter on repetition structures.</li>
+                    <li>Downey, A. B. (2015). <em>Think Python</em> (2nd ed.). O'Reilly Media. See the chapter on iteration. <a href="https://greenteapress.com/thinkpython2/html/index.html" target="_blank" rel="noopener noreferrer">Free online edition</a>.</li>
+                    <li>Severance, C. R. (2016). <em>Python for Everybody</em>. See the chapter on iterations. <a href="https://www.py4e.com/html3/" target="_blank" rel="noopener noreferrer">Free online edition</a>.</li>
+                    <li>Python Software Foundation. The Python Tutorial: <a href="https://docs.python.org/3/tutorial/controlflow.html#for-statements" target="_blank" rel="noopener noreferrer">for Statements</a>, <a href="https://docs.python.org/3/tutorial/controlflow.html#break-and-continue-statements" target="_blank" rel="noopener noreferrer">break and continue</a>, and <a href="https://docs.python.org/3/tutorial/controlflow.html#else-clauses-on-loops" target="_blank" rel="noopener noreferrer">else Clauses on Loops</a>.</li>
+                    <li>Automate the Boring Stuff with Python, Chapter 3 "Loops" (3rd ed., free online). <a href="https://automatetheboringstuff.com/3e/chapter3.html" target="_blank" rel="noopener noreferrer">Read online</a>.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li><code>while</code> tests its condition first and suits unknown repetition counts.</li>
+                    <li><code>for</code> iterates a sequence; <code>range(start, stop, step)</code> excludes <code>stop</code>.</li>
+                    <li><code>break</code> leaves the nearest loop; <code>continue</code> skips to the next iteration.</li>
+                    <li>Nested loops run the inner loop fully for each outer iteration.</li>
+                    <li>Total inner executions = outer count &times; inner count.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc3-lesson1-selection.html">&larr; Previous: Selection Structures</a>
+                <a href="cc3-lesson3-arrays-lists.html">Next: Arrays &amp; Lists &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-loops')) {
+                createCodeRunner('try-loops', `# Loops practice
+print("--- while ---")
+count = 1
+while count <= 5:
+    print("Count:", count)
+    count += 1
+
+print("--- for with continue/break ---")
+for n in range(1, 11):
+    if n == 3:
+        continue
+    if n == 8:
+        break
+    print(n, end=" ")
+print()
+
+print("--- multiplication table ---")
+for row in range(1, 4):
+    for col in range(1, 6):
+        print(row * col, end="\\t")
+    print()
+
+print("--- pyramid ---")
+rows = 5
+for i in range(1, rows + 1):
+    print(" " * (rows - i) + "*" * (2 * i - 1))
+
+print("--- primes below 30 ---")
+for num in range(2, 30):
+    is_prime = True
+    for d in range(2, int(num ** 0.5) + 1):
+        if num % d == 0:
+            is_prime = False
+            break
+    if is_prime:
+        print(num, end=" ")
+print()`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 9: Midterm Examination Review - CC 3 Computer Programming 2</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../cc3-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 9</span>
+                    <h2>Midterm Examination Review</h2>
+                    <p>Coverage, format, and practice questions for the midterm period (Weeks 2-8): selection, iteration, arrays and lists, tuples, sets, and dictionaries.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="cc3-lesson3-arrays-lists.html">&larr; Previous: Arrays &amp; Lists</a></div>
+                <div class="nav-group"><a href="cc3-lesson4-functions.html">Next: Functions &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>About the Midterm Period</h3>
+                <p>The Midterm Examination (ME) is a <strong>60-point</strong> assessment covering the concepts, guidelines, and theories of the midterm period. Items require you to <strong>analyze situations and apply</strong> your knowledge, understanding and skills to solve problems, so expect tracing, error-spotting, and short coding tasks rather than memorization alone.</p>
+                <table class="syntax-table">
+                    <thead><tr><th>Midterm component</th><th>Weight</th></tr></thead>
+                    <tbody>
+                        <tr><td>MA 1: Multi-Dimensional Data Processor</td><td>45%</td></tr>
+                        <tr><td>Written and Other Evidences (WOE)</td><td>25%</td></tr>
+                        <tr><td>Midterm Examination (ME)</td><td>30%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Coverage Checklist</h3>
+                <p>Tick each item only when you can do it without notes.</p>
+                <h4>Selection Structures (<a href="cc3-lesson1-selection.html">Lesson 1</a>)</h4>
+                <ul>
+                    <li>&#9744; Choose among <code>if</code>, <code>if...else</code>, <code>if...elif...else</code>, and <code>match case</code> for a given problem.</li>
+                    <li>&#9744; Trace nested decisions and predict the output.</li>
+                    <li>&#9744; Write conditions with <code>and</code>, <code>or</code>, <code>not</code> and relational operators.</li>
+                    <li>&#9744; Explain why the order of <code>elif</code> branches matters.</li>
+                </ul>
+                <h4>Iterative Structures (<a href="cc3-lesson2-iteration.html">Lesson 2</a>)</h4>
+                <ul>
+                    <li>&#9744; Choose between <code>while</code> and <code>for</code>; use <code>range(start, stop, step)</code>.</li>
+                    <li>&#9744; Predict the effect of <code>break</code> and <code>continue</code>, including inside nested loops.</li>
+                    <li>&#9744; Count how many times a nested loop body executes.</li>
+                    <li>&#9744; Generate patterns (triangles, pyramids, tables) with nested loops.</li>
+                </ul>
+                <h4>Arrays &amp; Lists (<a href="cc3-lesson3-arrays-lists.html">Lesson 3</a>)</h4>
+                <ul>
+                    <li>&#9744; Index and slice 1D lists, including negative indexes.</li>
+                    <li>&#9744; Read and write elements of 2D lists with <code>table[row][col]</code>.</li>
+                    <li>&#9744; Traverse by value and by index; compute totals, averages, maximums, and searches.</li>
+                    <li>&#9744; Select the right structure among list, tuple, set, and dictionary.</li>
+                    <li>&#9744; Avoid the shared-row mistake <code>[[0] * c] * r</code> and understand aliasing.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Questions</h3>
+                <p>Try each question first, then open the answer.</p>
+
+                <h4>Part A: Identification</h4>
+                <ol>
+                    <li>Which decision structure is most suitable for converting a numeric score into a letter grade using ranges?
+                        <details><summary>Answer</summary><p><code>if...elif...else</code>. Ranges are not fixed values, so <code>match</code> is a poor fit, and branches are mutually exclusive.</p></details></li>
+                    <li>State one difference between <code>break</code> and <code>continue</code>.
+                        <details><summary>Answer</summary><p><code>break</code> exits the nearest enclosing loop completely; <code>continue</code> skips the rest of the current iteration and moves to the next one.</p></details></li>
+                    <li>Which collection should hold a group of unique student IDs and support fast membership tests?
+                        <details><summary>Answer</summary><p>A <code>set</code>. It stores unique items and <code>in</code> checks are fast. (A <code>dict</code> is better when you need to attach data to each ID.)</p></details></li>
+                    <li>A list has 6 elements. What are its first and last valid indexes?
+                        <details><summary>Answer</summary><p><code>0</code> and <code>5</code> (or <code>-1</code> for the last). Index <code>6</code> raises <code>IndexError</code>.</p></details></li>
+                </ol>
+
+                <h4>Part B: Trace the Output</h4>
+                <ol start="5">
+                    <li>
+<pre>
+total = 0
+for i in range(1, 6):
+    if i % 2 == 0:
+        continue
+    total += i
+print(total)
+</pre>
+                        <details><summary>Answer</summary><p><code>9</code>. Even numbers are skipped, so the loop adds 1 + 3 + 5.</p></details></li>
+                    <li>
+<pre>
+for r in range(3):
+    for c in range(3):
+        if c &gt; r:
+            break
+        print(r * c, end=" ")
+    print()
+</pre>
+                        <details><summary>Answer</summary>
+<pre>
+0
+0 1
+0 2 4
+</pre>
+                        <p>The inner <code>break</code> leaves only the inner loop when <code>c</code> exceeds <code>r</code>; the outer loop continues.</p></details></li>
+                    <li>
+<pre>
+data = [[2, 4], [6, 8], [10, 12]]
+print(data[2][0], data[1][1], len(data), len(data[0]))
+</pre>
+                        <details><summary>Answer</summary><p><code>10 8 3 2</code>: row 2 column 0 is 10; row 1 column 1 is 8; there are 3 rows and 2 columns.</p></details></li>
+                    <li>
+<pre>
+x = 15
+if x &gt; 10:
+    if x % 2 == 0:
+        print("A")
+    else:
+        print("B")
+elif x &gt; 5:
+    print("C")
+</pre>
+                        <details><summary>Answer</summary><p><code>B</code>. The outer condition is true and 15 is odd. The <code>elif</code> is never tested.</p></details></li>
+                </ol>
+
+                <h4>Part C: Write the Code</h4>
+                <ol start="9">
+                    <li>Read five scores into a list. Display the average, the highest score, and how many scores are above the average.
+                        <details><summary>Model answer</summary>
+<pre>
+scores = []
+for i in range(5):
+    scores.append(float(input(f"Score {i + 1}: ")))
+
+average = sum(scores) / len(scores)
+above = sum(1 for s in scores if s &gt; average)
+print(f"Average: {average:.2f}, Highest: {max(scores)}, Above average: {above}")
+</pre></details></li>
+                    <li>Given <code>sales = [[120, 90, 100], [80, 110, 95]]</code> (rows are stores, columns are months), print each store's total and the grand total without hard-coding the sizes.
+                        <details><summary>Model answer</summary>
+<pre>
+sales = [[120, 90, 100], [80, 110, 95]]
+grand = 0
+for r in range(len(sales)):
+    row_total = sum(sales[r])
+    print(f"Store {r + 1}: {row_total}")
+    grand += row_total
+print("Grand total:", grand)      # Store 1: 310, Store 2: 285, Grand total: 595
+</pre></details></li>
+                </ol>
+
+                <h4>Part D: Analyze and Choose</h4>
+                <ol start="11">
+                    <li>Choose the best structure: (a) student name looked up by ID, (b) an RGB color that never changes, (c) the quiz scores of one student in order, (d) the unique email addresses in a mailing list.
+                        <details><summary>Answer</summary><p>(a) dictionary, (b) tuple, (c) list, (d) set.</p></details></li>
+                    <li>What is the output of the following, and why is it a bug?
+<pre>
+grid = [[0] * 2] * 2
+grid[0][0] = 1
+print(grid)
+</pre>
+                        <details><summary>Answer</summary><p><code>[[1, 0], [1, 0]]</code>. Both rows are the <em>same</em> list object. Create independent rows with <code>[[0 for _ in range(2)] for _ in range(2)]</code>.</p></details></li>
+                </ol>
+
+                <div class="try-it-section">
+                    <h4>Run the Traces</h4>
+                    <p>Run this program to check your answers for questions 5-10.</p>
+                    <div id="try-midterm"></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>MA 1 Checklist: Multi-Dimensional Data Processor</h3>
+                <p>The rubric scores four areas (each 1-25). Use this checklist before you submit.</p>
+                <ul>
+                    <li>&#9744; <strong>Logic &amp; Control:</strong> nested loops and selection handle empty rows, ties, and invalid input.</li>
+                    <li>&#9744; <strong>Array Handling:</strong> sizes come from <code>len()</code>, not hard-coded numbers; no off-by-one errors.</li>
+                    <li>&#9744; <strong>Data Processing:</strong> totals and averages are accurate; <code>int</code> and <code>float</code> values are cast and formatted correctly (for example <code>{avg:.2f}</code>).</li>
+                    <li>&#9744; <strong>Code Quality:</strong> consistent 4-space indentation, descriptive names, and meaningful comments.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Examination Tips</h3>
+                <ul>
+                    <li>Trace code on paper with a variable table before choosing an answer.</li>
+                    <li>Read conditions carefully: <code>&lt;</code> versus <code>&lt;=</code>, and <code>range()</code> stop values, cause most trace mistakes.</li>
+                    <li>When writing code, state the plan first (input, process, output), then write the loop or decision.</li>
+                    <li>Review every laboratory exercise and your own mistakes in graded seatwork.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>References</h3>
+                <ul>
+                    <li>Syllabus references 1, 2, 4, and 5 for Weeks 2-8: Gaddis (2021); Matthes (2023); Downey (2015); Severance (2016).</li>
+                    <li>Python Tutorial: <a href="https://docs.python.org/3/tutorial/controlflow.html" target="_blank" rel="noopener noreferrer">More Control Flow Tools</a> and <a href="https://docs.python.org/3/tutorial/datastructures.html" target="_blank" rel="noopener noreferrer">Data Structures</a>.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="cc3-lesson3-arrays-lists.html">&larr; Previous: Arrays &amp; Lists</a>
+                <a href="cc3-lesson4-functions.html">Next: Functions &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>An interactive learning platform for Computer Programming courses.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026-2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/code-runner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('try-midterm')) {
+                createCodeRunner('try-midterm', `total = 0
+for i in range(1, 6):
+    if i % 2 == 0:
+        continue
+    total += i
+print("Q5:", total)
+
+print("Q6:")
+for r in range(3):
+    for c in range(3):
+        if c > r:
+            break
+        print(r * c, end=" ")
+    print()
+
+data = [[2, 4], [6, 8], [10, 12]]
+print("Q7:", data[2][0], data[1][1], len(data), len(data[0]))
+
+x = 15
+if x > 10:
+    if x % 2 == 0:
+        print("Q8: A")
+    else:
+        print("Q8: B")
+elif x > 5:
+    print("Q8: C")
+
+scores = [88, 92, 75, 64, 90]
+average = sum(scores) / len(scores)
+above = sum(1 for s in scores if s > average)
+print(f"Q9: average={average:.2f}, highest={max(scores)}, above average={above}")
+
+sales = [[120, 90, 100], [80, 110, 95]]
+grand = 0
+for r in range(len(sales)):
+    row_total = sum(sales[r])
+    print(f"Q10: Store {r + 1}: {row_total}")
+    grand += row_total
+print("Q10: Grand total:", grand)`, 'python');
+            }
+        });
+    </script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>
