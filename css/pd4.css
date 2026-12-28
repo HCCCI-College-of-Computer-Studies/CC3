@@ -1,0 +1,29 @@
+/* PD 4 course-specific examples; no changes to other course pages. */
+.pd4-demo{border:1px solid #cbd5e1;border-radius:12px;padding:1.25rem;background:#f8fafc;margin-top:1rem;color:#172554}
+.pd4-controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin-bottom:1.25rem}
+.pd4-controls label,.pd4-sort-grid label,.pd4-demo [data-screen]>label{display:grid;gap:.4rem;font-weight:600;flex:1 1 160px;min-width:0}
+.pd4-demo input,.pd4-demo select{font:inherit;border:1px solid #64748b;border-radius:6px;padding:.55rem;color:#172554;background:#fff;max-width:100%}
+.pd4-demo input[type=color]{padding:.2rem;width:64px;height:44px}
+.pd4-demo input[type=range]{width:100%;accent-color:#1a365d}
+.pd4-demo :focus-visible,.pd4-practice :focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+.pd4-preview{max-width:100%;overflow-wrap:anywhere;margin:auto;background:white;border:1px solid #94a3b8;border-radius:10px;box-shadow:0 8px 20px #0f172a14}
+.pd4-example{padding:16px}.pd4-example h4{font-size:1.35rem;color:#172554;margin:0 0 .5rem}
+.pd4-example p{margin:0 0 12px}.pd4-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.pd4-preview.pd4-narrow .pd4-fields{grid-template-columns:1fr}.pd4-fake-input{margin-top:4px;padding:10px;border:1px solid #64748b;border-radius:6px;min-width:0;background:#fff}
+.pd4-fields label{font-weight:600;font-size:.9rem}.pd4-preview.focus .pd4-fake-input:first-of-type{outline:2px solid #2563eb;outline-offset:2px}
+.pd4-preview.error .pd4-fake-input{border:2px solid #b91c1c}.pd4-preview.error .pd4-state-text{color:#991b1b;font-weight:600}
+.pd4-actions,.pd4-kit{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.pd4-primary,.pd4-secondary{display:inline-block;padding:.65rem .95rem;border-radius:6px;font-weight:600}
+.pd4-primary{background:var(--pd4-primary,#1a365d);color:#fff}.pd4-secondary{border:1px solid #64748b;color:#1a365d}
+.pd4-preview.crowded .pd4-example{padding:5px}.pd4-preview.crowded .pd4-fields{gap:2px;margin:3px 0}.pd4-preview.crowded h4{font-size:1rem;margin:0}.pd4-preview.crowded .pd4-primary,.pd4-preview.crowded .pd4-secondary{background:#e2e8f0;color:#334155;border:1px solid #64748b;padding:.4rem}
+.pd4-preview.crowded .pd4-actions{gap:3px}.pd4-preview.crowded p{margin:0}
+.pd4-reference-card{max-width:320px;border:1px solid #cbd5e1;border-radius:12px;padding:16px;background:#fff;box-shadow:0 10px 24px #0f172a14;margin:16px auto}
+.pd4-reference-card h4{font-size:1.3rem;margin:.5rem 0}.pd4-reference-card p{margin:.3rem 0}.pd4-reference-card .pd4-primary{margin-top:1rem}.pd4-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.06em;color:#475569}
+.pd4-contrast-preview{border:1px solid #64748b;padding:1.5rem;border-radius:8px;margin-bottom:1rem}.pd4-contrast-preview h4{font-size:24px;color:inherit;font-weight:700}.pd4-contrast-preview p{color:inherit}
+.pd4-sort-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1rem}
+.pd4-demo [hidden]{display:none!important}.pd4-demo [data-result],.pd4-demo [data-book-message]{margin:1rem 0 .5rem;font-weight:600}
+.pd4-practice fieldset{border:1px solid #cbd5e1;padding:1rem;border-radius:8px;margin:1rem 0;min-width:0}.pd4-practice legend{padding:0 .4em;font-weight:650;color:#172554}
+.pd4-option{display:flex;gap:.6rem;align-items:flex-start;margin:.65rem 0;cursor:pointer;color:#172554}.pd4-option input{margin-top:.35rem;flex-shrink:0;accent-color:#1a365d}.pd4-feedback{margin:.7rem 0 0;color:#172554;font-weight:600}
+.pd4-practice button.btn,.pd4-demo button.btn{font:inherit;font-weight:600;cursor:pointer;margin-top:.55rem}.pd4-demo [data-screen]>select{margin:.5rem 0;min-width:160px}
+#references li{overflow-wrap:anywhere}#assessments details{margin-top:1rem}#assessments summary{font-weight:600;cursor:pointer}
+@media(max-width:480px){.pd4-demo{padding:.8rem}.pd4-controls{gap:.7rem}.pd4-controls label{flex-basis:100%}.pd4-fields{grid-template-columns:1fr}}
+@media print{.pd4-practice button,.pd4-demo button,.main-nav{display:none}.pd4-demo{break-inside:avoid}}
