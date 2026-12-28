@@ -132,7 +132,8 @@ function initSyllabusBreadcrumb() {
         'oop-syllabus.html': 'Object-Oriented Programming',
         'pf1-oop-syllabus.html': 'PF 1: OOP',
         'ipt1-syllabus.html': 'IPT 1',
-        'net1-syllabus.html': 'Networking 1'
+        'net1-syllabus.html': 'Networking 1',
+        'pd4-syllabus.html': 'PD 4: UI and UX Design 1'
     };
 
     var syllabusFile = href.replace('../', '');
