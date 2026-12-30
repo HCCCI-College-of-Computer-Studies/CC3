@@ -1,0 +1,25 @@
+/* Course-only styles: PD 3 Cloud Networking */
+.pd3-demo{background:#f3f7fb;border:1px solid #bdccdd;border-radius:10px;padding:1.1rem;margin:1rem 0;color:#142b4a}
+.pd3-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:.8rem}
+.pd3-controls label{display:flex;flex-direction:column;gap:.45rem;font-weight:600;min-width:0}
+.pd3-controls label.pd3-check{flex-direction:row;align-items:flex-start;gap:.65rem}
+.pd3-demo select,.pd3-demo input:not([type=checkbox]){font:inherit;max-width:100%;min-width:0;border:1px solid #61748a;padding:.55rem;border-radius:6px;background:white;color:#162f52}
+.pd3-demo [data-result]{font-size:1rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;color:#172e52;background:white;padding:.85rem;border-left:4px solid #1a365d;margin-top:.8rem;border-radius:6px}
+.pd3-flow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:stretch;justify-content:center;margin:1rem 0}
+.pd3-node{border:1px solid #8297b1;border-radius:8px;padding:.55rem;min-width:100px;display:flex;flex-direction:column;align-items:center;text-align:center;background:white;flex:1 1 110px}
+.pd3-node small{color:#334155}.pd3-arrow{display:grid;place-items:center;font-weight:700;color:#1a365d}
+.pd3-practice fieldset{border:1px solid #bfcddd;border-radius:8px;margin:1rem 0;padding:.85rem;min-width:0}
+.pd3-practice legend{font-weight:700;padding:0 .3rem;color:#1a365d}
+.pd3-option{display:flex;gap:.55rem;align-items:flex-start;margin:.6rem 0}
+.pd3-option input{margin-top:.35rem}
+.pd3-practice [data-feedback]{font-weight:600;color:#172e52;overflow-wrap:anywhere;margin:.7rem 0 0}
+.pd3-practice [data-state=fail],.pd3-demo [data-state=fail]{color:#9f1239}
+.pd3-practice [data-state=pass]{color:#166534}
+.pd3-demo :focus-visible,.pd3-practice :focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+.pd3-demo .btn,.pd3-practice .btn{font:inherit;font-weight:650;margin-top:.65rem;cursor:pointer}
+.pd3-table-wrap{overflow-x:auto;max-width:100%}
+.pd3-table-wrap table{width:100%}
+.pd3-download{display:inline-flex;align-items:center;margin-top:12px;background:#1a365d;color:#fff;padding:12px 20px;border-radius:8px;font-weight:600}
+#references li{overflow-wrap:anywhere}#assessments details{margin-top:1rem}#assessments summary{font-weight:600;cursor:pointer}
+@media(max-width:520px){.pd3-controls{grid-template-columns:1fr}.pd3-demo{padding:.7rem}.pd3-flow{flex-direction:column}.pd3-arrow{min-height:1.2rem}.pd3-node{flex-basis:auto}}
+@media print{.pd3-demo button,.pd3-practice button,.main-nav{display:none}.pd3-demo{break-inside:avoid}}

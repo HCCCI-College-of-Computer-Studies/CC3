@@ -618,6 +618,103 @@
       "title": "Week 18: Final practical examination"
     }
   ]
+},
+{
+  "id": "pd3",
+  "title": "PD 3: Cloud Networking",
+  "syllabus": "pd3-syllabus.html",
+  "lessons": [
+    {
+      "id": "pd3-week01-cloud-roles",
+      "path": "lessons/pd3-week01-cloud-roles.html",
+      "title": "Week 1: Cloud roles and service requirements"
+    },
+    {
+      "id": "pd3-week02-ipv4-cidr",
+      "path": "lessons/pd3-week02-ipv4-cidr.html",
+      "title": "Week 2: IPv4, CIDR and reserved addresses"
+    },
+    {
+      "id": "pd3-week03-subnet-sizing",
+      "path": "lessons/pd3-week03-subnet-sizing.html",
+      "title": "Week 3: Subnet sizing, growth and nonoverlapping plans"
+    },
+    {
+      "id": "pd3-week04-routing",
+      "path": "lessons/pd3-week04-routing.html",
+      "title": "Week 4: Route tables and gateways"
+    },
+    {
+      "id": "pd3-week05-public-private-routes",
+      "path": "lessons/pd3-week05-public-private-routes.html",
+      "title": "Week 5: Public and private subnet routing"
+    },
+    {
+      "id": "pd3-week06-traffic-security",
+      "path": "lessons/pd3-week06-traffic-security.html",
+      "title": "Week 6: Traffic matrices, stateful rules and network ACLs"
+    },
+    {
+      "id": "pd3-week07-virtual-networks-dns",
+      "path": "lessons/pd3-week07-virtual-networks-dns.html",
+      "title": "Week 7: Virtual networks and private DNS"
+    },
+    {
+      "id": "pd3-week08-blueprint-review",
+      "path": "lessons/pd3-week08-blueprint-review.html",
+      "title": "Week 8: Network design review and access tests"
+    },
+    {
+      "id": "pd3-week09-midterm-review",
+      "path": "lessons/pd3-week09-midterm-review.html",
+      "title": "Week 9: Midterm design practice"
+    },
+    {
+      "id": "pd3-week10-dns-troubleshooting",
+      "path": "lessons/pd3-week10-dns-troubleshooting.html",
+      "title": "Week 10: Private DNS and name-resolution troubleshooting"
+    },
+    {
+      "id": "pd3-week11-flow-logs",
+      "path": "lessons/pd3-week11-flow-logs.html",
+      "title": "Week 11: Flow logs and filtering"
+    },
+    {
+      "id": "pd3-week12-return-traffic",
+      "path": "lessons/pd3-week12-return-traffic.html",
+      "title": "Week 12: Route associations and return traffic"
+    },
+    {
+      "id": "pd3-week13-troubleshooting-lab",
+      "path": "lessons/pd3-week13-troubleshooting-lab.html",
+      "title": "Week 13: Connectivity troubleshooting and validation"
+    },
+    {
+      "id": "pd3-week14-peering-vpn",
+      "path": "lessons/pd3-week14-peering-vpn.html",
+      "title": "Week 14: VPC peering and site-to-site VPN"
+    },
+    {
+      "id": "pd3-week15-load-balancing",
+      "path": "lessons/pd3-week15-load-balancing.html",
+      "title": "Week 15: Load balancing and health checks"
+    },
+    {
+      "id": "pd3-week16-recovery-cost",
+      "path": "lessons/pd3-week16-recovery-cost.html",
+      "title": "Week 16: Failure recovery and operating cost"
+    },
+    {
+      "id": "pd3-week17-handover",
+      "path": "lessons/pd3-week17-handover.html",
+      "title": "Week 17: Service acceptance, recovery and handover"
+    },
+    {
+      "id": "pd3-week18-final-review",
+      "path": "lessons/pd3-week18-final-review.html",
+      "title": "Week 18: Final outage-case practice"
+    }
+  ]
 }
 ];
     if (typeof module === "object" && module.exports) module.exports = courses;
