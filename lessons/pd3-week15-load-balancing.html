@@ -1,5 +1,162 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PD 3 Week 15: Load balancing and health checks | HCCCI CCS</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../lessons.css"><link rel="stylesheet" href="../css/pd3.css"></head><body><a class="skip-link" href="#main-content">Skip to main content</a>
-<header class="main-header"><div class="header-container">
-<div class="logo-section"><div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div><div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div></div>
-<nav class="main-nav" aria-label="Main navigation"><button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button><ul class="nav-links"><li><a href="../index.html">Home</a></li><li><a href="../index.html#courses">Courses</a></li><li><a href="../pd3-syllabus.html" class="active">Lessons</a></li><li><a href="../pd3-syllabus.html#assessments">Assessments</a></li></ul></nav></div></header><section class="lesson-hero"><div class="container"><span class="lesson-badge">PD 3 · Week 15 of 18</span><h2>Load balancing and health checks</h2><p>Cloud Networking · CO 2, CO 4 · 2 hours lecture + 3 hours laboratory</p><a class="btn btn-primary pd3-download" href="pd3-week15-load-balancing.pdf" download>Download PDF</a></div></section><main class="lesson-content" id="main-content" tabindex="-1"><div class="container"><nav class="lesson-top-nav" aria-label="Lesson navigation"><a href="pd3-week14-peering-vpn.html">← Week 14</a><a href="pd3-week16-recovery-cost.html">Week 16: Failure recovery and operating cost →</a></nav><section class="section-card"><h3>Learning outcomes</h3><ol><li>Register two targets in separate zones.</li><li>Configure a health check for the service.</li><li>Verify traffic distribution using target identifiers.</li></ol></section><section class="section-card"><h3>Lecture · Detailed textbook-aligned discussion</h3><p class="info-box">Reading guide: 1 Ch. 1, 3; 2 Ch. 9; 7. Use the linked books through authorized Perlego access for the full discussion. These are original classroom explanations and fictional examples, not reproductions of the books.</p><p>Suggested two-hour lecture: 20 min reading recap; 45 min concept discussion; 30 min worked case; 25 min review and synthesis.</p><h4>Why distribute requests?</h4><p>A service receiving workloads from many users can place multiple targets behind a load balancer. Clients reach a consistent entry point, while a listener and routing rules determine which target group handles a request. Using targets in more than one Availability Zone reduces reliance on an individual failure domain, provided dependencies are also resilient. It does not guarantee zero downtime. Application Load Balancers can make application-level routing decisions for HTTP(S); Network Load Balancers focus on transport connections. For this course, use a small conceptual application load balancer whose two fictional targets return identifiers A or B. The model sends successive classroom requests to different healthy targets and does not contact external systems.</p><h4>Define health as a meaningful condition</h4><p>A target health check periodically verifies whether a service responds according to configured protocol, port, path and response matching rules. The settings include an interval, timeout and thresholds for failed and successful checks. A target does not necessarily become unhealthy immediately when one request fails. A meaningful HTTP endpoint such as /health should report readiness for the intended service, rather than an arbitrary success that ignores an unavailable dependency. A health check should be lightweight and not create real transactions. The current AWS documentation explains conditions for health status: target registration, listener configuration, enabled Availability Zone and successful checks. In a classroom, specify those conditions on paper.</p><h4>Simulate distribution and isolate failures</h4><p>In a healthy two-target model, several requests may reach both A and B; do not assume a production load balancer always distributes each request in an exact alternation. Algorithms, connection behavior, stickiness, zones and traffic differences can affect distribution. When one target is deemed unhealthy, the modeled load balancer removes it from the eligible set, leaving the remaining healthy target. Record request sequence, receiving target and health state. If both become unhealthy, do not claim the service is healthy; note that real AWS ALBs may fail open when all targets fail health checks, so the actual outcome depends on configuration and service state. This simulator intentionally reports no healthy target rather than emulating that provider edge case.</p><h4>Test with a reproducible method</h4><p>Define a constant request workload and send a reasonable series of simulated test requests. Record which target was selected and whether it was available. Alter one target status to demonstrate the effect on distribution, then restore it and verify both are available again. A real cloud environment has chargeable resources and network controls; do not register or change any production targets for this lesson. When working in the assigned sandbox, retain a configuration record with listener, target group, zone labels, health-check protocol/path and thresholds. The resulting evidence supports the next week&#x27;s recovery measurement, not a claim of measured production reliability.</p><p><strong>Read alongside:</strong> <a href="https://www.perlego.com/book/4266897" target="_blank" rel="noopener noreferrer">Looper &amp; Yu (2023), Ch. 1: Cloud concepts</a> · <a href="https://www.perlego.com/book/4266897" target="_blank" rel="noopener noreferrer">Looper &amp; Yu, Ch. 3: Regions and Availability Zones</a> · <a href="https://ereader.perlego.com/1/book/5406915/12?element_originalid=_idParaDest-213" target="_blank" rel="noopener noreferrer">McConnaughy et al., Ch. 9: Elastic Load Balancing</a> · <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html" target="_blank" rel="noopener noreferrer">AWS: ALB target health checks</a></p></section><section class="section-card"><h3>Applied concept reference</h3><p>Use this original table to connect the concepts to the running fictional service case.</p><div class="pd3-table-wrap"><table class="syntax-table"><caption>Applied networking reference — Week 15</caption><thead><tr><th scope="col">Item / concept</th><th scope="col">Illustrative value or role</th><th scope="col">Interpretation</th></tr></thead><tbody><tr><th scope="row">Listener</th><td>Client-facing protocol/port</td><td>Accept entry traffic</td></tr><tr><th scope="row">Target group</th><td>Targets A and B</td><td>Deliver requests to eligible targets</td></tr><tr><th scope="row">Health check</th><td>Periodic test of service readiness</td><td>Uses interval and thresholds</td></tr><tr><th scope="row">Availability Zone</th><td>Separate failure domain</td><td>Helps reduce single-zone dependency</td></tr></tbody></table></div></section><section class="section-card"><h3>Worked example</h3><p>Example: targets A and B are healthy in zones 1 and 2; the model distributes six requests A/B/A/B/A/B. Mark A unhealthy, then send four requests: only B receives eligible traffic. Restore A to model recovery. This is intentional round-robin teaching behavior, not a promise of actual AWS distribution.</p></section><section class="section-card"><h3>Interactive networking exercise</h3><p>Browser-only model: no live cloud account, network packets, credentials, real registration records or grade submission.</p><p>Select target health states and send 1–30 modeled requests. Disable A, repeat, then restore A; the exercise uses round-robin selection among healthy targets.</p><div class="pd3-demo" data-pd3-demo="load"><div class="pd3-controls"><label class="pd3-check"><input type="checkbox" name="a" checked>Target A (zone 1) healthy</label><label class="pd3-check"><input type="checkbox" name="b" checked>Target B (zone 2) healthy</label><label>Number of requests<input name="requests" type="number" value="6" min="1" max="30" step="1"></label></div><button type="button" class="btn btn-primary" data-run>Send simulated requests</button><p data-result aria-live="polite">Set the controls, then run the exercise.</p></div></section><section class="section-card"><h3>Laboratory activity</h3><p>Suggested three-hour lab: 20 min plan; 95 min build or investigate; 35 min verify and critique; 30 min revise, clean up and prepare evidence. Follow separate official exam timing when provided.</p><ol><li>Draw a two-zone design with two registered fictional targets behind an entry point.</li><li>Choose health-check protocol, sample path, interval, timeout and thresholds; justify each.</li><li>Run a fixed sequence of test requests in the model and record target identifiers.</li><li>Change one target health state, repeat the same number of requests and record the distribution.</li><li>Restore both states and submit health settings, request log and the limits of the modeled evidence.</li></ol><p class="info-box">Required evidence: WOE: Target settings, health status and request log. Follow the instructor’s assigned submission method and deadline. The platform does not submit assignments or record official grades.</p></section><section class="section-card"><h3>Check your understanding</h3><p>Original practice questions only. Feedback is local, not submitted or graded.</p><div class="pd3-practice"><fieldset data-question data-correct="1" data-explanation="Multiple failure domains reduce reliance on one zone but do not guarantee uptime."><legend>1. Why use targets across two zones?</legend><label class="pd3-option"><input type="radio" name="q1" value="0">To eliminate all possible failures</label><label class="pd3-option"><input type="radio" name="q1" value="1">To reduce dependence on one zone</label><label class="pd3-option"><input type="radio" name="q1" value="2">To give every client a private password</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset><fieldset data-question data-correct="0" data-explanation="Thresholds and timing determine health status."><legend>2. Does a single failed request always mark a target unhealthy immediately?</legend><label class="pd3-option"><input type="radio" name="q2" value="0">No; health status depends on configured checks and thresholds</label><label class="pd3-option"><input type="radio" name="q2" value="1">Yes, always</label><label class="pd3-option"><input type="radio" name="q2" value="2">Only if the subnet is /24</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset><fieldset data-question data-correct="2" data-explanation="Provider behavior can differ from the teaching model."><legend>3. What can real AWS ALBs do if all targets are unhealthy?</legend><label class="pd3-option"><input type="radio" name="q3" value="0">Always serve a successful page</label><label class="pd3-option"><input type="radio" name="q3" value="1">Change the CIDR automatically</label><label class="pd3-option"><input type="radio" name="q3" value="2">Fail open, which differs from the simplified demo</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset></div></section><section class="section-card"><h3>Reflect and synthesize</h3><p>What would you use as health-check evidence that the application is actually ready to serve a user&#x27;s request?</p><p>Use one assigned reading, one observation or calculation from today’s work, and one justified next step.</p></section><section class="section-card"><h3>Assigned readings</h3><p>1 Ch. 1, 3; 2 Ch. 9; 7</p><p><a href="https://www.perlego.com/workspace/2363940" target="_blank" rel="noopener noreferrer">PD 3 Perlego bookshelf</a> · <a href="../pd3-syllabus.html#references">Open the numbered bibliography</a>. Perlego access requires authorized access. Official documentation is supplementary.</p></section><nav class="lesson-nav" aria-label="Lesson navigation"><a href="pd3-week14-peering-vpn.html">← Week 14</a><a href="pd3-week16-recovery-cost.html">Week 16: Failure recovery and operating cost →</a></nav></div></main><footer class="main-footer"><div class="footer-container"><div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" class="footer-logo-img" alt="HCCCI Logo"><span>College of Computer Studies Learning Platform</span></div><p>Original learning material for PD 3: Cloud Networking.</p></div></div><div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026–2027 | Second Semester</span></div></div></div></footer>
-<script src="../js/courses.js"></script><script src="../js/progress.js"></script><script src="../main.js"></script><script src="../js/pd3.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 15: Load balancing and health checks - PD 3 Cloud Networking</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="../css/pd3.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../pd3-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 15</span>
+                    <h2>Load balancing and health checks</h2>
+                    <p>A service receiving workloads from many users can place multiple targets behind a load balancer.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="pd3-week14-peering-vpn.html">&larr; Previous: VPC peering and site-to-site VPN</a></div>
+                <div class="nav-group"><a href="pd3-week16-recovery-cost.html">Next: Failure recovery and operating cost &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>This lesson supports <strong>CO 2</strong> and is delivered as 2 hours lecture + 3 hours laboratory. The lecture covers:</p>
+                <ul><li>Why distribute requests?</li><li>Define health as a meaningful condition</li><li>Simulate distribution and isolate failures</li><li>Test with a reproducible method</li></ul>
+                <div class="info-box"><strong>Suggested two-hour lecture:</strong> 20 min reading recap; 45 min concept discussion; 30 min worked case; 25 min review and synthesis.</div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list"><li>Register two targets in separate zones.</li><li>Configure a health check for the service.</li><li>Verify traffic distribution using target identifiers.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Why distribute requests?</h3>
+                <p>A service receiving workloads from many users can place multiple targets behind a load balancer. Clients reach a consistent entry point, while a listener and routing rules determine which target group handles a request. Using targets in more than one Availability Zone reduces reliance on an individual failure domain, provided dependencies are also resilient. It does not guarantee zero downtime. Application Load Balancers can make application-level routing decisions for HTTP(S); Network Load Balancers focus on transport connections. For this course, use a small conceptual application load balancer whose two fictional targets return identifiers A or B. The model sends successive classroom requests to different healthy targets and does not contact external systems.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Define health as a meaningful condition</h3>
+                <p>A target health check periodically verifies whether a service responds according to configured protocol, port, path and response matching rules. The settings include an interval, timeout and thresholds for failed and successful checks. A target does not necessarily become unhealthy immediately when one request fails. A meaningful HTTP endpoint such as /health should report readiness for the intended service, rather than an arbitrary success that ignores an unavailable dependency. A health check should be lightweight and not create real transactions. The current AWS documentation explains conditions for health status: target registration, listener configuration, enabled Availability Zone and successful checks. In a classroom, specify those conditions on paper.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Simulate distribution and isolate failures</h3>
+                <p>In a healthy two-target model, several requests may reach both A and B; do not assume a production load balancer always distributes each request in an exact alternation. Algorithms, connection behavior, stickiness, zones and traffic differences can affect distribution. When one target is deemed unhealthy, the modeled load balancer removes it from the eligible set, leaving the remaining healthy target. Record request sequence, receiving target and health state. If both become unhealthy, do not claim the service is healthy; note that real AWS ALBs may fail open when all targets fail health checks, so the actual outcome depends on configuration and service state. This simulator intentionally reports no healthy target rather than emulating that provider edge case.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Test with a reproducible method</h3>
+                <p>Define a constant request workload and send a reasonable series of simulated test requests. Record which target was selected and whether it was available. Alter one target status to demonstrate the effect on distribution, then restore it and verify both are available again. A real cloud environment has chargeable resources and network controls; do not register or change any production targets for this lesson. When working in the assigned sandbox, retain a configuration record with listener, target group, zone labels, health-check protocol/path and thresholds. The resulting evidence supports the next week's recovery measurement, not a claim of measured production reliability.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Applied Concept Reference</h3>
+                <p>Use this original table to connect the concepts to the running fictional service case.</p><div class="pd3-table-wrap"><table class="syntax-table"><caption>Applied networking reference — Week 15</caption><thead><tr><th scope="col">Item / concept</th><th scope="col">Illustrative value or role</th><th scope="col">Interpretation</th></tr></thead><tbody><tr><th scope="row">Listener</th><td>Client-facing protocol/port</td><td>Accept entry traffic</td></tr><tr><th scope="row">Target group</th><td>Targets A and B</td><td>Deliver requests to eligible targets</td></tr><tr><th scope="row">Health check</th><td>Periodic test of service readiness</td><td>Uses interval and thresholds</td></tr><tr><th scope="row">Availability Zone</th><td>Separate failure domain</td><td>Helps reduce single-zone dependency</td></tr></tbody></table></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example</h3>
+                <p>Example: targets A and B are healthy in zones 1 and 2; the model distributes six requests A/B/A/B/A/B. Mark A unhealthy, then send four requests: only B receives eligible traffic. Restore A to model recovery. This is intentional round-robin teaching behavior, not a promise of actual AWS distribution.</p>
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <p>Browser-only model: no live cloud account, network packets, credentials, real registration records or grade submission.</p><p>Select target health states and send 1–30 modeled requests. Disable A, repeat, then restore A; the exercise uses round-robin selection among healthy targets.</p><div class="pd3-demo" data-pd3-demo="load"><div class="pd3-controls"><label class="pd3-check"><input type="checkbox" name="a" checked>Target A (zone 1) healthy</label><label class="pd3-check"><input type="checkbox" name="b" checked>Target B (zone 2) healthy</label><label>Number of requests<input name="requests" type="number" value="6" min="1" max="30" step="1"></label></div><button type="button" class="btn btn-primary" data-run>Send simulated requests</button><p data-result aria-live="polite">Set the controls, then run the exercise.</p></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activities</h3>
+
+                <h4>Laboratory Exercise</h4>
+                <p><strong>Suggested three-hour lab:</strong> 20 min plan; 95 min build or investigate; 35 min verify and critique; 30 min revise, clean up and prepare evidence. Follow separate official exam timing when provided.</p>
+                <ol><li>Draw a two-zone design with two registered fictional targets behind an entry point.</li><li>Choose health-check protocol, sample path, interval, timeout and thresholds; justify each.</li><li>Run a fixed sequence of test requests in the model and record target identifiers.</li><li>Change one target health state, repeat the same number of requests and record the distribution.</li><li>Restore both states and submit health settings, request log and the limits of the modeled evidence.</li></ol>
+                <div class="info-box"><strong>Required evidence:</strong> WOE: Target settings, health status and request log. Follow the instructor’s assigned submission method and deadline. The platform does not submit assignments or record official grades.</div>
+
+                <h4>Quick Check</h4>
+                <p>Original practice questions only. Feedback is local, not submitted or graded.</p>
+                <ol>
+                    <li>Why use targets across two zones?<ul><li>To eliminate all possible failures</li><li>To reduce dependence on one zone</li><li>To give every client a private password</li></ul></li><li>Does a single failed request always mark a target unhealthy immediately?<ul><li>No; health status depends on configured checks and thresholds</li><li>Yes, always</li><li>Only if the subnet is /24</li></ul></li><li>What can real AWS ALBs do if all targets are unhealthy?<ul><li>Always serve a successful page</li><li>Change the CIDR automatically</li><li>Fail open, which differs from the simplified demo</li></ul></li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li><strong>To reduce dependence on one zone</strong> &mdash; Multiple failure domains reduce reliance on one zone but do not guarantee uptime.</li><li><strong>No; health status depends on configured checks and thresholds</strong> &mdash; Thresholds and timing determine health status.</li><li><strong>Fail open, which differs from the simplified demo</strong> &mdash; Provider behavior can differ from the teaching model.</li>
+                    </ol>
+                </details>
+
+                <h4>Reflect and Synthesize</h4>
+                <p>What would you use as health-check evidence that the application is actually ready to serve a user's request?</p><p>Use one assigned reading, one observation or calculation from today’s work, and one justified next step.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus references for Week 15: <strong>1 Ch. 1, 3; 2 Ch. 9; 7</strong>.</p>
+                <div class="info-box"><strong>Reading guide:</strong> 1 Ch. 1, 3; 2 Ch. 9; 7. Use the linked books through authorized Perlego access for the full discussion. These are original classroom explanations and fictional examples, not reproductions of the books.</div>
+                <ul><li><strong>Read alongside:</strong> <a href="https://www.perlego.com/book/4266897" target="_blank" rel="noopener noreferrer">Looper &amp; Yu (2023), Ch. 1: Cloud concepts</a> · <a href="https://www.perlego.com/book/4266897" target="_blank" rel="noopener noreferrer">Looper &amp; Yu, Ch. 3: Regions and Availability Zones</a> · <a href="https://ereader.perlego.com/1/book/5406915/12?element_originalid=_idParaDest-213" target="_blank" rel="noopener noreferrer">McConnaughy et al., Ch. 9: Elastic Load Balancing</a> · <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html" target="_blank" rel="noopener noreferrer">AWS: ALB target health checks</a></li></ul>
+                <p><a href="https://www.perlego.com/workspace/2363940" target="_blank" rel="noopener noreferrer">PD 3 Perlego bookshelf</a> · <a href="../pd3-syllabus.html#references">Open the numbered bibliography</a>. Perlego access requires authorized access. Official documentation is supplementary.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list"><li>A service receiving workloads from many users can place multiple targets behind a load balancer.</li><li>A target health check periodically verifies whether a service responds according to configured protocol, port, path and response matching rules.</li><li>In a healthy two-target model, several requests may reach both A and B; do not assume a production load balancer always distributes each request in an exact alternation.</li><li>Define a constant request workload and send a reasonable series of simulated test requests.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="pd3-week14-peering-vpn.html">&larr; Previous: VPC peering and site-to-site VPN</a>
+                <a href="pd3-week16-recovery-cost.html">Next: Failure recovery and operating cost &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>Original learning material for PD 3: Cloud Networking.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026–2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pd3.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

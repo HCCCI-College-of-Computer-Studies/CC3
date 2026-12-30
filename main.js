@@ -133,6 +133,7 @@ function initSyllabusBreadcrumb() {
         'pf1-oop-syllabus.html': 'PF 1: OOP',
         'ipt1-syllabus.html': 'IPT 1',
         'net1-syllabus.html': 'Networking 1',
+        'pd3-syllabus.html': 'PD 3: Cloud Networking',
         'pd4-syllabus.html': 'PD 4: UI and UX Design 1'
     };
 

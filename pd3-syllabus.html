@@ -1,5 +1,272 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PD 3: Cloud Networking | HCCCI CCS</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lessons.css"><link rel="stylesheet" href="css/pd3.css"></head><body><a class="skip-link" href="#main-content">Skip to main content</a>
-<header class="main-header"><div class="header-container">
-<div class="logo-section"><div class="university-logo"><img src="assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div><div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div></div>
-<nav class="main-nav" aria-label="Main navigation"><button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="index.html#courses">Courses</a></li><li><a href="pd3-syllabus.html" class="active">Lessons</a></li><li><a href="pd3-syllabus.html#assessments">Assessments</a></li></ul></nav></div></header><main id="main-content" tabindex="-1"><section id="hero"><div class="container"><h2>PD 3: Cloud Networking</h2><p>Design, secure, troubleshoot and evaluate cloud networks through original lessons, safe simulations and practical laboratory evidence.</p><a href="index.html#courses" class="btn">← Back to Courses</a></div></section><section id="syllabus" class="container"><h2>PD 3 Course Outline</h2><p class="syllabus-intro">Third Year BSIT · Second Semester · 3 units (2 lecture, 1 laboratory) · 90 contact hours over 18 weeks · Prerequisite: NET 1</p><div class="lesson"><h3>Course description</h3><p>Students design a virtual network for a campus registration service. They divide an address block into subnets, configure routes and access rules, and connect a web tier to a private application tier. Using name lookups, connection tests and flow logs, students verify which connections succeed and explain why others fail. They then compare recovery options and demonstrate a working design within a stated budget. Each week includes two lecture hours and three laboratory hours. Use only the instructor’s assigned sandbox or these offline browser simulations, with fictional records.</p><p><a href="#assessments">Assessments and rubrics</a> · <a href="#references">Reading references</a> · <a href="https://www.perlego.com/workspace/2363940" target="_blank" rel="noopener noreferrer">PD 3 bookshelf</a></p></div><div class="lesson"><h3>Course outcomes</h3><ul><li>CO 1: Calculate subnet ranges and justify an address plan that meets host and growth requirements.</li><li>CO 2: Configure routes, name resolution and access rules to meet a specified traffic matrix.</li><li>CO 3: Diagnose a connectivity fault using test results and logs, then verify the repair.</li><li>CO 4: Demonstrate a resilient two-tier cloud network and justify its cost and availability trade-offs.</li></ul></div><div class="lesson" data-course-id="pd3"><h3>Your progress</h3><p>Mark a lesson complete on its page. Completion is stored only in this browser; it is not attendance or an official grade.</p><div class="course-progress"><div class="progress-info"><span>Course progress</span><span class="progress-percent">0%</span></div><div class="progress-bar-track"><div class="progress-bar-fill" style="width:0%"></div></div></div></div><h2>Weekly lessons</h2><article class="lesson"><h3><a href="lessons/pd3-week01-cloud-roles.html">Week 1: Cloud roles and service requirements</a></h3><ul><li>Identify the two service tiers in a campus diagram.</li><li>Assign each network task to the provider or customer.</li><li>Justify one lab practice using an HCCCI core value.</li></ul><p><strong>Read:</strong> Syllabus; 1 Ch. 1–2; 3</p><a class="btn btn-primary" href="lessons/pd3-week01-cloud-roles.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week01-cloud-roles.pdf" download>Download PDF</a></article><article class="lesson"><h3><a href="lessons/pd3-week02-ipv4-cidr.html">Week 2: IPv4, CIDR and reserved addresses</a></h3><ul><li>Convert a /24 prefix to a subnet mask.</li><li>Calculate the address count for /25 and /26.</li><li>Find usable capacity after provider reservations.</li></ul><p><strong>Read:</strong> 2 App. 1, 3; 4–5</p><a class="btn btn-primary" href="lessons/pd3-week02-ipv4-cidr.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week02-ipv4-cidr.pdf" download>Download PDF</a></article><article class="lesson"><h3><a href="lessons/pd3-week03-subnet-sizing.html">Week 3: Subnet sizing, growth and nonoverlapping plans</a></h3><ul><li>Calculate 20% growth for 50 web and 25 app hosts.</li><li>Allocate two nonoverlapping subnets within a /24.</li><li>Verify that both subnets fit demand after reservations.</li></ul><p><strong>Read:</strong> 2 App. 1, 3; Ch. 1; 4–5</p><a class="btn btn-primary" href="lessons/pd3-week03-subnet-sizing.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week03-subnet-sizing.pdf" download>Download PDF</a></article><article class="lesson"><h3><a href="lessons/pd3-week04-routing.html">Week 4: Route tables and gateways</a></h3><ul><li>Match each destination to the longest prefix.</li><li>Identify the next hop for three sample packets.</li><li>Trace the return path for each packet.</li></ul><p><strong>Read:</strong> 2 App. 2–3; 5</p><a class="btn btn-primary" href="lessons/pd3-week04-routing.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week04-routing.pdf" download>Download PDF</a></article><article class="lesson"><h3><a href="lessons/pd3-week05-public-private-routes.html">Week 5: Public and private subnet routing</a></h3><ul><li>Associate each subnet with its route table.</li><li>Configure the web tier’s default route.</li><li>Verify that the private tier has no direct internet route.</li></ul><p><strong>Read:</strong> 1 Ch. 4; 2 App. 3–4; 5</p><a class="btn btn-primary" href="lessons/pd3-week05-public-private-routes.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week05-public-private-routes.pdf" download>Download PDF</a></article><article class="lesson"><h3><a href="lessons/pd3-week06-traffic-security.html">Week 6: Traffic matrices, stateful rules and network ACLs</a></h3><ul><li>List required sources, destinations and ports.</li><li>Write rules for HTTPS and the application port.</li><li>Predict which direct client requests will be denied.</li></ul><p><strong>Read:</strong> 1 Ch. 2, 4; 2 App. 4; 5</p><a class="btn btn-primary" href="lessons/pd3-week06-traffic-security.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week06-traffic-security.pdf" download>Download PDF</a></article><article class="lesson"><h3><a href="lessons/pd3-week07-virtual-networks-dns.html">Week 7: Virtual networks and private DNS</a></h3><ul><li>Create both subnets from the address plan.</li><li>Configure a private DNS record for the app tier.</li><li>Verify that the web tier resolves the expected address.</li></ul><p><strong>Read:</strong> 2 App. 3; Ch. 7 (private DNS); 5, 6</p><a class="btn btn-primary" href="lessons/pd3-week07-virtual-networks-dns.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week07-virtual-networks-dns.pdf" download>Download PDF</a></article><article class="lesson"><h3><a href="lessons/pd3-week08-blueprint-review.html">Week 8: Network design review and access tests</a></h3><ul><li>Justify subnet sizes against projected demand.</li><li>Demonstrate a permitted web-to-app request.</li><li>Explain a blocked client-to-app request using the rules.</li></ul><p><strong>Read:</strong> 2 App. 1–4; Ch. 7; 5</p><a class="btn btn-primary" href="lessons/pd3-week08-blueprint-review.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week08-blueprint-review.pdf" download>Download PDF</a></article><article class="lesson"><h3><a href="lessons/pd3-week09-midterm-review.html">Week 9: Midterm design practice</a></h3><ul><li>Size two subnets for a new host requirement.</li><li>Trace a packet through the supplied route tables.</li><li>Select access rules that satisfy a traffic matrix.</li></ul><p><strong>Read:</strong> Review W1–8; 2 App. 1–4</p><a class="btn btn-primary" href="lessons/pd3-week09-midterm-review.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week09-midterm-review.pdf" download>Download PDF</a></article><article class="lesson"><h3><a href="lessons/pd3-week10-dns-troubleshooting.html">Week 10: Private DNS and name-resolution troubleshooting</a></h3><ul><li>Query a service name from the web tier.</li><li>Compare connections by name and by address.</li><li>Isolate a DNS error using both results.</li></ul><p><strong>Read:</strong> 2 Ch. 7–8 (DNS); 5–6</p><a class="btn btn-primary" href="lessons/pd3-week10-dns-troubleshooting.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week10-dns-troubleshooting.pdf" download>Download PDF</a></article><article class="lesson"><h3><a href="lessons/pd3-week11-flow-logs.html">Week 11: Flow logs and filtering</a></h3><ul><li>Match a test request to a flow log entry.</li><li>Classify the recorded action as accept or reject.</li><li>Identify the rule consistent with the result.</li></ul><p><strong>Read:</strong> 2 Ch. 2 (flow logs); 5</p><a class="btn btn-primary" href="lessons/pd3-week11-flow-logs.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week11-flow-logs.pdf" download>Download PDF</a></article><article class="lesson"><h3><a href="lessons/pd3-week12-return-traffic.html">Week 12: Route associations and return traffic</a></h3><ul><li>Trace the outbound and return routes.</li><li>Distinguish a missing route from a filtering error.</li><li>Verify the diagnosis with a single configuration change.</li></ul><p><strong>Read:</strong> 2 App. 2–4; Ch. 2; 5</p><a class="btn btn-primary" href="lessons/pd3-week12-return-traffic.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week12-return-traffic.pdf" download>Download PDF</a></article><article class="lesson"><h3><a href="lessons/pd3-week13-troubleshooting-lab.html">Week 13: Connectivity troubleshooting and validation</a></h3><ul><li>Reproduce an assigned connectivity fault.</li><li>Correct its cause without expanding access.</li><li>Verify the repair with positive and negative tests.</li></ul><p><strong>Read:</strong> 2 Ch. 2, 14 (diagnosis); 5</p><a class="btn btn-primary" href="lessons/pd3-week13-troubleshooting-lab.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week13-troubleshooting-lab.pdf" download>Download PDF</a></article><article class="lesson"><h3><a href="lessons/pd3-week14-peering-vpn.html">Week 14: VPC peering and site-to-site VPN</a></h3><ul><li>Detect overlapping address ranges in two sites.</li><li>Map routes for a proposed campus connection.</li><li>Justify a link choice against cost and site requirements.</li></ul><p><strong>Read:</strong> 2 Ch. 1, 6 (peering/VPN); 5, 7</p><a class="btn btn-primary" href="lessons/pd3-week14-peering-vpn.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week14-peering-vpn.pdf" download>Download PDF</a></article><article class="lesson"><h3><a href="lessons/pd3-week15-load-balancing.html">Week 15: Load balancing and health checks</a></h3><ul><li>Register two targets in separate zones.</li><li>Configure a health check for the service.</li><li>Verify traffic distribution using target identifiers.</li></ul><p><strong>Read:</strong> 1 Ch. 1, 3; 2 Ch. 9; 7</p><a class="btn btn-primary" href="lessons/pd3-week15-load-balancing.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week15-load-balancing.pdf" download>Download PDF</a></article><article class="lesson"><h3><a href="lessons/pd3-week16-recovery-cost.html">Week 16: Failure recovery and operating cost</a></h3><ul><li>Measure recovery time after one target stops.</li><li>Compare measured recovery with the stated target.</li><li>Estimate one-zone and two-zone costs at equal usage.</li></ul><p><strong>Read:</strong> 1 Ch. 1, 5; 2 Ch. 9; 7</p><a class="btn btn-primary" href="lessons/pd3-week16-recovery-cost.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week16-recovery-cost.pdf" download>Download PDF</a></article><article class="lesson"><h3><a href="lessons/pd3-week17-handover.html">Week 17: Service acceptance, recovery and handover</a></h3><ul><li>Demonstrate allowed and blocked service paths.</li><li>Verify recovery during a peer-observed interruption.</li><li>Defend the design using recovery time and cost data.</li></ul><p><strong>Read:</strong> 1 Ch. 1, 5; 2 Ch. 2, 9, 14; 7</p><a class="btn btn-primary" href="lessons/pd3-week17-handover.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week17-handover.pdf" download>Download PDF</a></article><article class="lesson"><h3><a href="lessons/pd3-week18-final-review.html">Week 18: Final outage-case practice</a></h3><ul><li>Diagnose a failed request from logs and routes.</li><li>Specify a correction and a test for unintended access.</li><li>Justify a recovery plan within the given budget.</li></ul><p><strong>Read:</strong> Review W10–17; 1 Ch. 5; 2 Ch. 2, 9, 14</p><a class="btn btn-primary" href="lessons/pd3-week18-final-review.html">Start Lesson →</a> <a class="btn" href="lessons/pd3-week18-final-review.pdf" download>Download PDF</a></article><section class="lesson" id="assessments"><h3>Assessment and grading</h3><p>40-based grading; passing grade: 3.00 (75%). Each official examination is worth 60 points. Practice questions and simulations do not constitute official examinations.</p><div class="pd3-table-wrap"><table class="syntax-table"><caption>Assessment weights</caption><thead><tr><th scope="col">Assessment</th><th scope="col">Midterm</th><th scope="col">Finals</th></tr></thead><tbody><tr><th scope="row">MA 1: Cloud Network Blueprint (Week 8)</th><td>45%</td><td>—</td></tr><tr><th scope="row">MA 2: Connectivity Troubleshooting Lab (Week 13)</th><td>—</td><td>25%</td></tr><tr><th scope="row">MA 3: Resilient Registration Service (Week 17)</th><td>—</td><td>20%</td></tr><tr><th scope="row">Written and Other Evidences (WOE)</th><td>25%</td><td>25%</td></tr><tr><th scope="row">Examination (60 points)</th><td>30%</td><td>30%</td></tr><tr><th scope="row">Total</th><td>100%</td><td>100%</td></tr></tbody></table></div><details><summary>MA 1: Cloud Network Blueprint rubric</summary><div class="pd3-table-wrap"><table class="syntax-table"><caption>Cloud Network Blueprint</caption><thead><tr><th scope="col">Assessment Area</th><th scope="col">Beyond Expectation (24-25)</th><th scope="col">Expected (21-23)</th><th scope="col">Fair (19-20)</th><th scope="col">Poor (0-18)</th></tr></thead><tbody><tr><th scope="row">Address plan</th><td>All ranges fit demand and growth after reservations.</td><td>Ranges fit current demand. Growth allowance lacks detail.</td><td>One subnet falls short of demand.</td><td>Overlaps prevent deployment.</td></tr><tr><th scope="row">Topology</th><td>Labels show both tiers, boundaries and traffic direction.</td><td>One label is missing. Paths remain clear.</td><td>One tier has an unclear path.</td><td>No complete client-to-service path.</td></tr><tr><th scope="row">Routing</th><td>Each subnet has a correct destination and next hop.</td><td>One association is implicit but correct.</td><td>One route needs correction.</td><td>Routes cannot deliver required traffic.</td></tr><tr><th scope="row">Access tests</th><td>Both tests match predictions and identify the controlling rules.</td><td>Both pass with one rule unexplained.</td><td>Only one test is documented.</td><td>Neither result is verified.</td></tr></tbody></table></div></details><details><summary>MA 2: Connectivity Troubleshooting Lab rubric</summary><div class="pd3-table-wrap"><table class="syntax-table"><caption>Connectivity Troubleshooting Lab</caption><thead><tr><th scope="col">Assessment Area</th><th scope="col">Beyond Expectation (24-25)</th><th scope="col">Expected (21-23)</th><th scope="col">Fair (19-20)</th><th scope="col">Poor (0-18)</th></tr></thead><tbody><tr><th scope="row">Baseline</th><td>Shows source, destination, port and reproducible failure.</td><td>Failure repeats with one detail omitted.</td><td>Reports a symptom without repeatable steps.</td><td>No initial test evidence.</td></tr><tr><th scope="row">Diagnosis</th><td>Correlates a log entry and configuration to isolate the fault.</td><td>Correct cause supported by one observation.</td><td>Names the affected layer only.</td><td>Conclusion conflicts with evidence.</td></tr><tr><th scope="row">Correction</th><td>Minimal change restores service and preserves isolation.</td><td>Service restored with a redundant safe setting.</td><td>Partial repair leaves a required path blocked.</td><td>Failure remains or private access is exposed.</td></tr><tr><th scope="row">Retest</th><td>Repeats original and negative tests with before-and-after evidence.</td><td>Both retests pass with one record missing.</td><td>Only the restored path is tested.</td><td>No repeat test.</td></tr></tbody></table></div></details><details><summary>MA 3: Resilient Registration Service rubric</summary><div class="pd3-table-wrap"><table class="syntax-table"><caption>Resilient Registration Service</caption><thead><tr><th scope="col">Assessment Area</th><th scope="col">Beyond Expectation (24-25)</th><th scope="col">Expected (21-23)</th><th scope="col">Fair (19-20)</th><th scope="col">Poor (0-18)</th></tr></thead><tbody><tr><th scope="row">Service design</th><td>Both tiers work and direct client access to the private tier fails as planned.</td><td>Both tiers work with incomplete isolation evidence.</td><td>Only the web tier works.</td><td>Service cannot be reached.</td></tr><tr><th scope="row">Recovery</th><td>Measures interruption and recovery against a stated target.</td><td>Measures recovery without a target comparison.</td><td>Describes recovery without timing it.</td><td>No recovery demonstrated.</td></tr><tr><th scope="row">Cost analysis</th><td>Compares two designs using consistent usage and price assumptions.</td><td>Estimates both designs with one assumption missing.</td><td>Estimates only one design.</td><td>No defensible estimate.</td></tr><tr><th scope="row">Handover</th><td>A peer reproduces the tests and verifies cleanup from the guide.</td><td>Guide works with one clarification.</td><td>Several steps require instructor help.</td><td>No usable guide or cleanup record.</td></tr></tbody></table></div></details></section><section class="lesson" id="references"><h3>Recommended Readings and References</h3><p>Reading key: 1–2 are the primary Perlego textbooks; 3–7 are supplementary standards and official AWS references. Ch. = chapter; App. = appendix; W = week. Read only the relevant selections. <a href="https://www.perlego.com/workspace/2363940" target="_blank" rel="noopener noreferrer">Open the PD 3 bookshelf</a>.</p><ol><li>Looper, J., &amp; Yu, D. (2023). The Illustrated AWS Cloud: A Guide to Help You on Your Cloud Practitioner Journey. Wiley. <a href="https://www.perlego.com/book/4266897" target="_blank" rel="noopener noreferrer">Read online</a></li><li>McConnaughy, T., McNutt, S., &amp; Miles, C. (2025). AWS Certified Advanced Networking – Specialty (ANS-C01) Certification Guide. Packt. <a href="https://www.perlego.com/book/5406915" target="_blank" rel="noopener noreferrer">Read online</a></li><li>Mell, P., &amp; Grance, T. (2011). The NIST Definition of Cloud Computing. NIST SP 800-145. <a href="https://doi.org/10.6028/NIST.SP.800-145" target="_blank" rel="noopener noreferrer">Read online</a></li><li>Fuller, V., &amp; Li, T. (2006). Classless Inter-domain Routing (CIDR). RFC 4632. <a href="https://www.rfc-editor.org/rfc/rfc4632" target="_blank" rel="noopener noreferrer">Read online</a></li><li>Amazon Web Services. Amazon VPC User Guide. <a href="https://docs.aws.amazon.com/vpc/latest/userguide/" target="_blank" rel="noopener noreferrer">Read online</a></li><li>Mockapetris, P. (1987). Domain names – concepts and facilities. RFC 1034. <a href="https://www.rfc-editor.org/rfc/rfc1034" target="_blank" rel="noopener noreferrer">Read online</a></li><li>Amazon Web Services. Reliability Pillar – AWS Well-Architected Framework. <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/" target="_blank" rel="noopener noreferrer">Read online</a></li></ol></section><section class="lesson"><h3>Classroom and sandbox policies</h3><ul><li>Attend regularly and punctually according to the institutional syllabus.</li><li>Meet deadlines and follow the approved submission method.</li><li>All work must be original. The syllabus states AI-generated content must not exceed 15% of total output.</li><li>Use only assigned approved sandboxes or browser-only simulations; use fictional records, do not include credentials, and remove temporary resources only when authorized.</li><li>No paid account, internet gateway, public exposure or live cloud action is required for the simulations.</li></ul></section></section></main><footer class="main-footer"><div class="footer-container"><div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="assets/logo/HCCCI-Logo.png" class="footer-logo-img" alt="HCCCI Logo"><span>College of Computer Studies Learning Platform</span></div><p>Original learning material for PD 3: Cloud Networking.</p></div></div><div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026–2027 | Second Semester</span></div></div></div></footer>
-<script src="js/courses.js"></script><script src="js/progress.js"></script><script src="main.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PD 3 Syllabus - Cloud Networking</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lessons.css">
+    <link rel="stylesheet" href="css/pd3.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title">
+                    <h1>College of Computer Studies Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="pd3-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+
+    <section id="hero">
+        <div class="container">
+            <h2>PD 3: Cloud Networking</h2>
+            <p>Design, secure, troubleshoot and evaluate cloud networks through original lessons, safe simulations and practical laboratory evidence.</p>
+            <a href="index.html" class="btn">← Back to Home</a>
+        </div>
+    </section>
+
+    <section id="syllabus" class="container">
+        <h2>PD 3 Course Outline</h2>
+        <p class="syllabus-intro">Click on any lesson to access the interactive learning materials.</p>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week01-cloud-roles.html">Week 1: Cloud roles and service requirements</a></h3>
+            <ul>
+                <li>Identify the two service tiers in a campus diagram.</li><li>Assign each network task to the provider or customer.</li><li>Justify one lab practice using an HCCCI core value.</li>
+            </ul>
+            <a href="lessons/pd3-week01-cloud-roles.html" class="lesson-link">Start Lesson →</a>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week02-ipv4-cidr.html">Week 2: IPv4, CIDR and reserved addresses</a></h3>
+            <ul>
+                <li>Convert a /24 prefix to a subnet mask.</li><li>Calculate the address count for /25 and /26.</li><li>Find usable capacity after provider reservations.</li>
+            </ul>
+            <a href="lessons/pd3-week02-ipv4-cidr.html" class="lesson-link">Start Lesson →</a>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week03-subnet-sizing.html">Week 3: Subnet sizing, growth and nonoverlapping plans</a></h3>
+            <ul>
+                <li>Calculate 20% growth for 50 web and 25 app hosts.</li><li>Allocate two nonoverlapping subnets within a /24.</li><li>Verify that both subnets fit demand after reservations.</li>
+            </ul>
+            <a href="lessons/pd3-week03-subnet-sizing.html" class="lesson-link">Start Lesson →</a>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week04-routing.html">Week 4: Route tables and gateways</a></h3>
+            <ul>
+                <li>Match each destination to the longest prefix.</li><li>Identify the next hop for three sample packets.</li><li>Trace the return path for each packet.</li>
+            </ul>
+            <a href="lessons/pd3-week04-routing.html" class="lesson-link">Start Lesson →</a>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week05-public-private-routes.html">Week 5: Public and private subnet routing</a></h3>
+            <ul>
+                <li>Associate each subnet with its route table.</li><li>Configure the web tier’s default route.</li><li>Verify that the private tier has no direct internet route.</li>
+            </ul>
+            <a href="lessons/pd3-week05-public-private-routes.html" class="lesson-link">Start Lesson →</a>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week06-traffic-security.html">Week 6: Traffic matrices, stateful rules and network ACLs</a></h3>
+            <ul>
+                <li>List required sources, destinations and ports.</li><li>Write rules for HTTPS and the application port.</li><li>Predict which direct client requests will be denied.</li>
+            </ul>
+            <a href="lessons/pd3-week06-traffic-security.html" class="lesson-link">Start Lesson →</a>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week07-virtual-networks-dns.html">Week 7: Virtual networks and private DNS</a></h3>
+            <ul>
+                <li>Create both subnets from the address plan.</li><li>Configure a private DNS record for the app tier.</li><li>Verify that the web tier resolves the expected address.</li>
+            </ul>
+            <a href="lessons/pd3-week07-virtual-networks-dns.html" class="lesson-link">Start Lesson →</a>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week08-blueprint-review.html">Week 8: Network design review and access tests</a></h3>
+            <ul>
+                <li>Justify subnet sizes against projected demand.</li><li>Demonstrate a permitted web-to-app request.</li><li>Explain a blocked client-to-app request using the rules.</li>
+            </ul>
+            <a href="lessons/pd3-week08-blueprint-review.html" class="lesson-link">Open Review →</a>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week09-midterm-review.html">Week 9: Midterm design practice</a></h3>
+            <ul>
+                <li>Size two subnets for a new host requirement.</li><li>Trace a packet through the supplied route tables.</li><li>Select access rules that satisfy a traffic matrix.</li>
+            </ul>
+            <a href="lessons/pd3-week09-midterm-review.html" class="lesson-link">Open Review →</a>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week10-dns-troubleshooting.html">Week 10: Private DNS and name-resolution troubleshooting</a></h3>
+            <ul>
+                <li>Query a service name from the web tier.</li><li>Compare connections by name and by address.</li><li>Isolate a DNS error using both results.</li>
+            </ul>
+            <a href="lessons/pd3-week10-dns-troubleshooting.html" class="lesson-link">Start Lesson →</a>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week11-flow-logs.html">Week 11: Flow logs and filtering</a></h3>
+            <ul>
+                <li>Match a test request to a flow log entry.</li><li>Classify the recorded action as accept or reject.</li><li>Identify the rule consistent with the result.</li>
+            </ul>
+            <a href="lessons/pd3-week11-flow-logs.html" class="lesson-link">Start Lesson →</a>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week12-return-traffic.html">Week 12: Route associations and return traffic</a></h3>
+            <ul>
+                <li>Trace the outbound and return routes.</li><li>Distinguish a missing route from a filtering error.</li><li>Verify the diagnosis with a single configuration change.</li>
+            </ul>
+            <a href="lessons/pd3-week12-return-traffic.html" class="lesson-link">Start Lesson →</a>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week13-troubleshooting-lab.html">Week 13: Connectivity troubleshooting and validation</a></h3>
+            <ul>
+                <li>Reproduce an assigned connectivity fault.</li><li>Correct its cause without expanding access.</li><li>Verify the repair with positive and negative tests.</li>
+            </ul>
+            <a href="lessons/pd3-week13-troubleshooting-lab.html" class="lesson-link">Start Lesson →</a>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week14-peering-vpn.html">Week 14: VPC peering and site-to-site VPN</a></h3>
+            <ul>
+                <li>Detect overlapping address ranges in two sites.</li><li>Map routes for a proposed campus connection.</li><li>Justify a link choice against cost and site requirements.</li>
+            </ul>
+            <a href="lessons/pd3-week14-peering-vpn.html" class="lesson-link">Start Lesson →</a>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week15-load-balancing.html">Week 15: Load balancing and health checks</a></h3>
+            <ul>
+                <li>Register two targets in separate zones.</li><li>Configure a health check for the service.</li><li>Verify traffic distribution using target identifiers.</li>
+            </ul>
+            <a href="lessons/pd3-week15-load-balancing.html" class="lesson-link">Start Lesson →</a>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week16-recovery-cost.html">Week 16: Failure recovery and operating cost</a></h3>
+            <ul>
+                <li>Measure recovery time after one target stops.</li><li>Compare measured recovery with the stated target.</li><li>Estimate one-zone and two-zone costs at equal usage.</li>
+            </ul>
+            <a href="lessons/pd3-week16-recovery-cost.html" class="lesson-link">Start Lesson →</a>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week17-handover.html">Week 17: Service acceptance, recovery and handover</a></h3>
+            <ul>
+                <li>Demonstrate allowed and blocked service paths.</li><li>Verify recovery during a peer-observed interruption.</li><li>Defend the design using recovery time and cost data.</li>
+            </ul>
+            <a href="lessons/pd3-week17-handover.html" class="lesson-link">Start Lesson →</a>
+        </div>
+
+        <div class="lesson">
+            <h3><a href="lessons/pd3-week18-final-review.html">Week 18: Final outage-case practice</a></h3>
+            <ul>
+                <li>Diagnose a failed request from logs and routes.</li><li>Specify a correction and a test for unintended access.</li><li>Justify a recovery plan within the given budget.</li>
+            </ul>
+            <a href="lessons/pd3-week18-final-review.html" class="lesson-link">Open Review →</a>
+        </div>
+    </section>
+
+    <section id="course-info" class="container">
+        <h2>Course Information</h2>
+
+        <div class="lesson">
+            <h3>Course Details</h3>
+            <ul>
+                <li><strong>Course Code:</strong> PD 3</li>
+                <li><strong>Course Title:</strong> Cloud Networking</li>
+                <li><strong>Units:</strong> Lec: 2 | Lab: 1 | Credit: 3</li>
+                <li><strong>Pre-requisite:</strong> NET 1</li>
+                <li><strong>Contact Hours:</strong> 90 hours/semester (18 weeks)</li>
+                <li><strong>Program:</strong> BSIT</li>
+                <li><strong>Semester:</strong> Second</li>
+                <li><strong>Level:</strong> Third Year</li>
+            </ul>
+        </div>
+
+        <div class="lesson">
+            <h3>Course Description</h3>
+            <p>Students design a virtual network for a campus registration service. They divide an address block into subnets, configure routes and access rules, and connect a web tier to a private application tier. Using name lookups, connection tests and flow logs, students verify which connections succeed and explain why others fail. They then compare recovery options and demonstrate a working design within a stated budget. Each week includes two lecture hours and three laboratory hours. Use only the instructor’s assigned sandbox or these offline browser simulations, with fictional records.</p><p><a href="#assessments">Assessments and rubrics</a> · <a href="#references">Reading references</a> · <a href="https://www.perlego.com/workspace/2363940" target="_blank" rel="noopener noreferrer">PD 3 bookshelf</a></p>
+        </div>
+
+        <div class="lesson">
+            <h3>Course Outcomes</h3>
+            <ul><li>CO 1: Calculate subnet ranges and justify an address plan that meets host and growth requirements.</li><li>CO 2: Configure routes, name resolution and access rules to meet a specified traffic matrix.</li><li>CO 3: Diagnose a connectivity fault using test results and logs, then verify the repair.</li><li>CO 4: Demonstrate a resilient two-tier cloud network and justify its cost and availability trade-offs.</li></ul>
+        </div>
+
+        <div class="lesson" data-course-id="pd3">
+            <h3>Your Progress</h3>
+            <p>Mark a lesson complete on its page. Completion is stored only in this browser; it is not attendance or an official grade.</p><div class="course-progress"><div class="progress-info"><span>Course progress</span><span class="progress-percent">0%</span></div><div class="progress-bar-track"><div class="progress-bar-fill" style="width:0%"></div></div></div>
+        </div>
+
+        <div class="lesson" id="assessments">
+            <h3>Assessments and Grading</h3>
+            <p>40-based grading; passing grade: 3.00 (75%). Each official examination is worth 60 points. Practice questions and simulations do not constitute official examinations.</p><div class="pd3-table-wrap"><table class="syntax-table"><caption>Assessment weights</caption><thead><tr><th scope="col">Assessment</th><th scope="col">Midterm</th><th scope="col">Finals</th></tr></thead><tbody><tr><th scope="row">MA 1: Cloud Network Blueprint (Week 8)</th><td>45%</td><td>—</td></tr><tr><th scope="row">MA 2: Connectivity Troubleshooting Lab (Week 13)</th><td>—</td><td>25%</td></tr><tr><th scope="row">MA 3: Resilient Registration Service (Week 17)</th><td>—</td><td>20%</td></tr><tr><th scope="row">Written and Other Evidences (WOE)</th><td>25%</td><td>25%</td></tr><tr><th scope="row">Examination (60 points)</th><td>30%</td><td>30%</td></tr><tr><th scope="row">Total</th><td>100%</td><td>100%</td></tr></tbody></table></div><details><summary>MA 1: Cloud Network Blueprint rubric</summary><div class="pd3-table-wrap"><table class="syntax-table"><caption>Cloud Network Blueprint</caption><thead><tr><th scope="col">Assessment Area</th><th scope="col">Beyond Expectation (24-25)</th><th scope="col">Expected (21-23)</th><th scope="col">Fair (19-20)</th><th scope="col">Poor (0-18)</th></tr></thead><tbody><tr><th scope="row">Address plan</th><td>All ranges fit demand and growth after reservations.</td><td>Ranges fit current demand. Growth allowance lacks detail.</td><td>One subnet falls short of demand.</td><td>Overlaps prevent deployment.</td></tr><tr><th scope="row">Topology</th><td>Labels show both tiers, boundaries and traffic direction.</td><td>One label is missing. Paths remain clear.</td><td>One tier has an unclear path.</td><td>No complete client-to-service path.</td></tr><tr><th scope="row">Routing</th><td>Each subnet has a correct destination and next hop.</td><td>One association is implicit but correct.</td><td>One route needs correction.</td><td>Routes cannot deliver required traffic.</td></tr><tr><th scope="row">Access tests</th><td>Both tests match predictions and identify the controlling rules.</td><td>Both pass with one rule unexplained.</td><td>Only one test is documented.</td><td>Neither result is verified.</td></tr></tbody></table></div></details><details><summary>MA 2: Connectivity Troubleshooting Lab rubric</summary><div class="pd3-table-wrap"><table class="syntax-table"><caption>Connectivity Troubleshooting Lab</caption><thead><tr><th scope="col">Assessment Area</th><th scope="col">Beyond Expectation (24-25)</th><th scope="col">Expected (21-23)</th><th scope="col">Fair (19-20)</th><th scope="col">Poor (0-18)</th></tr></thead><tbody><tr><th scope="row">Baseline</th><td>Shows source, destination, port and reproducible failure.</td><td>Failure repeats with one detail omitted.</td><td>Reports a symptom without repeatable steps.</td><td>No initial test evidence.</td></tr><tr><th scope="row">Diagnosis</th><td>Correlates a log entry and configuration to isolate the fault.</td><td>Correct cause supported by one observation.</td><td>Names the affected layer only.</td><td>Conclusion conflicts with evidence.</td></tr><tr><th scope="row">Correction</th><td>Minimal change restores service and preserves isolation.</td><td>Service restored with a redundant safe setting.</td><td>Partial repair leaves a required path blocked.</td><td>Failure remains or private access is exposed.</td></tr><tr><th scope="row">Retest</th><td>Repeats original and negative tests with before-and-after evidence.</td><td>Both retests pass with one record missing.</td><td>Only the restored path is tested.</td><td>No repeat test.</td></tr></tbody></table></div></details><details><summary>MA 3: Resilient Registration Service rubric</summary><div class="pd3-table-wrap"><table class="syntax-table"><caption>Resilient Registration Service</caption><thead><tr><th scope="col">Assessment Area</th><th scope="col">Beyond Expectation (24-25)</th><th scope="col">Expected (21-23)</th><th scope="col">Fair (19-20)</th><th scope="col">Poor (0-18)</th></tr></thead><tbody><tr><th scope="row">Service design</th><td>Both tiers work and direct client access to the private tier fails as planned.</td><td>Both tiers work with incomplete isolation evidence.</td><td>Only the web tier works.</td><td>Service cannot be reached.</td></tr><tr><th scope="row">Recovery</th><td>Measures interruption and recovery against a stated target.</td><td>Measures recovery without a target comparison.</td><td>Describes recovery without timing it.</td><td>No recovery demonstrated.</td></tr><tr><th scope="row">Cost analysis</th><td>Compares two designs using consistent usage and price assumptions.</td><td>Estimates both designs with one assumption missing.</td><td>Estimates only one design.</td><td>No defensible estimate.</td></tr><tr><th scope="row">Handover</th><td>A peer reproduces the tests and verifies cleanup from the guide.</td><td>Guide works with one clarification.</td><td>Several steps require instructor help.</td><td>No usable guide or cleanup record.</td></tr></tbody></table></div></details>
+        </div>
+
+        <div class="lesson">
+            <h3>Classroom and sandbox policies</h3>
+            <ul><li>Attend regularly and punctually according to the institutional syllabus.</li><li>Meet deadlines and follow the approved submission method.</li><li>All work must be original. The syllabus states AI-generated content must not exceed 15% of total output.</li><li>Use only assigned approved sandboxes or browser-only simulations; use fictional records, do not include credentials, and remove temporary resources only when authorized.</li><li>No paid account, internet gateway, public exposure or live cloud action is required for the simulations.</li></ul>
+        </div>
+
+        <div class="lesson" id="references">
+            <h3>Recommended Readings and References</h3>
+            <p>Reading key: 1–2 are the primary Perlego textbooks; 3–7 are supplementary standards and official AWS references. Ch. = chapter; App. = appendix; W = week. Read only the relevant selections. <a href="https://www.perlego.com/workspace/2363940" target="_blank" rel="noopener noreferrer">Open the PD 3 bookshelf</a>.</p><ol><li>Looper, J., &amp; Yu, D. (2023). The Illustrated AWS Cloud: A Guide to Help You on Your Cloud Practitioner Journey. Wiley. <a href="https://www.perlego.com/book/4266897" target="_blank" rel="noopener noreferrer">Read online</a></li><li>McConnaughy, T., McNutt, S., &amp; Miles, C. (2025). AWS Certified Advanced Networking – Specialty (ANS-C01) Certification Guide. Packt. <a href="https://www.perlego.com/book/5406915" target="_blank" rel="noopener noreferrer">Read online</a></li><li>Mell, P., &amp; Grance, T. (2011). The NIST Definition of Cloud Computing. NIST SP 800-145. <a href="https://doi.org/10.6028/NIST.SP.800-145" target="_blank" rel="noopener noreferrer">Read online</a></li><li>Fuller, V., &amp; Li, T. (2006). Classless Inter-domain Routing (CIDR). RFC 4632. <a href="https://www.rfc-editor.org/rfc/rfc4632" target="_blank" rel="noopener noreferrer">Read online</a></li><li>Amazon Web Services. Amazon VPC User Guide. <a href="https://docs.aws.amazon.com/vpc/latest/userguide/" target="_blank" rel="noopener noreferrer">Read online</a></li><li>Mockapetris, P. (1987). Domain names – concepts and facilities. RFC 1034. <a href="https://www.rfc-editor.org/rfc/rfc1034" target="_blank" rel="noopener noreferrer">Read online</a></li><li>Amazon Web Services. Reliability Pillar – AWS Well-Architected Framework. <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/" target="_blank" rel="noopener noreferrer">Read online</a></li></ol>
+        </div>
+    </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><img src="assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img">
+                        <span>College of Computer Studies Learning Platform</span>
+                    </div>
+                    <p>Original learning material for PD 3: Cloud Networking.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2026–2027 | Second Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/courses.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

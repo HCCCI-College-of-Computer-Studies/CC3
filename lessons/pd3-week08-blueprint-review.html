@@ -1,5 +1,162 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PD 3 Week 8: Network design review and access tests | HCCCI CCS</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../lessons.css"><link rel="stylesheet" href="../css/pd3.css"></head><body><a class="skip-link" href="#main-content">Skip to main content</a>
-<header class="main-header"><div class="header-container">
-<div class="logo-section"><div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div><div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div></div>
-<nav class="main-nav" aria-label="Main navigation"><button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button><ul class="nav-links"><li><a href="../index.html">Home</a></li><li><a href="../index.html#courses">Courses</a></li><li><a href="../pd3-syllabus.html" class="active">Lessons</a></li><li><a href="../pd3-syllabus.html#assessments">Assessments</a></li></ul></nav></div></header><section class="lesson-hero"><div class="container"><span class="lesson-badge">PD 3 · Week 8 of 18</span><h2>Network design review and access tests</h2><p>Cloud Networking · CO 1, CO 2 · 2 hours lecture + 3 hours laboratory</p><a class="btn btn-primary pd3-download" href="pd3-week08-blueprint-review.pdf" download>Download PDF</a></div></section><main class="lesson-content" id="main-content" tabindex="-1"><div class="container"><nav class="lesson-top-nav" aria-label="Lesson navigation"><a href="pd3-week07-virtual-networks-dns.html">← Week 7</a><a href="pd3-week09-midterm-review.html">Week 9: Midterm design practice →</a></nav><section class="section-card"><h3>Learning outcomes</h3><ol><li>Justify subnet sizes against projected demand.</li><li>Demonstrate a permitted web-to-app request.</li><li>Explain a blocked client-to-app request using the rules.</li></ol></section><section class="section-card"><h3>Lecture · Detailed textbook-aligned discussion</h3><p class="info-box">Reading guide: 2 App. 1–4; Ch. 7; 5. Use the linked books through authorized Perlego access for the full discussion. These are original classroom explanations and fictional examples, not reproductions of the books.</p><p>Suggested two-hour lecture: 20 min reading recap; 45 min concept discussion; 30 min worked case; 25 min review and synthesis.</p><h4>Assemble the blueprint</h4><p>Major Assessment 1 is a network design blueprint. It combines address planning with a diagram, route associations and a traffic matrix. A blueprint is more than an attractive picture: another person should be able to follow the intended client-to-web path and web-to-app path, distinguish permitted access from forbidden direct access, and verify the address arithmetic. Use separate labels for subnets, route tables, service endpoints, zone placement, the public entry point and security boundaries. Clearly distinguish example addresses from actual resource identifiers. The revised design is based on the assigned reading about network addressing, VPC basics, security and name resolution; the lab demonstration may remain entirely simulated.</p><h4>Review against requirements</h4><p>Start by checking demand and growth, including reserved addresses. Ensure each subnet starts at a valid boundary, fits inside the VPC and does not overlap another. Confirm that the intended web and app tables actually apply to the intended subnets. For the simplified architecture, the web tier is the only public-facing service and the app requires no direct internet route. Document whether the public entry is an internet-facing intermediary or a host with assigned public addressing; do not claim that attaching a gateway is enough. Ensure the rule set permits the approved client-to-web and web-to-app flows only as intended. A discrepancy should be corrected before marking the blueprint ready.</p><h4>Use a paired test to establish the boundary</h4><p>Write a test case for an approved web-origin connection to the app and an independent case for a direct client attempt. Each test has source, destination, protocol, port, predicted outcome, observed outcome and reason. If the first path succeeds and the second fails for the expected reason, the pair supports the intended access boundary. It is still limited evidence, since other paths may remain untested. A stronger review adds a request to the public web tier and a test after a minimal configuration change. Record the simulator output as such, or use only the instructor&#x27;s assigned sandbox. Never run tests against arbitrary networks or upload identifying logs.</p><h4>Defend the design using the assessment rubric</h4><p>The syllabus allocates MA 1 to the midterm grade, with four rubric areas: address plan, topology, routing and access tests. A successful defense explains each trade-off with concrete evidence. For example, growing the web allocation from /26 to /25 is justified by numeric demand, not a preference. Keeping the app route private follows from the access requirements. Testing the denied flow helps demonstrate intended isolation. When a peer cannot reproduce a path, clarify the drawing or inventory and retest. Retain the old and revised diagram with dates so the change is traceable. This preparation exercise is not the official graded event or a substitute for the instructor&#x27;s submission directions.</p><p><strong>Read alongside:</strong> <a href="https://ereader.perlego.com/1/book/5406915/20?element_originalid=_idParaDest-348" target="_blank" rel="noopener noreferrer">McConnaughy et al. (2025), App. 1: Network Fundamentals</a> · <a href="https://www.perlego.com/book/5406915" target="_blank" rel="noopener noreferrer">McConnaughy et al., App. 2: IP Routing Fundamentals</a> · <a href="https://ereader.perlego.com/1/book/5406915/22?element_originalid=_idParaDest-382" target="_blank" rel="noopener noreferrer">McConnaughy et al., App. 3: VPC Networking Basics</a> · <a href="https://ereader.perlego.com/1/book/5406915/23?element_originalid=_idParaDest-409" target="_blank" rel="noopener noreferrer">McConnaughy et al., App. 4: VPC Security and External Connectivity</a> · <a href="https://ereader.perlego.com/1/book/5406915/10?element_originalid=_idParaDest-165" target="_blank" rel="noopener noreferrer">McConnaughy et al., Ch. 7: Route 53 Basics</a></p></section><section class="section-card"><h3>Applied concept reference</h3><p>Use this original table to connect the concepts to the running fictional service case.</p><div class="pd3-table-wrap"><table class="syntax-table"><caption>Applied networking reference — Week 8</caption><thead><tr><th scope="col">Item / concept</th><th scope="col">Illustrative value or role</th><th scope="col">Interpretation</th></tr></thead><tbody><tr><th scope="row">Address plan</th><td>Growth, ranges, reservations</td><td>No overlap; demand fits</td></tr><tr><th scope="row">Topology</th><td>Both tiers, boundary and request path</td><td>Clear client-to-service trace</td></tr><tr><th scope="row">Routing</th><td>Destination prefix and next hop</td><td>Correct effective associations</td></tr><tr><th scope="row">Access tests</th><td>Allowed and blocked paths</td><td>Predictions matched by evidence</td></tr></tbody></table></div></section><section class="section-card"><h3>Worked example</h3><p>Blueprint example: allow the fictional web host 10.24.8.10 to reach private app 10.24.8.140 over 8443, and deny direct client→app requests. The significant evidence is the combined address inventory, correct table association, explicit rule and verified test outcome.</p></section><section class="section-card"><h3>Interactive networking exercise</h3><p>Browser-only model: no live cloud account, network packets, credentials, real registration records or grade submission.</p><p>Verify the positive test and switch to the forbidden direct path for an independent negative test.</p><div class="pd3-demo" data-pd3-demo="path"><div class="pd3-flow" role="img" aria-label="Fictional client to web to private application flow"><div class="pd3-node"><strong>Client</strong><small>Fictional request</small></div><div class="pd3-arrow">→ HTTPS 443 →</div><div class="pd3-node"><strong>Web tier</strong><small>10.24.8.10</small></div><div class="pd3-arrow">→ 8443 →</div><div class="pd3-node"><strong>Private app</strong><small>10.24.8.140</small></div></div><div class="pd3-controls"><label>Test path<select name="direction"><option value="approved" selected>Approved web to app</option><option value="direct">Forbidden direct client to app</option></select></label><label class="pd3-check"><input type="checkbox" name="forward" checked>Forward route available</label><label class="pd3-check"><input type="checkbox" name="back" checked>Return route available</label><label class="pd3-check"><input type="checkbox" name="rule" checked>Narrow approved security rule</label><label class="pd3-check"><input type="checkbox" name="acl" checked>Stateless return allowed</label><label class="pd3-check"><input type="checkbox" name="healthy" checked>Service available</label></div><button type="button" class="btn btn-primary" data-run>Trace modeled connection</button><p data-result aria-live="polite">Set the controls, then run the exercise.</p></div></section><section class="section-card"><h3>Laboratory activity</h3><p>Suggested three-hour lab: 20 min plan; 95 min build or investigate; 35 min verify and critique; 30 min revise, clean up and prepare evidence. Follow separate official exam timing when provided.</p><ol><li>Prepare MA 1 blueprint with a labeled two-tier diagram and actual arithmetic for the assigned case.</li><li>Check subnet containment and capacity; document future space.</li><li>Record effective route tables and the intended traffic matrix; include private DNS if used.</li><li>Demonstrate one allowed and one denied connection using the assigned simulator/sandbox; compare with predictions.</li><li>Ask a peer to reproduce the trace, revise one unclear point and submit the required blueprint evidence per instructions.</li></ol><p class="info-box">Required evidence: MA 1: Cloud Network Blueprint and test demonstration. Follow the instructor’s assigned submission method and deadline. The platform does not submit assignments or record official grades.</p></section><section class="section-card"><h3>Check your understanding</h3><p>Original practice questions only. Feedback is local, not submitted or graded.</p><div class="pd3-practice"><fieldset data-question data-correct="1" data-explanation="A positive and negative test demonstrate the intended boundary."><legend>1. Which evidence best supports private-tier isolation?</legend><label class="pd3-option"><input type="radio" name="q1" value="0">Only a successful private service request</label><label class="pd3-option"><input type="radio" name="q1" value="1">An allowed web-to-app test and a blocked direct client-to-app test</label><label class="pd3-option"><input type="radio" name="q1" value="2">A private-looking diagram color</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset><fieldset data-question data-correct="2" data-explanation="Capacity and allocation are address-plan evidence."><legend>2. Which rubric area checks growth and reserved addresses?</legend><label class="pd3-option"><input type="radio" name="q2" value="0">Routing</label><label class="pd3-option"><input type="radio" name="q2" value="1">Topology</label><label class="pd3-option"><input type="radio" name="q2" value="2">Address plan</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset><fieldset data-question data-correct="0" data-explanation="Repeatable evidence and minimal corrections strengthen the blueprint."><legend>3. What should you do if a peer cannot reproduce your path?</legend><label class="pd3-option"><input type="radio" name="q3" value="0">Clarify the steps or correct configuration, then retest</label><label class="pd3-option"><input type="radio" name="q3" value="1">Delete the observation</label><label class="pd3-option"><input type="radio" name="q3" value="2">Open all access</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset></div></section><section class="section-card"><h3>Reflect and synthesize</h3><p>Which of the four rubric areas is weakest in your design, and what concrete evidence would improve it?</p><p>Use one assigned reading, one observation or calculation from today’s work, and one justified next step.</p></section><section class="section-card"><h3>Assigned readings</h3><p>2 App. 1–4; Ch. 7; 5</p><p><a href="https://www.perlego.com/workspace/2363940" target="_blank" rel="noopener noreferrer">PD 3 Perlego bookshelf</a> · <a href="../pd3-syllabus.html#references">Open the numbered bibliography</a>. Perlego access requires authorized access. Official documentation is supplementary.</p></section><nav class="lesson-nav" aria-label="Lesson navigation"><a href="pd3-week07-virtual-networks-dns.html">← Week 7</a><a href="pd3-week09-midterm-review.html">Week 9: Midterm design practice →</a></nav></div></main><footer class="main-footer"><div class="footer-container"><div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" class="footer-logo-img" alt="HCCCI Logo"><span>College of Computer Studies Learning Platform</span></div><p>Original learning material for PD 3: Cloud Networking.</p></div></div><div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026–2027 | Second Semester</span></div></div></div></footer>
-<script src="../js/courses.js"></script><script src="../js/progress.js"></script><script src="../main.js"></script><script src="../js/pd3.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 8: Network design review and access tests - PD 3 Cloud Networking</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="../css/pd3.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../pd3-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 8</span>
+                    <h2>Network design review and access tests</h2>
+                    <p>Major Assessment 1 is a network design blueprint. It combines address planning with a diagram, route associations and a traffic matrix.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="pd3-week07-virtual-networks-dns.html">&larr; Previous: Virtual networks and private DNS</a></div>
+                <div class="nav-group"><a href="pd3-week09-midterm-review.html">Next: Midterm design practice &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>This lesson supports <strong>CO 1</strong> and is delivered as 2 hours lecture + 3 hours laboratory. The lecture covers:</p>
+                <ul><li>Assemble the blueprint</li><li>Review against requirements</li><li>Use a paired test to establish the boundary</li><li>Defend the design using the assessment rubric</li></ul>
+                <div class="info-box"><strong>Suggested two-hour lecture:</strong> 20 min reading recap; 45 min concept discussion; 30 min worked case; 25 min review and synthesis.</div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list"><li>Justify subnet sizes against projected demand.</li><li>Demonstrate a permitted web-to-app request.</li><li>Explain a blocked client-to-app request using the rules.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Assemble the blueprint</h3>
+                <p>Major Assessment 1 is a network design blueprint. It combines address planning with a diagram, route associations and a traffic matrix. A blueprint is more than an attractive picture: another person should be able to follow the intended client-to-web path and web-to-app path, distinguish permitted access from forbidden direct access, and verify the address arithmetic. Use separate labels for subnets, route tables, service endpoints, zone placement, the public entry point and security boundaries. Clearly distinguish example addresses from actual resource identifiers. The revised design is based on the assigned reading about network addressing, VPC basics, security and name resolution; the lab demonstration may remain entirely simulated.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Review against requirements</h3>
+                <p>Start by checking demand and growth, including reserved addresses. Ensure each subnet starts at a valid boundary, fits inside the VPC and does not overlap another. Confirm that the intended web and app tables actually apply to the intended subnets. For the simplified architecture, the web tier is the only public-facing service and the app requires no direct internet route. Document whether the public entry is an internet-facing intermediary or a host with assigned public addressing; do not claim that attaching a gateway is enough. Ensure the rule set permits the approved client-to-web and web-to-app flows only as intended. A discrepancy should be corrected before marking the blueprint ready.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Use a paired test to establish the boundary</h3>
+                <p>Write a test case for an approved web-origin connection to the app and an independent case for a direct client attempt. Each test has source, destination, protocol, port, predicted outcome, observed outcome and reason. If the first path succeeds and the second fails for the expected reason, the pair supports the intended access boundary. It is still limited evidence, since other paths may remain untested. A stronger review adds a request to the public web tier and a test after a minimal configuration change. Record the simulator output as such, or use only the instructor's assigned sandbox. Never run tests against arbitrary networks or upload identifying logs.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Defend the design using the assessment rubric</h3>
+                <p>The syllabus allocates MA 1 to the midterm grade, with four rubric areas: address plan, topology, routing and access tests. A successful defense explains each trade-off with concrete evidence. For example, growing the web allocation from /26 to /25 is justified by numeric demand, not a preference. Keeping the app route private follows from the access requirements. Testing the denied flow helps demonstrate intended isolation. When a peer cannot reproduce a path, clarify the drawing or inventory and retest. Retain the old and revised diagram with dates so the change is traceable. This preparation exercise is not the official graded event or a substitute for the instructor's submission directions.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Applied Concept Reference</h3>
+                <p>Use this original table to connect the concepts to the running fictional service case.</p><div class="pd3-table-wrap"><table class="syntax-table"><caption>Applied networking reference — Week 8</caption><thead><tr><th scope="col">Item / concept</th><th scope="col">Illustrative value or role</th><th scope="col">Interpretation</th></tr></thead><tbody><tr><th scope="row">Address plan</th><td>Growth, ranges, reservations</td><td>No overlap; demand fits</td></tr><tr><th scope="row">Topology</th><td>Both tiers, boundary and request path</td><td>Clear client-to-service trace</td></tr><tr><th scope="row">Routing</th><td>Destination prefix and next hop</td><td>Correct effective associations</td></tr><tr><th scope="row">Access tests</th><td>Allowed and blocked paths</td><td>Predictions matched by evidence</td></tr></tbody></table></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example</h3>
+                <p>Blueprint example: allow the fictional web host 10.24.8.10 to reach private app 10.24.8.140 over 8443, and deny direct client→app requests. The significant evidence is the combined address inventory, correct table association, explicit rule and verified test outcome.</p>
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <p>Browser-only model: no live cloud account, network packets, credentials, real registration records or grade submission.</p><p>Verify the positive test and switch to the forbidden direct path for an independent negative test.</p><div class="pd3-demo" data-pd3-demo="path"><div class="pd3-flow" role="img" aria-label="Fictional client to web to private application flow"><div class="pd3-node"><strong>Client</strong><small>Fictional request</small></div><div class="pd3-arrow">→ HTTPS 443 →</div><div class="pd3-node"><strong>Web tier</strong><small>10.24.8.10</small></div><div class="pd3-arrow">→ 8443 →</div><div class="pd3-node"><strong>Private app</strong><small>10.24.8.140</small></div></div><div class="pd3-controls"><label>Test path<select name="direction"><option value="approved" selected>Approved web to app</option><option value="direct">Forbidden direct client to app</option></select></label><label class="pd3-check"><input type="checkbox" name="forward" checked>Forward route available</label><label class="pd3-check"><input type="checkbox" name="back" checked>Return route available</label><label class="pd3-check"><input type="checkbox" name="rule" checked>Narrow approved security rule</label><label class="pd3-check"><input type="checkbox" name="acl" checked>Stateless return allowed</label><label class="pd3-check"><input type="checkbox" name="healthy" checked>Service available</label></div><button type="button" class="btn btn-primary" data-run>Trace modeled connection</button><p data-result aria-live="polite">Set the controls, then run the exercise.</p></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activities</h3>
+
+                <h4>Laboratory Exercise</h4>
+                <p><strong>Suggested three-hour lab:</strong> 20 min plan; 95 min build or investigate; 35 min verify and critique; 30 min revise, clean up and prepare evidence. Follow separate official exam timing when provided.</p>
+                <ol><li>Prepare MA 1 blueprint with a labeled two-tier diagram and actual arithmetic for the assigned case.</li><li>Check subnet containment and capacity; document future space.</li><li>Record effective route tables and the intended traffic matrix; include private DNS if used.</li><li>Demonstrate one allowed and one denied connection using the assigned simulator/sandbox; compare with predictions.</li><li>Ask a peer to reproduce the trace, revise one unclear point and submit the required blueprint evidence per instructions.</li></ol>
+                <div class="info-box"><strong>Required evidence:</strong> MA 1: Cloud Network Blueprint and test demonstration. Follow the instructor’s assigned submission method and deadline. The platform does not submit assignments or record official grades.</div>
+
+                <h4>Quick Check</h4>
+                <p>Original practice questions only. Feedback is local, not submitted or graded.</p>
+                <ol>
+                    <li>Which evidence best supports private-tier isolation?<ul><li>Only a successful private service request</li><li>An allowed web-to-app test and a blocked direct client-to-app test</li><li>A private-looking diagram color</li></ul></li><li>Which rubric area checks growth and reserved addresses?<ul><li>Routing</li><li>Topology</li><li>Address plan</li></ul></li><li>What should you do if a peer cannot reproduce your path?<ul><li>Clarify the steps or correct configuration, then retest</li><li>Delete the observation</li><li>Open all access</li></ul></li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li><strong>An allowed web-to-app test and a blocked direct client-to-app test</strong> &mdash; A positive and negative test demonstrate the intended boundary.</li><li><strong>Address plan</strong> &mdash; Capacity and allocation are address-plan evidence.</li><li><strong>Clarify the steps or correct configuration, then retest</strong> &mdash; Repeatable evidence and minimal corrections strengthen the blueprint.</li>
+                    </ol>
+                </details>
+
+                <h4>Reflect and Synthesize</h4>
+                <p>Which of the four rubric areas is weakest in your design, and what concrete evidence would improve it?</p><p>Use one assigned reading, one observation or calculation from today’s work, and one justified next step.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus references for Week 8: <strong>2 App. 1–4; Ch. 7; 5</strong>.</p>
+                <div class="info-box"><strong>Reading guide:</strong> 2 App. 1–4; Ch. 7; 5. Use the linked books through authorized Perlego access for the full discussion. These are original classroom explanations and fictional examples, not reproductions of the books.</div>
+                <ul><li><strong>Read alongside:</strong> <a href="https://ereader.perlego.com/1/book/5406915/20?element_originalid=_idParaDest-348" target="_blank" rel="noopener noreferrer">McConnaughy et al. (2025), App. 1: Network Fundamentals</a> · <a href="https://www.perlego.com/book/5406915" target="_blank" rel="noopener noreferrer">McConnaughy et al., App. 2: IP Routing Fundamentals</a> · <a href="https://ereader.perlego.com/1/book/5406915/22?element_originalid=_idParaDest-382" target="_blank" rel="noopener noreferrer">McConnaughy et al., App. 3: VPC Networking Basics</a> · <a href="https://ereader.perlego.com/1/book/5406915/23?element_originalid=_idParaDest-409" target="_blank" rel="noopener noreferrer">McConnaughy et al., App. 4: VPC Security and External Connectivity</a> · <a href="https://ereader.perlego.com/1/book/5406915/10?element_originalid=_idParaDest-165" target="_blank" rel="noopener noreferrer">McConnaughy et al., Ch. 7: Route 53 Basics</a></li></ul>
+                <p><a href="https://www.perlego.com/workspace/2363940" target="_blank" rel="noopener noreferrer">PD 3 Perlego bookshelf</a> · <a href="../pd3-syllabus.html#references">Open the numbered bibliography</a>. Perlego access requires authorized access. Official documentation is supplementary.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list"><li>Major Assessment 1 is a network design blueprint.</li><li>Start by checking demand and growth, including reserved addresses.</li><li>Write a test case for an approved web-origin connection to the app and an independent case for a direct client attempt.</li><li>The syllabus allocates MA 1 to the midterm grade, with four rubric areas: address plan, topology, routing and access tests.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="pd3-week07-virtual-networks-dns.html">&larr; Previous: Virtual networks and private DNS</a>
+                <a href="pd3-week09-midterm-review.html">Next: Midterm design practice &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>Original learning material for PD 3: Cloud Networking.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026–2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pd3.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

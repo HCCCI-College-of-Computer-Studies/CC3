@@ -1,5 +1,162 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PD 3 Week 12: Route associations and return traffic | HCCCI CCS</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../lessons.css"><link rel="stylesheet" href="../css/pd3.css"></head><body><a class="skip-link" href="#main-content">Skip to main content</a>
-<header class="main-header"><div class="header-container">
-<div class="logo-section"><div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div><div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div></div>
-<nav class="main-nav" aria-label="Main navigation"><button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button><ul class="nav-links"><li><a href="../index.html">Home</a></li><li><a href="../index.html#courses">Courses</a></li><li><a href="../pd3-syllabus.html" class="active">Lessons</a></li><li><a href="../pd3-syllabus.html#assessments">Assessments</a></li></ul></nav></div></header><section class="lesson-hero"><div class="container"><span class="lesson-badge">PD 3 · Week 12 of 18</span><h2>Route associations and return traffic</h2><p>Cloud Networking · CO 2, CO 3 · 2 hours lecture + 3 hours laboratory</p><a class="btn btn-primary pd3-download" href="pd3-week12-return-traffic.pdf" download>Download PDF</a></div></section><main class="lesson-content" id="main-content" tabindex="-1"><div class="container"><nav class="lesson-top-nav" aria-label="Lesson navigation"><a href="pd3-week11-flow-logs.html">← Week 11</a><a href="pd3-week13-troubleshooting-lab.html">Week 13: Connectivity troubleshooting and validation →</a></nav><section class="section-card"><h3>Learning outcomes</h3><ol><li>Trace the outbound and return routes.</li><li>Distinguish a missing route from a filtering error.</li><li>Verify the diagnosis with a single configuration change.</li></ol></section><section class="section-card"><h3>Lecture · Detailed textbook-aligned discussion</h3><p class="info-box">Reading guide: 2 App. 2–4; Ch. 2; 5. Use the linked books through authorized Perlego access for the full discussion. These are original classroom explanations and fictional examples, not reproductions of the books.</p><p>Suggested two-hour lecture: 20 min reading recap; 45 min concept discussion; 30 min worked case; 25 min review and synthesis.</p><h4>Two directions, two decisions</h4><p>A connected service generally requires packets to travel both from requester to responder and back. This includes forwarding decisions from each side and the relevant access controls along the path. If traffic enters the network via a remote connection and the destination knows no route back, the client can see a timeout even when the request reached its target. The correct starting point is to inspect the actual association of each subnet with its route table, then use the endpoint of the specific request as the destination. A name saying PublicRoute or AppRoute does not tell you which table is effective. For the simulated remote campus scenario, maintain non-overlapping address ranges.</p><h4>Distinguish missing routes from filtering</h4><p>A missing route means the forwarding table does not have an applicable active target for the destination. A filtering error means a reachable path is denied by a relevant policy, or the return path is not allowed. The apparent client symptom can be similar. For example, a web service in 10.24.8.0/25 may receive a request from a fictional campus range 10.40.0.0/16 through an approved connection but lack its appropriate return prefix. A different fault case may have both routes present, yet a restrictive stateless ACL blocks the reply&#x27;s destination port. Inspect path evidence and known rule configuration rather than repeatedly testing a real network.</p><h4>Minimal corrections</h4><p>If a clearly identified return route is missing, add the specific required prefix to the correct table in the sandbox model. Do not change unrelated routes or grant a broad internet path. If the route exists and the return ACL denies an approved response, change the specific applicable rule consistent with the supplied ephemeral-port requirements, rather than replacing the entire policy with allow-all. A stateful tracked response may need no reverse security-group allow, but a stateless ACL is evaluated independently. The simulator distinguishes three conditions: forward route, return route and return filtering. It assumes other conditions are satisfied so it can illustrate cause and effect cleanly.</p><h4>Compare two fault cases before and after</h4><p>Use a diagram and an evidence table, and predict which deliberate failure explains the current observation. Run the simulated connection with only one failing condition at a time. When a correction is made, repeat precisely the same approved test and an independent disallowed test. If multiple conditions fail, fix and document them in order instead of attributing success to an untested change. Real systems can have route blackholes, asymmetric forwarding, policy conflicts and service faults. This simplified lab cannot identify real infrastructure conditions; it helps students articulate the distinction and prepare a reliable test plan in an assigned environment.</p><p><strong>Read alongside:</strong> <a href="https://www.perlego.com/book/5406915" target="_blank" rel="noopener noreferrer">McConnaughy et al., App. 2: IP Routing Fundamentals</a> · <a href="https://ereader.perlego.com/1/book/5406915/23?element_originalid=_idParaDest-409" target="_blank" rel="noopener noreferrer">McConnaughy et al., App. 4: VPC Security and External Connectivity</a> · <a href="https://ereader.perlego.com/1/book/5406915/5?element_originalid=_idParaDest-47" target="_blank" rel="noopener noreferrer">McConnaughy et al., Ch. 2: VPC Traffic and Performance Monitoring</a> · <a href="https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html" target="_blank" rel="noopener noreferrer">AWS: Route priority</a> · <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html" target="_blank" rel="noopener noreferrer">AWS: Network ACLs</a></p></section><section class="section-card"><h3>Applied concept reference</h3><p>Use this original table to connect the concepts to the running fictional service case.</p><div class="pd3-table-wrap"><table class="syntax-table"><caption>Applied networking reference — Week 12</caption><thead><tr><th scope="col">Item / concept</th><th scope="col">Illustrative value or role</th><th scope="col">Interpretation</th></tr></thead><tbody><tr><th scope="row">Source subnet table</th><td>Forward request</td><td>Matches destination host</td></tr><tr><th scope="row">Destination-side table</th><td>Return response</td><td>Matches original requester</td></tr><tr><th scope="row">Stateful group</th><td>Tracked response</td><td>Allows established reply</td></tr><tr><th scope="row">Stateless ACL</th><td>Both directions</td><td>Evaluate separate return rule</td></tr></tbody></table></div></section><section class="section-card"><h3>Worked example</h3><p>Fault A: forward route exists but return route to 10.40.0.0/16 is absent. Fault B: routes exist but the restrictive ACL does not permit the response to the modeled ephemeral port. A route correction would address only A; a matching return-rule correction would address only B.</p></section><section class="section-card"><h3>Interactive networking exercise</h3><p>Browser-only model: no live cloud account, network packets, credentials, real registration records or grade submission.</p><p>Start with the return route missing. Restore it and test a second fault by disabling stateless reply permission. Compare the outcome.</p><div class="pd3-demo" data-pd3-demo="path"><div class="pd3-flow" role="img" aria-label="Fictional client to web to private application flow"><div class="pd3-node"><strong>Client</strong><small>Fictional request</small></div><div class="pd3-arrow">→ HTTPS 443 →</div><div class="pd3-node"><strong>Web tier</strong><small>10.24.8.10</small></div><div class="pd3-arrow">→ 8443 →</div><div class="pd3-node"><strong>Private app</strong><small>10.24.8.140</small></div></div><div class="pd3-controls"><label>Test path<select name="direction"><option value="approved" selected>Approved web to app</option><option value="direct">Forbidden direct client to app</option></select></label><label class="pd3-check"><input type="checkbox" name="forward" checked>Forward route available</label><label class="pd3-check"><input type="checkbox" name="back">Return route available</label><label class="pd3-check"><input type="checkbox" name="rule" checked>Narrow approved security rule</label><label class="pd3-check"><input type="checkbox" name="acl" checked>Stateless return allowed</label><label class="pd3-check"><input type="checkbox" name="healthy" checked>Service available</label></div><button type="button" class="btn btn-primary" data-run>Trace modeled connection</button><p data-result aria-live="polite">Set the controls, then run the exercise.</p></div></section><section class="section-card"><h3>Laboratory activity</h3><p>Suggested three-hour lab: 20 min plan; 95 min build or investigate; 35 min verify and critique; 30 min revise, clean up and prepare evidence. Follow separate official exam timing when provided.</p><ol><li>Draw a remote campus source range and two cloud tier ranges with a return route.</li><li>Reproduce fault A by disabling the modeled return route; log the symptom and path.</li><li>Reproduce fault B with both routes present and a blocked return condition; compare evidence.</li><li>Restore one missing condition at a time, then retest the approved request.</li><li>Submit both path traces, diagnoses, corrections and a negative test proving access was not broadened.</li></ol><p class="info-box">Required evidence: WOE: Path traces, diagnosis and retest. Follow the instructor’s assigned submission method and deadline. The platform does not submit assignments or record official grades.</p></section><section class="section-card"><h3>Check your understanding</h3><p>Original practice questions only. Feedback is local, not submitted or graded.</p><div class="pd3-practice"><fieldset data-question data-correct="0" data-explanation="The response needs a viable return path."><legend>1. Why can a request arrive but the client still time out?</legend><label class="pd3-option"><input type="radio" name="q1" value="0">The route back or response filtering can fail</label><label class="pd3-option"><input type="radio" name="q1" value="1">Every request is asynchronous</label><label class="pd3-option"><input type="radio" name="q1" value="2">DNS always deletes records</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset><fieldset data-question data-correct="1" data-explanation="The smallest targeted route change addresses the diagnosed condition."><legend>2. Which change is justified when only the specific return route is absent?</legend><label class="pd3-option"><input type="radio" name="q2" value="0">Allow every port to everyone</label><label class="pd3-option"><input type="radio" name="q2" value="1">Restore the required return prefix in the correct table</label><label class="pd3-option"><input type="radio" name="q2" value="2">Delete the app tier</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset><fieldset data-question data-correct="2" data-explanation="A route does not override a stateless filter."><legend>3. Why might both routes be present while a reply is denied?</legend><label class="pd3-option"><input type="radio" name="q3" value="0">Subnets have no addresses</label><label class="pd3-option"><input type="radio" name="q3" value="1">The /0 always wins</label><label class="pd3-option"><input type="radio" name="q3" value="2">A stateless ACL may lack a corresponding return rule</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset></div></section><section class="section-card"><h3>Reflect and synthesize</h3><p>Which observed comparison distinguishes your two fault cases more convincingly than a generic timeout?</p><p>Use one assigned reading, one observation or calculation from today’s work, and one justified next step.</p></section><section class="section-card"><h3>Assigned readings</h3><p>2 App. 2–4; Ch. 2; 5</p><p><a href="https://www.perlego.com/workspace/2363940" target="_blank" rel="noopener noreferrer">PD 3 Perlego bookshelf</a> · <a href="../pd3-syllabus.html#references">Open the numbered bibliography</a>. Perlego access requires authorized access. Official documentation is supplementary.</p></section><nav class="lesson-nav" aria-label="Lesson navigation"><a href="pd3-week11-flow-logs.html">← Week 11</a><a href="pd3-week13-troubleshooting-lab.html">Week 13: Connectivity troubleshooting and validation →</a></nav></div></main><footer class="main-footer"><div class="footer-container"><div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" class="footer-logo-img" alt="HCCCI Logo"><span>College of Computer Studies Learning Platform</span></div><p>Original learning material for PD 3: Cloud Networking.</p></div></div><div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026–2027 | Second Semester</span></div></div></div></footer>
-<script src="../js/courses.js"></script><script src="../js/progress.js"></script><script src="../main.js"></script><script src="../js/pd3.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 12: Route associations and return traffic - PD 3 Cloud Networking</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="../css/pd3.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../pd3-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 12</span>
+                    <h2>Route associations and return traffic</h2>
+                    <p>A connected service generally requires packets to travel both from requester to responder and back.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="pd3-week11-flow-logs.html">&larr; Previous: Flow logs and filtering</a></div>
+                <div class="nav-group"><a href="pd3-week13-troubleshooting-lab.html">Next: Connectivity troubleshooting and validation &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>This lesson supports <strong>CO 2</strong> and is delivered as 2 hours lecture + 3 hours laboratory. The lecture covers:</p>
+                <ul><li>Two directions, two decisions</li><li>Distinguish missing routes from filtering</li><li>Minimal corrections</li><li>Compare two fault cases before and after</li></ul>
+                <div class="info-box"><strong>Suggested two-hour lecture:</strong> 20 min reading recap; 45 min concept discussion; 30 min worked case; 25 min review and synthesis.</div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list"><li>Trace the outbound and return routes.</li><li>Distinguish a missing route from a filtering error.</li><li>Verify the diagnosis with a single configuration change.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Two directions, two decisions</h3>
+                <p>A connected service generally requires packets to travel both from requester to responder and back. This includes forwarding decisions from each side and the relevant access controls along the path. If traffic enters the network via a remote connection and the destination knows no route back, the client can see a timeout even when the request reached its target. The correct starting point is to inspect the actual association of each subnet with its route table, then use the endpoint of the specific request as the destination. A name saying PublicRoute or AppRoute does not tell you which table is effective. For the simulated remote campus scenario, maintain non-overlapping address ranges.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Distinguish missing routes from filtering</h3>
+                <p>A missing route means the forwarding table does not have an applicable active target for the destination. A filtering error means a reachable path is denied by a relevant policy, or the return path is not allowed. The apparent client symptom can be similar. For example, a web service in 10.24.8.0/25 may receive a request from a fictional campus range 10.40.0.0/16 through an approved connection but lack its appropriate return prefix. A different fault case may have both routes present, yet a restrictive stateless ACL blocks the reply's destination port. Inspect path evidence and known rule configuration rather than repeatedly testing a real network.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Minimal corrections</h3>
+                <p>If a clearly identified return route is missing, add the specific required prefix to the correct table in the sandbox model. Do not change unrelated routes or grant a broad internet path. If the route exists and the return ACL denies an approved response, change the specific applicable rule consistent with the supplied ephemeral-port requirements, rather than replacing the entire policy with allow-all. A stateful tracked response may need no reverse security-group allow, but a stateless ACL is evaluated independently. The simulator distinguishes three conditions: forward route, return route and return filtering. It assumes other conditions are satisfied so it can illustrate cause and effect cleanly.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Compare two fault cases before and after</h3>
+                <p>Use a diagram and an evidence table, and predict which deliberate failure explains the current observation. Run the simulated connection with only one failing condition at a time. When a correction is made, repeat precisely the same approved test and an independent disallowed test. If multiple conditions fail, fix and document them in order instead of attributing success to an untested change. Real systems can have route blackholes, asymmetric forwarding, policy conflicts and service faults. This simplified lab cannot identify real infrastructure conditions; it helps students articulate the distinction and prepare a reliable test plan in an assigned environment.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Applied Concept Reference</h3>
+                <p>Use this original table to connect the concepts to the running fictional service case.</p><div class="pd3-table-wrap"><table class="syntax-table"><caption>Applied networking reference — Week 12</caption><thead><tr><th scope="col">Item / concept</th><th scope="col">Illustrative value or role</th><th scope="col">Interpretation</th></tr></thead><tbody><tr><th scope="row">Source subnet table</th><td>Forward request</td><td>Matches destination host</td></tr><tr><th scope="row">Destination-side table</th><td>Return response</td><td>Matches original requester</td></tr><tr><th scope="row">Stateful group</th><td>Tracked response</td><td>Allows established reply</td></tr><tr><th scope="row">Stateless ACL</th><td>Both directions</td><td>Evaluate separate return rule</td></tr></tbody></table></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example</h3>
+                <p>Fault A: forward route exists but return route to 10.40.0.0/16 is absent. Fault B: routes exist but the restrictive ACL does not permit the response to the modeled ephemeral port. A route correction would address only A; a matching return-rule correction would address only B.</p>
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <p>Browser-only model: no live cloud account, network packets, credentials, real registration records or grade submission.</p><p>Start with the return route missing. Restore it and test a second fault by disabling stateless reply permission. Compare the outcome.</p><div class="pd3-demo" data-pd3-demo="path"><div class="pd3-flow" role="img" aria-label="Fictional client to web to private application flow"><div class="pd3-node"><strong>Client</strong><small>Fictional request</small></div><div class="pd3-arrow">→ HTTPS 443 →</div><div class="pd3-node"><strong>Web tier</strong><small>10.24.8.10</small></div><div class="pd3-arrow">→ 8443 →</div><div class="pd3-node"><strong>Private app</strong><small>10.24.8.140</small></div></div><div class="pd3-controls"><label>Test path<select name="direction"><option value="approved" selected>Approved web to app</option><option value="direct">Forbidden direct client to app</option></select></label><label class="pd3-check"><input type="checkbox" name="forward" checked>Forward route available</label><label class="pd3-check"><input type="checkbox" name="back">Return route available</label><label class="pd3-check"><input type="checkbox" name="rule" checked>Narrow approved security rule</label><label class="pd3-check"><input type="checkbox" name="acl" checked>Stateless return allowed</label><label class="pd3-check"><input type="checkbox" name="healthy" checked>Service available</label></div><button type="button" class="btn btn-primary" data-run>Trace modeled connection</button><p data-result aria-live="polite">Set the controls, then run the exercise.</p></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activities</h3>
+
+                <h4>Laboratory Exercise</h4>
+                <p><strong>Suggested three-hour lab:</strong> 20 min plan; 95 min build or investigate; 35 min verify and critique; 30 min revise, clean up and prepare evidence. Follow separate official exam timing when provided.</p>
+                <ol><li>Draw a remote campus source range and two cloud tier ranges with a return route.</li><li>Reproduce fault A by disabling the modeled return route; log the symptom and path.</li><li>Reproduce fault B with both routes present and a blocked return condition; compare evidence.</li><li>Restore one missing condition at a time, then retest the approved request.</li><li>Submit both path traces, diagnoses, corrections and a negative test proving access was not broadened.</li></ol>
+                <div class="info-box"><strong>Required evidence:</strong> WOE: Path traces, diagnosis and retest. Follow the instructor’s assigned submission method and deadline. The platform does not submit assignments or record official grades.</div>
+
+                <h4>Quick Check</h4>
+                <p>Original practice questions only. Feedback is local, not submitted or graded.</p>
+                <ol>
+                    <li>Why can a request arrive but the client still time out?<ul><li>The route back or response filtering can fail</li><li>Every request is asynchronous</li><li>DNS always deletes records</li></ul></li><li>Which change is justified when only the specific return route is absent?<ul><li>Allow every port to everyone</li><li>Restore the required return prefix in the correct table</li><li>Delete the app tier</li></ul></li><li>Why might both routes be present while a reply is denied?<ul><li>Subnets have no addresses</li><li>The /0 always wins</li><li>A stateless ACL may lack a corresponding return rule</li></ul></li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li><strong>The route back or response filtering can fail</strong> &mdash; The response needs a viable return path.</li><li><strong>Restore the required return prefix in the correct table</strong> &mdash; The smallest targeted route change addresses the diagnosed condition.</li><li><strong>A stateless ACL may lack a corresponding return rule</strong> &mdash; A route does not override a stateless filter.</li>
+                    </ol>
+                </details>
+
+                <h4>Reflect and Synthesize</h4>
+                <p>Which observed comparison distinguishes your two fault cases more convincingly than a generic timeout?</p><p>Use one assigned reading, one observation or calculation from today’s work, and one justified next step.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus references for Week 12: <strong>2 App. 2–4; Ch. 2; 5</strong>.</p>
+                <div class="info-box"><strong>Reading guide:</strong> 2 App. 2–4; Ch. 2; 5. Use the linked books through authorized Perlego access for the full discussion. These are original classroom explanations and fictional examples, not reproductions of the books.</div>
+                <ul><li><strong>Read alongside:</strong> <a href="https://www.perlego.com/book/5406915" target="_blank" rel="noopener noreferrer">McConnaughy et al., App. 2: IP Routing Fundamentals</a> · <a href="https://ereader.perlego.com/1/book/5406915/23?element_originalid=_idParaDest-409" target="_blank" rel="noopener noreferrer">McConnaughy et al., App. 4: VPC Security and External Connectivity</a> · <a href="https://ereader.perlego.com/1/book/5406915/5?element_originalid=_idParaDest-47" target="_blank" rel="noopener noreferrer">McConnaughy et al., Ch. 2: VPC Traffic and Performance Monitoring</a> · <a href="https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html" target="_blank" rel="noopener noreferrer">AWS: Route priority</a> · <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html" target="_blank" rel="noopener noreferrer">AWS: Network ACLs</a></li></ul>
+                <p><a href="https://www.perlego.com/workspace/2363940" target="_blank" rel="noopener noreferrer">PD 3 Perlego bookshelf</a> · <a href="../pd3-syllabus.html#references">Open the numbered bibliography</a>. Perlego access requires authorized access. Official documentation is supplementary.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list"><li>A connected service generally requires packets to travel both from requester to responder and back.</li><li>A missing route means the forwarding table does not have an applicable active target for the destination.</li><li>If a clearly identified return route is missing, add the specific required prefix to the correct table in the sandbox model.</li><li>Use a diagram and an evidence table, and predict which deliberate failure explains the current observation.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="pd3-week11-flow-logs.html">&larr; Previous: Flow logs and filtering</a>
+                <a href="pd3-week13-troubleshooting-lab.html">Next: Connectivity troubleshooting and validation &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>Original learning material for PD 3: Cloud Networking.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026–2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pd3.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

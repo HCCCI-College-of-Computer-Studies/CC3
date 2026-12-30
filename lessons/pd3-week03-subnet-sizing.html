@@ -1,5 +1,162 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PD 3 Week 3: Subnet sizing, growth and nonoverlapping plans | HCCCI CCS</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../lessons.css"><link rel="stylesheet" href="../css/pd3.css"></head><body><a class="skip-link" href="#main-content">Skip to main content</a>
-<header class="main-header"><div class="header-container">
-<div class="logo-section"><div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div><div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div></div>
-<nav class="main-nav" aria-label="Main navigation"><button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button><ul class="nav-links"><li><a href="../index.html">Home</a></li><li><a href="../index.html#courses">Courses</a></li><li><a href="../pd3-syllabus.html" class="active">Lessons</a></li><li><a href="../pd3-syllabus.html#assessments">Assessments</a></li></ul></nav></div></header><section class="lesson-hero"><div class="container"><span class="lesson-badge">PD 3 · Week 3 of 18</span><h2>Subnet sizing, growth and nonoverlapping plans</h2><p>Cloud Networking · CO 1 · 2 hours lecture + 3 hours laboratory</p><a class="btn btn-primary pd3-download" href="pd3-week03-subnet-sizing.pdf" download>Download PDF</a></div></section><main class="lesson-content" id="main-content" tabindex="-1"><div class="container"><nav class="lesson-top-nav" aria-label="Lesson navigation"><a href="pd3-week02-ipv4-cidr.html">← Week 2</a><a href="pd3-week04-routing.html">Week 4: Route tables and gateways →</a></nav><section class="section-card"><h3>Learning outcomes</h3><ol><li>Calculate 20% growth for 50 web and 25 app hosts.</li><li>Allocate two nonoverlapping subnets within a /24.</li><li>Verify that both subnets fit demand after reservations.</li></ol></section><section class="section-card"><h3>Lecture · Detailed textbook-aligned discussion</h3><p class="info-box">Reading guide: 2 App. 1, 3; Ch. 1; 4–5. Use the linked books through authorized Perlego access for the full discussion. These are original classroom explanations and fictional examples, not reproductions of the books.</p><p>Suggested two-hour lecture: 20 min reading recap; 45 min concept discussion; 30 min worked case; 25 min review and synthesis.</p><h4>Start with demand, not a familiar prefix</h4><p>A topology designer translates current requirements to a forecast before allocating network blocks. Our fictional campus service has 50 web hosts and 25 application hosts, with a 20% growth allowance. Multiply by 1.2 and round up to a whole host: 60 and 30. This forecast is not a prediction of student enrollment; it is the explicit engineering assumption for the exercise. Because standard AWS VPC subnets reserve five addresses, a /26 provides 59 assignable addresses and cannot fit 60; /25 does. A /27 provides 27 assignable addresses and cannot fit 30; /26 does. The key learning outcome is selecting the smallest suitable aligned block, not remembering one fixed prefix.</p><h4>Variable-length subnet allocation</h4><p>Variable-length subnet masking permits blocks of different sizes inside a parent range. Start with the largest requirement to reduce fragmentation, and allocate a /25 from the lower half of 10.24.8.0/24. Its range is .0 through .127. Place the /26 at the next aligned boundary, .128 through .191, leaving .192 through .255 available as a /26. Every allocated range must lie inside the parent range, and no two intervals may intersect. The sum of 128 and 64 addresses is 192, so the example fits within 256 addresses. A pair of prefixes may appear different but overlap if one contains the other; compare the actual ranges rather than just the printed labels.</p><h4>Capacity checks and address inventory</h4><p>For each segment, record the current host requirement, projected requirement, prefix, total addresses, usable addresses, and remaining capacity. Web has 123 usable addresses minus 60 forecast hosts, leaving 63; app has 59 minus 30, leaving 29. The leftover /26 is unallocated; it is not the same as unused host slots inside an occupied subnet. Distinguish those types of spare capacity. Other resources—such as load balancer network interfaces—may also consume addresses, so the final design must account for them before deployment. If a later design spans multiple Availability Zones, remember that an AWS subnet belongs to one zone; additional subnets and ranges may be necessary.</p><h4>Peer review and growth trade-offs</h4><p>No single address plan is universally best. Small blocks reduce allocation waste but may leave insufficient room for change. Large blocks make growth easier locally but consume parent space that another service might need. If a peer proposes both tiers as /25, the design fits the original /24 yet leaves no unallocated block. The /25 plus /26 allocation meets the same host requirements while preserving space for an additional segment. Document whether the remaining space is reserved for future use, and avoid claiming unused capacity is assigned to actual resources. Evidence should include exact ranges, math and an independent overlap check, not a screenshot alone.</p><p><strong>Read alongside:</strong> <a href="https://ereader.perlego.com/1/book/5406915/20?element_originalid=_idParaDest-348" target="_blank" rel="noopener noreferrer">McConnaughy et al. (2025), App. 1: Network Fundamentals</a> · <a href="https://ereader.perlego.com/1/book/5406915/22?element_originalid=_idParaDest-382" target="_blank" rel="noopener noreferrer">McConnaughy et al., App. 3: VPC Networking Basics</a> · <a href="https://ereader.perlego.com/1/book/5406915/4?element_originalid=_idParaDest-21" target="_blank" rel="noopener noreferrer">McConnaughy et al., Ch. 1: Advanced VPC Networking</a> · <a href="https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html" target="_blank" rel="noopener noreferrer">AWS: Subnet CIDR blocks</a></p></section><section class="section-card"><h3>Applied concept reference</h3><p>Use this original table to connect the concepts to the running fictional service case.</p><div class="pd3-table-wrap"><table class="syntax-table"><caption>Applied networking reference — Week 3</caption><thead><tr><th scope="col">Item / concept</th><th scope="col">Illustrative value or role</th><th scope="col">Interpretation</th></tr></thead><tbody><tr><th scope="row">Web</th><td>50 → 60 with growth</td><td>/25, 123 assignable</td></tr><tr><th scope="row">App</th><td>25 → 30 with growth</td><td>/26, 59 assignable</td></tr><tr><th scope="row">Reserved future block</th><td>No current demand</td><td>10.24.8.192/26</td></tr><tr><th scope="row">Invalid shortcut</th><td>Web /26</td><td>59 usable &lt; 60 needed</td></tr></tbody></table></div></section><section class="section-card"><h3>Worked example</h3><p>Example allocation: web 10.24.8.0/25 (usable .4–.126), app 10.24.8.128/26 (usable .132–.190), future 10.24.8.192/26. The planned hosts total 90 after growth; the two allocated subnets have 182 assignable addresses before actual deployment.</p></section><section class="section-card"><h3>Interactive networking exercise</h3><p>Browser-only model: no live cloud account, network packets, credentials, real registration records or grade submission.</p><p>Choose a parent and projected host requirements. The model places the largest suitable standard AWS subnet first and reports exact ranges and capacity.</p><div class="pd3-demo" data-pd3-demo="plan"><div class="pd3-controls"><label>Parent IPv4 CIDR<input name="base" type="text" value="10.24.8.0/24" ></label><label>Current web hosts<input name="web" type="number" value="50" min="1"></label><label>Current app hosts<input name="app" type="number" value="25" min="1"></label><label>Growth percent<input name="growth" type="number" value="20" min="0" max="1000" step="any"></label></div><button type="button" class="btn btn-primary" data-run>Allocate subnets</button><p data-result aria-live="polite">Set the controls, then run the exercise.</p></div></section><section class="section-card"><h3>Laboratory activity</h3><p>Suggested three-hour lab: 20 min plan; 95 min build or investigate; 35 min verify and critique; 30 min revise, clean up and prepare evidence. Follow separate official exam timing when provided.</p><ol><li>Use the syllabus case (50 web and 25 app hosts) to compute the 20% growth requirements.</li><li>Choose prefixes and allocate aligned ranges inside the /24, largest first.</li><li>Complete an address inventory with totals, usable capacity, unused capacity and reservations.</li><li>Create a second scenario using 36 web and 14 app hosts with 10% growth; repeat and compare.</li><li>Let a peer verify containment and overlap; explain how future expansion would change your design.</li></ol><p class="info-box">Required evidence: WOE: Address plan with capacity checks. Follow the instructor’s assigned submission method and deadline. The platform does not submit assignments or record official grades.</p></section><section class="section-card"><h3>Check your understanding</h3><p>Original practice questions only. Feedback is local, not submitted or graded.</p><div class="pd3-practice"><fieldset data-question data-correct="1" data-explanation="25 × 1.2 = 30."><legend>1. What is the growth-adjusted demand for 25 hosts at 20% growth?</legend><label class="pd3-option"><input type="radio" name="q1" value="0">27</label><label class="pd3-option"><input type="radio" name="q1" value="1">30</label><label class="pd3-option"><input type="radio" name="q1" value="2">35</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset><fieldset data-question data-correct="0" data-explanation="64 total less five reserved leaves 59."><legend>2. Why is /26 unsuitable for 60 AWS hosts?</legend><label class="pd3-option"><input type="radio" name="q2" value="0">It has only 59 ordinary assignable addresses</label><label class="pd3-option"><input type="radio" name="q2" value="1">The /26 mask is not valid IPv4</label><label class="pd3-option"><input type="radio" name="q2" value="2">All /26 ranges overlap</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset><fieldset data-question data-correct="2" data-explanation="256 minus 128 minus 64 leaves 64 aligned addresses."><legend>3. What is left unallocated after a /25 and /26 inside the /24 example?</legend><label class="pd3-option"><input type="radio" name="q3" value="0">A /25</label><label class="pd3-option"><input type="radio" name="q3" value="1">Nothing</label><label class="pd3-option"><input type="radio" name="q3" value="2">One /26</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset></div></section><section class="section-card"><h3>Reflect and synthesize</h3><p>What evidence proves your plan can handle growth without overlapping another tier?</p><p>Use one assigned reading, one observation or calculation from today’s work, and one justified next step.</p></section><section class="section-card"><h3>Assigned readings</h3><p>2 App. 1, 3; Ch. 1; 4–5</p><p><a href="https://www.perlego.com/workspace/2363940" target="_blank" rel="noopener noreferrer">PD 3 Perlego bookshelf</a> · <a href="../pd3-syllabus.html#references">Open the numbered bibliography</a>. Perlego access requires authorized access. Official documentation is supplementary.</p></section><nav class="lesson-nav" aria-label="Lesson navigation"><a href="pd3-week02-ipv4-cidr.html">← Week 2</a><a href="pd3-week04-routing.html">Week 4: Route tables and gateways →</a></nav></div></main><footer class="main-footer"><div class="footer-container"><div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" class="footer-logo-img" alt="HCCCI Logo"><span>College of Computer Studies Learning Platform</span></div><p>Original learning material for PD 3: Cloud Networking.</p></div></div><div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026–2027 | Second Semester</span></div></div></div></footer>
-<script src="../js/courses.js"></script><script src="../js/progress.js"></script><script src="../main.js"></script><script src="../js/pd3.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 3: Subnet sizing, growth and nonoverlapping plans - PD 3 Cloud Networking</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="../css/pd3.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../pd3-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 3</span>
+                    <h2>Subnet sizing, growth and nonoverlapping plans</h2>
+                    <p>A topology designer translates current requirements to a forecast before allocating network blocks.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="pd3-week02-ipv4-cidr.html">&larr; Previous: IPv4, CIDR and reserved addresses</a></div>
+                <div class="nav-group"><a href="pd3-week04-routing.html">Next: Route tables and gateways &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>This lesson supports <strong>CO 1</strong> and is delivered as 2 hours lecture + 3 hours laboratory. The lecture covers:</p>
+                <ul><li>Start with demand, not a familiar prefix</li><li>Variable-length subnet allocation</li><li>Capacity checks and address inventory</li><li>Peer review and growth trade-offs</li></ul>
+                <div class="info-box"><strong>Suggested two-hour lecture:</strong> 20 min reading recap; 45 min concept discussion; 30 min worked case; 25 min review and synthesis.</div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list"><li>Calculate 20% growth for 50 web and 25 app hosts.</li><li>Allocate two nonoverlapping subnets within a /24.</li><li>Verify that both subnets fit demand after reservations.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Start with demand, not a familiar prefix</h3>
+                <p>A topology designer translates current requirements to a forecast before allocating network blocks. Our fictional campus service has 50 web hosts and 25 application hosts, with a 20% growth allowance. Multiply by 1.2 and round up to a whole host: 60 and 30. This forecast is not a prediction of student enrollment; it is the explicit engineering assumption for the exercise. Because standard AWS VPC subnets reserve five addresses, a /26 provides 59 assignable addresses and cannot fit 60; /25 does. A /27 provides 27 assignable addresses and cannot fit 30; /26 does. The key learning outcome is selecting the smallest suitable aligned block, not remembering one fixed prefix.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Variable-length subnet allocation</h3>
+                <p>Variable-length subnet masking permits blocks of different sizes inside a parent range. Start with the largest requirement to reduce fragmentation, and allocate a /25 from the lower half of 10.24.8.0/24. Its range is .0 through .127. Place the /26 at the next aligned boundary, .128 through .191, leaving .192 through .255 available as a /26. Every allocated range must lie inside the parent range, and no two intervals may intersect. The sum of 128 and 64 addresses is 192, so the example fits within 256 addresses. A pair of prefixes may appear different but overlap if one contains the other; compare the actual ranges rather than just the printed labels.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Capacity checks and address inventory</h3>
+                <p>For each segment, record the current host requirement, projected requirement, prefix, total addresses, usable addresses, and remaining capacity. Web has 123 usable addresses minus 60 forecast hosts, leaving 63; app has 59 minus 30, leaving 29. The leftover /26 is unallocated; it is not the same as unused host slots inside an occupied subnet. Distinguish those types of spare capacity. Other resources—such as load balancer network interfaces—may also consume addresses, so the final design must account for them before deployment. If a later design spans multiple Availability Zones, remember that an AWS subnet belongs to one zone; additional subnets and ranges may be necessary.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Peer review and growth trade-offs</h3>
+                <p>No single address plan is universally best. Small blocks reduce allocation waste but may leave insufficient room for change. Large blocks make growth easier locally but consume parent space that another service might need. If a peer proposes both tiers as /25, the design fits the original /24 yet leaves no unallocated block. The /25 plus /26 allocation meets the same host requirements while preserving space for an additional segment. Document whether the remaining space is reserved for future use, and avoid claiming unused capacity is assigned to actual resources. Evidence should include exact ranges, math and an independent overlap check, not a screenshot alone.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Applied Concept Reference</h3>
+                <p>Use this original table to connect the concepts to the running fictional service case.</p><div class="pd3-table-wrap"><table class="syntax-table"><caption>Applied networking reference — Week 3</caption><thead><tr><th scope="col">Item / concept</th><th scope="col">Illustrative value or role</th><th scope="col">Interpretation</th></tr></thead><tbody><tr><th scope="row">Web</th><td>50 → 60 with growth</td><td>/25, 123 assignable</td></tr><tr><th scope="row">App</th><td>25 → 30 with growth</td><td>/26, 59 assignable</td></tr><tr><th scope="row">Reserved future block</th><td>No current demand</td><td>10.24.8.192/26</td></tr><tr><th scope="row">Invalid shortcut</th><td>Web /26</td><td>59 usable &lt; 60 needed</td></tr></tbody></table></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example</h3>
+                <p>Example allocation: web 10.24.8.0/25 (usable .4–.126), app 10.24.8.128/26 (usable .132–.190), future 10.24.8.192/26. The planned hosts total 90 after growth; the two allocated subnets have 182 assignable addresses before actual deployment.</p>
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <p>Browser-only model: no live cloud account, network packets, credentials, real registration records or grade submission.</p><p>Choose a parent and projected host requirements. The model places the largest suitable standard AWS subnet first and reports exact ranges and capacity.</p><div class="pd3-demo" data-pd3-demo="plan"><div class="pd3-controls"><label>Parent IPv4 CIDR<input name="base" type="text" value="10.24.8.0/24"></label><label>Current web hosts<input name="web" type="number" value="50" min="1"></label><label>Current app hosts<input name="app" type="number" value="25" min="1"></label><label>Growth percent<input name="growth" type="number" value="20" min="0" max="1000" step="any"></label></div><button type="button" class="btn btn-primary" data-run>Allocate subnets</button><p data-result aria-live="polite">Set the controls, then run the exercise.</p></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activities</h3>
+
+                <h4>Laboratory Exercise</h4>
+                <p><strong>Suggested three-hour lab:</strong> 20 min plan; 95 min build or investigate; 35 min verify and critique; 30 min revise, clean up and prepare evidence. Follow separate official exam timing when provided.</p>
+                <ol><li>Use the syllabus case (50 web and 25 app hosts) to compute the 20% growth requirements.</li><li>Choose prefixes and allocate aligned ranges inside the /24, largest first.</li><li>Complete an address inventory with totals, usable capacity, unused capacity and reservations.</li><li>Create a second scenario using 36 web and 14 app hosts with 10% growth; repeat and compare.</li><li>Let a peer verify containment and overlap; explain how future expansion would change your design.</li></ol>
+                <div class="info-box"><strong>Required evidence:</strong> WOE: Address plan with capacity checks. Follow the instructor’s assigned submission method and deadline. The platform does not submit assignments or record official grades.</div>
+
+                <h4>Quick Check</h4>
+                <p>Original practice questions only. Feedback is local, not submitted or graded.</p>
+                <ol>
+                    <li>What is the growth-adjusted demand for 25 hosts at 20% growth?<ul><li>27</li><li>30</li><li>35</li></ul></li><li>Why is /26 unsuitable for 60 AWS hosts?<ul><li>It has only 59 ordinary assignable addresses</li><li>The /26 mask is not valid IPv4</li><li>All /26 ranges overlap</li></ul></li><li>What is left unallocated after a /25 and /26 inside the /24 example?<ul><li>A /25</li><li>Nothing</li><li>One /26</li></ul></li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li><strong>30</strong> &mdash; 25 × 1.2 = 30.</li><li><strong>It has only 59 ordinary assignable addresses</strong> &mdash; 64 total less five reserved leaves 59.</li><li><strong>One /26</strong> &mdash; 256 minus 128 minus 64 leaves 64 aligned addresses.</li>
+                    </ol>
+                </details>
+
+                <h4>Reflect and Synthesize</h4>
+                <p>What evidence proves your plan can handle growth without overlapping another tier?</p><p>Use one assigned reading, one observation or calculation from today’s work, and one justified next step.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus references for Week 3: <strong>2 App. 1, 3; Ch. 1; 4–5</strong>.</p>
+                <div class="info-box"><strong>Reading guide:</strong> 2 App. 1, 3; Ch. 1; 4–5. Use the linked books through authorized Perlego access for the full discussion. These are original classroom explanations and fictional examples, not reproductions of the books.</div>
+                <ul><li><strong>Read alongside:</strong> <a href="https://ereader.perlego.com/1/book/5406915/20?element_originalid=_idParaDest-348" target="_blank" rel="noopener noreferrer">McConnaughy et al. (2025), App. 1: Network Fundamentals</a> · <a href="https://ereader.perlego.com/1/book/5406915/22?element_originalid=_idParaDest-382" target="_blank" rel="noopener noreferrer">McConnaughy et al., App. 3: VPC Networking Basics</a> · <a href="https://ereader.perlego.com/1/book/5406915/4?element_originalid=_idParaDest-21" target="_blank" rel="noopener noreferrer">McConnaughy et al., Ch. 1: Advanced VPC Networking</a> · <a href="https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html" target="_blank" rel="noopener noreferrer">AWS: Subnet CIDR blocks</a></li></ul>
+                <p><a href="https://www.perlego.com/workspace/2363940" target="_blank" rel="noopener noreferrer">PD 3 Perlego bookshelf</a> · <a href="../pd3-syllabus.html#references">Open the numbered bibliography</a>. Perlego access requires authorized access. Official documentation is supplementary.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list"><li>A topology designer translates current requirements to a forecast before allocating network blocks.</li><li>Variable-length subnet masking permits blocks of different sizes inside a parent range.</li><li>For each segment, record the current host requirement, projected requirement, prefix, total addresses, usable addresses, and remaining capacity.</li><li>No single address plan is universally best.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="pd3-week02-ipv4-cidr.html">&larr; Previous: IPv4, CIDR and reserved addresses</a>
+                <a href="pd3-week04-routing.html">Next: Route tables and gateways &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>Original learning material for PD 3: Cloud Networking.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026–2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pd3.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

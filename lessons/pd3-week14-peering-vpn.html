@@ -1,5 +1,162 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PD 3 Week 14: VPC peering and site-to-site VPN | HCCCI CCS</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../lessons.css"><link rel="stylesheet" href="../css/pd3.css"></head><body><a class="skip-link" href="#main-content">Skip to main content</a>
-<header class="main-header"><div class="header-container">
-<div class="logo-section"><div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div><div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div></div>
-<nav class="main-nav" aria-label="Main navigation"><button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button><ul class="nav-links"><li><a href="../index.html">Home</a></li><li><a href="../index.html#courses">Courses</a></li><li><a href="../pd3-syllabus.html" class="active">Lessons</a></li><li><a href="../pd3-syllabus.html#assessments">Assessments</a></li></ul></nav></div></header><section class="lesson-hero"><div class="container"><span class="lesson-badge">PD 3 · Week 14 of 18</span><h2>VPC peering and site-to-site VPN</h2><p>Cloud Networking · CO 1, CO 2, CO 4 · 2 hours lecture + 3 hours laboratory</p><a class="btn btn-primary pd3-download" href="pd3-week14-peering-vpn.pdf" download>Download PDF</a></div></section><main class="lesson-content" id="main-content" tabindex="-1"><div class="container"><nav class="lesson-top-nav" aria-label="Lesson navigation"><a href="pd3-week13-troubleshooting-lab.html">← Week 13</a><a href="pd3-week15-load-balancing.html">Week 15: Load balancing and health checks →</a></nav><section class="section-card"><h3>Learning outcomes</h3><ol><li>Detect overlapping address ranges in two sites.</li><li>Map routes for a proposed campus connection.</li><li>Justify a link choice against cost and site requirements.</li></ol></section><section class="section-card"><h3>Lecture · Detailed textbook-aligned discussion</h3><p class="info-box">Reading guide: 2 Ch. 1, 6 (peering/VPN); 5, 7. Use the linked books through authorized Perlego access for the full discussion. These are original classroom explanations and fictional examples, not reproductions of the books.</p><p>Suggested two-hour lecture: 20 min reading recap; 45 min concept discussion; 30 min worked case; 25 min review and synthesis.</p><h4>Connect distinct networks deliberately</h4><p>A cloud service may need controlled connections to another virtual network or an existing campus network. VPC peering joins two VPCs through their private addresses; a site-to-site VPN connects networks through an authenticated, usually encrypted tunnel. A direct peering relationship supplies connectivity between its two participating VPCs, but does not provide automatic transit to another peered VPC. In a simple AWS topology, two peer VPCs exchange routes to each other&#x27;s approved ranges and apply access rules independently. For an on-premises site, a VPN gateway design has tunnel endpoints and a routing decision on both sides. The exact choice depends on requirements, access scope, network ownership, latency and cost.</p><h4>Address overlap prevents straightforward peering</h4><p>Check the CIDR ranges before proposing the connection. If the cloud VPC uses 10.24.8.0/24 and a second VPC uses 10.24.8.128/25, the latter is contained inside the former, so their IPv4 ranges overlap. Standard AWS VPC peering rejects overlapping ranges. Changing a diagram label does not remove this conflict; use a genuinely nonoverlapping plan, such as the illustrative 10.24.9.0/24, if compatible with the institution&#x27;s wider allocated address space. Overlap can produce ambiguous routes or make destinations indistinguishable. The interactive overlap checker uses IPv4 interval mathematics and is safe for fictional design checks; no actual link is created.</p><h4>Routing and permissions for a hybrid case</h4><p>If a campus lab network has a nonoverlapping range such as 10.40.0.0/16, plan the cloud-side route to the campus connection and the campus-side route to the intended cloud network. Do not automatically expose every subnet or assume any route is permitted. Define which services the remote network needs, and restrict access controls to that requirement. A tunnel protects traffic across a path but does not authenticate and authorize every application user by itself. A resilient real VPN can have redundant tunnels; the course exercise draws the logical topology and uses supplied requirements and rates, not real secrets, remote access changes or live VPN endpoint negotiations.</p><h4>Defend the choice using requirements and cost</h4><p>Peering is useful for direct relationships between nonoverlapping VPCs. VPN connectivity may be suitable when connecting an existing physical campus to cloud resources without a dedicated circuit; dedicated private connectivity and transit-based designs have other trade-offs. Compare alternatives using a common time period and traffic volume, include connection and usage-dependent charges using the rate sheet supplied by your instructor, and consider operational work and recovery requirements. Do not use historical prices from a textbook as live quotes. Your recommendation should state what it enables, what it leaves blocked, and how it can be verified. Label all cost and latency figures as estimates or supplied classroom examples.</p><p><strong>Read alongside:</strong> <a href="https://ereader.perlego.com/1/book/5406915/4?element_originalid=_idParaDest-21" target="_blank" rel="noopener noreferrer">McConnaughy et al., Ch. 1: Advanced VPC Networking</a> · <a href="https://ereader.perlego.com/1/book/5406915/9?element_originalid=_idParaDest-137" target="_blank" rel="noopener noreferrer">McConnaughy et al., Ch. 6: Third-party networks</a> · <a href="https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html" target="_blank" rel="noopener noreferrer">AWS: VPC peering behavior</a> · <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/" target="_blank" rel="noopener noreferrer">AWS: Reliability pillar</a></p></section><section class="section-card"><h3>Applied concept reference</h3><p>Use this original table to connect the concepts to the running fictional service case.</p><div class="pd3-table-wrap"><table class="syntax-table"><caption>Applied networking reference — Week 14</caption><thead><tr><th scope="col">Item / concept</th><th scope="col">Illustrative value or role</th><th scope="col">Interpretation</th></tr></thead><tbody><tr><th scope="row">VPC A and B</th><td>Nonoverlapping blocks</td><td>Direct VPC peering candidate</td></tr><tr><th scope="row">Overlap example</th><td>10.24.8.0/24 and 10.24.8.128/25</td><td>Reject direct peering</td></tr><tr><th scope="row">Campus ↔ cloud</th><td>Site-to-site link</td><td>Both directions need routes</td></tr><tr><th scope="row">Transit requirement</th><td>A → B → C</td><td>Peering alone does not provide transit</td></tr></tbody></table></div></section><section class="section-card"><h3>Worked example</h3><p>Example: VPC A 10.24.8.0/24 and VPC B 10.24.9.0/24 do not overlap; a direct peer design needs routes to each other&#x27;s prefixes and specific allowed flows. Connecting campus 10.40.0.0/16 to A is a different use case for site-to-site connectivity.</p></section><section class="section-card"><h3>Interactive networking exercise</h3><p>Browser-only model: no live cloud account, network packets, credentials, real registration records or grade submission.</p><p>Compare two IPv4 blocks using their actual ranges. Try changing the second CIDR from overlapping to nonoverlapping.</p><div class="pd3-demo" data-pd3-demo="overlap"><div class="pd3-controls"><label>First VPC CIDR<input name="a" type="text" value="10.24.8.0/24" ></label><label>Second VPC CIDR<input name="b" type="text" value="10.24.8.128/25" ></label></div><button type="button" class="btn btn-primary" data-run>Check overlap</button><p data-result aria-live="polite">Set the controls, then run the exercise.</p></div></section><section class="section-card"><h3>Laboratory activity</h3><p>Suggested three-hour lab: 20 min plan; 95 min build or investigate; 35 min verify and critique; 30 min revise, clean up and prepare evidence. Follow separate official exam timing when provided.</p><ol><li>Compare a second fictional VPC prefix and a campus prefix against the current design.</li><li>Calculate the range boundaries and mark any overlaps; correct the addressing proposal.</li><li>Draw a direct VPC peer option and a site-to-site VPN option for the supplied requirements.</li><li>Annotate both directions of each proposed route and the minimum permitted service access.</li><li>Use the supplied classroom cost assumptions to justify your recommendation with a check and cleanup plan.</li></ol><p class="info-box">Required evidence: WOE: Annotated routes and design recommendation. Follow the instructor’s assigned submission method and deadline. The platform does not submit assignments or record official grades.</p></section><section class="section-card"><h3>Check your understanding</h3><p>Original practice questions only. Feedback is local, not submitted or graded.</p><div class="pd3-practice"><fieldset data-question data-correct="2" data-explanation="The /25 is contained inside the /24."><legend>1. Can 10.24.8.0/24 be directly peered with 10.24.8.128/25 in AWS?</legend><label class="pd3-option"><input type="radio" name="q1" value="0">Yes, because their slash values differ</label><label class="pd3-option"><input type="radio" name="q1" value="1">Yes, if renamed</label><label class="pd3-option"><input type="radio" name="q1" value="2">No; the ranges overlap</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset><fieldset data-question data-correct="0" data-explanation="Ordinary VPC peering is non-transitive."><legend>2. Does peering A–B and A–C automatically connect B–C?</legend><label class="pd3-option"><input type="radio" name="q2" value="0">No</label><label class="pd3-option"><input type="radio" name="q2" value="1">Yes, always</label><label class="pd3-option"><input type="radio" name="q2" value="2">Only because of DNS</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset><fieldset data-question data-correct="1" data-explanation="A protected network path is not user authorization."><legend>3. What does a VPN not replace?</legend><label class="pd3-option"><input type="radio" name="q3" value="0">Encrypted transport</label><label class="pd3-option"><input type="radio" name="q3" value="1">Application-level authorization</label><label class="pd3-option"><input type="radio" name="q3" value="2">A documented route plan</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset></div></section><section class="section-card"><h3>Reflect and synthesize</h3><p>What would make you choose a direct VPC link over a campus VPN, and what costs must be compared?</p><p>Use one assigned reading, one observation or calculation from today’s work, and one justified next step.</p></section><section class="section-card"><h3>Assigned readings</h3><p>2 Ch. 1, 6 (peering/VPN); 5, 7</p><p><a href="https://www.perlego.com/workspace/2363940" target="_blank" rel="noopener noreferrer">PD 3 Perlego bookshelf</a> · <a href="../pd3-syllabus.html#references">Open the numbered bibliography</a>. Perlego access requires authorized access. Official documentation is supplementary.</p></section><nav class="lesson-nav" aria-label="Lesson navigation"><a href="pd3-week13-troubleshooting-lab.html">← Week 13</a><a href="pd3-week15-load-balancing.html">Week 15: Load balancing and health checks →</a></nav></div></main><footer class="main-footer"><div class="footer-container"><div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" class="footer-logo-img" alt="HCCCI Logo"><span>College of Computer Studies Learning Platform</span></div><p>Original learning material for PD 3: Cloud Networking.</p></div></div><div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026–2027 | Second Semester</span></div></div></div></footer>
-<script src="../js/courses.js"></script><script src="../js/progress.js"></script><script src="../main.js"></script><script src="../js/pd3.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 14: VPC peering and site-to-site VPN - PD 3 Cloud Networking</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="../css/pd3.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../pd3-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 14</span>
+                    <h2>VPC peering and site-to-site VPN</h2>
+                    <p>A cloud service may need controlled connections to another virtual network or an existing campus network.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="pd3-week13-troubleshooting-lab.html">&larr; Previous: Connectivity troubleshooting and validation</a></div>
+                <div class="nav-group"><a href="pd3-week15-load-balancing.html">Next: Load balancing and health checks &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>This lesson supports <strong>CO 1</strong> and is delivered as 2 hours lecture + 3 hours laboratory. The lecture covers:</p>
+                <ul><li>Connect distinct networks deliberately</li><li>Address overlap prevents straightforward peering</li><li>Routing and permissions for a hybrid case</li><li>Defend the choice using requirements and cost</li></ul>
+                <div class="info-box"><strong>Suggested two-hour lecture:</strong> 20 min reading recap; 45 min concept discussion; 30 min worked case; 25 min review and synthesis.</div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list"><li>Detect overlapping address ranges in two sites.</li><li>Map routes for a proposed campus connection.</li><li>Justify a link choice against cost and site requirements.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Connect distinct networks deliberately</h3>
+                <p>A cloud service may need controlled connections to another virtual network or an existing campus network. VPC peering joins two VPCs through their private addresses; a site-to-site VPN connects networks through an authenticated, usually encrypted tunnel. A direct peering relationship supplies connectivity between its two participating VPCs, but does not provide automatic transit to another peered VPC. In a simple AWS topology, two peer VPCs exchange routes to each other's approved ranges and apply access rules independently. For an on-premises site, a VPN gateway design has tunnel endpoints and a routing decision on both sides. The exact choice depends on requirements, access scope, network ownership, latency and cost.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Address overlap prevents straightforward peering</h3>
+                <p>Check the CIDR ranges before proposing the connection. If the cloud VPC uses 10.24.8.0/24 and a second VPC uses 10.24.8.128/25, the latter is contained inside the former, so their IPv4 ranges overlap. Standard AWS VPC peering rejects overlapping ranges. Changing a diagram label does not remove this conflict; use a genuinely nonoverlapping plan, such as the illustrative 10.24.9.0/24, if compatible with the institution's wider allocated address space. Overlap can produce ambiguous routes or make destinations indistinguishable. The interactive overlap checker uses IPv4 interval mathematics and is safe for fictional design checks; no actual link is created.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Routing and permissions for a hybrid case</h3>
+                <p>If a campus lab network has a nonoverlapping range such as 10.40.0.0/16, plan the cloud-side route to the campus connection and the campus-side route to the intended cloud network. Do not automatically expose every subnet or assume any route is permitted. Define which services the remote network needs, and restrict access controls to that requirement. A tunnel protects traffic across a path but does not authenticate and authorize every application user by itself. A resilient real VPN can have redundant tunnels; the course exercise draws the logical topology and uses supplied requirements and rates, not real secrets, remote access changes or live VPN endpoint negotiations.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Defend the choice using requirements and cost</h3>
+                <p>Peering is useful for direct relationships between nonoverlapping VPCs. VPN connectivity may be suitable when connecting an existing physical campus to cloud resources without a dedicated circuit; dedicated private connectivity and transit-based designs have other trade-offs. Compare alternatives using a common time period and traffic volume, include connection and usage-dependent charges using the rate sheet supplied by your instructor, and consider operational work and recovery requirements. Do not use historical prices from a textbook as live quotes. Your recommendation should state what it enables, what it leaves blocked, and how it can be verified. Label all cost and latency figures as estimates or supplied classroom examples.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Applied Concept Reference</h3>
+                <p>Use this original table to connect the concepts to the running fictional service case.</p><div class="pd3-table-wrap"><table class="syntax-table"><caption>Applied networking reference — Week 14</caption><thead><tr><th scope="col">Item / concept</th><th scope="col">Illustrative value or role</th><th scope="col">Interpretation</th></tr></thead><tbody><tr><th scope="row">VPC A and B</th><td>Nonoverlapping blocks</td><td>Direct VPC peering candidate</td></tr><tr><th scope="row">Overlap example</th><td>10.24.8.0/24 and 10.24.8.128/25</td><td>Reject direct peering</td></tr><tr><th scope="row">Campus ↔ cloud</th><td>Site-to-site link</td><td>Both directions need routes</td></tr><tr><th scope="row">Transit requirement</th><td>A → B → C</td><td>Peering alone does not provide transit</td></tr></tbody></table></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example</h3>
+                <p>Example: VPC A 10.24.8.0/24 and VPC B 10.24.9.0/24 do not overlap; a direct peer design needs routes to each other's prefixes and specific allowed flows. Connecting campus 10.40.0.0/16 to A is a different use case for site-to-site connectivity.</p>
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <p>Browser-only model: no live cloud account, network packets, credentials, real registration records or grade submission.</p><p>Compare two IPv4 blocks using their actual ranges. Try changing the second CIDR from overlapping to nonoverlapping.</p><div class="pd3-demo" data-pd3-demo="overlap"><div class="pd3-controls"><label>First VPC CIDR<input name="a" type="text" value="10.24.8.0/24"></label><label>Second VPC CIDR<input name="b" type="text" value="10.24.8.128/25"></label></div><button type="button" class="btn btn-primary" data-run>Check overlap</button><p data-result aria-live="polite">Set the controls, then run the exercise.</p></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activities</h3>
+
+                <h4>Laboratory Exercise</h4>
+                <p><strong>Suggested three-hour lab:</strong> 20 min plan; 95 min build or investigate; 35 min verify and critique; 30 min revise, clean up and prepare evidence. Follow separate official exam timing when provided.</p>
+                <ol><li>Compare a second fictional VPC prefix and a campus prefix against the current design.</li><li>Calculate the range boundaries and mark any overlaps; correct the addressing proposal.</li><li>Draw a direct VPC peer option and a site-to-site VPN option for the supplied requirements.</li><li>Annotate both directions of each proposed route and the minimum permitted service access.</li><li>Use the supplied classroom cost assumptions to justify your recommendation with a check and cleanup plan.</li></ol>
+                <div class="info-box"><strong>Required evidence:</strong> WOE: Annotated routes and design recommendation. Follow the instructor’s assigned submission method and deadline. The platform does not submit assignments or record official grades.</div>
+
+                <h4>Quick Check</h4>
+                <p>Original practice questions only. Feedback is local, not submitted or graded.</p>
+                <ol>
+                    <li>Can 10.24.8.0/24 be directly peered with 10.24.8.128/25 in AWS?<ul><li>Yes, because their slash values differ</li><li>Yes, if renamed</li><li>No; the ranges overlap</li></ul></li><li>Does peering A–B and A–C automatically connect B–C?<ul><li>No</li><li>Yes, always</li><li>Only because of DNS</li></ul></li><li>What does a VPN not replace?<ul><li>Encrypted transport</li><li>Application-level authorization</li><li>A documented route plan</li></ul></li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li><strong>No; the ranges overlap</strong> &mdash; The /25 is contained inside the /24.</li><li><strong>No</strong> &mdash; Ordinary VPC peering is non-transitive.</li><li><strong>Application-level authorization</strong> &mdash; A protected network path is not user authorization.</li>
+                    </ol>
+                </details>
+
+                <h4>Reflect and Synthesize</h4>
+                <p>What would make you choose a direct VPC link over a campus VPN, and what costs must be compared?</p><p>Use one assigned reading, one observation or calculation from today’s work, and one justified next step.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus references for Week 14: <strong>2 Ch. 1, 6 (peering/VPN); 5, 7</strong>.</p>
+                <div class="info-box"><strong>Reading guide:</strong> 2 Ch. 1, 6 (peering/VPN); 5, 7. Use the linked books through authorized Perlego access for the full discussion. These are original classroom explanations and fictional examples, not reproductions of the books.</div>
+                <ul><li><strong>Read alongside:</strong> <a href="https://ereader.perlego.com/1/book/5406915/4?element_originalid=_idParaDest-21" target="_blank" rel="noopener noreferrer">McConnaughy et al., Ch. 1: Advanced VPC Networking</a> · <a href="https://ereader.perlego.com/1/book/5406915/9?element_originalid=_idParaDest-137" target="_blank" rel="noopener noreferrer">McConnaughy et al., Ch. 6: Third-party networks</a> · <a href="https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html" target="_blank" rel="noopener noreferrer">AWS: VPC peering behavior</a> · <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/" target="_blank" rel="noopener noreferrer">AWS: Reliability pillar</a></li></ul>
+                <p><a href="https://www.perlego.com/workspace/2363940" target="_blank" rel="noopener noreferrer">PD 3 Perlego bookshelf</a> · <a href="../pd3-syllabus.html#references">Open the numbered bibliography</a>. Perlego access requires authorized access. Official documentation is supplementary.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list"><li>A cloud service may need controlled connections to another virtual network or an existing campus network.</li><li>Check the CIDR ranges before proposing the connection.</li><li>If a campus lab network has a nonoverlapping range such as 10.40.0.0/16, plan the cloud-side route to the campus connection and the campus-side route to the intended cloud network.</li><li>Peering is useful for direct relationships between nonoverlapping VPCs.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="pd3-week13-troubleshooting-lab.html">&larr; Previous: Connectivity troubleshooting and validation</a>
+                <a href="pd3-week15-load-balancing.html">Next: Load balancing and health checks &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>Original learning material for PD 3: Cloud Networking.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026–2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pd3.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

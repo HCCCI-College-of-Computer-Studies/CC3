@@ -23,3 +23,8 @@
 #references li{overflow-wrap:anywhere}#assessments details{margin-top:1rem}#assessments summary{font-weight:600;cursor:pointer}
 @media(max-width:520px){.pd3-controls{grid-template-columns:1fr}.pd3-demo{padding:.7rem}.pd3-flow{flex-direction:column}.pd3-arrow{min-height:1.2rem}.pd3-node{flex-basis:auto}}
 @media print{.pd3-demo button,.pd3-practice button,.main-nav{display:none}.pd3-demo{break-inside:avoid}}
+/* Readable list markers for lesson cards (the site reset removes them). */
+.lesson-content .section-card ul:not([class]){list-style:disc;padding-left:1.5rem;margin:.5rem 0 1rem}
+.lesson-content .section-card ol:not([class]){list-style:decimal;padding-left:1.5rem;margin:.5rem 0 1rem}
+.lesson-content .section-card li ul:not([class]){list-style:circle;margin:.35rem 0 .5rem}
+.lesson-content .section-card ul:not([class]) li,.lesson-content .section-card ol:not([class]) li{margin-bottom:.4rem}

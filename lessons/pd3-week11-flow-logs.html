@@ -1,5 +1,162 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PD 3 Week 11: Flow logs and filtering | HCCCI CCS</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../lessons.css"><link rel="stylesheet" href="../css/pd3.css"></head><body><a class="skip-link" href="#main-content">Skip to main content</a>
-<header class="main-header"><div class="header-container">
-<div class="logo-section"><div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div><div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div></div>
-<nav class="main-nav" aria-label="Main navigation"><button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button><ul class="nav-links"><li><a href="../index.html">Home</a></li><li><a href="../index.html#courses">Courses</a></li><li><a href="../pd3-syllabus.html" class="active">Lessons</a></li><li><a href="../pd3-syllabus.html#assessments">Assessments</a></li></ul></nav></div></header><section class="lesson-hero"><div class="container"><span class="lesson-badge">PD 3 · Week 11 of 18</span><h2>Flow logs and filtering</h2><p>Cloud Networking · CO 2, CO 3 · 2 hours lecture + 3 hours laboratory</p><a class="btn btn-primary pd3-download" href="pd3-week11-flow-logs.pdf" download>Download PDF</a></div></section><main class="lesson-content" id="main-content" tabindex="-1"><div class="container"><nav class="lesson-top-nav" aria-label="Lesson navigation"><a href="pd3-week10-dns-troubleshooting.html">← Week 10</a><a href="pd3-week12-return-traffic.html">Week 12: Route associations and return traffic →</a></nav><section class="section-card"><h3>Learning outcomes</h3><ol><li>Match a test request to a flow log entry.</li><li>Classify the recorded action as accept or reject.</li><li>Identify the rule consistent with the result.</li></ol></section><section class="section-card"><h3>Lecture · Detailed textbook-aligned discussion</h3><p class="info-box">Reading guide: 2 Ch. 2 (flow logs); 5. Use the linked books through authorized Perlego access for the full discussion. These are original classroom explanations and fictional examples, not reproductions of the books.</p><p>Suggested two-hour lecture: 20 min reading recap; 45 min concept discussion; 30 min worked case; 25 min review and synthesis.</p><h4>Observability is evidence, not omniscience</h4><p>A VPC flow log contains metadata about observed traffic flows, such as addresses, transport ports, protocol and an accept or reject indication. Flow records are not full packet captures and normally do not reveal the content of a request. They are collected at selected scopes such as network interfaces, subnets or VPCs, and delivery can be delayed or records may be skipped under documented conditions. A useful troubleshooting process first identifies the exact test to search for: source, destination, service port, protocol, direction and time window. Do not conclude that a missing row proves a request was never sent. Confirm that the relevant interface and time range were actually captured.</p><h4>Correlate a request to a record</h4><p>Suppose the approved web host 10.24.8.10 attempts TCP 8443 to 10.24.8.140 and a record shows source .10, destination .140, source port 51000, destination port 8443, TCP, ACCEPT. This is consistent with a permitted observed network flow at that scope. A direct fictional client 192.0.2.25 targeting the app port yields a REJECT record in the simulated log. Logs alone may not identify the exact rule or layer that caused a reject; you must compare the actual configured controls and scope. A network-level accept does not demonstrate the application processed a registration or even that it returned a useful response.</p><h4>Filtering and direction</h4><p>A single session can generate records in both request and reply directions, with source and destination reversed. A reply may show the app&#x27;s service port as source and the original ephemeral source port as destination. Match the tuple and time, rather than assuming every row containing 8443 is an inbound attempt. If you are diagnosing a stateless ACL, capture evidence in both directions. A firewall or routing issue upstream may prevent a matching record at the selected observation point. Logs can include NODATA or SKIPDATA status, depending on capture conditions; this is uncertainty to account for, not an allow or deny verdict. Protect potentially sensitive operational information.</p><h4>Record a defensible diagnosis</h4><p>In a lab log, use fictional addresses, label the test, identify which record matches, classify the action and point to the rule or path that is consistent with it. If two distinct rules could explain the same reject, say so and design a test or configuration comparison to distinguish them. In the exercise below, filter the provided synthetic records by action and look for the exact port and direction. The log rows are invented for teaching, not taken from HCCCI or AWS. In real cloud accounts, logging may incur storage and processing charges; use instructor-provided logs or authorized resources and follow retention and cleanup requirements.</p><p><strong>Read alongside:</strong> <a href="https://ereader.perlego.com/1/book/5406915/5?element_originalid=_idParaDest-47" target="_blank" rel="noopener noreferrer">McConnaughy et al., Ch. 2: VPC Traffic and Performance Monitoring</a> · <a href="https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html" target="_blank" rel="noopener noreferrer">AWS: Flow log limitations</a></p></section><section class="section-card"><h3>Applied concept reference</h3><p>Use this original table to connect the concepts to the running fictional service case.</p><div class="pd3-table-wrap"><table class="syntax-table"><caption>Applied networking reference — Week 11</caption><thead><tr><th scope="col">Item / concept</th><th scope="col">Illustrative value or role</th><th scope="col">Interpretation</th></tr></thead><tbody><tr><th scope="row">ACCEPT</th><td>Observed network decision</td><td>Compare with permitted direction</td></tr><tr><th scope="row">REJECT</th><td>Observed rejection</td><td>Investigate matching controls</td></tr><tr><th scope="row">NODATA / SKIPDATA</th><td>Coverage limitation</td><td>Do not infer traffic outcome</td></tr><tr><th scope="row">Ports and timestamps</th><td>Correlation fields</td><td>Identify the correct test</td></tr></tbody></table></div></section><section class="section-card"><h3>Worked example</h3><p>Sample synthetic records: .10:51000 → .140:8443 TCP ACCEPT; .140:8443 → .10:51000 TCP ACCEPT; 192.0.2.25:52000 → .140:8443 TCP REJECT. Compare the first and third records against the access policy and note that ACCEPT is not proof of successful business processing.</p></section><section class="section-card"><h3>Interactive networking exercise</h3><p>Browser-only model: no live cloud account, network packets, credentials, real registration records or grade submission.</p><p>Filter the synthetic record table by observed action/status and destination port. Return records use the original source port as their destination.</p><div class="pd3-demo" data-pd3-demo="logs"><div class="pd3-controls"><label>Action or status<select name="action"><option value="all" selected>All</option><option value="ACCEPT">ACCEPT</option><option value="REJECT">REJECT</option><option value="SKIPDATA">SKIPDATA</option></select></label><label>Destination port<select name="port"><option value="all" selected>All ports</option><option value="443">443</option><option value="8443">8443</option><option value="51000">51000</option></select></label></div><button type="button" class="btn btn-primary" data-run>Filter synthetic logs</button><p data-result aria-live="polite">Set the controls, then run the exercise.</p></div></section><section class="section-card"><h3>Laboratory activity</h3><p>Suggested three-hour lab: 20 min plan; 95 min build or investigate; 35 min verify and critique; 30 min revise, clean up and prepare evidence. Follow separate official exam timing when provided.</p><ol><li>Use the supplied fictional source, destination, port and action records.</li><li>Identify one accepted approved request and one rejected unauthorized request.</li><li>Match a reply record to the original request and explain swapped endpoints.</li><li>Filter by action and port; interpret missing or incomplete evidence cautiously.</li><li>Submit an annotated log and a rule explanation, noting any alternative causes not ruled out.</li></ol><p class="info-box">Required evidence: WOE: Annotated log and rule explanation. Follow the instructor’s assigned submission method and deadline. The platform does not submit assignments or record official grades.</p></section><section class="section-card"><h3>Check your understanding</h3><p>Original practice questions only. Feedback is local, not submitted or graded.</p><div class="pd3-practice"><fieldset data-question data-correct="1" data-explanation="Network acceptance is not application success."><legend>1. A flow log ACCEPT row proves what?</legend><label class="pd3-option"><input type="radio" name="q1" value="0">The complete registration was saved</label><label class="pd3-option"><input type="radio" name="q1" value="1">An observed network flow was accepted at the logged scope</label><label class="pd3-option"><input type="radio" name="q1" value="2">Every possible path is reachable</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset><fieldset data-question data-correct="0" data-explanation="A precise tuple and time distinguish flows."><legend>2. Which metadata is most useful for identifying a known request?</legend><label class="pd3-option"><input type="radio" name="q2" value="0">Exact endpoints, ports, protocol and time</label><label class="pd3-option"><input type="radio" name="q2" value="1">A logo</label><label class="pd3-option"><input type="radio" name="q2" value="2">The student&#x27;s real password</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset><fieldset data-question data-correct="2" data-explanation="Logs can be incomplete, delayed or collected elsewhere."><legend>3. What does a missing log entry prove?</legend><label class="pd3-option"><input type="radio" name="q3" value="0">The server never existed</label><label class="pd3-option"><input type="radio" name="q3" value="1">The rule is always correct</label><label class="pd3-option"><input type="radio" name="q3" value="2">Nothing conclusive without checking collection scope and delay</label><button type="button" data-check-answer class="btn btn-primary">Check answer</button><p data-feedback aria-live="polite"></p></fieldset></div></section><section class="section-card"><h3>Reflect and synthesize</h3><p>What additional evidence would you need to decide which of two access controls caused a rejection?</p><p>Use one assigned reading, one observation or calculation from today’s work, and one justified next step.</p></section><section class="section-card"><h3>Assigned readings</h3><p>2 Ch. 2 (flow logs); 5</p><p><a href="https://www.perlego.com/workspace/2363940" target="_blank" rel="noopener noreferrer">PD 3 Perlego bookshelf</a> · <a href="../pd3-syllabus.html#references">Open the numbered bibliography</a>. Perlego access requires authorized access. Official documentation is supplementary.</p></section><nav class="lesson-nav" aria-label="Lesson navigation"><a href="pd3-week10-dns-troubleshooting.html">← Week 10</a><a href="pd3-week12-return-traffic.html">Week 12: Route associations and return traffic →</a></nav></div></main><footer class="main-footer"><div class="footer-container"><div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" class="footer-logo-img" alt="HCCCI Logo"><span>College of Computer Studies Learning Platform</span></div><p>Original learning material for PD 3: Cloud Networking.</p></div></div><div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026–2027 | Second Semester</span></div></div></div></footer>
-<script src="../js/courses.js"></script><script src="../js/progress.js"></script><script src="../main.js"></script><script src="../js/pd3.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 11: Flow logs and filtering - PD 3 Cloud Networking</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="../css/code-runner.css">
+    <link rel="stylesheet" href="../css/pd3.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="progress-bar"><div class="progress"></div></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo"></div>
+                <div class="system-title"><h1>College of Computer Studies Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Courses</a></li>
+                    <li><a href="../pd3-syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../lab-exercises.html">Activities</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Week 11</span>
+                    <h2>Flow logs and filtering</h2>
+                    <p>A VPC flow log contains metadata about observed traffic flows, such as addresses, transport ports, protocol and an accept or reject indication.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF(this)" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600;">Download PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content" id="main-content" tabindex="-1">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="pd3-week10-dns-troubleshooting.html">&larr; Previous: Private DNS and name-resolution troubleshooting</a></div>
+                <div class="nav-group"><a href="pd3-week12-return-traffic.html">Next: Route associations and return traffic &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>This lesson supports <strong>CO 2</strong> and is delivered as 2 hours lecture + 3 hours laboratory. The lecture covers:</p>
+                <ul><li>Observability is evidence, not omniscience</li><li>Correlate a request to a record</li><li>Filtering and direction</li><li>Record a defensible diagnosis</li></ul>
+                <div class="info-box"><strong>Suggested two-hour lecture:</strong> 20 min reading recap; 45 min concept discussion; 30 min worked case; 25 min review and synthesis.</div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list"><li>Match a test request to a flow log entry.</li><li>Classify the recorded action as accept or reject.</li><li>Identify the rule consistent with the result.</li></ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Observability is evidence, not omniscience</h3>
+                <p>A VPC flow log contains metadata about observed traffic flows, such as addresses, transport ports, protocol and an accept or reject indication. Flow records are not full packet captures and normally do not reveal the content of a request. They are collected at selected scopes such as network interfaces, subnets or VPCs, and delivery can be delayed or records may be skipped under documented conditions. A useful troubleshooting process first identifies the exact test to search for: source, destination, service port, protocol, direction and time window. Do not conclude that a missing row proves a request was never sent. Confirm that the relevant interface and time range were actually captured.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Correlate a request to a record</h3>
+                <p>Suppose the approved web host 10.24.8.10 attempts TCP 8443 to 10.24.8.140 and a record shows source .10, destination .140, source port 51000, destination port 8443, TCP, ACCEPT. This is consistent with a permitted observed network flow at that scope. A direct fictional client 192.0.2.25 targeting the app port yields a REJECT record in the simulated log. Logs alone may not identify the exact rule or layer that caused a reject; you must compare the actual configured controls and scope. A network-level accept does not demonstrate the application processed a registration or even that it returned a useful response.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Filtering and direction</h3>
+                <p>A single session can generate records in both request and reply directions, with source and destination reversed. A reply may show the app's service port as source and the original ephemeral source port as destination. Match the tuple and time, rather than assuming every row containing 8443 is an inbound attempt. If you are diagnosing a stateless ACL, capture evidence in both directions. A firewall or routing issue upstream may prevent a matching record at the selected observation point. Logs can include NODATA or SKIPDATA status, depending on capture conditions; this is uncertainty to account for, not an allow or deny verdict. Protect potentially sensitive operational information.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Record a defensible diagnosis</h3>
+                <p>In a lab log, use fictional addresses, label the test, identify which record matches, classify the action and point to the rule or path that is consistent with it. If two distinct rules could explain the same reject, say so and design a test or configuration comparison to distinguish them. In the exercise below, filter the provided synthetic records by action and look for the exact port and direction. The log rows are invented for teaching, not taken from HCCCI or AWS. In real cloud accounts, logging may incur storage and processing charges; use instructor-provided logs or authorized resources and follow retention and cleanup requirements.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Applied Concept Reference</h3>
+                <p>Use this original table to connect the concepts to the running fictional service case.</p><div class="pd3-table-wrap"><table class="syntax-table"><caption>Applied networking reference — Week 11</caption><thead><tr><th scope="col">Item / concept</th><th scope="col">Illustrative value or role</th><th scope="col">Interpretation</th></tr></thead><tbody><tr><th scope="row">ACCEPT</th><td>Observed network decision</td><td>Compare with permitted direction</td></tr><tr><th scope="row">REJECT</th><td>Observed rejection</td><td>Investigate matching controls</td></tr><tr><th scope="row">NODATA / SKIPDATA</th><td>Coverage limitation</td><td>Do not infer traffic outcome</td></tr><tr><th scope="row">Ports and timestamps</th><td>Correlation fields</td><td>Identify the correct test</td></tr></tbody></table></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Worked Example</h3>
+                <p>Sample synthetic records: .10:51000 → .140:8443 TCP ACCEPT; .140:8443 → .10:51000 TCP ACCEPT; 192.0.2.25:52000 → .140:8443 TCP REJECT. Compare the first and third records against the access policy and note that ACCEPT is not proof of successful business processing.</p>
+                <div class="try-it-section">
+                    <h4>Try It Yourself</h4>
+                    <p>Browser-only model: no live cloud account, network packets, credentials, real registration records or grade submission.</p><p>Filter the synthetic record table by observed action/status and destination port. Return records use the original source port as their destination.</p><div class="pd3-demo" data-pd3-demo="logs"><div class="pd3-controls"><label>Action or status<select name="action"><option value="all" selected>All</option><option value="ACCEPT">ACCEPT</option><option value="REJECT">REJECT</option><option value="SKIPDATA">SKIPDATA</option></select></label><label>Destination port<select name="port"><option value="all" selected>All ports</option><option value="443">443</option><option value="8443">8443</option><option value="51000">51000</option></select></label></div><button type="button" class="btn btn-primary" data-run>Filter synthetic logs</button><p data-result aria-live="polite">Set the controls, then run the exercise.</p></div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Practice Activities</h3>
+
+                <h4>Laboratory Exercise</h4>
+                <p><strong>Suggested three-hour lab:</strong> 20 min plan; 95 min build or investigate; 35 min verify and critique; 30 min revise, clean up and prepare evidence. Follow separate official exam timing when provided.</p>
+                <ol><li>Use the supplied fictional source, destination, port and action records.</li><li>Identify one accepted approved request and one rejected unauthorized request.</li><li>Match a reply record to the original request and explain swapped endpoints.</li><li>Filter by action and port; interpret missing or incomplete evidence cautiously.</li><li>Submit an annotated log and a rule explanation, noting any alternative causes not ruled out.</li></ol>
+                <div class="info-box"><strong>Required evidence:</strong> WOE: Annotated log and rule explanation. Follow the instructor’s assigned submission method and deadline. The platform does not submit assignments or record official grades.</div>
+
+                <h4>Quick Check</h4>
+                <p>Original practice questions only. Feedback is local, not submitted or graded.</p>
+                <ol>
+                    <li>A flow log ACCEPT row proves what?<ul><li>The complete registration was saved</li><li>An observed network flow was accepted at the logged scope</li><li>Every possible path is reachable</li></ul></li><li>Which metadata is most useful for identifying a known request?<ul><li>Exact endpoints, ports, protocol and time</li><li>A logo</li><li>The student's real password</li></ul></li><li>What does a missing log entry prove?<ul><li>The server never existed</li><li>The rule is always correct</li><li>Nothing conclusive without checking collection scope and delay</li></ul></li>
+                </ol>
+                <details>
+                    <summary>Show answers</summary>
+                    <ol>
+                        <li><strong>An observed network flow was accepted at the logged scope</strong> &mdash; Network acceptance is not application success.</li><li><strong>Exact endpoints, ports, protocol and time</strong> &mdash; A precise tuple and time distinguish flows.</li><li><strong>Nothing conclusive without checking collection scope and delay</strong> &mdash; Logs can be incomplete, delayed or collected elsewhere.</li>
+                    </ol>
+                </details>
+
+                <h4>Reflect and Synthesize</h4>
+                <p>What additional evidence would you need to decide which of two access controls caused a rejection?</p><p>Use one assigned reading, one observation or calculation from today’s work, and one justified next step.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>References and Further Reading</h3>
+                <p>Syllabus references for Week 11: <strong>2 Ch. 2 (flow logs); 5</strong>.</p>
+                <div class="info-box"><strong>Reading guide:</strong> 2 Ch. 2 (flow logs); 5. Use the linked books through authorized Perlego access for the full discussion. These are original classroom explanations and fictional examples, not reproductions of the books.</div>
+                <ul><li><strong>Read alongside:</strong> <a href="https://ereader.perlego.com/1/book/5406915/5?element_originalid=_idParaDest-47" target="_blank" rel="noopener noreferrer">McConnaughy et al., Ch. 2: VPC Traffic and Performance Monitoring</a> · <a href="https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html" target="_blank" rel="noopener noreferrer">AWS: Flow log limitations</a></li></ul>
+                <p><a href="https://www.perlego.com/workspace/2363940" target="_blank" rel="noopener noreferrer">PD 3 Perlego bookshelf</a> · <a href="../pd3-syllabus.html#references">Open the numbered bibliography</a>. Perlego access requires authorized access. Official documentation is supplementary.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list"><li>A VPC flow log contains metadata about observed traffic flows, such as addresses, transport ports, protocol and an accept or reject indication.</li><li>Suppose the approved web host 10.24.8.10 attempts TCP 8443 to 10.24.8.140 and a record shows source .10, destination .140, source port 51000, destination port 8443, TCP, ACCEPT.</li><li>A single session can generate records in both request and reply directions, with source and destination reversed.</li><li>In a lab log, use fictional addresses, label the test, identify which record matches, classify the action and point to the rule or path that is consistent with it.</li></ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="pd3-week10-dns-troubleshooting.html">&larr; Previous: Private DNS and name-resolution troubleshooting</a>
+                <a href="pd3-week12-return-traffic.html">Next: Route associations and return traffic &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main"><div class="footer-brand"><div class="footer-logo"><img src="../assets/logo/HCCCI-Logo.png" alt="HCCCI Logo" class="footer-logo-img"><span>College of Computer Studies Learning Platform</span></div><p>Original learning material for PD 3: Cloud Networking.</p></div></div>
+            <div class="footer-bottom"><div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div><div class="footer-meta"><span>Academic Year 2026–2027 | Second Semester</span></div></div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>Back to Top</button>
+
+    <script src="../js/courses.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pd3.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

@@ -134,6 +134,42 @@ async function generateLessonPDF() {
         const isIPT1 = /ipt1-/i.test(path) || /\bIPT\s*1\b/i.test(pageTitle) || /Integrative Programming and Technologies 1/i.test(pageTitle);
         const isCC2 = /cc2-/i.test(path) || /CC2 Computer Programming 1/i.test(pageTitle);
         const isNET1 = /net1-/i.test(path) || /\bNET\s*1\b/i.test(pageTitle);
+        const isPD3 = /pd3-/i.test(path) || /\bPD\s*3\b/i.test(pageTitle);
+        const isPD4 = /pd4-/i.test(path) || /\bPD\s*4\b/i.test(pageTitle);
+
+        if (isPD3) {
+            return {
+                coverLabel: 'PD 3 - Cloud Networking',
+                footerLabel: 'PD 3: Cloud Networking',
+                semester: 'Second',
+                references: [
+                    'Looper, J., & Yu, D. (2023). The Illustrated AWS Cloud: A Guide to Help You on Your Cloud Practitioner Journey. Wiley.',
+                    'McConnaughy, T., McNutt, S., & Miles, C. (2025). AWS Certified Advanced Networking \u2013 Specialty (ANS-C01) Certification Guide. Packt.',
+                    'Mell, P., & Grance, T. (2011). The NIST Definition of Cloud Computing. NIST SP 800-145. https://doi.org/10.6028/NIST.SP.800-145',
+                    'Fuller, V., & Li, T. (2006). Classless Inter-domain Routing (CIDR). RFC 4632. https://www.rfc-editor.org/rfc/rfc4632',
+                    'Amazon Web Services. (n.d.). Amazon VPC User Guide. https://docs.aws.amazon.com/vpc/latest/userguide/',
+                    'Mockapetris, P. (1987). Domain names \u2013 concepts and facilities. RFC 1034. https://www.rfc-editor.org/rfc/rfc1034',
+                    'Amazon Web Services. (n.d.). Reliability Pillar \u2013 AWS Well-Architected Framework. https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/'
+                ]
+            };
+        }
+
+        if (isPD4) {
+            return {
+                coverLabel: 'PD 4 - UI and UX Design 1',
+                footerLabel: 'PD 4: UI and UX Design 1',
+                semester: 'Second',
+                references: [
+                    'Wells, M. (2023). User Experience Design: An Introduction to Creating Interactive Digital Spaces. Laurence King.',
+                    'Kaur, S. (2024). Ultimate UI/UX Design for Professionals. Orange Education.',
+                    'Sharma, A. (2025). Ultimate Figma for UI/UX Design. Orange Education.',
+                    'Rajagopal. (2026). Humanizing Digital Experience. Business Expert Press.',
+                    'R\u00e5dahl, A., R\u00e5dahl Benz, A., & Benz, E. (2021). Winning the Game with UX Design & CRO. R\u00c5DAHL.',
+                    'W3C. (n.d.). Web Content Accessibility Guidelines (WCAG) 2.2. https://www.w3.org/TR/WCAG22/',
+                    'Figma Learn. (n.d.). Design, components, Auto Layout and prototyping tutorials. https://help.figma.com/'
+                ]
+            };
+        }
 
         if (isIM1) {
             return {
@@ -396,9 +432,9 @@ async function generateLessonPDF() {
         }
 
         // Helper: Add section header
-        function addSectionHeader(title) {
+        function addSectionHeader(title, extraRoom = 0) {
             // Require room for header + at least some following content
-            checkPageBreak(50);
+            checkPageBreak(50 + extraRoom);
 
             // Navy left accent bar
             pdf.setFillColor(26, 54, 93);
@@ -684,7 +720,7 @@ async function generateLessonPDF() {
 
         pdf.setFontSize(10);
         pdf.setTextColor(100, 100, 100);
-        pdf.text('Academic Year 2026\u20132027  |  First Semester', pageWidth / 2, 228, { align: 'center' });
+        pdf.text('Academic Year 2026\u20132027  |  ' + (courseInfo.semester || 'First') + ' Semester', pageWidth / 2, 228, { align: 'center' });
 
         // Bottom decorative band
         pdf.setFillColor(navy[0], navy[1], navy[2]);
@@ -715,13 +751,13 @@ async function generateLessonPDF() {
 
             // Get section title
             const h3 = section.querySelector('h3');
+            const elements = section.querySelectorAll('p, h4, ul, ol, .code-example, table, .info-box, .warning-box');
             if (h3) {
-                addSectionHeader(h3.textContent.trim());
+                // A leading h4 needs its own keep-together room (45mm) after the header.
+                addSectionHeader(h3.textContent.trim(), elements[0]?.tagName === 'H4' ? 12 : 0);
             }
 
             // Process content elements
-            const elements = section.querySelectorAll('p, h4, ul, ol, .code-example, table, .info-box, .warning-box');
-            
             elements.forEach(el => {
                 // Skip if inside interactive section
                 if (el.closest('.try-it-section, .predict-output, .interactive-section')) return;

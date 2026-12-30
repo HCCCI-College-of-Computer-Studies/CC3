@@ -522,200 +522,200 @@
       }
     ]
   },
-{
-  "id": "pd4",
-  "title": "PD 4: UI and UX Design 1",
-  "syllabus": "pd4-syllabus.html",
-  "lessons": [
-    {
-      "id": "pd4-week01-fundamentals",
-      "path": "lessons/pd4-week01-fundamentals.html",
-      "title": "Week 1: HCCCI values and UI/UX fundamentals"
-    },
-    {
-      "id": "pd4-week02-human-centered-design",
-      "path": "lessons/pd4-week02-human-centered-design.html",
-      "title": "Week 2: Design thinking and human-centered design"
-    },
-    {
-      "id": "pd4-week03-figma-workspace",
-      "path": "lessons/pd4-week03-figma-workspace.html",
-      "title": "Week 3: Figma workspace, tools and file organization"
-    },
-    {
-      "id": "pd4-week04-visual-principles",
-      "path": "lessons/pd4-week04-visual-principles.html",
-      "title": "Week 4: Visual design elements, balance, contrast and repetition"
-    },
-    {
-      "id": "pd4-week05-color-accessibility",
-      "path": "lessons/pd4-week05-color-accessibility.html",
-      "title": "Week 5: Color theory, psychology and accessible palettes"
-    },
-    {
-      "id": "pd4-week06-typography-icons",
-      "path": "lessons/pd4-week06-typography-icons.html",
-      "title": "Week 6: Typography, icons and visual hierarchy"
-    },
-    {
-      "id": "pd4-week07-grids-spacing",
-      "path": "lessons/pd4-week07-grids-spacing.html",
-      "title": "Week 7: Layout, grids, spacing and alignment"
-    },
-    {
-      "id": "pd4-week08-ui-kit",
-      "path": "lessons/pd4-week08-ui-kit.html",
-      "title": "Week 8: UI components and basic screen design"
-    },
-    {
-      "id": "pd4-week09-midterm-review",
-      "path": "lessons/pd4-week09-midterm-review.html",
-      "title": "Week 9: Midterm practical examination"
-    },
-    {
-      "id": "pd4-week10-ux-research",
-      "path": "lessons/pd4-week10-ux-research.html",
-      "title": "Week 10: UX research, personas and empathy mapping"
-    },
-    {
-      "id": "pd4-week11-information-architecture",
-      "path": "lessons/pd4-week11-information-architecture.html",
-      "title": "Week 11: Information architecture and user flows"
-    },
-    {
-      "id": "pd4-week12-wireframes",
-      "path": "lessons/pd4-week12-wireframes.html",
-      "title": "Week 12: Sketching and low-fidelity wireframes"
-    },
-    {
-      "id": "pd4-week13-high-fidelity-mockups",
-      "path": "lessons/pd4-week13-high-fidelity-mockups.html",
-      "title": "Week 13: High-fidelity mockups and visual consistency"
-    },
-    {
-      "id": "pd4-week14-auto-layout",
-      "path": "lessons/pd4-week14-auto-layout.html",
-      "title": "Week 14: Figma Auto Layout, components and variants"
-    },
-    {
-      "id": "pd4-week15-prototyping",
-      "path": "lessons/pd4-week15-prototyping.html",
-      "title": "Week 15: Interactive prototyping and feedback"
-    },
-    {
-      "id": "pd4-week16-usability-testing",
-      "path": "lessons/pd4-week16-usability-testing.html",
-      "title": "Week 16: Usability testing and accessibility"
-    },
-    {
-      "id": "pd4-week17-project-presentation",
-      "path": "lessons/pd4-week17-project-presentation.html",
-      "title": "Week 17: Final UI/UX project and presentation"
-    },
-    {
-      "id": "pd4-week18-final-review",
-      "path": "lessons/pd4-week18-final-review.html",
-      "title": "Week 18: Final practical examination"
-    }
-  ]
-},
-{
-  "id": "pd3",
-  "title": "PD 3: Cloud Networking",
-  "syllabus": "pd3-syllabus.html",
-  "lessons": [
-    {
-      "id": "pd3-week01-cloud-roles",
-      "path": "lessons/pd3-week01-cloud-roles.html",
-      "title": "Week 1: Cloud roles and service requirements"
-    },
-    {
-      "id": "pd3-week02-ipv4-cidr",
-      "path": "lessons/pd3-week02-ipv4-cidr.html",
-      "title": "Week 2: IPv4, CIDR and reserved addresses"
-    },
-    {
-      "id": "pd3-week03-subnet-sizing",
-      "path": "lessons/pd3-week03-subnet-sizing.html",
-      "title": "Week 3: Subnet sizing, growth and nonoverlapping plans"
-    },
-    {
-      "id": "pd3-week04-routing",
-      "path": "lessons/pd3-week04-routing.html",
-      "title": "Week 4: Route tables and gateways"
-    },
-    {
-      "id": "pd3-week05-public-private-routes",
-      "path": "lessons/pd3-week05-public-private-routes.html",
-      "title": "Week 5: Public and private subnet routing"
-    },
-    {
-      "id": "pd3-week06-traffic-security",
-      "path": "lessons/pd3-week06-traffic-security.html",
-      "title": "Week 6: Traffic matrices, stateful rules and network ACLs"
-    },
-    {
-      "id": "pd3-week07-virtual-networks-dns",
-      "path": "lessons/pd3-week07-virtual-networks-dns.html",
-      "title": "Week 7: Virtual networks and private DNS"
-    },
-    {
-      "id": "pd3-week08-blueprint-review",
-      "path": "lessons/pd3-week08-blueprint-review.html",
-      "title": "Week 8: Network design review and access tests"
-    },
-    {
-      "id": "pd3-week09-midterm-review",
-      "path": "lessons/pd3-week09-midterm-review.html",
-      "title": "Week 9: Midterm design practice"
-    },
-    {
-      "id": "pd3-week10-dns-troubleshooting",
-      "path": "lessons/pd3-week10-dns-troubleshooting.html",
-      "title": "Week 10: Private DNS and name-resolution troubleshooting"
-    },
-    {
-      "id": "pd3-week11-flow-logs",
-      "path": "lessons/pd3-week11-flow-logs.html",
-      "title": "Week 11: Flow logs and filtering"
-    },
-    {
-      "id": "pd3-week12-return-traffic",
-      "path": "lessons/pd3-week12-return-traffic.html",
-      "title": "Week 12: Route associations and return traffic"
-    },
-    {
-      "id": "pd3-week13-troubleshooting-lab",
-      "path": "lessons/pd3-week13-troubleshooting-lab.html",
-      "title": "Week 13: Connectivity troubleshooting and validation"
-    },
-    {
-      "id": "pd3-week14-peering-vpn",
-      "path": "lessons/pd3-week14-peering-vpn.html",
-      "title": "Week 14: VPC peering and site-to-site VPN"
-    },
-    {
-      "id": "pd3-week15-load-balancing",
-      "path": "lessons/pd3-week15-load-balancing.html",
-      "title": "Week 15: Load balancing and health checks"
-    },
-    {
-      "id": "pd3-week16-recovery-cost",
-      "path": "lessons/pd3-week16-recovery-cost.html",
-      "title": "Week 16: Failure recovery and operating cost"
-    },
-    {
-      "id": "pd3-week17-handover",
-      "path": "lessons/pd3-week17-handover.html",
-      "title": "Week 17: Service acceptance, recovery and handover"
-    },
-    {
-      "id": "pd3-week18-final-review",
-      "path": "lessons/pd3-week18-final-review.html",
-      "title": "Week 18: Final outage-case practice"
-    }
-  ]
-}
+  {
+    "id": "pd4",
+    "title": "PD 4: UI and UX Design 1",
+    "syllabus": "pd4-syllabus.html",
+    "lessons": [
+      {
+        "id": "pd4-week01-fundamentals",
+        "path": "lessons/pd4-week01-fundamentals.html",
+        "title": "Week 1: HCCCI values and UI/UX fundamentals"
+      },
+      {
+        "id": "pd4-week02-human-centered-design",
+        "path": "lessons/pd4-week02-human-centered-design.html",
+        "title": "Week 2: Design thinking and human-centered design"
+      },
+      {
+        "id": "pd4-week03-figma-workspace",
+        "path": "lessons/pd4-week03-figma-workspace.html",
+        "title": "Week 3: Figma workspace, tools and file organization"
+      },
+      {
+        "id": "pd4-week04-visual-principles",
+        "path": "lessons/pd4-week04-visual-principles.html",
+        "title": "Week 4: Visual design elements, balance, contrast and repetition"
+      },
+      {
+        "id": "pd4-week05-color-accessibility",
+        "path": "lessons/pd4-week05-color-accessibility.html",
+        "title": "Week 5: Color theory, psychology and accessible palettes"
+      },
+      {
+        "id": "pd4-week06-typography-icons",
+        "path": "lessons/pd4-week06-typography-icons.html",
+        "title": "Week 6: Typography, icons and visual hierarchy"
+      },
+      {
+        "id": "pd4-week07-grids-spacing",
+        "path": "lessons/pd4-week07-grids-spacing.html",
+        "title": "Week 7: Layout, grids, spacing and alignment"
+      },
+      {
+        "id": "pd4-week08-ui-kit",
+        "path": "lessons/pd4-week08-ui-kit.html",
+        "title": "Week 8: UI components and basic screen design"
+      },
+      {
+        "id": "pd4-week09-midterm-review",
+        "path": "lessons/pd4-week09-midterm-review.html",
+        "title": "Week 9: Midterm practical examination"
+      },
+      {
+        "id": "pd4-week10-ux-research",
+        "path": "lessons/pd4-week10-ux-research.html",
+        "title": "Week 10: UX research, personas and empathy mapping"
+      },
+      {
+        "id": "pd4-week11-information-architecture",
+        "path": "lessons/pd4-week11-information-architecture.html",
+        "title": "Week 11: Information architecture and user flows"
+      },
+      {
+        "id": "pd4-week12-wireframes",
+        "path": "lessons/pd4-week12-wireframes.html",
+        "title": "Week 12: Sketching and low-fidelity wireframes"
+      },
+      {
+        "id": "pd4-week13-high-fidelity-mockups",
+        "path": "lessons/pd4-week13-high-fidelity-mockups.html",
+        "title": "Week 13: High-fidelity mockups and visual consistency"
+      },
+      {
+        "id": "pd4-week14-auto-layout",
+        "path": "lessons/pd4-week14-auto-layout.html",
+        "title": "Week 14: Figma Auto Layout, components and variants"
+      },
+      {
+        "id": "pd4-week15-prototyping",
+        "path": "lessons/pd4-week15-prototyping.html",
+        "title": "Week 15: Interactive prototyping and feedback"
+      },
+      {
+        "id": "pd4-week16-usability-testing",
+        "path": "lessons/pd4-week16-usability-testing.html",
+        "title": "Week 16: Usability testing and accessibility"
+      },
+      {
+        "id": "pd4-week17-project-presentation",
+        "path": "lessons/pd4-week17-project-presentation.html",
+        "title": "Week 17: Final UI/UX project and presentation"
+      },
+      {
+        "id": "pd4-week18-final-review",
+        "path": "lessons/pd4-week18-final-review.html",
+        "title": "Week 18: Final practical examination"
+      }
+    ]
+  },
+  {
+    "id": "pd3",
+    "title": "PD 3: Cloud Networking",
+    "syllabus": "pd3-syllabus.html",
+    "lessons": [
+      {
+        "id": "pd3-week01-cloud-roles",
+        "path": "lessons/pd3-week01-cloud-roles.html",
+        "title": "Week 1: Cloud roles and service requirements"
+      },
+      {
+        "id": "pd3-week02-ipv4-cidr",
+        "path": "lessons/pd3-week02-ipv4-cidr.html",
+        "title": "Week 2: IPv4, CIDR and reserved addresses"
+      },
+      {
+        "id": "pd3-week03-subnet-sizing",
+        "path": "lessons/pd3-week03-subnet-sizing.html",
+        "title": "Week 3: Subnet sizing, growth and nonoverlapping plans"
+      },
+      {
+        "id": "pd3-week04-routing",
+        "path": "lessons/pd3-week04-routing.html",
+        "title": "Week 4: Route tables and gateways"
+      },
+      {
+        "id": "pd3-week05-public-private-routes",
+        "path": "lessons/pd3-week05-public-private-routes.html",
+        "title": "Week 5: Public and private subnet routing"
+      },
+      {
+        "id": "pd3-week06-traffic-security",
+        "path": "lessons/pd3-week06-traffic-security.html",
+        "title": "Week 6: Traffic matrices, stateful rules and network ACLs"
+      },
+      {
+        "id": "pd3-week07-virtual-networks-dns",
+        "path": "lessons/pd3-week07-virtual-networks-dns.html",
+        "title": "Week 7: Virtual networks and private DNS"
+      },
+      {
+        "id": "pd3-week08-blueprint-review",
+        "path": "lessons/pd3-week08-blueprint-review.html",
+        "title": "Week 8: Network design review and access tests"
+      },
+      {
+        "id": "pd3-week09-midterm-review",
+        "path": "lessons/pd3-week09-midterm-review.html",
+        "title": "Week 9: Midterm design practice"
+      },
+      {
+        "id": "pd3-week10-dns-troubleshooting",
+        "path": "lessons/pd3-week10-dns-troubleshooting.html",
+        "title": "Week 10: Private DNS and name-resolution troubleshooting"
+      },
+      {
+        "id": "pd3-week11-flow-logs",
+        "path": "lessons/pd3-week11-flow-logs.html",
+        "title": "Week 11: Flow logs and filtering"
+      },
+      {
+        "id": "pd3-week12-return-traffic",
+        "path": "lessons/pd3-week12-return-traffic.html",
+        "title": "Week 12: Route associations and return traffic"
+      },
+      {
+        "id": "pd3-week13-troubleshooting-lab",
+        "path": "lessons/pd3-week13-troubleshooting-lab.html",
+        "title": "Week 13: Connectivity troubleshooting and validation"
+      },
+      {
+        "id": "pd3-week14-peering-vpn",
+        "path": "lessons/pd3-week14-peering-vpn.html",
+        "title": "Week 14: VPC peering and site-to-site VPN"
+      },
+      {
+        "id": "pd3-week15-load-balancing",
+        "path": "lessons/pd3-week15-load-balancing.html",
+        "title": "Week 15: Load balancing and health checks"
+      },
+      {
+        "id": "pd3-week16-recovery-cost",
+        "path": "lessons/pd3-week16-recovery-cost.html",
+        "title": "Week 16: Failure recovery and operating cost"
+      },
+      {
+        "id": "pd3-week17-handover",
+        "path": "lessons/pd3-week17-handover.html",
+        "title": "Week 17: Service acceptance, recovery and handover"
+      },
+      {
+        "id": "pd3-week18-final-review",
+        "path": "lessons/pd3-week18-final-review.html",
+        "title": "Week 18: Final outage-case practice"
+      }
+    ]
+  }
 ];
     if (typeof module === "object" && module.exports) module.exports = courses;
     else root.CCSCourses = courses;
